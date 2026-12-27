@@ -17,7 +17,8 @@ identity drift, no jitter, no quality collapse over hours.
 
 The ultimate goal is a live avatar that is easy to control. He wants to ask her to dance, answer a chat question
 or pick something up, with no drift in her image, and with her audio and prompts made on the fly. She is a slow,
-relaxed streamer. A delay of 5-10 s is fine, about 20 fps is fine, and a low-light phone look is fine. When she
+relaxed streamer. Delay isn't a problem (about 7 s was the first target; streamers take a while to get to
+comments), about 20 fps is fine, and a low-light phone look is fine. When she
 isn't talking she must look natural, and different each time. This phase is research and testing, not going live.
 
 ## 2. Where we are now (2026-12-27)
@@ -38,8 +39,8 @@ isn't talking she must look natural, and different each time. This phase is rese
     prompt, saved to `prompt_ratings.json`).
   - It has many money-safety auto-stops.
   - Design: `live_bench_plan.md`; details: `results.md`, "Live test bench".
-- **The GPU test was attempted 2026-12-27.** The stopped pod's host was full, and David chose to wait. The plan for
-  it is the "Next" bullet of the live bench part of `CLAUDE.md`.
+- **The GPU test was attempted 2026-12-27.** The stopped pod's host was full, and David chose to wait. The step-by-step
+  plan is section 8, "The live bench GPU test".
 - **Money:** $60 cap (all prepaid credit). About $51.17 spent, balance $8.83 on 2026-12-27, 8.97 GPU hours in all.
   The stopped pod's 150 GB volume costs $1.00 a day. Keep at least $3; at $0 Runpod deletes the pod and its disk.
   The full tally is in `results.md`, "GPU time and cost tally".
@@ -49,7 +50,7 @@ isn't talking she must look natural, and different each time. This phase is rese
 | Sessions | Model | Verdict |
 |---|---|---|
 | 1-2 (2026-12-17/18) | Live Avatar (Alibaba-Quark; Wan2.2-S2V-14B + LoRA, Apache 2.0), 704x384 | "Pretty bad": horrible hands, poor quality; face match fell 0.71 to 0.35 in 1.5 s. Session 2: "headed somewhere usable, but choppy and unnatural" |
-| 3 (2026-12-18) | Plain Wan2.2-S2V-14B | "Super jittery"; very slow (RTF 83 with 40 steps) |
+| 3 (2026-12-18) | Plain Wan2.2-S2V-14B, no LoRA | Moved better than Live Avatar (David: "t3 [Live Avatar's best] is just super jittery" next to it) and held likeness, but far too slow to go live (RTF 83 with 40 steps) |
 | 4-10 (2026-12-19 to 24) | **AvatarForever** (LTX-2.3 22B) | "Much, much better": steadiest background, best lip sync. Keep ForeverCache off (too smooth, an AI tell) |
 
 Not tested (from READMEs, 2026-12-18): AvatarForcing, SoulX-FlashTalk-14B, LTX-2.5, audio.cpp's GGUF port of
@@ -84,7 +85,8 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 
 - **Missed words:** after a pause she sometimes keeps her mouth shut through the next word (about 6 in 10 minutes;
   David: "it does ruin the immersion"). The redo (patch 04) failed: the same words stayed missed through 6 tries.
-  Ideas not yet tried are in `results.md`, "Session 10".
+  Ideas not yet tried are in `results.md`, "Session 10". Leave `--redo-mouth-cmd` off: with it, denoising fell
+  to 9.6-15 fps (about 20 with the skip check alone), too slow for live.
 - **Fast gestures** (a hand flicked at the camera) are not caught by the skip check. A stricter skip rule flags
   9 spots in s9_stream10; David hasn't judged them yet.
 - **Long pose-guided clips drift:** over 40 s the picture darkens and she becomes "almost unrecognizable".
@@ -99,26 +101,134 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 - Which missed-word idea to try next.
 - Watching the other Session 9 and Session 10 clips (he has seen s9_idle_loop and s9_stream10).
 - Whether to put a network volume in a better-stocked data centre. The pod's own host is often full; starts have
-  been refused for up to 11 h.
+  been refused for up to 12 h.
 - Possible (asked, not worked on): giving her a specific phone or branded items.
 - Before publishing any patch: add LTX license change notices to patches 01 and 02 (03-05 have them).
+- **Her voice.** `CLAUDE.md` names Qwen3-TTS (an invented voice, cloned for consistency), but every clip since
+  Session 2 uses David's Fish Audio mp3s (`inputs/fish_script*.mp3`, `inputs/s8_fish_*.mp3`, and the uploads named
+  `inputs/uploads/Lionlisa-*.mp3`), or silence for idle. Not yet recorded: whether
+  "Lionlisa" is a stock Fish voice or a clone, and its terms. The live text-to-speech engine is also undecided.
+- **Her picture.** The bench and Sessions 6-10 use `inputs/mobile_low2_448x832.png`, one of David's test-only pictures
+  that copies a real streamer's room and reads early-20s. The product needs its own picture: invented, clearly about
+  30, in a room that isn't copied (`inputs/persona51.png`, the earlier wide pick, follows the rules).
 
 ## 7. Next steps (as planned)
 
-1. **GPU test of the live bench**, about 35 min, about $2.60. Check in with David first: show the price and stock,
-   and wait until he says he's at his computer and ready.
-   - Start pod `cgg3uzdxkyrqsn` with stopAt about now + 3 h.
-   - Run `bash scripts/live_session.sh refresh IP PORT`, then `start IP PORT`.
-   - Type test prompts, record, and measure fps, VRAM (estimate 66-71 of 80 GiB with Gemma kept loaded; fallback
-     `--gemma-offload`), the delay from Send to her reacting, and skips.
-   - Run `logs IP PORT`, then press Stop and check the pod switches itself off.
+1. **GPU test of the live bench**, about 35 min, about $2.60, following section 8. Check in with David first: show
+   the price and stock, and wait until he says he's at his computer and ready.
 2. Live voice: stream TTS audio in instead of silence. This is the next big step after the bench works.
 3. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,
    and a model whose license allows commercial use (the LTX AUP bans explicit content and training on outputs).
 
-## 8. Rules a new agent must follow
+## 8. Running a GPU session
 
-The full set is in `CLAUDE.md`, "Machines and guardrails" and "How David likes to work". The ones that matter most:
+### What the agent needs
+
+- **Run on the OptiPlex** (`~/liveavatar-test`). It holds the SSH key to the pods (`~/.ssh/runpod_ed25519`), David's
+  Hugging Face token (`~/.hf_token`), the gallery and the local test environments.
+- **Runpod access.** Claude Code uses Runpod's official plugin (`runpod@runpod`, OAuth sign-in, no key on disk), whose
+  tools are named `get-balance`, `get-gpu-type`, `get-capacity`, `list-pods`, `get-pod`, `create-pod`, `pod-action`
+  (start, stop), `update-pod` (stopAt), `list-pod-billing` and `delete-pod`. An agent without them can use `runpodctl`
+  or Runpod's REST API, which need an API key: ask David to make one and save it to a chmod-600 file himself; never
+  ask him to paste it. Or give David numbered steps for the Runpod website.
+- **Reading price and stock:** use `get-gpu-type` for "NVIDIA H100 80GB HBM3" with availability, Secure cloud and
+  CUDA 13.x. `get-capacity`'s price is the cheapest across both clouds while its stock can be Secure's, so "High at
+  $2.69" didn't mean a $2.69 Secure H100. Secure H100 SXM was $4.39/h.
+
+### Restarting the existing pod
+
+The pod is `cgg3uzdxkyrqsn` ("liveavatar-af-sxm", Secure H100 SXM, US-NE-1), stopped, with AvatarForever, its
+checkpoint and Gemma already on its 150 GB `/workspace` volume.
+
+1. Check in with David, read the balance and the stock, post the price, and wait for his go.
+2. Start it with the stop time in the same call: `pod-action` with `{"action": "start", "stopAt": "<now + 3 h, UTC,
+   e.g. 2026-12-28T03:00:00Z>"}`. stopAt is the server-side backstop. If Runpod refuses ("not enough free GPUs on the
+   host machine"), its host is full: wait, or with David's go make a new pod (next part). Starts have been refused for
+   up to 12 h.
+3. Read it back with `get-pod`: RUNNING, and the stopAt you set (extend it with `update-pod` if a session runs long).
+4. Read the SSH address from `get-pod` (`ssh.direct`: an IP and a port, which change at every start).
+5. `bash scripts/live_session.sh refresh IP PORT` (a few minutes). A stop wipes everything outside `/workspace`
+   (ffmpeg, gcc), so this puts the tools back (`setup_base.sh`), copies the bench's files and re-applies the patches
+   (`setup_af.sh`). It stops at the first failure with "STOPPED: ..."; it should end with "the pod's AvatarForever
+   code has the live patch", a runpodctl version, RUNPOD_POD_ID and RUNPOD_API_KEY found (not "MISSING"), and the GPU.
+
+### A new AvatarForever pod from scratch
+
+Only with David's go, after showing the price. About 18 minutes of setup (about $1.30) before any test.
+
+- `create-pod`: Secure cloud; GPU "NVIDIA H100 80GB HBM3" (H100 SXM), 1 of them; **minCudaVersion 13.0** (a CUDA 12.8
+  host can't run AvatarForever); image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`; container disk 50 GB;
+  volume 150 GB mounted at `/workspace`; port `22/tcp`; env `HF_HUB_DISABLE_TELEMETRY=1` and `PUBLIC_KEY` = the
+  contents of `~/.ssh/runpod_ed25519.pub`; `stopAt` about now + 3 h. Fallbacks: H100 PCIe, then H200. Never an A100
+  (no FP8). A Community H100 NVL on driver 570 failed (`results.md`, "Session 10").
+- Then `bash scripts/live_session.sh setup IP PORT`: `setup_base.sh` (tools), `setup_af.sh` (AvatarForever at de4deb6,
+  its packages and the 46 GB checkpoint, then our patches) and `get_gemma.sh` (the gated 24.4 GB text encoder; the
+  token goes over SSH stdin and is never stored on the pod). Each step must end with its DONE line.
+- For offline batch runs instead: `SETUP=1 bash scripts/launch_batch.sh IP PORT NAME` (`batches/NAME.txt`). It also
+  copies the mouth-check helper and its two face models.
+- Afterwards, with David's go, delete the old pod so only one volume bills.
+
+### The live bench GPU test
+
+Who does what: the agent types the test prompts from the OptiPlex's terminal with `scripts/live_probe.py`, which also
+measures. David watches at http://10.0.0.181:8000/live/, can type his own prompts there, and rates prompts with the
+Good / Acceptable / Bad buttons.
+
+1. Restart the pod and refresh (above).
+2. `bash scripts/live_session.sh start IP PORT`. It should print "bench started; loading the model" and "relay started
+   in tmux session 'live'" (`tmux attach -t live` shows the relay; detach with Ctrl-b d). Loading the model takes a few
+   minutes; the page shows when she's live.
+3. In a second terminal or tmux window: `python3 -I scripts/live_probe.py watch --minutes 30`. Every 2 s it logs gen
+   fps (frames arriving from the GPU, decoding and redos included), play fps, video in hand, stalls, redo tries,
+   back-ups, chunks left with a skip, and GPU memory now and at peak (`runs/live_logs/probe_watch.csv`).
+4. Send prompts one at a time: `python3 -I scripts/live_probe.py prompt "she looks down at her phone and smiles"
+   --seconds 3`. It prints the page's estimate, the delay from Send to her first frame for it, and how long it showed
+   (`runs/live_logs/probe_prompts.csv`). Start with the Good and Acceptable prompts in `prompt_ratings.md`, then a few
+   Session 10 actions (wave, sip from the mug, pick up the phone and type), one 10 s prompt and one whole-prompt.
+   A typed prompt waits for the running mannerism to end plus one calm chunk, then the video in hand (5 s), so
+   expect about 10-15 s; on the stand-in model the page's estimate ran 3-4 s short.
+5. Press Record on the page for a 2-3 minute stretch (it saves a gallery run with the panel beside the video).
+6. The bench switches the pod off after 5 minutes with no prompt (`live_probe.py alive` counts as a prompt), after
+   2 minutes without the OptiPlex, on a crash, and on Stop.
+7. If the GPU runs out of memory, the crash switches the pod off. Start it again, refresh, then
+   `bash scripts/live_session.sh start IP PORT --gemma-offload`.
+8. End: `bash scripts/live_session.sh logs IP PORT`, then press Stop on the page (without "keep the pod on") and
+   read `get-pod` until it shows EXITED. That checks the self-stop. Then follow "End of every sitting".
+
+Proposed pass marks (David can change them): gen fps 20 or more, held; no stalls after the first minute; every
+prompt on screen within 15 s; peak GPU memory under 80 GiB with Gemma loaded (estimate 66-71); no chunks left with a
+skip; her prompts work about as well as in the batch runs (David's ratings); the pod switches itself off on Stop.
+
+### If the pod can't switch itself off
+
+If `refresh` shows RUNPOD_POD_ID or RUNPOD_API_KEY as "MISSING", or runpodctl is missing, the bench refuses to
+start (exit 2), because it couldn't stop the pod by itself. Runpod normally gives every pod both. Stop the pod and
+start it again, then check again. If they're still missing, only with David's go: start the bench with
+`--no-stop-pod`, set stopAt to about now + 1 h, watch the whole session, and stop the pod yourself (`pod-action`
+stop) at the end. Never leave it unwatched.
+
+### Money runway
+
+- $8.83 left on 2026-12-27, out of the $60 cap. The stopped pod's storage costs $1.00 a day; a live test costs about
+  $2.60. With no GPU use, the $3 floor is about 6 days away.
+- Before the balance nears $3, ask David to choose: add credit (only he can, and only he raises the cap), or delete
+  the pod. Everything on its volume can be rebuilt with `setup`; run outputs are copied back after each run.
+- At $0 Runpod stops every pod and deletes a pod's volume. Never keep two pods' volumes.
+
+### End of every sitting
+
+1. Stop the pod and read back EXITED; add a row to `results.md`, "GPU time and cost tally" (from `list-pod-billing`
+   and `get-balance`).
+2. Copy runs back (scp from `/workspace/runs/`), rebuild the gallery (`python3 -I scripts/make_gallery.py`).
+3. Update this README's sections 2, 6 and 7, `CLAUDE.md` and `results.md`.
+4. Commit and push: check the GitHub repository is still private (its public page returns 404), scan what is staged
+   for tokens, `git push`. Then refresh the second copy:
+   `git bundle create ~/backups/liveavatar-test/liveavatar-test_DATE.bundle --all`.
+
+## 9. Rules a new agent must follow
+
+The full set is in `CLAUDE.md`, "Machines and guardrails" and "How David likes to work". The ones that matter most
+(and the duties in section 8, "End of every sitting"):
 
 - **Ethics:** an invented, clearly adult persona; no real person's face or voice without a signed paid release; all
   AI content labelled as AI; every test non-explicit.
@@ -148,9 +258,10 @@ The full set is in `CLAUDE.md`, "Machines and guardrails" and "How David likes t
   - LTX-2 Community License and AUP: non-explicit, label output as machine-generated, no training on outputs.
   - insightface's buffalo_l models (the mouth check) are non-commercial.
 
-## 9. How David works
+## 10. How David works
 
-- He watches videos in his browser at http://10.0.0.181:8000 (the gallery), not by copying files. After copying
+- He watches videos in his browser at http://10.0.0.181:8000 (the gallery; 10.0.0.181 is the OptiPlex's address
+  on his home network, written into several scripts and docs), not by copying files. After copying
   runs back, rebuild it with `python3 -I scripts/make_gallery.py`.
 - He sends files with the upload page at http://10.0.0.181:8000/upload/.
 - For anything he types himself, give numbered steps from a fresh terminal tab, one command per step, saying what
@@ -158,15 +269,15 @@ The full set is in `CLAUDE.md`, "Machines and guardrails" and "How David likes t
 - He wants important results checked by an independent second reviewer (another AI is fine).
 - He likes captioned copies of videos, with a panel showing the prompt in use: `scripts/caption_prompts.py`.
 
-## 10. Map of this repo
+## 11. Map of this repo
 
 | Path | What it is |
 |---|---|
-| `README.md` | This handoff |
+| `README.md` | This handoff (`AGENTS.md` and `GEMINI.md` point other agents here) |
 | `CLAUDE.md` | The project brief and rules, kept current every session (Claude Code loads it automatically) |
 | `results.md` | The full log: every session's runs, metrics, David's verdicts, costs, errors and fixes, licenses |
-| `runbook.md` | GPU session steps for Sessions 1-5 (later sessions are in `results.md` and the scripts) |
-| `live_bench_plan.md` | The approved plan for the live bench |
+| `runbook.md` | GPU session steps for Sessions 1-5, Live Avatar era (for AvatarForever, use section 8 above) |
+| `live_bench_plan.md` | The approved plan for the live bench, written before it was built (what was built: `results.md`, "Live test bench") |
 | `prompt_ratings.json` / `.md` | David's prompt ratings (the .json is the data; the .md is rewritten from it) |
 | `rubric.md` | The 1-5 scoring rubric from Session 1 |
 | `scripts/` | Everything we wrote. Each file's first lines say what it is |
@@ -175,34 +286,63 @@ The full set is in `CLAUDE.md`, "Machines and guardrails" and "How David likes t
 | `batches/` | The batch files each GPU session ran |
 | `inputs/` | Persona pictures, prompts (`s8_prompts.json` is the prompt library), voice clips, schedules |
 | `runs/<run>/` | One folder per GPU run: settings, logs, metrics and stills. **The videos are not in git** (see below) |
-| `docs/local_envs/` | Package lists of the OptiPlex's local test environments, to rebuild them |
+| `docs/local_envs/` | How to rebuild the OptiPlex's local test environments (`README.md` there) and their package lists |
+| `docs/session_launchers/` | The exact scripts that started Sessions 6-10's batches (a record; don't run them) |
 
 Key scripts:
 - **Pod setup:** `setup_base.sh`, `setup_af.sh` (packages plus the 46 GB checkpoint), `get_gemma.sh` (24.4 GB text
-  encoder, gated; the token goes over SSH stdin), `setup_mouth.sh`. A fresh pod took 18 minutes.
+  encoder, gated; the token goes over SSH stdin), `setup_mouth.sh`. A fresh pod took 18 minutes. Run them through
+  `live_session.sh setup|refresh` (live bench) or `launch_batch.sh` (batches), which copy the files and check each
+  step. (`setup_gpu.sh` is the Live Avatar setup from Sessions 1-3, not AvatarForever's.)
 - **Rendering:** `run_af.sh`, `run_af_batch.sh`, `director.py` (prompt schedules), `explore.py`.
 - **Checking:** `seam_check.py` (skips), `mouth_check.py` (missed words), `burst_finder.py`, `metrics.py`,
   `mannerism_sheet.py`, `caption_prompts.py`, `mask_skips.py`.
 - **Live bench:** `live_af.py` and `live_run.sh` (pod), `live_relay.py` (OptiPlex), `live_director.py`,
-  `live_proto.py`, `live_session.sh` (runs a session), `prompt_ratings.py`.
+  `live_proto.py`, `live_session.sh` (sets up and runs a session), `live_probe.py` (types prompts and measures from
+  the terminal), `prompt_ratings.py`.
 - **Gallery:** `serve_site.py`, `make_gallery.py`.
 
 Tests, from the project folder:
 - `localcheck/afcpu/bin/python -I -W ignore dev/tests/test_live.py`. This needs the `afcpu` environment and
-  `dev/avatarforever` (see below). The same goes for `test_redo_skips.py` and `test_prompt_schedule.py`.
+  `dev/avatarforever` (see below). The same goes for `test_redo_skips.py` (its section 5 needs the
+  `runs/s8_r4_rehearsal` video and is skipped without it) and `test_prompt_schedule.py`. `test_lora_match.py` and
+  `test_guide_encode.py` also need `localcheck/vae_enc/af_vae_encoder_only.safetensors` (see
+  `docs/local_envs/README.md`).
 - `python3 -I -W ignore dev/tests/test_ratings.py SCRATCH_DIR` (standard library only).
 - `localcheck/venv/bin/python -I -W ignore dev/tests/test_mouth_check.py SCRATCH_DIR`.
 - Stand-in model for rehearsing the live bench without a GPU: `live_af.py --fake` (see `results.md`).
 
-## 11. Not in this repo, and how to get it back
+## 12. Not in this repo, and how to get it back
 
 | What | Where | To rebuild |
 |---|---|---|
 | Run videos (about 2.6 GB of mp4) | `runs/` on the OptiPlex only | Can't be rebuilt exactly; back them up separately. Every run's settings, logs, metrics and stills are in the repo |
-| `localcheck/` (31 GB) | OptiPlex | Local environments (rebuild with uv from `docs/local_envs/`), read-only clones (LiveAvatar c3c47d0, Wan2.2 1ea34ff, AvatarForever de4deb6), model caches (Whisper small.en, insightface buffalo_l, DWPose onnx, HF cache, GFPGAN/Real-ESRGAN weights, Ming TTS). Sources and checksums are in `results.md`, "Pre-flight checks" |
+| `localcheck/` (31 GB) | OptiPlex | Local environments, read-only clones (LiveAvatar c3c47d0, Wan2.2 1ea34ff, AvatarForever de4deb6), model caches (Whisper small.en, insightface buffalo_l, DWPose onnx, HF cache, GFPGAN/Real-ESRGAN weights, Ming TTS). How to rebuild the parts the tests need: `docs/local_envs/README.md` |
 | `dev/avatarforever/` | OptiPlex | A clone of AvatarForever at de4deb6, with `setup_af.sh`'s `loras=[]` fix and patches 01-05 applied. The `afcpu` environment installs its two packages editable |
-| ffmpeg with libass | `~/.local/bin/ffmpeg` | FFmpeg n8.1 static build from its official GitHub releases (checksum checked) |
+| ffmpeg with libass | `~/.local/bin/ffmpeg` | FFmpeg n8.1 static build (`ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz`) from BtbN/FFmpeg-Builds' GitHub releases, checked against that release's `checksums.sha256` |
 | The pod's `/workspace` (150 GB) | Runpod pod `cgg3uzdxkyrqsn` (Secure H100 SXM, US-NE-1) | The pod setup scripts above |
 | Uploaded originals | `inputs/uploads/` | The real streamer screenshots stay out on purpose. Copies of what was used are elsewhere in `inputs/`; David's Fish mp3s are included |
 | Secrets | `~/.hf_token`, `~/.ssh/`, Claude Code's Runpod sign-in | David's to re-create; never in git |
-| Claude's own notes | `~/.claude/projects/-home-davidn333-liveavatar-test/` | Its two memory notes are in section 8 above. The full chat transcripts stay on the OptiPlex |
+| Claude's own notes | `~/.claude/projects/-home-davidn333-liveavatar-test/` | Its two memory notes are in section 9 above. The full chat transcripts stay on the OptiPlex |
+
+## 13. Words used here
+
+| Word | Meaning |
+|---|---|
+| chunk, piece | AvatarForever makes video in pieces of 32 frames, 1.28 s at 25 fps (the first is 25 frames). Prompt switches land on piece boundaries; a redo remakes one piece |
+| skip | A one-frame jump cut the model draws inside a piece, like an edited video. `--redo-skips` remakes the piece |
+| back-up | When every redo of a piece still has a skip, the piece before it is remade too (`--redo-skips-backup`) |
+| missed word | After a pause she keeps her mouth shut through the next word |
+| burst | A short sudden move that looks broken (a lurch, a flung hand); `burst_finder.py` lists likely ones |
+| mannerism | A short idle action prompt (hair tuck, eyes down to chat) switched in between replies |
+| face match | Cosine similarity of insightface face embeddings between a frame and her reference picture (a shrunken copy of the reference scores 0.98) |
+| ΔE (dE) | Colour difference of the background between frames; under about 3 is hard to see |
+| denoise fps, gen fps | Frames made per second of GPU time. Denoise fps leaves out decoding to pixels; the bench's gen fps is what actually arrives, decoding and redos included |
+| RTF | Real-time factor: render time divided by video length (1 = real time) |
+| stopAt | Runpod's server-side automatic stop time for a pod: the backstop if every other stop fails |
+| ForeverCache | AvatarForever's speed-up cache. Kept off: it makes her mouth and motion too smooth |
+| DMD | Distribution-matching distillation, the training that makes a video model work in a few steps |
+| RRT LoRA | A LoRA AvatarForever merged into its checkpoint (AvatarForever issue #6) |
+| IC-LoRA | LTX's in-context LoRA: steers the video with a control video (pose, depth, edges); patch 02 uses the Union Control one |
+| TPP | Live Avatar's multi-GPU live mode (5 GPUs); never run here |
+| Run names | `t*`: Live Avatar (Sessions 1-2); `w*`: plain Wan (Session 3); `af*`: AvatarForever (Sessions 4-6; `af14`-`af22` are the Session 6 phone-framing runs); `s7*` to `s10*`: Sessions 7-10 (`s10x_*` is the Session 10 exploration) |

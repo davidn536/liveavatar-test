@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""The home-network page for this project: the video gallery plus a drag-and-drop upload page.
+
+usage: python3 -I scripts/serve_site.py          (serves http://10.0.0.181:8000 on the home network only)
+  /          the videos in runs/, read-only, exactly as `python3 -m http.server --directory runs` did
+  /upload/   drop pictures or audio on the page; they are saved in inputs/uploads/
+
+Uploads: only .png .jpg .jpeg .webp pictures and .mp3 .wav .m4a .flac .ogg audio, checked by their
+first bytes, up to 50 MB a file and 2 GB in all, and only while 5 GB of disk stays free. A file is
+never overwritten (a -1, -2 ... is added to the name), nothing is ever deleted, and nothing received
+is opened or run. Uploads need a header that only the page sends and the exact host:port, so another
+website open in the browser can't post files here.
+"""
+import argparse
+import functools
+import json
+import os
+import re
+import shutil
+import threading
+import urllib.parse
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MAX_FILE = 50 * 1024**2
+MAX_TOTAL = 2 * 1024**3
+MIN_FREE = 5 * 1024**3
+TYPES = {
+    ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+    ".mp3": "audio/mpeg", ".wav": "audio/wav", ".m4a": "audio/mp4", ".flac": "audio/flac",
+    ".ogg": "audio/ogg",
+}
+SAVE_LOCK = threading.Lock()
+
+
+def looks_like(ext, head):
+    """True if the file's first bytes match its extension."""
+    if ext == ".png":
+        return head.startswith(b"\x89PNG\r\n\x1a\n")
+    if ext in (".jpg", ".jpeg"):
+        return head.startswith(b"\xff\xd8\xff")
+    if ext == ".webp":
+        return head[:4] == b"RIFF" and head[8:12] == b"WEBP"
+    if ext == ".wav":
+        return head[:4] == b"RIFF" and head[8:12] == b"WAVE"
+    if ext == ".mp3":
+        return head.startswith(b"ID3") or (len(head) > 1 and head[0] == 0xFF and head[1] & 0xE0 == 0xE0)
+    if ext == ".m4a":
+        return head[4:8] == b"ftyp"
+    if ext == ".flac":
+        return head.startswith(b"fLaC")
+    if ext == ".ogg":
+        return head.startswith(b"OggS")
+    return False
+
+
+def clean_name(raw):
+    """A safe file name (letters, digits, _ and -, plus an allowed extension), or None."""
+    base = raw.replace("\\", "/").rsplit("/", 1)[-1]
+    stem, dot, ext = base.rpartition(".")
+    ext = "." + ext.lower()
+    if not dot or ext not in TYPES:
+        return None
+    stem = re.sub(r"[^A-Za-z0-9_-]+", "_", stem).strip("_")[:80] or "upload"
+    return stem + ext
+
+
+def uploads(d):
+    return [p for p in d.iterdir() if p.is_file() and p.suffix.lower() in TYPES]
+
+
+def save_new(d, name, data):
+    """Write data to d/name, or name-1, name-2 ... if taken. Never replaces a file."""
+    stem, ext = os.path.splitext(name)
+    for n in range(1000):
+        path = d / (name if n == 0 else f"{stem}-{n}{ext}")
+        try:
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+        except FileExistsError:
+            continue
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(data)
+        except BaseException:
+            path.unlink(missing_ok=True)
+            raise
+        return path
+    raise RuntimeError(f"too many files called {name}")
+
+
+class Handler(SimpleHTTPRequestHandler):
+    upload_dir = None      # set in main()
+    allowed_host = None    # "10.0.0.181:8000"
+    min_free = MIN_FREE
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        super().end_headers()
+
+    def send_json(self, status, obj, close=False):
+        data = json.dumps(obj).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        if close:  # the request body was not read, so don't reuse the connection
+            self.send_header("Connection", "close")
+            self.close_connection = True
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        path = urllib.parse.urlsplit(self.path).path
+        if path in ("/upload", "/upload/"):
+            data = PAGE.encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+        elif path == "/upload/list":
+            items = [{"name": p.name, "size": p.stat().st_size, "mtime": p.stat().st_mtime,
+                      "kind": TYPES[p.suffix.lower()].split("/")[0]} for p in uploads(self.upload_dir)]
+            self.send_json(200, sorted(items, key=lambda i: -i["mtime"]))
+        elif path.startswith("/upload/file/"):
+            self.send_upload(urllib.parse.unquote(path[len("/upload/file/"):]))
+        else:
+            super().do_GET()
+
+    def send_upload(self, name):
+        match = [p for p in uploads(self.upload_dir) if p.name == name]  # only names listed in the folder
+        if not match:
+            self.send_error(404)
+            return
+        path = match[0]
+        with open(path, "rb") as f:
+            self.send_response(200)
+            self.send_header("Content-Type", TYPES[path.suffix.lower()])
+            self.send_header("Content-Length", str(os.fstat(f.fileno()).st_size))
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            shutil.copyfileobj(f, self.wfile)
+
+    def do_POST(self):
+        parts = urllib.parse.urlsplit(self.path)
+        if parts.path != "/upload/put":
+            return self.send_json(404, {"error": "not found"}, close=True)
+        if self.headers.get("Host") != self.allowed_host or self.headers.get("X-Upload-Page") != "1":
+            return self.send_json(403, {"error": "uploads only from the upload page"}, close=True)
+        name = clean_name(urllib.parse.parse_qs(parts.query).get("name", [""])[0])
+        if not name:
+            return self.send_json(415, {"error": "only " + " ".join(TYPES) + " files"}, close=True)
+        try:
+            length = int(self.headers.get("Content-Length", ""))
+        except ValueError:
+            return self.send_json(411, {"error": "no file size sent"}, close=True)
+        if length <= 0:
+            return self.send_json(400, {"error": "the file is empty"}, close=True)
+        if length > MAX_FILE:
+            return self.send_json(413, {"error": f"over the {MAX_FILE // 1024**2} MB limit"}, close=True)
+        if full := self.no_room(length):
+            return self.send_json(507, {"error": full}, close=True)
+        self.connection.settimeout(60)
+        chunks, left = [], length
+        while left:
+            chunk = self.rfile.read(min(left, 1 << 20))
+            if not chunk:
+                self.close_connection = True  # the browser gave up part-way
+                return None
+            chunks.append(chunk)
+            left -= len(chunk)
+        data = b"".join(chunks)
+        ext = os.path.splitext(name)[1]
+        if not looks_like(ext, data[:16]):
+            return self.send_json(415, {"error": f"this doesn't look like a real {ext} file"})
+        with SAVE_LOCK:
+            if full := self.no_room(length):
+                return self.send_json(507, {"error": full})
+            saved = save_new(self.upload_dir, name, data)
+        self.log_message("saved upload %s (%d bytes)", saved.name, length)
+        return self.send_json(200, {"saved": saved.name, "size": length})
+
+    def no_room(self, length):
+        if sum(p.stat().st_size for p in uploads(self.upload_dir)) + length > MAX_TOTAL:
+            return f"the uploads folder would pass {MAX_TOTAL // 1024**3} GB"
+        if shutil.disk_usage(self.upload_dir).free - length < self.min_free:
+            return "the OptiPlex disk is nearly full"
+        return None
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Send pictures or audio to the OptiPlex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: system-ui, sans-serif; margin: 1.5rem; background: #15131a; color: #eee; max-width: 1100px; }
+h1 { font-size: 1.3rem; } h2 { font-size: 1.05rem; margin-top: 1.5rem; } a { color: #9cf; } code { color: #fc9; }
+#drop { border: 3px dashed #776; border-radius: 14px; padding: 3rem 1rem; text-align: center;
+        font-size: 1.25rem; cursor: pointer; background: #1d1a24; }
+#drop.over { border-color: #f9a; background: #2a2233; }
+#status div { margin: .25rem 0; } .ok { color: #8e8; } .err { color: #f88; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.item { background: #221f2a; border-radius: 10px; padding: .6rem; font-size: .85rem; overflow-wrap: anywhere; }
+.item img { width: 100%; border-radius: 6px; display: block; } .item audio { width: 100%; }
+.meta { color: #bbb; margin-top: .3rem; }
+</style></head><body>
+<h1>Send pictures or audio to the OptiPlex</h1>
+<p>Drag files from your computer onto the box, or click the box to choose them.
+Pictures: PNG, JPG, WebP. Audio: MP3, WAV, M4A, FLAC, OGG. Up to 50 MB each.</p>
+<p>They are saved in <code>inputs/uploads/</code>. A new file never replaces an old one with the same name:
+it gets -1, -2 ... added instead. When you're done, tell Claude in the chat which files you sent.</p>
+<div id="drop" tabindex="0">Drop files here<br><small>or click to choose</small></div>
+<input id="pick" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.mp3,.wav,.m4a,.flac,.ogg" hidden>
+<div id="status"></div>
+<h2>Already on the OptiPlex (newest first)</h2>
+<div id="list" class="grid"></div>
+<p><a href="/">Back to the videos</a></p>
+<script>
+const drop = document.getElementById('drop'), pick = document.getElementById('pick');
+const statusBox = document.getElementById('status'), list = document.getElementById('list');
+function line(text, cls) { const d = document.createElement('div'); d.textContent = text; d.className = cls || ''; statusBox.prepend(d); return d; }
+function size(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+async function send(file) {
+  const d = line('Sending ' + file.name + ' (' + size(file.size) + ') ...');
+  try {
+    const r = await fetch('/upload/put?name=' + encodeURIComponent(file.name), {method: 'POST',
+      headers: {'X-Upload-Page': '1', 'Content-Type': 'application/octet-stream'}, body: file});
+    const j = await r.json().catch(() => ({error: 'HTTP ' + r.status}));
+    if (r.ok) { d.textContent = '\\u2713 ' + file.name + ' saved as ' + j.saved; d.className = 'ok'; }
+    else { d.textContent = '\\u2717 ' + file.name + ': ' + (j.error || 'HTTP ' + r.status); d.className = 'err'; }
+  } catch (e) { d.textContent = '\\u2717 ' + file.name + ': could not reach the OptiPlex (' + e + ')'; d.className = 'err'; }
+}
+async function sendAll(files) { for (const f of files) await send(f); refresh(); }
+drop.addEventListener('click', () => pick.click());
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick.click(); } });
+pick.addEventListener('change', () => { sendAll([...pick.files]); pick.value = ''; });
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => sendAll([...e.dataTransfer.files]));
+// A file dropped beside the box would make the browser open it and leave this page.
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => e.preventDefault());
+async function refresh() {
+  const items = await (await fetch('/upload/list', {cache: 'no-store'})).json();
+  list.replaceChildren(...items.map(it => {
+    const box = document.createElement('div'); box.className = 'item';
+    const url = '/upload/file/' + encodeURIComponent(it.name);
+    if (it.kind === 'image') {
+      const a = document.createElement('a'); a.href = url; a.target = '_blank';
+      const img = document.createElement('img'); img.src = url; img.loading = 'lazy'; img.alt = it.name;
+      a.append(img); box.append(a);
+    } else {
+      const au = document.createElement('audio'); au.controls = true; au.preload = 'none'; au.src = url; box.append(au);
+    }
+    const m = document.createElement('div'); m.className = 'meta';
+    m.textContent = it.name + ' \\u00b7 ' + size(it.size) + ' \\u00b7 ' + new Date(it.mtime * 1000).toLocaleString();
+    box.append(m); return box;
+  }));
+  if (!items.length) list.textContent = 'Nothing yet.';
+}
+refresh();
+</script></body></html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--host", default="10.0.0.181")
+    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--runs", default=str(ROOT / "runs"))
+    ap.add_argument("--uploads", default=str(ROOT / "inputs" / "uploads"))
+    ap.add_argument("--min-free-gb", type=float, default=MIN_FREE / 1024**3,
+                    help="refuse uploads that would leave less disk free than this")
+    args = ap.parse_args()
+    up = Path(args.uploads).resolve()
+    up.mkdir(parents=True, exist_ok=True)
+    Handler.upload_dir = up
+    Handler.allowed_host = f"{args.host}:{args.port}"
+    Handler.min_free = int(args.min_free_gb * 1024**3)
+    handler = functools.partial(Handler, directory=str(Path(args.runs).resolve()))
+    with ThreadingHTTPServer((args.host, args.port), handler) as server:
+        print(f"videos: http://{args.host}:{args.port}/   upload page: http://{args.host}:{args.port}/upload/"
+              f"   (saving into {up})", flush=True)
+        server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

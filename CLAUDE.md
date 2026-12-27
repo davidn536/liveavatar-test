@@ -2,6 +2,10 @@
 
 Handoff from a planning chat in the Claude app. Read this whole file before doing anything.
 
+> **Current state and next step (2026-12-27): `README.md`**, sections 2 ("Where we are now"), 7 ("Next steps") and 8
+> ("Running a GPU session": restarting or creating a pod, the live bench test, money runway, end-of-sitting duties).
+> This file grew session by session: lower sections such as "Session 1's goal" and "Later stages" are history.
+
 ## The project
 
 David is exploring an ethical live-streaming venture: an AI-generated persona that streams live on fan platforms (Fanvue is the likely home). The big technical problem is long-form AI video: flicker, identity drift, jitter and quality collapse over hours of streaming.
@@ -26,7 +30,7 @@ Decisions so far:
 - **Motion control (David, 2026-12-21):** preventing and smoothing bad moves (calm pictures, face-tracking crops) won't be reliable. We need to choreograph her mid-stream or add a motion add-on. This is a research project for now, not going live. He'd like the work to be useful to the video-model community.
 - **Ultimate goal (David, 2026-12-21):** a live avatar that's easy to control: ask her to dance, answer a chat question, or pick something up off the floor, with no drift in her image. Her audio and prompts are made on the fly.
   - Same day: she'll be a slow, relaxed streamer, with no crazy moves or wild action. Delay isn't a problem (streamers take a while to get to comments). Frame rate isn't a big deal: a low-light phone look at about 20 fps looks raw and good enough. The GPU still has to make frames at least as fast as the stream plays them.
-  - Idle (David, 2026-12-21): when she isn't talking she must act natural (playing with her hair, biting her lip, tilting her head), and not the same way every time. Claude's proposal: one calm base prompt plus a menu of about 12 small mannerisms, switched in at random times through `--prompt-schedule`, with quiet stretches between them. Untested so far: how she looks on silence.
+  - Idle (David, 2026-12-21): when she isn't talking she must act natural (playing with her hair, biting her lip, tilting her head), and not the same way every time. Claude's proposal: one calm base prompt plus a menu of about 12 small mannerisms, switched in at random times through `--prompt-schedule`, with quiet stretches between them. (How she looks on silence: tested in Session 8, it works.)
   - **Direction (David, 2026-12-21): focus on prompts and voice; the pose guide is a backup.** Her not following prompts 100% looks more human, not robotic. What matters is how often short bursts happen (af14's lurch, af18/af19's wave at about 30 s, s7d's head-throw); slow fading (her hand drifting down, a gradual lean) is fine. Next test: no add-on, minutes of talking and idling, counting the bursts.
   - Session 8 prep (2026-12-21, on the OptiPlex): `scripts/director.py` builds prompt schedules (idle mannerisms, read-then-answer replies, a stream rehearsal with idle gaps) from `inputs/s8_prompts.json`; `scripts/burst_finder.py` lists moments that probably look broken (face lost, head jump, hand flung up, sudden whole-picture change; tuned on af14/af18/af19/s7, and it also found a jump cut in af19 at 17.8 s). Batch `batches/session8.txt`: idle runs i1-i5 ready; replies r1-r3 and the rehearsal r4 wait for David's three Fish clips (funny, serious, weird).
   - Fish Audio tags (docs read 2026-12-21): S2 and S3 Pro use square brackets, e.g. `[laughing]`, `[chuckling]`, `[sighing]`, `[soft tone]`, `[break]`, `[long-break]`; emotion cues go at the start of a sentence. The parenthesis style is S1's (S1 retires 2026-12-31). There is no breathing or humming tag.
@@ -80,13 +84,13 @@ Decisions so far:
       - Tools: `scripts/explore.py` builds the videos and plans game reactions from `inputs/s10x_spec.json`; `scripts/explore_post.py` makes `cards` (placeholder screenshots where she points) and `camstart` (the video from the last frame her hand covers the lens). The old Japan pod `ypj0juaqn3yowj` was deleted on David's go (2026-12-25 08:06 UTC); only `cgg3uzdxkyrqsn` remains, stopped, about $1/day of storage.
       - **The OptiPlex ran out of memory** from `mouth_check.py scan --measure` (it held a 10-minute video's frames at once; fixed to stream them, about 0.95 GB now). Run heavy local checks under `systemd-run --user --scope -q -p MemoryMax=2500M -p MemorySwapMax=0 ...`.
     - **Live test bench (David asked 2026-12-24, plan `live_bench_plan.md` approved; built and tested on the OptiPlex 2026-12-25, not yet run on the GPU).** David watches her live at http://10.0.0.181:8000/live/ and types prompts (1/3/5/10 s); between his prompts she rotates the idle loop's mannerisms; his prompt waits for the mannerism to end plus a calm chunk. Record button (a gallery run with the panel beside the video), live prompt and frame-rate display. Details in `results.md` ("Live test bench").
-      - Pieces: `scripts/live_af.py` (pod; patch `05_live.patch` adds the per-chunk hook), `live_director.py`, `live_proto.py`, `live_relay.py` (OptiPlex, port 8001, records), `serve_site.py` forwards /live/ (changed 2026-12-25, backup `serve_site.py.bak-2026-12-25`; the running gallery was restarted with it on David's go, 2026-12-27). `scripts/live_session.sh refresh|start|logs IP PORT` runs a GPU session; on the pod `scripts/live_run.sh` launches the bench.
+      - Pieces: `scripts/live_af.py` (pod; patch `05_live.patch` adds the per-chunk hook), `live_director.py`, `live_proto.py`, `live_relay.py` (OptiPlex, port 8001, records), `serve_site.py` forwards /live/ (changed 2026-12-25, backup `serve_site.py.bak-2026-12-25`; the running gallery was restarted with it on David's go, 2026-12-27). `scripts/live_session.sh setup|refresh|start|logs IP PORT` runs a GPU session (`setup` for a new pod; `refresh` after every restart puts the tools back, since a stop wipes everything outside `/workspace`; `start IP PORT --gemma-offload` passes options to the bench); `scripts/live_probe.py` types prompts and measures delay, speed and VRAM from the terminal; `scripts/launch_batch.sh` starts offline batches; on the pod `scripts/live_run.sh` launches the bench.
       - Money safety (two independent reviews): the pod switches itself off after 5 min with no prompt, 2 min of silence from the OptiPlex, the Stop button, a crash, a model load over 15 min, or a frozen bench (launcher heartbeat check); exit code 10 (Stop with "keep the pod on") is the only way it stays on. stopAt stays the last backstop.
       - Tests: `localcheck/afcpu/bin/python -I -W ignore dev/tests/test_live.py` (ALL PASS); stand-in model: `live_af.py --fake`.
       - If the GPU runs out of memory (text encoder kept loaded, estimate about 66-71 of 80 GiB), rerun with `--gemma-offload`.
       - Video kept in hand: 5 s by default, set live with the page's slider (2-15 s). David (2026-12-25): raise it if playback pauses; he isn't worried about fast responses.
       - **Prompt ratings (David asked 2026-12-26; built 2026-12-27):** the live page lists the last 8 prompts she showed, each with Good (works) / Acceptable (doesn't always work or quite do what it should, but looks natural) / Bad (doesn't work at all). Clicks are saved at once to `prompt_ratings.json` by `scripts/prompt_ratings.py`, which also writes `prompt_ratings.md` and http://10.0.0.181:8000/prompt_ratings.html. **Check this file before choosing prompts.** It is seeded with David's earlier mannerism verdicts (Claude's reading; hair tuck's "OK" was read as acceptable). Tests: `python3 -I -W ignore dev/tests/test_ratings.py SCRATCH_DIR` (ALL PASS).
-      - **Next: the GPU test, not yet run.** On 2026-12-27 the pod's start was refused (its host was full) and David said "let's not do it tonight". Next time: check price and stock, ask if he's at his computer; start `cgg3uzdxkyrqsn` (stopAt about +3 h), `live_session.sh refresh`, `start`; Claude types test prompts, records, measures speed, VRAM, delay and skips; copy logs; press Stop to check the pod switches itself off. About 35 min, about $2.60. If the host is still full, a new Secure H100 SXM pod needs about 18 min of fresh setup (about $1.30), with David's go. Balance $8.83 on 2026-12-27; the stopped pod's storage costs $1.00/day, so the $3 floor is about 6 days away even with no GPU use.
+      - **Next: the GPU test, not yet run.** On 2026-12-27 the pod's start was refused (its host was full) and David said "let's not do it tonight". Next time: check price and stock, ask if he's at his computer; follow `README.md` section 8 ("The live bench GPU test"): start `cgg3uzdxkyrqsn` (stopAt about +3 h), `live_session.sh refresh`, `start`; Claude types test prompts with `scripts/live_probe.py`, records, measures speed, VRAM, delay and skips; copy logs; press Stop to check the pod switches itself off. About 35 min, about $2.60. If the host is still full, a new Secure H100 SXM pod needs about 18 min of fresh setup (about $1.30), with David's go. Balance $8.83 on 2026-12-27; the stopped pod's storage costs $1.00/day, so the $3 floor is about 6 days away even with no GPU use.
 
 ## Backups and handoff (since 2026-12-27)
 
@@ -120,7 +124,7 @@ Decisions so far:
 - **This machine (the OptiPlex)** is a headless Ubuntu 26.04 box with no NVIDIA GPU. It is the driver, and it may install packages for checks that don't need a GPU (David, 2026-12-17: "This is what it's for"), such as a dry-run install of Live Avatar's dependencies or testing our scripts on CPU. Only from trusted sources: PyPI and the PyTorch index through uv (which verifies their hashes), official GitHub repos and releases with checksums checked; read third-party wheels' Python code before importing it. GPU work still runs on the pod. System Python is 3.14 with no pip, venv or ffmpeg, so tools run in `uv` venvs.
 - **GPU work happens on a rented RunPod pod, reached over SSH** (decided 2026-12-16). Treat that machine as disposable; it doubles as the sandbox for third-party research code.
   - Rent an H100 80 GB SXM, falling back to H100 PCIe and then H200. Never an A100: FP8 doesn't work there.
-  - Use at least 200 GB on the `/workspace` volume, and keep everything there so that stopping the pod keeps the setup.
+  - Use at least 200 GB on the `/workspace` volume for Live Avatar; AvatarForever's pod uses 150 GB. Keep everything there so that stopping the pod keeps the setup.
   - Claude controls pods through Runpod's official Claude Code plugin (`runpod@runpod`, installed 2026-12-17).
     - It connects to Runpod's hosted MCP server with an OAuth sign-in, so there's no API key on disk.
     - Its `exec-pod` tool runs commands in a pod. Files move over SSH (scp) with the key `~/.ssh/runpod_ed25519`.
@@ -130,7 +134,7 @@ Decisions so far:
     - Stop work with at least $3 left, and copy results to the OptiPlex after each run.
   - Prices read 2026-12-17 (Secure Cloud, per GPU-hour): H100 SXM $4.39, H100 PCIe $2.89 (out of stock), H200 $5.29.
     Volume disk: $0.10/GB/month while running, $0.20/GB/month while stopped.
-  - The backstop is server-side: every pod is created with `stopAt`, an automatic stop time about 4 h out that Claude extends if needed.
+  - The backstop is server-side: every pod is created with `stopAt`, an automatic stop time about 3-4 h out (3 h for live bench tests) that Claude extends if needed.
     It works even if Claude's session dies.
 - **Money:** the GPU bills by the hour. Stop or delete it whenever it is idle, say so when you do, and keep a running tally of hours used. Stop the pod between sittings, and terminate it when a model's stage is done; a stopped volume still bills for storage.
 - **Secrets:** API keys live in environment variables or in chmod-600 files that David fills in with an editor. Never print them or ask David to paste them into chat. The Live Avatar weights are public, so no Hugging Face token is needed on the pod.
@@ -145,6 +149,11 @@ Decisions so far:
   - Keep her clearly adult (about 30), with her hands away from her face and the mic off to the side.
   - Current image (David's pick, 2026-12-17): `inputs/persona51.png`. She wears a beige tank top, not the hoodie, with her forearms on the desk and one hand visible.
     Its Live Avatar prompt is `inputs/la_prompt_calm_p51.txt`. Session 2's batch (`batches/session2.txt`) is built around it.
+  - Since Session 6 the tests use David's phone-framing pictures (e.g. `inputs/mobile_low2_448x832.png`). They copy real
+    streamers' rooms and read early-20s, so they are for tests only; the product needs its own picture.
+  - `inputs/uploads/IMG_1803.png` and `IMG_1806.png` are a real streamer's screenshots: never use them as Midjourney
+    `--sref`/`--oref` or any image reference, and never send them off the OptiPlex (git ignores them;
+    `scripts/launch_batch.sh` refuses a batch that names them).
 
 ## Live Avatar facts (checked 2026-12-16 against the README, the shipped scripts, the code, the issues and the arXiv abstract; re-check the README for changes)
 
@@ -189,7 +198,7 @@ Decisions so far:
 - The README TODO list shows "TTS integration" and a "streaming interaction UI" as not done. The live audio-in, video-out plumbing has to be built separately.
 - Cheaper community port: audio.cpp (https://huggingface.co/audio-cpp/LiveAvatar-GGUF, 18 GB) runs an NVFP4 build. Issue #59 claims about 5 s of 240p video in under 30 s on an RTX 5090, and 720p in a 16 GB low-VRAM mode at about 9 min for 11 s. Use it later; the official version comes first because compression may change quality.
 
-## This session's goal: Live Avatar quality check
+## Session 1's goal (done 2026-12-17; history): Live Avatar quality check
 
 1. **Stage 0, inputs (on the OptiPlex, no GPU):**
    - One persona image: an invented, clearly adult face at a desk, framed head to mid-torso like a webcam stream, neutral expression.
@@ -211,7 +220,7 @@ Optional, if time allows:
 
 Log everything in `results.md` in this folder: date, GPU, settings, scores, real-time factor, cost, notes. David copies the scores into his model-tracking sheet in the Claude app. That sheet and the test-plan doc are claude.ai artifacts, which this session probably can't open.
 
-## Later stages (not this session)
+## Later stages (written 2026-12-16; history: AvatarForever, below, became the model in use)
 
 - **Other body-motion models,** same inputs: SoulX-FlashTalk (Apache 2.0, 8 GPUs for live), and LTX-2.5.
   - David shared a tutorial (2026-12-18): FutuTek's "LTX 2.5 All-In-One" ComfyUI workflow, https://youtu.be/v1zOJa95Bo4.
@@ -227,7 +236,7 @@ Log everything in `results.md` in this folder: date, GPU, settings, scores, real
     - License: LTX-2.x Community License. Free commercial use under $10M annual revenue, with affiliates counted together.
       The license's use restrictions (Attachment A) incorporate the AUP, and the GitHub README says the restrictions apply whenever the models are used, so self-hosting doesn't escape them.
       The AUP bans sexually explicit content (sex acts, fetishes or fantasies, erotic chats) and presenting output as human-made. It also bans using outputs to train any AI model.
-- **Fast avatar models found 2026-12-18** (from READMEs; none tested; speed figures are the authors'):
+- **Fast avatar models found 2026-12-18** (from READMEs; speed figures are the authors'; AvatarForever was then tested in Sessions 4-10, the others not):
   - **AvatarForever** (github.com/leeruibin/avatarforever): built on LTX-2.3 22B.
     - **Tested 2026-12-19 (Session 4):** 20.5 fps of denoising (32 fps with ForeverCache) on one H100 at 768x512. Steadiest background and best lip sync so far; likeness drifts (0.58 to 0.46). Results and fixes are in `results.md`.
     - David (2026-12-18): "much, much better", the right direction. Keep ForeverCache off: it makes the mouth and motion too smooth, an AI tell.
@@ -247,7 +256,7 @@ Log everything in `results.md` in this folder: date, GPU, settings, scores, real
     - Claims 27.2 fps at 768x512, 25 fps, on one H100, upper body, streaming.
     - Code is under the LTX-2 Community License, so LTX's AUP applies.
     - Needs gated Gemma 3 12B (HF token).
-    - Confirmed in `inference.py` (commit de4deb6, cloned read-only to `localcheck/avatarforever`): `--first-frame-condition-image-path` takes the reference picture, and `--audio-path` takes our voice. Defaults: 768x512, 25 fps, 2001 frames (8n+1), 4 sampling sigmas. Needs torch ~2.7 (cu129 index).
+    - Confirmed in `inference.py` (commit de4deb6, cloned read-only to `localcheck/avatarforever`): `--first-frame-condition-image-path` takes the reference picture, and `--audio-path` takes our voice. Defaults: 768x512, 25 fps, 2001 frames (8n+1), 4 sampling sigmas. Its README said torch ~2.7 (cu129 index); the pod runs torch 2.11.0 with CUDA 13 libraries, pinned with hashes in `scripts/avatarforever_requirements.txt`.
   - **AvatarForcing** (github.com/KlingAIResearch/AvatarForcing): Wan2.1-T2V-1.3B with an Apache-2.0 code license.
     - Takes a reference image, audio and an optional prompt. 832x480 at 25 fps, 34 ms/frame (GPU unstated).
     - Body coverage unstated, and the weights' license is unstated.

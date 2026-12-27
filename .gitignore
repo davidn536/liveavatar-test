@@ -22,10 +22,12 @@ __pycache__/
 /inputs/uploads/*
 !/inputs/uploads/*.mp3
 
-# Local Claude Code settings, editor and backup files (git history replaces the .bak copies)
+# Local Claude Code settings, editor and backup files. Git history starts on 2026-12-27, so the dated copies of
+# serve_site.py that CLAUDE.md names (from before then) are kept: see the ! line below.
 /.claude/settings.local.json
 *.bak
 *.bak-*
+!/scripts/serve_site.py.bak-*
 *.swp
 .DS_Store
 

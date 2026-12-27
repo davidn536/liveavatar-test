@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Session 10 (2026-12-23): the mouth-check helper on the pod, for AvatarForever's --redo-mouth-cmd (patch 04).
-# Run after setup_gpu.sh (which provides uv):   bash /workspace/scripts/setup_mouth.sh
+# Run after setup_base.sh (which provides uv):   bash /workspace/scripts/setup_mouth.sh
+# Only for batch runs with --redo-mouth-cmd; the live bench doesn't use it.
 # - a Python 3.10 venv, /workspace/mouthvenv, from scripts/mouth_requirements.txt (pinned with checksums on the OptiPlex,
 #   the versions its tests pass with; --no-deps, see the .in file);
 # - insightface's buffalo_l face detector and 68-landmark model in /workspace/.cache/insightface/models/buffalo_l,

@@ -1,5 +1,9 @@
 # Live test bench: plan for David's approval (2026-12-25)
 
+> **History.** This is the plan as approved on 2026-12-25, before the bench was built. What was built differs in
+> places (for example the session cap and the cost estimate): the built bench is described in `results.md`, "Live test
+> bench", and how to run it in `README.md`, section 8.
+
 Goal: watch her live in the browser and prompt her by hand. This speeds up testing mannerisms and checks whether the skip fix holds on a live model. Nothing here is built yet.
 
 ## What David gets

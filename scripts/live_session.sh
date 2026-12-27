@@ -1,26 +1,78 @@
 #!/usr/bin/env bash
-# Live test bench, GPU session helper (2026-12-25). Runs on the OptiPlex. The pod must already be running.
-#   bash scripts/live_session.sh refresh IP PORT   copy the bench's files to the pod and re-apply the code patches
-#   bash scripts/live_session.sh start   IP PORT   start the bench on the pod and the relay here (tmux session "live")
+# Live test bench, GPU session helper (2026-12-25; setup and safer refresh 2026-12-27). Runs on the OptiPlex.
+# The pod must already be running: IP and PORT are its "SSH over exposed TCP" address (get-pod: ssh.direct).
+#   bash scripts/live_session.sh setup   IP PORT   a NEW pod: tools, AvatarForever with its 46 GB checkpoint, and the
+#                                                 gated Gemma text encoder (24.4 GB; David's token goes over SSH stdin,
+#                                                 never onto the pod's disk). About 18 minutes. Then use start.
+#   bash scripts/live_session.sh refresh IP PORT   EVERY restart of a pod set up before: a stop wipes everything outside
+#                                                 /workspace (ffmpeg, gcc), so the tools go back on first, then the
+#                                                 bench's files and the code patches. A few minutes.
+#   bash scripts/live_session.sh start   IP PORT [live_af.py options]   start the bench on the pod (e.g. --gemma-offload
+#                                                 if the GPU ran out of memory) and the relay here (tmux session "live")
 #   bash scripts/live_session.sh logs    IP PORT   copy the pod's bench logs to runs/live_logs/ here
-# The bench stops the pod by itself after 5 minutes with no prompt, 2 minutes without the OptiPlex, or on the page's
-# Stop button; the pod's server-side stopAt is the last backstop.
+# setup and refresh stop with "STOPPED: ..." at the first step that fails; each setup script's log stays on the pod in
+# /workspace/logs/. The bench stops the pod by itself after 5 minutes with no prompt, 2 minutes without the OptiPlex,
+# or on the page's Stop button; the pod's server-side stopAt is the last backstop.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-CMD=${1:?refresh, start or logs}; IP=${2:?pod IP}; PORT=${3:?pod SSH port}
+CMD=${1:?setup, refresh, start or logs}; IP=${2:?pod IP}; PORT=${3:?pod SSH port}
+shift 3
 KEY=~/.ssh/runpod_ed25519
 SSHO=(-i "$KEY" -p "$PORT" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=30
       -o ServerAliveCountMax=6)
+SCPO=(-i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20)
 ssh_pod() { ssh "${SSHO[@]}" "root@$IP" "$@"; }
 
-case $CMD in
-refresh)
-  scp -q -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new \
-    scripts/live_af.py scripts/live_director.py scripts/live_proto.py scripts/live_run.sh "root@$IP:/workspace/scripts/"
-  scp -q -i "$KEY" -P "$PORT" scripts/af_patches/*.patch "root@$IP:/workspace/scripts/af_patches/"
-  scp -q -i "$KEY" -P "$PORT" inputs/s8_prompts.json inputs/mobile_low2_448x832.png "root@$IP:/workspace/inputs/"
-  ssh_pod 'bash /workspace/scripts/setup_af.sh 2>&1 | grep -E "applied|AF SETUP|inference.py imports|torch "'
-  # the stop command the bench will use, and whether it can see the pod's id and key (the key is never printed)
+# What the bench and the setup scripts need on the pod (the setup scripts read these from /workspace/scripts).
+SCRIPTS=(scripts/live_af.py scripts/live_director.py scripts/live_proto.py scripts/live_run.sh scripts/setup_base.sh
+         scripts/setup_af.sh scripts/get_gemma.sh scripts/avatarforever_requirements.txt)
+PATCHES=(scripts/af_patches/*.patch)
+INPUTS=(inputs/s8_prompts.json inputs/mobile_low2_448x832.png)
+
+copy_files() {
+  # a restarted pod can come back with new host keys on the same address: forget the old one for this address only
+  ssh-keygen -R "[$IP]:$PORT" >/dev/null 2>&1 || true
+  ssh_pod 'mkdir -p /workspace/scripts/af_patches /workspace/inputs /workspace/runs/live_logs /workspace/logs'
+  scp -q "${SCPO[@]}" "${SCRIPTS[@]}" "root@$IP:/workspace/scripts/"
+  scp -q "${SCPO[@]}" "${PATCHES[@]}" "root@$IP:/workspace/scripts/af_patches/"
+  scp -q "${SCPO[@]}" "${INPUTS[@]}" "root@$IP:/workspace/inputs/"
+  local want got names
+  want=$(for f in "${SCRIPTS[@]}" "${PATCHES[@]}" "${INPUTS[@]}"; do
+           echo "$(sha256sum < "$f" | cut -d' ' -f1) $f"; done | sort)
+  names=$(echo "$want" | awk '{print $2}' | tr '\n' ' ')
+  got=$(ssh_pod "cd /workspace && for f in $names; do echo \"\$(sha256sum < \$f | cut -d' ' -f1) \$f\"; done" | sort)
+  if [[ $want != "$got" ]]; then
+    echo "STOPPED: the files on the pod don't match the OptiPlex's copies:"; diff <(echo "$want") <(echo "$got") || true
+    exit 1
+  fi
+  # setup_af.sh applies every *.patch in that folder, so it must hold exactly ours
+  local here there
+  here=$(cd scripts/af_patches && ls -- *.patch | sort | tr '\n' ' ')
+  there=$(ssh_pod 'cd /workspace/scripts/af_patches && ls -- *.patch | sort | tr "\n" " "')
+  if [[ $here != "$there" ]]; then
+    echo "STOPPED: the pod's af_patches folder holds other patches: [$there] (expected [$here])"; exit 1
+  fi
+  echo "copied and checked $(echo "$want" | wc -l) files"
+}
+
+run_step() {   # run_step SCRIPT "DONE LINE" [file for its stdin]
+  local s=$1 done=$2 in=${3:-/dev/null} log=/workspace/logs/${1%.sh}.out
+  echo "[$(date -u +%T)] $s (its log on the pod: $log) ..."
+  if ssh_pod "bash /workspace/scripts/$s > $log 2>&1; rc=\$?
+              grep -E '^applied|imports OK|^ffmpeg version|^uv |^torch |^== ' $log | tail -14; tail -1 $log
+              [ \$rc -eq 0 ] && grep -q '$done' $log" < "$in"; then
+    return 0
+  fi
+  echo "STOPPED: $s did not finish. The end of its log:"; ssh_pod "tail -15 $log" || true
+  exit 1
+}
+
+checks() {
+  ssh_pod 'grep -q chunk_done_fn /workspace/avatarforever/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py' \
+    || { echo "STOPPED: the live patch (05) is not in the pod's AvatarForever code"; exit 1; }
+  echo "the pod's AvatarForever code has the live patch"
+  # the stop command the bench will use, and whether it can see the pod's id and key (the key is never printed).
+  # The bench refuses to start if any of the three is missing (see README.md, "If the pod can't switch itself off").
   ssh_pod 'runpodctl version 2>&1 | head -1; runpodctl stop pod --help >/dev/null 2>&1 && echo "has: runpodctl stop pod";
            runpodctl pod stop --help >/dev/null 2>&1 && echo "has: runpodctl pod stop";
            for v in RUNPOD_POD_ID RUNPOD_API_KEY; do
@@ -28,13 +80,31 @@ refresh)
              elif tr "\0" "\n" < /proc/1/environ | grep -q "^$v="; then echo "$v: only in /proc/1/environ";
              else echo "$v: MISSING"; fi; done;
            nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv,noheader'
+}
+
+case $CMD in
+setup)
+  [[ -s ~/.hf_token ]] || { echo "STOPPED: no Hugging Face token in ~/.hf_token (David fills it in with an editor)"; exit 1; }
+  copy_files
+  run_step setup_base.sh "BASE SETUP DONE"
+  run_step setup_af.sh "AF SETUP DONE"
+  run_step get_gemma.sh "GEMMA DONE" ~/.hf_token
+  checks
+  ;;
+refresh)
+  copy_files
+  run_step setup_base.sh "BASE SETUP DONE"
+  run_step setup_af.sh "AF SETUP DONE"
+  checks
   ;;
 start)
   # live_run.sh switches the pod off whenever the bench exits, unless it was stopped with "keep the pod on".
   # Refuses if a bench is already running; waits for the bench's "bench ready" line, and fails loudly without it.
+  EXTRA=""
+  [[ $# -gt 0 ]] && EXTRA=$(printf ' %q' "$@")
   ssh_pod 'L=/workspace/runs/live_logs; mkdir -p $L
            if pgrep -f "[l]ive_af.py" >/dev/null; then echo "A BENCH IS ALREADY RUNNING: not starting another"; exit 3; fi
-           nohup setsid bash /workspace/scripts/live_run.sh > $L/bench.out 2>&1 < /dev/null &
+           nohup setsid bash /workspace/scripts/live_run.sh'"$EXTRA"' > $L/bench.out 2>&1 < /dev/null &
            for i in $(seq 60); do
              sleep 1
              grep -q "bench ready" $L/bench.out 2>/dev/null && { echo "bench started; loading the model (log: $L/bench.out)"; exit 0; }
@@ -47,7 +117,7 @@ start)
   ;;
 logs)
   mkdir -p runs/live_logs
-  scp -q -r -i "$KEY" -P "$PORT" "root@$IP:/workspace/runs/live_logs/." runs/live_logs/
+  scp -q -r "${SCPO[@]}" "root@$IP:/workspace/runs/live_logs/." runs/live_logs/
   ls -la runs/live_logs | tail -5
   ;;
 *) echo "unknown command $CMD" >&2; exit 2 ;;

@@ -252,17 +252,21 @@ def main():
     check("4 chunks checked", rep["chunks_checked"] == chunks - 1 and rep["checks"] == chunks, str(rep["checks"]))
 
     # 5. the rule on real frames vs mask_skips.py (cv2) on s8_r4_rehearsal
-    import av  # (this venv has no cv2; both decode the same H.264 stream)
-    grays = []
-    with av.open(str(ROOT / "runs/s8_r4_rehearsal/video.mp4")) as container:
-        for frame in container.decode(video=0):
-            grays.append(A.frames_to_small_gray(torch.from_numpy(frame.to_ndarray(format="rgb24")[None])))
-    gray = torch.cat(grays)
-    found = [round(i / FPS, 2) for i, _, _ in A.skip_jumps(gray, 2, 6.0, 3.0)]
-    import json
-    masked = json.loads((ROOT / "runs/s8_r4_rehearsal/masked_skips.json").read_text())
-    want = [t for fz in masked["freezes"] for t in fz["skips_at_s"]]
-    check("5 same skips as mask_skips.py on r4", found == want, f"torch {found} / cv2 {want}")
+    r4 = ROOT / "runs/s8_r4_rehearsal/video.mp4"
+    if not r4.exists():  # run videos stay on the OptiPlex (not in git): skip, don't fail, on a fresh clone
+        print("5 SKIPPED: needs runs/s8_r4_rehearsal/video.mp4, which is kept only on the OptiPlex", flush=True)
+    else:
+        import av  # (this venv has no cv2; both decode the same H.264 stream)
+        grays = []
+        with av.open(str(r4)) as container:
+            for frame in container.decode(video=0):
+                grays.append(A.frames_to_small_gray(torch.from_numpy(frame.to_ndarray(format="rgb24")[None])))
+        gray = torch.cat(grays)
+        found = [round(i / FPS, 2) for i, _, _ in A.skip_jumps(gray, 2, 6.0, 3.0)]
+        import json
+        masked = json.loads((ROOT / "runs/s8_r4_rehearsal/masked_skips.json").read_text())
+        want = [t for fz in masked["freezes"] for t in fz["skips_at_s"]]
+        check("5 same skips as mask_skips.py on r4", found == want, f"torch {found} / cv2 {want}")
 
     # 6. command line
     from inference import build_arg_parser

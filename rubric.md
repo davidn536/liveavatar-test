@@ -5,7 +5,7 @@ Score each clip 1-5 on every dimension. Whole numbers only, with a short note fo
 ## How to watch
 
 - Watch each clip twice: once at its native size, once full screen. Live viewers will see her full screen.
-- Watch with sound. For lip sync, the transcript is in `inputs/tts_manifest.json`. Watch the words with p, b and m sounds, where both lips must close (e.g. "pancakes", "maple", "bacon", "probably", "promise").
+- Watch with sound. For lip sync, the transcript is in `inputs/voice_manifest.json`. Watch the words with p, b and m sounds, where both lips must close (e.g. "pancakes", "maple", "bacon", "probably", "promise").
 - For consistency, put the first and last seconds side by side. Claude's `first_last.jpg` does this for each run.
 
 ## Dimensions and anchors

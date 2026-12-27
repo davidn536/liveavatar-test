@@ -76,6 +76,7 @@ check("2 s9_stream10: the same missed words with either loudness (6, incl. 'hone
 
 # 3: the helper's protocol, with a WAV that is loud from 0.4 s to 0.9 s and frames that are blank (no face)
 tmp = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp")
+tmp.mkdir(parents=True, exist_ok=True)
 wav = tmp / "mouth_test.wav"
 sr = 16000
 x = np.zeros(sr * 2, np.float32); x[int(0.4 * sr):int(0.9 * sr)] = 0.3 * np.sin(np.arange(int(0.5 * sr)) * 0.2)

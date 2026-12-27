@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Session 4: install AvatarForever (LTX-2.3 22B, audio-driven streaming avatar) on the pod.
-# Run AFTER setup_gpu.sh, which provides uv, ffmpeg and git on a freshly started pod.
+# Run AFTER setup_base.sh, which puts uv, ffmpeg and git on the pod; run it again after every pod start, because a
+# stop wipes everything outside /workspace (scripts/live_session.sh setup|refresh does both). setup_gpu.sh, which also
+# provides them, is the Live Avatar setup and downloads 50 GB of Wan weights: not needed for AvatarForever.
 #   bash /workspace/scripts/setup_af.sh
 # Steps: clone the code at a fixed commit; install its dependencies from scripts/avatarforever_requirements.txt
 # (pinned with checksums on the OptiPlex, to versions available on the code's date, 2026-10-08; copy it here first),
@@ -26,7 +28,7 @@ STEP=start
 trap 'echo "AF SETUP FAILED at: $STEP"' ERR
 step() { STEP=$1; echo "== $(date -u +%T) $1"; }
 
-step "tools from setup_gpu.sh"
+step "tools from setup_base.sh (uv, git, ffprobe; run setup_base.sh first after every pod start)"
 command -v uv >/dev/null && command -v git >/dev/null && command -v ffprobe >/dev/null
 
 step "AvatarForever code at $COMMIT, plus our local fix and patches"

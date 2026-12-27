@@ -216,3 +216,5 @@ Estimate (scaled from af1c, unmeasured for 40 s): rendering about 2.2 min per 10
 - `pod-action stop`, then `get-pod` to confirm it is EXITED. Log the stop time, hours and cost in `results.md`.
 - Terminate it (`delete-pod`) only when David says the Live Avatar stage is done; until then a stopped pod still bills about $1.30/day for disk.
 - After a stop and restart, re-run `setup_gpu.sh` first: the container disk (ffmpeg, gcc) is wiped, and the rest is skipped.
+  (That was Live Avatar's setup, Sessions 1-5. For AvatarForever pods, use `scripts/live_session.sh refresh` or
+  `SETUP=1 scripts/launch_batch.sh`, which run `setup_base.sh` then `setup_af.sh`: README.md, section 8.)

@@ -10,13 +10,13 @@ One section per model and session. Copy the "tracking-sheet row" at the end of e
 
 | Field | Value |
 |---|---|
-| Date | |
-| Provider / GPU | RunPod / |
-| Price per hour | |
-| Pod image | runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 (planned) |
-| Driver / CUDA | |
-| LiveAvatar commit | |
-| Python / torch / FlashAttention | 3.10 / 2.8.0+cu128 / |
+| Date | 2026-12-17 (Session 1); Session 2 2026-12-18 |
+| Provider / GPU | RunPod Secure Cloud, AP-JP-1 / H100 80GB HBM3 (SXM), pod `ypj0juaqn3yowj` (deleted 2026-12-25) |
+| Price per hour | $4.39 GPU, plus about $0.03 of disk |
+| Pod image | runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 |
+| Driver / CUDA | 595.112.13 / CUDA 13.2 |
+| LiveAvatar commit | c3c47d0 (c3c47d031d8b..., recorded in the runs' settings; filled in here 2026-12-27) |
+| Python / torch / FlashAttention | 3.10 / 2.8.0+cu128 / FlashAttention 3 (see "Pre-flight checks") |
 | Weights | Wan2.2-S2V-14B + Quark-Vision/Live-Avatar LoRA (HF Hub, public) |
 
 ### GPU time and cost tally
@@ -105,8 +105,8 @@ Identity scale (ArcFace cosine to `persona3_11x6.png`): shrinking the reference 
 
 | Run | Reviewer | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | Idle | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| p10 | David | | | | | | | | |
-| p10 | Claude | | | | | | | | |
+| p10 | David | | | | | | | | No 1-5 scores: a verbal verdict instead ("pretty bad"; see Session 1 findings below) |
+| p10 | Claude | | | | | | | | Not scored; measurements in "Metrics" (face match 0.71 falling to 0.35 in 1.5 s) |
 
 ### Verdict against the pass bar
 
@@ -165,7 +165,9 @@ Identity scale (ArcFace cosine to `persona3_11x6.png`): shrinking the reference 
   - Peak VRAM was 46.7 and 59.5 GiB.
 - **Reading:** Live Avatar's speed-up (a 4-step distilled, causal streaming LoRA with no guidance) is what costs likeness and naturalness. The base model's ceiling is clearly higher.
 - **Lip-sync metric:** best lag is -250 to -312 ms at 16 fps, similar to Live Avatar's raw output. It needs David's eyes; the metric is coarse at 16 fps.
-- **David's verdict:** pending.
+- **David's verdict (2026-12-18, filled in 2026-12-27 from the chat):** "the main difference between t3 and plain WAN is t3 is
+  just super jittery. She moves too quickly and unnaturally." So plain Wan moved better than Live Avatar, but at RTF 83
+  it can't go live; his question about fixing the jitter led to the search that found AvatarForever (Session 4).
 
 ### Optional tests
 
@@ -249,7 +251,7 @@ Identity scale (ArcFace cosine to `persona3_11x6.png`): shrinking the reference 
 
 | Model | Date | GPU | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | RTF (1 GPU) | Peak VRAM | Cost | Pass? |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Live Avatar (official) | | | | | | | | | | | | |
+| Live Avatar (official) | 2026-12-17/18 | H100 80 GB | not scored (David: "pretty bad", then "choppy and unnatural") | | | | | | see "Runs" | see "Runs" | $9.86 (Sessions 1-2) | No |
 
 ---
 
@@ -821,6 +823,28 @@ David asked to watch her live and prompt her himself (plan in `live_bench_plan.m
   - A stand-in run through a spare copy of the site server rated prompts, a typed prompt during a recording, and changed a rating. The run's settings and captions showed them, and the seed was saved even for a relay that joined mid-session (the bench now sends its seed in every status message).
   - That run caught a name clash that the unit tests missed: the new rating method replaced the relay's playback-rate method and stopped playback. It was renamed, and a check was added.
   - The page's script was parsed with QuickJS (PyPI `quickjs` in a scratch venv): no syntax errors.
+
+#### Handoff review and fixes (2026-12-27, OptiPlex, no GPU)
+
+- A fresh agent read only the GitHub repository and listed what it couldn't work out (`test_ratings` passed for it).
+  Its main finding was a real bug: after a pod restart, `live_session.sh refresh` ran only `setup_af.sh`, which needs
+  ffmpeg from `setup_base.sh`, and the restart wipes ffmpeg; a grep hid the failure.
+- Fixed: `live_session.sh` now has `setup` (a new pod: base tools, AvatarForever, Gemma) and `refresh` (base tools,
+  then AvatarForever and the patches), checks every copied file's sha256 and every step's DONE line, stops with
+  "STOPPED: ..." at the first failure, forgets a restarted pod's old SSH host key, and passes options through `start`
+  (e.g. `--gemma-offload`). Tested with stand-in `ssh`/`scp` on 13 cases (each failure, a corrupted copy, an extra
+  patch, the missing live patch, no token, options passed through); the token never landed on the stand-in pod's disk.
+- New `scripts/launch_batch.sh`, made from the Session 10 fresh-pod launcher: batches with `SETUP=1` for a new pod;
+  refuses a batch that names the real streamer's screenshots. Tested the same way on 8 cases.
+- New `scripts/live_probe.py`: types prompts and times them (Send to her first frame) and logs speed, redos and GPU
+  memory. Tested on the stand-in bench: prompts reached the screen 12-16 s after Send, while the page's own estimate
+  said 9-10 s, so the estimate runs about 3-4 s short there (with stand-in redos); check this on the GPU.
+- New `scripts/cut_vae_encoder.py` (how the CPU tests' encoder file is cut; re-cutting the existing file reproduced it
+  exactly) and `docs/local_envs/README.md` (how to rebuild the local environments).
+- Tests: `test_redo_skips.py` section 5 is skipped when the s8_r4 video isn't present (videos aren't in git);
+  `test_lora_match.py` uses a temporary folder instead of a scratch path.
+- Docs: README section 8 ("Running a GPU session") and a glossary; CLAUDE.md now points to the README for the current
+  state, and its stale lines are marked as history; Session 3's verdict is filled in (above).
 
 ### License and path to market
 
