@@ -88,6 +88,13 @@ Decisions so far:
       - **Prompt ratings (David asked 2026-12-26; built 2026-12-27):** the live page lists the last 8 prompts she showed, each with Good (works) / Acceptable (doesn't always work or quite do what it should, but looks natural) / Bad (doesn't work at all). Clicks are saved at once to `prompt_ratings.json` by `scripts/prompt_ratings.py`, which also writes `prompt_ratings.md` and http://10.0.0.181:8000/prompt_ratings.html. **Check this file before choosing prompts.** It is seeded with David's earlier mannerism verdicts (Claude's reading; hair tuck's "OK" was read as acceptable). Tests: `python3 -I -W ignore dev/tests/test_ratings.py SCRATCH_DIR` (ALL PASS).
       - **Next: the GPU test, not yet run.** On 2026-12-27 the pod's start was refused (its host was full) and David said "let's not do it tonight". Next time: check price and stock, ask if he's at his computer; start `cgg3uzdxkyrqsn` (stopAt about +3 h), `live_session.sh refresh`, `start`; Claude types test prompts, records, measures speed, VRAM, delay and skips; copy logs; press Stop to check the pod switches itself off. About 35 min, about $2.60. If the host is still full, a new Secure H100 SXM pod needs about 18 min of fresh setup (about $1.30), with David's go. Balance $8.83 on 2026-12-27; the stopped pod's storage costs $1.00/day, so the $3 floor is about 6 days away even with no GPU use.
 
+## Backups and handoff (since 2026-12-27)
+
+- The project folder is a git repo (branch `main`, local only so far). **`README.md` is the start-here handoff** for a new agent or model with no memory of this work (David asked, 2026-12-27, after the OptiPlex crash). Keep its "Where we are now", "Open questions" and "Next steps" current. At the end of each sitting, commit (docs, scripts, the new runs' settings, logs and stills).
+- `.gitignore` keeps out the run videos, `localcheck/`, `dev/avatarforever/`, the uploaded originals (the real streamer screenshots must never leave the OptiPlex; David's Fish mp3s are kept) and secrets. Before every commit, scan what is staged for tokens.
+- A second copy outside the project: `~/backups/liveavatar-test/*.bundle` (`git bundle create ... --all`; restore with `git clone FILE`). David can download it at http://10.0.0.181:8000/backup/ (the link `runs/backup`).
+- The videos are only on the OptiPlex. Its disk had 12 GB free on 2026-12-27.
+
 ## How David likes to work
 
 - **Hand-holding for terminal work he does himself** (SSH keys, anything on a website, commands on his machine): numbered steps from a fresh terminal tab, one command per step (type, press Enter), and what the screen should show after each.

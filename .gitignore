@@ -15,7 +15,7 @@ __pycache__/
 /runs/index.html
 /runs/prompt_ratings.html
 /runs/kashkick
-/runs/backup/
+/runs/backup
 
 # Uploaded originals: the real streamer screenshots (IMG_1803/1806) must never leave the OptiPlex; copies of what
 # was used are elsewhere in inputs/. David's Fish Audio clips are kept.
