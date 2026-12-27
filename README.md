@@ -4,6 +4,8 @@ A handoff for a new agent or model picking up this project with no memory of it.
 (Claude Code on David's OptiPlex) after 10 GPU sessions and a week of work. Read this file first, then
 `CLAUDE.md`, then the sections of `results.md` you need.
 
+This repo lives on the OptiPlex at `~/liveavatar-test` and in David's private GitHub repository https://github.com/davidn536/liveavatar-test.
+
 All video in this project is AI-generated: an invented, clearly adult persona with a synthetic voice. Every test is
 non-explicit.
 
