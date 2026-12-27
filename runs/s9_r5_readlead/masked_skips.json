@@ -1,0 +1,26 @@
+{
+  "run": "s9_r5_readlead",
+  "min_change": 6.0,
+  "pre_frames": 3,
+  "post_frames": 9,
+  "freezes": [
+    {
+      "from_s": 7.84,
+      "to_s": 8.32,
+      "skips_at_s": [
+        7.96
+      ],
+      "biggest_change": 10.4
+    },
+    {
+      "from_s": 269.12,
+      "to_s": 269.6,
+      "skips_at_s": [
+        269.24
+      ],
+      "biggest_change": 9.9
+    }
+  ],
+  "frozen_s": 0.96,
+  "duration_s": 315.88
+}

@@ -1,0 +1,12 @@
+# The mouth-check helper's environment on the pod (/workspace/mouthvenv, Python 3.10), for scripts/mouth_check.py.
+# Same versions as localcheck/venv, where its tests pass (2026-12-23); opencv's headless build, so no libGL is needed.
+# Lock: uv pip compile --generate-hashes --python-version 3.10 --python-platform x86_64-manylinux_2_28 \
+#   --no-emit-package opencv-python -c <localcheck/venv freeze> scripts/mouth_requirements.in -o scripts/mouth_requirements.txt
+# Install with --no-deps (insightface asks for opencv-python; the headless build provides the same cv2).
+insightface==2.2
+numpy==1.26.4
+onnx==1.23.2
+onnxruntime==1.23.2
+opencv-python-headless==4.11.0.86
+scipy==1.15.3
+scikit-image==0.25.2

@@ -1,0 +1,16 @@
+[
+ {
+  "t": 0.0,
+  "label": "READING a chat message aloud",
+  "key": "reading",
+  "speaking": true,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She looks down at her screen just below the camera, reading a chat message aloud. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nNatural audio-driven speaking motion with accurate lip synchronization, smooth and continuous facial animation, subtle head movement, natural blinking, gentle breathing, and relaxed upper-body motion. Her facial expressions respond naturally to the rhythm, tone, and emotion of the speech while remaining restrained and realistic.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ },
+ {
+  "t": 7.4,
+  "label": "ANSWER (weird): puzzled, then amused",
+  "key": "answer_weird",
+  "speaking": true,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She looks up, puzzled, tilts her head, then breaks into an amused smile. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nNatural audio-driven speaking motion with accurate lip synchronization, smooth and continuous facial animation, subtle head movement, natural blinking, gentle breathing, and relaxed upper-body motion. Her facial expressions respond naturally to the rhythm, tone, and emotion of the speech while remaining restrained and realistic.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ }
+]

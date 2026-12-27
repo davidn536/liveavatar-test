@@ -1,0 +1,16 @@
+{
+  "run": "af17_mob_low1_40s",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x800",
+  "video_s": 40.04,
+  "frames": 1001,
+  "has_audio": true,
+  "total_s": 155,
+  "call_s": 89.1,
+  "denoise_s": 41,
+  "fps_denoise": 24.4,
+  "rtf_call": 2.23,
+  "rtf_total": 3.87,
+  "peak_vram_gib": 42.4
+}

@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/af1c_p51/video.mp4",
+    "frames": 225,
+    "fps": 25.0,
+    "duration_s": 9.0,
+    "width": 768,
+    "height": 512
+  },
+  "identity": {
+    "samples": 19,
+    "first_5s_mean": 0.575,
+    "last_5s_mean": 0.457,
+    "min": 0.362,
+    "mean": 0.521,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.118
+  },
+  "background": {
+    "dE_last_1s": 0.18,
+    "dE_max": 0.28,
+    "flicker_mean": 0.067,
+    "flicker_p95": 0.118
+  },
+  "mouth": {
+    "reference_open": 0.0347,
+    "mean_open": 0.0707,
+    "p95_open": 0.1282,
+    "audio_present": true,
+    "corr_at_lag0": 0.375,
+    "best_lag_frames": -1,
+    "best_lag_ms": -40,
+    "best_corr": 0.385
+  }
+}

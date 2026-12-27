@@ -1,0 +1,223 @@
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+index aa37bc9..62fbf09 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+@@ -158,6 +158,10 @@ class RedoSkips:
+     mouth_info: dict | None = None
+     mouth_seconds: float = 0.0
+     mouth_failed: str | None = None
++    # Local change (Live Avatar test, 2026-12-25): live test bench. Called with (chunk_idx, try, frames) for every
++    # checked try, frames being that chunk's own decoded frames (uint8 [F, H, W, 3]); the live bench shows the kept
++    # try's frames, so it needs no second decode. Must not raise (an error here would turn the checks off).
++    frames_fn: Callable[[int, int, torch.Tensor], None] | None = None
+ 
+     def report(self) -> dict:
+         kept_by_loop = {e["chunk"]: e["kept_try"] for e in self.log if "kept_try" in e}  # the last pass wins
+@@ -333,6 +337,8 @@ def make_skip_check(cfg: RedoSkips, video_tools, prefix_token_count: int):
+         first = 1 + VAE_TEMPORAL_SCALE * (frame_start - first_latent - 1)
+         jumps = skip_jumps(frames_to_small_gray(frames), first, cfg.min_change, cfg.ratio)
+         base = VAE_TEMPORAL_SCALE * first_latent
++        if cfg.frames_fn is not None:  # live test bench: this try's own frames (see RedoSkips.frames_fn)
++            cfg.frames_fn(chunk_idx, attempt, frames[first:])
+         # The mouth check judges this chunk's own frames (output frames base+first .. base+F-1).
+         missed = missed_words(cfg, frames[first:], base + first, base + first, base + frames.shape[0])
+         # One score for the loop (0 = clean, the smallest is kept if no try is clean): the biggest jump's grey change
+@@ -376,6 +382,49 @@ def make_skip_check(cfg: RedoSkips, video_tools, prefix_token_count: int):
+     return check
+ 
+ 
++# Local change (Live Avatar test, 2026-12-25): live test bench (the project's scripts/live_af.py). A live session is
++# one run long enough for the session's cap; it never reaches the final decode, because the bench raises LiveStop
++# from chunk_done to end it. The bench gives each chunk its prompt (context_for_chunk, asked once per pass of a
++# chunk) and receives every finished chunk (chunk_done, see autoregressive_euler_denoising_loop's chunk_done_fn),
++# with a decode(first_latent, end_latent) function for latent frames [first_latent, end_latent) of the run so far,
++# decoded as one clip (uint8 [F, H, W, 3]; frame w is output frame 8 * first_latent + w, as in the skip check).
++class LiveStop(Exception):
++    """Raised by a live bench to end its session; the pipeline lets it through."""
++
++
++@dataclass
++class LiveHooks:
++    context_for_chunk: Callable[[int], tuple[torch.Tensor, torch.Tensor]]
++    chunk_done: Callable[[int, int, int, Callable[[int, int], torch.Tensor]], None]
++    frames_fn: Callable[[int, int, torch.Tensor], None] | None = None  # see RedoSkips.frames_fn
++    # Filled in by the pipeline:
++    redo: RedoSkips | None = None
++    decoder_factory: Callable[[], VideoDecoder] | None = None
++    tiling_config: TilingConfig | None = None
++    seed: int = 0
++
++
++def make_live_chunk_done(live: LiveHooks, video_tools, prefix_token_count: int):
++    target = video_tools.target_shape
++    tokens_per_frame = video_tools.patchifier.get_token_count(target._replace(frames=1))
++    decoder: list[VideoDecoder] = []
++
++    def decode(video_state: LatentState, first_latent: int, end_latent: int) -> torch.Tensor:
++        tokens = video_state.latent[
++            :, prefix_token_count + first_latent * tokens_per_frame : prefix_token_count + end_latent * tokens_per_frame
++        ]
++        latent = video_tools.patchifier.unpatchify(tokens, output_shape=target._replace(frames=end_latent - first_latent))
++        if not decoder:
++            decoder.append(live.decoder_factory())
++        generator = torch.Generator(device=latent.device).manual_seed(live.seed + 104729)
++        return torch.cat(list(vae_decode_video(latent, decoder[0], live.tiling_config, generator)), dim=0)
++
++    def chunk_done(video_state: LatentState, chunk_idx: int, frame_start: int, frame_end: int) -> None:
++        live.chunk_done(chunk_idx, frame_start, frame_end, lambda a, b: decode(video_state, a, b))
++
++    return chunk_done
++
++
+ @dataclass
+ class _FastA2VidModules:
+     text_encoder: GemmaTextEncoder
+@@ -903,6 +952,7 @@ class A2VidDistilledPipeline:
+         reference_downscale_factor: int = 1,
+         reference_attention_strength: float = 1.0,
+         redo_skips: RedoSkips | None = None,
++        live: LiveHooks | None = None,
+     ) -> LatentState:
+         video_state, video_tools = noise_video_state(
+             output_shape=output_shape,
+@@ -978,6 +1028,11 @@ class A2VidDistilledPipeline:
+             redo_budget=redo_skips.budget if redo_skips is not None else None,
+             redo_backup=redo_skips.backup if redo_skips is not None else False,
+             redo_log=redo_skips.log if redo_skips is not None else None,
++            chunk_done_fn=(
++                make_live_chunk_done(live, video_tools, video_state.conditioning_prefix_token_count)
++                if live is not None
++                else None
++            ),
+         )
+         video_state = video_tools.clear_conditioning(video_state)
+         return video_tools.unpatchify(video_state)
+@@ -1268,6 +1323,7 @@ class A2VidDistilledPipeline:
+         redo_skips_budget: int | None = None,
+         redo_skips_backup: bool = False,
+         redo_mouth_cmd: list[str] | None = None,
++        live: LiveHooks | None = None,  # local change (Live Avatar test, 2026-12-25): live test bench
+     ) -> tuple[Iterator[torch.Tensor], Audio]:
+         if inference_behavior not in ("default", "ar"):
+             raise ValueError(
+@@ -1322,6 +1378,13 @@ class A2VidDistilledPipeline:
+                 raise ValueError(
+                     "prompt_schedule supports only guidance_scale=1, stg_scale=0, fast_infer=False and enhance_prompt=False."
+                 )
++        if live is not None:
++            if inference_behavior != "ar" or stage_mode != "one-stage" or prompt_schedule is not None:
++                raise ValueError("live needs inference_behavior='ar', stage_mode='one-stage' and no prompt_schedule.")
++            if guidance_scale != 1.0 or stg_scale != 0.0 or fast_infer or enhance_prompt:
++                raise ValueError(
++                    "live supports only guidance_scale=1, stg_scale=0, fast_infer=False and enhance_prompt=False."
++                )
+ 
+         assert_resolution(height=height, width=width, is_two_stage=(stage_mode == "two-stage"))
+ 
+@@ -1370,6 +1433,9 @@ class A2VidDistilledPipeline:
+             )
+             v_context_p, a_context_p = schedule_contexts[0]
+             v_context_n = a_context_n = None
++        elif live is not None:
++            v_context_p, a_context_p = live.context_for_chunk(0)
++            v_context_n = a_context_n = None
+         else:
+             v_context_p, a_context_p, v_context_n, a_context_n = self._encode_guidance_contexts(
+                 prompt=prompt,
+@@ -1457,6 +1523,12 @@ class A2VidDistilledPipeline:
+                 v_ctx, a_ctx = schedule_contexts[idx]
+                 return simple_denoising_func(video_context=v_ctx, audio_context=a_ctx, transformer=transformer)
+ 
++        if live is not None:
++
++            def make_denoising_func_for_chunk(chunk_idx: int, frame_start: int, frame_end: int):
++                v_ctx, a_ctx = live.context_for_chunk(chunk_idx)
++                return simple_denoising_func(video_context=v_ctx, audio_context=a_ctx, transformer=transformer)
++
+         def make_denoising_func():
+             if guidance_scale == 1.0 and stg_scale == 0.0:
+                 return simple_denoising_func(
+@@ -1538,6 +1610,15 @@ class A2VidDistilledPipeline:
+                         else None
+                     ),
+                 )
++            if live is not None:
++                live.redo = redo_cfg
++                live.decoder_factory = lambda: (
++                    fast_modules.video_decoder if fast_modules is not None else self.model_ledger.video_decoder()
++                )
++                live.tiling_config = tiling_config
++                live.seed = seed
++                if redo_cfg is not None:
++                    redo_cfg.frames_fn = live.frames_fn
+ 
+             try:
+                 video_state = self._denoise_video_only_ar(
+@@ -1568,11 +1649,14 @@ class A2VidDistilledPipeline:
+                     reference_downscale_factor=reference_downscale_factor,
+                     reference_attention_strength=reference_attention_strength,
+                     redo_skips=redo_cfg,
++                    live=live,
+                 )
+             finally:
+                 if redo_cfg is not None and redo_cfg.mouth is not None:
+                     redo_cfg.mouth.close()
+                     redo_cfg.mouth = None
++            if live is not None:  # a live session never decodes the whole run
++                raise LiveStop("the session reached its last chunk")
+             if redo_cfg is not None:
+                 redo_cfg.decoder = None
+                 self.last_redo_skips = redo_cfg.report()
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py b/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
+index 4a61e47..e5be17e 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
+@@ -87,6 +87,7 @@ class ARA2VidDistilledPipeline(A2VidDistilledPipeline):
+         redo_skips_budget: int | None = None,
+         redo_skips_backup: bool = False,
+         redo_mouth_cmd: list[str] | None = None,  # local change (Live Avatar test, 2026-12-23): missed words
++        live=None,  # local change (Live Avatar test, 2026-12-25): live test bench (a2vid_distilled.LiveHooks)
+     ) -> tuple[Iterator[torch.Tensor], Audio]:
+         return super().__call__(
+             prompt=prompt,
+@@ -134,6 +135,7 @@ class ARA2VidDistilledPipeline(A2VidDistilledPipeline):
+             redo_skips_budget=redo_skips_budget,
+             redo_skips_backup=redo_skips_backup,
+             redo_mouth_cmd=redo_mouth_cmd,
++            live=live,
+         )
+ 
+ 
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py b/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py
+index 9dd875b..b8d9af4 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py
+@@ -481,6 +481,7 @@ def autoregressive_euler_denoising_loop(
+     redo_budget: int | None = None,
+     redo_backup: bool = False,
+     redo_log: list[dict] | None = None,
++    chunk_done_fn: Callable[[LatentState, int, int, int], None] | None = None,
+ ) -> tuple[LatentState, LatentState]:
+     """Run chunk-wise prefix-growing denoising for joint video-audio generation.
+ 
+@@ -499,6 +500,11 @@ def autoregressive_euler_denoising_loop(
+     2 of redo_budget and happens only while at least chunk_max_tries + 1 is left. The try index
+     passed to chunk_check_fn counts every try a chunk has had. redo_log, if given, receives one entry per finished
+     pass of a checked chunk ({"chunk", "kept_try", "score"}) and one per back-up ({"chunk", "backup_to"}).
++
++    Local change (Live Avatar test, 2026-12-25), live test bench: chunk_done_fn(video_state, chunk_idx, frame_start,
++    frame_end), if given, is called each time a chunk is finished, before the loop moves on to the next one. A chunk
++    is called again if a back-up redoes it, so chunk k is final only once chunk k + 1 is done. An exception raised
++    in it ends the loop (that is how a live session stops). Without it the loop is unchanged.
+     """
+     if reference_tokens is not None:
+         if reference_positions is None or reference_tokens_per_frame <= 0:
+@@ -893,6 +899,8 @@ def autoregressive_euler_denoising_loop(
+                     prefix_token_count=0,
+                     token_count=first_frame_audio_prefix_token_count,
+                 )
++            if chunk_done_fn is not None:
++                chunk_done_fn(video_state, chunk_idx, frame_start, frame_end)
+             chunk_idx += 1
+     finally:
+         progress.close()

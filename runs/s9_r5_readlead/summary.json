@@ -1,0 +1,16 @@
+{
+  "run": "s9_r5_readlead",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 315.88,
+  "frames": 7897,
+  "has_audio": true,
+  "total_s": 587,
+  "call_s": 531.8,
+  "denoise_s": 398,
+  "fps_denoise": 19.8,
+  "rtf_call": 1.68,
+  "rtf_total": 1.86,
+  "peak_vram_gib": 44.3
+}

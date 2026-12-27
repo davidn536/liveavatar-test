@@ -1,0 +1,25 @@
+{
+ "run": "s10x_hands_objects",
+ "source": "measured here (106 frames in 7 s, every 2, det 320)",
+ "rule": {
+  "loud_db": -30.0,
+  "shut": 0.035,
+  "lag": 2,
+  "max_gap": 2,
+  "min_frames": 8
+ },
+ "missed_words": [
+  {
+   "chunk": 39,
+   "from_s": 49.64,
+   "to_s": 50.16,
+   "seconds": 0.4
+  },
+  {
+   "chunk": 40,
+   "from_s": 51.32,
+   "to_s": 52.08,
+   "seconds": 0.76
+  }
+ ]
+}

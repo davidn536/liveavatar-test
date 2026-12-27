@@ -1,0 +1,116 @@
+{
+ "run": "s9_idle_loop",
+ "duration_s": 300.2,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 4,
+ "bursts_per_minute": 0.8,
+ "events": [
+  {
+   "start": 3.2,
+   "end": 3.2,
+   "reasons": {
+    "hand_up": "hand rose 130 px to above her shoulders"
+   },
+   "prompt": "twirls a strand of hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 26.2,
+   "end": 26.4,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 40.2,
+   "end": 40.4,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 123.4,
+   "end": 123.4,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 133.8,
+   "end": 133.8,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 142.48,
+   "end": 142.6,
+   "reasons": {
+    "sudden": "picture change 8.3",
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 143.92,
+   "end": 143.92,
+   "reasons": {
+    "sudden": "picture change 8.3"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 150.08,
+   "end": 150.92,
+   "reasons": {
+    "sudden": "picture change 11.6",
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 225.8,
+   "end": 225.8,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "calm: relaxed, watching her screen (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 242.8,
+   "end": 242.8,
+   "reasons": {
+    "hand_up": "hand rose 457 px to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 276.8,
+   "end": 276.8,
+   "reasons": {
+    "hand_up": "hand rose 462 px to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+# Session 4 (prepared 2026-12-18): can a prompt calm Live Avatar's jitter? Compare with t3_p51_tight (same image, audio, seed).
+# The step count can't be raised: the code allocates exactly 4 per-step caches (causal_s2v_pipeline.py, range(4)), and the LoRA is distilled for 4 steps.
+# NAME | IMAGE | AUDIO | PROMPT | ENV | EXTRA ARGS
+t8_p51_tight_slow | /workspace/inputs/persona51_tight.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/la_prompt_slow_p51.txt

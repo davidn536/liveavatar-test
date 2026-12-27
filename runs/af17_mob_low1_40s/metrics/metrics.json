@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/af17_mob_low1_40s/video.mp4",
+    "frames": 1001,
+    "fps": 25.0,
+    "duration_s": 40.04,
+    "width": 448,
+    "height": 800
+  },
+  "identity": {
+    "samples": 84,
+    "first_5s_mean": 0.794,
+    "last_5s_mean": 0.575,
+    "min": 0.444,
+    "mean": 0.693,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.219
+  },
+  "background": {
+    "dE_last_1s": 1.89,
+    "dE_max": 5.64,
+    "flicker_mean": 0.117,
+    "flicker_p95": 0.2
+  },
+  "mouth": {
+    "reference_open": 0.0251,
+    "mean_open": 0.0807,
+    "p95_open": 0.1468,
+    "audio_present": true,
+    "corr_at_lag0": 0.554,
+    "best_lag_frames": 1,
+    "best_lag_ms": 40,
+    "best_corr": 0.565
+  }
+}

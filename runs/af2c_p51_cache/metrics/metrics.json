@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/af2c_p51_cache/video.mp4",
+    "frames": 225,
+    "fps": 25.0,
+    "duration_s": 9.0,
+    "width": 768,
+    "height": 512
+  },
+  "identity": {
+    "samples": 19,
+    "first_5s_mean": 0.471,
+    "last_5s_mean": 0.342,
+    "min": 0.289,
+    "mean": 0.415,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.129
+  },
+  "background": {
+    "dE_last_1s": 1.02,
+    "dE_max": 1.08,
+    "flicker_mean": 0.07,
+    "flicker_p95": 0.123
+  },
+  "mouth": {
+    "reference_open": 0.0347,
+    "mean_open": 0.0698,
+    "p95_open": 0.1269,
+    "audio_present": true,
+    "corr_at_lag0": 0.484,
+    "best_lag_frames": -1,
+    "best_lag_ms": -40,
+    "best_corr": 0.485
+  }
+}

@@ -1,0 +1,839 @@
+# Results log
+
+One section per model and session. Copy the "tracking-sheet row" at the end of each section into the model-tracking sheet.
+
+---
+
+## Live Avatar (official, single GPU): quality check
+
+### Session
+
+| Field | Value |
+|---|---|
+| Date | |
+| Provider / GPU | RunPod / |
+| Price per hour | |
+| Pod image | runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 (planned) |
+| Driver / CUDA | |
+| LiveAvatar commit | |
+| Python / torch / FlashAttention | 3.10 / 2.8.0+cu128 / |
+| Weights | Wan2.2-S2V-14B + Quark-Vision/Live-Avatar LoRA (HF Hub, public) |
+
+### GPU time and cost tally
+
+| Event | Time (UTC) | Pod | GPU | $/h | Hours so far | Cost so far |
+|---|---|---|---|---|---|---|
+| Rented (Secure Cloud, AP-JP-1, 200 GB volume, auto-stop 2026-12-18 03:16:35) | 2026-12-17 23:16:42 | ypj0juaqn3yowj | H100 80GB HBM3, driver 595.112.13 (CUDA 13.2) | 4.39 + ~0.03 disk | 0 | $0 |
+| Stopped (David: p10 looks bad, re-plan first). Read back as EXITED; balance read $20.01, so $4.99 spent. About 32 min of that was idle waiting for go-aheads | 2026-12-18 00:28 | ypj0juaqn3yowj | | 0 while stopped; disk ~$1.30/day | 1.2 | ~$5.0 |
+| Start refused twice, at 19:32 and 19:43 ("not enough free GPUs on the host machine"). Nothing billed. Retried an hour later at David's request | 2026-12-18 19:32 | ypj0juaqn3yowj | | | 1.2 | |
+| Restarted for session 2 (auto-stop 2026-12-18 23:43:24). Balance before: $18.60, after 19 h stopped (~$1.41 of disk, ~$1.75/day). Setup re-run 2 min; batch started 20:46:29 | 2026-12-18 20:43:30 | ypj0juaqn3yowj | H100 80GB HBM3, driver 595.112.13 | 4.39 + ~0.03 disk | 1.2 | ~$6.4 |
+| Stopped after the batch. Read back EXITED. Balance read $15.14, so $3.46 this sitting (47 min) and $9.86 in all, including about $1.41 of stopped-disk storage | 2026-12-18 21:30:42 | ypj0juaqn3yowj | | 0 while stopped; disk ~$1.75/day | 2.0 | ~$9.9 |
+| Start refused at 21:40 and 21:50 (host GPU taken). Started at the 22:05 retry for session 3, base Wan2.2-S2V (auto-stop 2026-12-19 01:05:44). Setup re-run 2 min; Wan2.2 cloned at 1ea34ff; w1 started 22:08 | 2026-12-18 22:05:49 | ypj0juaqn3yowj | H100 80GB HBM3 | 4.39 + ~0.03 disk | 2.0 | ~$9.9 |
+| Stopped after the two Wan clips. Read back EXITED. Balance read $11.43, so $3.71 this sitting (51 min) and $13.57 in all | 2026-12-18 22:56:55 | ypj0juaqn3yowj | | 0 while stopped; disk ~$1.75/day | 2.85 | ~$13.6 |
+| Session 4 (AvatarForever + Live Avatar slow prompt). Balance read $26.19 before the start (David added credit). Start refused at 00:05, 00:16 and 00:26 (host GPU taken); started at the 00:36 retry, auto-stop 03:36:25. Setup re-run 3 min; Gemma (24.4 GB) downloaded in 52 s | 2026-12-19 00:36:29 | ypj0juaqn3yowj | H100 80GB HBM3 | 4.39 + ~0.03 disk | 2.85 | ~$13.6 |
+| Stopped after session 4 (t8, af1c, af2c, all copied back and sha256-checked). Read back EXITED. Balance read $24.48, so $1.71 this sitting (28 min). Total spent about $15.4 (David added about $15 of credit on 2026-12-18) | 2026-12-19 01:04:20 | ypj0juaqn3yowj | | 0 while stopped; disk ~$1.75/day | 3.31 | ~$15.4 |
+| Session 5 (AvatarForever: off-angle persona41, 40 s clip, David's new avatars A/B/C; 8 runs). Balance read $23.86 before the start (storage since the last stop: $0.62). Started on the first try; auto-stop 08:40:36 | 2026-12-19 05:40:41 | ypj0juaqn3yowj | H100 80GB HBM3 | 4.39 + ~0.03 disk | 3.31 | ~$16.0 |
+| Stopped after session 5 (8 AvatarForever runs, all OK, copied back and sha256-checked). Read back EXITED. Balance read $22.11, so $1.75 this sitting (~26 min). Total spent about $17.8 | 2026-12-19 06:06:14 | ypj0juaqn3yowj | | 0 while stopped; disk ~$1.75/day | 3.74 | ~$17.8 |
+| Session 6 (AvatarForever, mobile 9:16 at 448x800, David's six low-light pictures, 10 s and 40 s Fish clips; 12 runs). Balance read $19.26 before the start (storage since the last stop: $2.85, about $1.40/day measured). Start refused 12 times from 06:39 to 08:09 UTC (host GPU taken); retried every 20 min from 07:29 at David's request; started at the 08:29 retry, auto-stop 11:29:54. Setup re-run 4 min; batch started 08:35:41 | 2026-12-21 08:30:00 | ypj0juaqn3yowj | H100 80GB HBM3 | 4.39 + ~0.03 disk | 3.74 | ~$20.7 |
+| Stopped after session 6 (12 AvatarForever runs, all OK, copied back and sha256-checked). Read back EXITED. Balance read $16.65, so $2.61 this sitting (~35 min). Denoising ran at 24.4-25 fps at 448x800, about real time | 2026-12-21 09:05:25 | ypj0juaqn3yowj | | 0 while stopped; disk ~$1.40/day | 4.33 | ~$23.3 |
+| Session 7 (motion-control research: prompt schedule + Union Control pose guide; 7 runs). David's go 2026-12-22 00:10 UTC. Balance read $15.75 before (storage since the last stop: about $0.90). Start refused at 00:10, 00:30 and 00:50 ("not enough free GPUs on the host machine"); nothing billed. Started at the 01:11 retry (auto-stop 2026-12-22 04:11:04) | 2026-12-22 01:11:09 | ypj0juaqn3yowj | H100 80GB HBM3 (CUDA 13.2) | 4.39 + ~0.03 disk | 4.33 | ~$24.2 |
+| Stopped after session 7 (7 runs: base, pose guide hold/move/move at half strength, prompt switch, LoRA only, 40 s hold; all OK, copied back and sha256-checked). Setup 6 min (patches 01/02 applied, Union Control LoRA 480/480 layers matched). Read back EXITED. Balance read $13.97, so $1.78 this sitting (~24 min). Total spent about $26.0 of the $40 cap | 2026-12-22 01:34:50 | ypj0juaqn3yowj | | 0 while stopped; disk ~$1.40/day | 4.73 | ~$26.0 |
+| Session 8 (voice and prompts only, no pose add-on: idle i1-i5, David's three Fish replies r1-r3, a 143 s stream rehearsal r4). David's go 2026-12-22 07:16 UTC. Balance read $13.62 before (storage since the last stop: $0.35). Start refused 9 times, every 20 min from 07:16 to 09:57 (host GPU taken); nothing billed. David added $20 of credit and raised the cap to $60 (balance read $33.56 after), and allowed one follow-up batch overnight at Claude's discretion (about $6 at most). Started at the 10:17 retry (auto-stop 2026-12-22 13:17:24) | 2026-12-22 10:17:26 | ypj0juaqn3yowj | H100 80GB HBM3 (CUDA 13.2) | 4.39 + ~0.03 disk | 4.73 | ~$26.4 (storage included) |
+| Stopped after session 8 (9 runs, batch 10:23:16-10:52:10) and the overnight follow-up 8b chosen by Claude under David's permission (3 runs: reworded mannerisms, 5 min idle, 5.3 min rehearsal; batch 10:54:33-11:15:42). All 12 runs OK, copied back and sha256-checked. Read back EXITED. Balance read $29.25, so $4.31 this sitting (~59 min; about 2 min idle between the batches). Total spent about $30.7 of the $60 cap | 2026-12-22 11:16:20 | ypj0juaqn3yowj | | 0 while stopped; disk ~$1.40/day | 5.71 | ~$30.7 |
+| Session 9 (redo skips, patch 03: 3 reruns of Session 8 clips, a 5-minute idle loop, a 10-minute stream, a reading-timing test). David's go 2026-12-23 (overnight plan) for tonight only, $12 at most. Balance read $27.80 before (storage since the last stop about $1.45). Start refused 5 times, every 20 min from 10:46 to 12:07 (host GPU taken); nothing billed. Started at the 12:27 retry (auto-stop 15:27:45). Setup 4 min | 2026-12-23 12:27:54 | ypj0juaqn3yowj | H100 80GB HBM3 (CUDA 13.2) | 4.39 + ~0.03 disk | 5.71 | ~$32.2 (storage included) |
+| Stopped after batches 9a, 9b and 9c (6 runs, 12:37-13:45, all OK, copied back and sha256-checked), to write the back-up fix while idle. Read back EXITED. Balance read $22.08, so $5.72 this sitting (~1.30 h) | 2026-12-23 13:45:55 | ypj0juaqn3yowj | | 0 while stopped | 7.01 | ~$37.9 |
+| Restarted for the retest of the back-up fix (s9_r5_backup); started on the first try (auto-stop 17:02:02). Setup run twice (the second time with the reviewer's fix), 10 min in all | 2026-12-23 14:02:12 | ypj0juaqn3yowj | H100 80GB HBM3 | 4.39 + ~0.03 disk | 7.01 | ~$37.9 |
+| Stopped after the retest (OK, copied back and sha256-checked). Read back EXITED. Balance read $20.69, so $1.39 this sitting (~0.36 h) and $7.11 for the night. Total spent about $39.3 of the $60 cap | 2026-12-23 14:23:40 | ypj0juaqn3yowj | | 0 while stopped; disk ~$1.40/day | 7.37 | ~$39.3 |
+| Session 10 (one batch, session10c: 9 exploration videos (5 kinds, 4 of them with a second seed), then the missed-word test, s9_stream10 again with patch 04; David okayed both). David's go 2026-12-24 08:28 UTC. Balance read $19.37 before (storage since the last stop about $1.32). Start refused at 08:28, 08:52, 09:18, 09:38, 09:52, 10:12, 10:32, 10:52, 11:12, 11:32, 11:52, 12:12, 12:32, 12:52, 13:12, 13:32, 13:52, 14:12, 14:32, 14:52, 15:12, 15:32, 15:52, 16:12, 16:32, 16:52, 17:12, 17:32, 17:52, 18:12, 18:32, 18:52 and 19:12 ("not enough free GPUs on the host machine"); nothing billed. Retrying every 20 min (David: "keep trying for now"). Capacity read at 11:32 (get-capacity, Secure Cloud, CUDA 12.8/13.0): H100 SXM, H100 PCIe, H200 SXM and H200 NVL out everywhere; only H100 NVL (94 GB, Hopper, $3.19/h) Low on CUDA 12.8; the same again at 14:32 and 18:12. Balance read $18.81 at 18:12 (storage only). CORRECTION (18:55): those capacity reads probed only hosts reporting CUDA 12.8 and 13.0. Probing CUDA 13.2 (what our own pod's host runs): H100 SXM High in Secure Cloud ($4.39/h) and in Community Cloud ($2.69/h); H200 SXM High ($5.29 Secure, $3.59 Community). Only our pod's own host was full; a new Secure pod could have started all night. SECOND CORRECTION (19:20): get-capacity's price is the cheapest across both clouds while its stock can be Secure's, so 'High at $2.69' did not mean Community stock. get-gpu-type per cloud: Community H100 SXM, H100 PCIe and H200 SXM availability NONE; Community H100 NVL LOW ($2.59/h, CUDA 12.8 hosts). Secure H100 SXM HIGH ($4.39/h; MEDIUM in US-NE-1 and AP-IN-1). David chose Community H100 at $2.69 (19:15); three creates refused ('no longer any instances available'); list-pods shows no new pod, nothing billed. Old pod's retries stopped at 19:15 | 2026-12-24 19:20 | ypj0juaqn3yowj | | | 7.37 | ~$40.6 (storage included) |
+| Session 10 on a NEW pod: David's go 2026-12-24 20:10 UTC for a Community H100 NVL at $2.59/h (fallback Secure H100 SXM $4.39). Created uow5nlkr4j167p (liveavatar-af-nvl), Community Cloud, H100 NVL 94 GB, CUDA 12.8 host, 150 GB RAM, 19 vCPU, 150 GB /workspace, auto-stop 23:12:10. Read back RUNNING. Balance read $18.70 just before. Fresh setup: setup_base.sh, setup_af.sh (46 GB checkpoint), get_gemma.sh (24 GB, token over SSH stdin), NOT USABLE: our pinned AvatarForever stack is torch 2.11.0 on CUDA 13.0 (nvidia-cuda-runtime 13.0.96), which needs driver >= 580; this host has driver 570.133.20 (CUDA 12.8). My mistake: the create used minCudaVersion 12.8. Terminated 20:14:30 (read back: pod not found), about 2.4 min, ~$0.11 | 2026-12-24 20:12:21 to 20:14:30 | uow5nlkr4j167p | H100 NVL (CUDA 12.8) | 2.59 + disk | 7.41 | ~$41.4 |
+| Session 10 on Secure H100 SXM (David's fallback, 20:10). Created cgg3uzdxkyrqsn (liveavatar-af-sxm), US-NE-1, CUDA 13.2 host, minCudaVersion 13.0, 26 vCPU, 251 GB RAM, 150 GB /workspace, auto-stop 23:14:43. Read back RUNNING. Fresh setup 20:15-20:33 (setup_base 2 min; packages 9 min; Gemma 24.4 GB in about 4 min, run early in parallel; checkpoint 46.2 GB in about 6 min; mouth venv 2 min; torch 2.11.0+cu130 on driver 595). Batch session10c started 20:33:18, BATCH DONE 21:46:57 (10 runs, all OK, all copied back sha256-checked). Pod stopped 21:48:30 (read back EXITED). Balance read $11.95 after (from $18.70 before the NVL pod): about $6.75 for the session, NVL pod and storage included. The new pod (150 GB) and the old one (200 GB) are both stopped, together about $2.40/day of storage | 2026-12-24 20:14:57 to 21:48:30 | cgg3uzdxkyrqsn | H100 SXM (Secure) | 4.39 + disk | 8.97 | ~$48.05 |
+| Old pod deleted on David's go: ypj0juaqn3yowj (liveavatar-test, AP-JP-1, 200 GB), read first (EXITED), terminated, read back 'pod not found'; list-pods shows only cgg3uzdxkyrqsn (EXITED, 150 GB, about $1/day stopped). Its runs were all on the OptiPlex already. Balance read $10.60 (storage of both pods since 21:48) | 2026-12-25 08:06 | ypj0juaqn3yowj | - | - | 8.97 | ~$49.40 |
+| Live bench GPU test: David's go 2026-12-27. Balance read $8.83 before (list-pod-billing: no GPU time since 2026-12-24, storage $1.00/day). Stock read (get-gpu-type, Secure, CUDA >= 13.0): H100 SXM HIGH overall, LOW in US-NE-1; get-capacity: H100 SXM and H200 SXM High on CUDA 13.2 hosts, H100 PCIe/NVL and H200 NVL out. Start refused at 09:08 ("not enough free GPUs on the host machine"); read back EXITED, nothing billed | 2026-12-27 09:08 | cgg3uzdxkyrqsn | - | - | 8.97 | ~$51.17 (storage included) |
+
+### Inputs
+
+| Input | Detail |
+|---|---|
+| Persona image | `inputs/persona3.png` (front, 1456x816, 16:9); tool: Midjourney; provenance in `inputs/persona_prompt.md`. Later: `persona4.png` (three-quarter angle). Fed to the model as `persona3_11x6.png`: a 1452x792 centre crop (`ffmpeg -vf crop=1452:792`), the model's own 11:6 shape, so it doesn't add black side bars. |
+| Voice | Qwen3-TTS (Apache 2.0), voice designed by David in the online demo (`inputs/voice_ref.wav`), then every piece cloned from it with Qwen3-TTS-12Hz-1.7B-Base on the OptiPlex CPU (float32, seed 7, 2026-12-17; details in `inputs/voice_scripts.md`); text in `inputs/voice_scripts.md` |
+| Clips | voice_10s, voice_30s, voice_60s (pieces joined and fitted to exact length), silence_30s |
+| Text prompt | `inputs/la_prompt_neutral.txt` |
+
+### Runs
+
+The single-GPU real-time factor (RTF) is offline render time divided by the generated video length (whole 1.92 s clips, slightly longer than the audio). It does **not** predict live multi-GPU performance.
+
+| Run | Clip | Settings | Generated len (s) | Output size | Load (s) | Gen (s) | RTF gen | RTF total | Peak VRAM (GB) | Result |
+|---|---|---|---|---|---|---|---|---|---|---|
+| smoke | dwarf example, 2 clips | fp8, compile off, 704*384, seed 420 | 3.72 | 704x384, audio | 241 | 178 | 47.85 | 112.63 | 60.4 GiB | OK. LoRA 896 params loaded, 0 unexpected. Frames clean and stable. Gen time is mostly fixed overhead: about 53 s preparing inputs, a 20 s first block, then about 3 s per block, and 26 s of VAE decode |
+| p10 | voice_10s | fp8, compile off, 704*384, seed 420 | 11.4 | 704x384, audio | 201 | 221 | 19.39 | 37.02 | 60.3 GiB | Ran OK (LoRA 896/0). **David: pretty bad.** Hands look horrible, she talks too fast (likely the audio), and quality looks poor. Claude's read: big, constant hand gestures with smeared hands; the face is small (about 60 px) in the frame. Metrics: identity 0.43 to 0.36, BG ΔE 0.4, mouth-audio corr 0.43 at -160 ms. Phase 3 not run; re-planning |
+| p30 | voice_30s | same | | | | | | | | |
+| p60 | voice_60s | same | | | | | | | | |
+| idle | silence_30s | same | | | | | | | | |
+| p10-bf16 | voice_10s | **no fp8**, otherwise same | | | | | | | | |
+| **Session 2, 2026-12-18** | | | | | | | | | | |
+| t1_p3_calm | fish_script10.mp3 (8.93 s) | persona3_11x6, calm prompt, fp8, 704*384, seed 420 | | 704x384, audio | 308 | 216 | 22.78 | 55.27 | 60.3 GiB | OK, LoRA 896/0 |
+| t2_p51 | same | persona51_11x6, p51 prompt, fp8, 704*384 | | 704x384, audio | 195 | 205 | 21.62 | 42.19 | 60.9 GiB | OK, LoRA 896/0 |
+| t3_p51_tight | same | persona51_tight (face ~20% bigger), p51 prompt, fp8 | | 704x384, audio | 177 | 203 | 21.41 | 40.08 | 60.3 GiB | OK, LoRA 896/0 |
+| t4_p51_832x448 | same | persona51_11x6, SIZE=832*480 | | | ~200 | | | | | **Crashed** in self-attention: KV-cache size mismatch (2800 vs 3640 tokens). Live Avatar's cache is built for 704x384, so non-default sizes don't run without code changes (as GitHub issue #14 warned). About 4-5 min of GPU each |
+| t5_p51_1280x704 | same | persona51_11x6, SIZE=1280*720, --offload_kv_cache | | | ~200 | | | | | **Crashed** in self-attention: KV-cache size mismatch (2800 vs 8800 tokens). Live Avatar's cache is built for 704x384, so non-default sizes don't run without code changes (as GitHub issue #14 warned). About 4-5 min of GPU each |
+| t6_p51_fps16 | same | persona51_11x6, sample_fps=16 | | 704x384, audio | 198 | 158 | 17.93 | 40.41 | 60.3 GiB | OK, LoRA 896/0 |
+| t7_p51_bf16 | same | persona51_11x6, **no fp8** (bf16) | | 704x384, audio | 175 | 137 | 14.45 | 32.91 | 74.8 GiB | OK, LoRA 896/0 |
+| **Session 4, 2026-12-19** | | | | | | | | | | |
+| t8_p51_tight_slow | fish_script10.mp3 | as t3 (persona51_tight, fp8, 4 steps) with `la_prompt_slow_p51.txt` ("head mostly still, every movement slow and smooth") | 9.48 | 704x384 | 408 | 227 | 23.95 | 66.98 | 60.3 GiB | OK |
+| **Session 3, 2026-12-18: base Wan2.2-S2V** | | | | | | | | | | |
+| w1b_wan_832x448 | fish_script10.mp3 | **base Wan2.2-S2V, no LoRA**, persona51_tight, 832*480, 40 steps, guide 4.5, 16 fps | 8.93 | 832x448, audio | 136 | 739 | 82.72 | 97.94 | 46.7 GiB | OK (after a local FA3 one-line patch, see Errors) |
+| w2b_wan_1088x640 | fish_script10.mp3 | **base Wan2.2-S2V, no LoRA**, persona51_tight, 1024*704, 40 steps, guide 4.5, 16 fps | 8.93 | 1088x640, audio | 148 | 1630 | 182.45 | 199.02 | 59.5 GiB | OK (after a local FA3 one-line patch, see Errors) |
+
+### Metrics
+
+| Run | Identity start | Identity end | Drift | BG ΔE end | Flicker | Mouth-audio corr / lag | Silence mouth activity |
+|---|---|---|---|---|---|---|---|
+| p10 | 0.71 (frame 0); 0.43 first-5 s mean | 0.36 last-5 s mean | 0.07 | 0.39 (max 1.05) | 0.09 mean, 0.17 p95 | 0.34 at lag 0; 0.43 best, at -160 ms | n/a |
+| t1_p3_calm | 0.521 first-5 s mean | 0.403 | 0.118 | 0.68 (max 1.01) | 0.086 mean, 0.147 p95 | 0.268 at lag 0; 0.512 best, at -200 ms | n/a |
+| t2_p51 | 0.53 first-5 s mean | 0.445 | 0.085 | 0.94 (max 1.23) | 0.065 mean, 0.145 p95 | 0.208 at lag 0; 0.467 best, at -240 ms | n/a |
+| t3_p51_tight | 0.632 first-5 s mean | 0.533 | 0.099 | 0.94 (max 1.2) | 0.131 mean, 0.213 p95 | 0.291 at lag 0; 0.541 best, at -200 ms | n/a |
+| t6_p51_fps16 | 0.536 first-5 s mean | 0.477 | 0.059 | 1.12 (max 1.24) | 0.075 mean, 0.16 p95 | 0.031 at lag 0; 0.428 best, at -312 ms | n/a |
+| t7_p51_bf16 | 0.538 first-5 s mean | 0.441 | 0.097 | 0.92 (max 1.18) | 0.065 mean, 0.139 p95 | 0.237 at lag 0; 0.463 best, at -240 ms | n/a |
+| w1b_wan_832x448 | 0.646 first-5 s mean | 0.66 | -0.014 | 0.94 (max 1.19) | 0.114 mean, 0.22 p95 | 0.178 at lag 0; 0.465 best, at -312 ms (16 fps) | n/a |
+| w2b_wan_1088x640 | 0.718 first-5 s mean | 0.718 | 0.0 | 1.25 (max 1.38) | 0.125 mean, 0.212 p95 | 0.188 at lag 0; 0.376 best, at -250 ms (16 fps) | n/a |
+| t8_p51_tight_slow | 0.639 first-5 s mean | 0.509 | 0.13 | 0.97 (max 1.24) | 0.13 mean, 0.211 p95 | 0.288 at lag 0; 0.567 best, at -200 ms | n/a |
+
+Identity scale (ArcFace cosine to `persona3_11x6.png`): shrinking the reference itself to 704 px wide (face 76 px) still scores 0.98, and to 352 px 0.88. So the p10 scores (0.29-0.49 after the first half-second) are a real loss of likeness, not a resolution effect.
+
+### Scores (1-5, see `rubric.md`)
+
+| Run | Reviewer | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | Idle | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| p10 | David | | | | | | | | |
+| p10 | Claude | | | | | | | | |
+
+### Verdict against the pass bar
+
+**Session 1 findings (2026-12-17, after p10):**
+
+- **David's verdict:** p10 is pretty bad. The hands look horrible, she talks way too fast (probably the audio), and the quality looks poor. Phase 3 wasn't run, and the pod was stopped to re-plan.
+- **Hands:**
+  - The prompt `la_prompt_neutral.txt` asked for "occasional small hand gestures above the desk".
+  - `persona3` barely shows her hands, so the model invents them, and they smear when they move fast.
+  - Live Avatar runs with `--sample_guide_scale 0` (no guidance), so Wan's negative prompt, which lists "badly drawn hands, fused fingers", is never used. The positive prompt is the only text control.
+- **Speech rate:** voice_10s is 25 words in 7.7 s, about 195 words a minute; relaxed talk is about 150. Live Avatar's motion follows the audio.
+- **Likeness:**
+  - The face scores 0.71 at frame 0, drops to about 0.35 within 1.5 s, and stays there.
+  - The face strip shows a front-facing, wide-eyed, similar-but-different woman.
+  - The reference has her head tilted and a closed smile. A frontal, neutral reference may hold her better (untested).
+- **Quality:** the 704x384 output gives her face about 76 px. The medium crop (`persona3_medium.png`) gives about 99 px and the tight crop (`persona3_tight.png`) about 113 px.
+- **Voice options made on the OptiPlex for David to judge:** `inputs/voice_options/`.
+  - Qwen slowed with rubberband to 170 and 155 words a minute.
+  - **Ming-3.0-tts-0.5B** (Ant Group, MIT; Artificial Analysis open-weights Elo 1175, against Kokoro's 1060; `inclusionAI/Ming-3.0-tts-0.5B` at revision ffd36ab, sha256 checked):
+    - It clones the same invented voice and runs on this CPU in float32 at about 5 s of compute per second of audio. That needed a local 4-line bf16-to-float32 patch.
+    - It speaks fast (190-270 words a minute). Its `speed: 慢速` (slow) control had no effect when cloning, so its samples were slowed with rubberband.
+- **Audio-video offset in every Live Avatar video (found by the second reviewer, then confirmed in the code):**
+  - `causal_s2v_pipeline.py:1169` drops the first 3 frames of clip 0, but `merge_video_audio` adds the audio from 0 s.
+  - So the mouth leads the sound by 3 frames: 120 ms at 25 fps. p10 measured a best lag of -160 ms.
+  - Since 2026-12-17, `run_clip.sh` also writes `video_synced.mp4`. It holds the first frame 3 frames longer, so the picture lines up, and it never cuts or shifts the audio (David: voice files are used as is).
+  - `runs/p10/video_synced.mp4` was remade that way, replacing an earlier copy that cut 0.12 s from the start of the audio.
+- **Post-processing test on p10 (OptiPlex CPU):**
+  - Method: GFPGAN v1.4 on the face only, through a soft oval mask, plus a plain 2x Lanczos resize to 1408x768. This takes 1.9 s per frame on CPU; on a GPU it would be in the tens of milliseconds.
+  - Result: her eyes, teeth and nose are visibly crisper, with no seam and no frame-to-frame jump in the frames checked.
+  - But the face match falls from 0.40 to 0.36, so it sharpens without restoring likeness.
+  - Real-ESRGAN x2 on the whole frame gave a smoothed, painted look and took 12 s per frame, so it was dropped.
+  - Files: `runs/p10/restored/`.
+  - Weights: from the official GitHub releases over HTTPS (TencentARC/GFPGAN v1.3.4, xinntao/Real-ESRGAN v0.2.1). Their sizes match GitHub's API; neither project publishes a checksum. They're loaded through spandrel 0.4.2's restricted unpickler, so they can't run code.
+  - Licenses to check before any product use: the GFPGAN code is Apache 2.0, but its weights were trained on FFHQ, a non-commercial dataset.
+- **Session 2 plan:** a batch of 10 s A/B variants. See `runbook.md` "Session 2" and `batches/session2.txt`.
+
+### Session 2 findings (2026-12-18)
+
+- **David's verdict:** "we are headed somewhere usable, but the model is still a bit choppy and unnatural. Lips don't look great either while talking."
+- **Best run: t3_p51_tight.** A bigger face in the frame helped likeness most: identity 0.63 to 0.53, against 0.53 to 0.45 for the full crop.
+- **The calm prompt fixed the arms.** No more flailing hands in any run.
+- **FP8 is fine to keep.** bf16 (t7) scored the same as FP8 (t2) on every metric, at 74.8 GiB peak. Its generation was faster, 137 s against 205 s.
+- **sample_fps=16 (t6) didn't help.** Identity barely moved (0.54 to 0.48), lip sync got worse (lag -312 ms, corr 0.03 at lag 0), and it plays at 16 fps.
+- **Live Avatar runs only at 704x384.** 832x448 and 1280x704 crash on a KV-cache size mismatch.
+- **Next (David's idea):** the base Wan2.2-S2V-14B on its own, without the Live Avatar LoRA, to compare. See runbook "Session 3".
+
+### Session 3 findings: base Wan2.2-S2V without Live Avatar (2026-12-18)
+
+- **Likeness holds with no drift.**
+  - w1b (832x448): 0.65 to 0.66.
+  - w2b (1088x640): 0.72 to 0.72.
+  - Live Avatar's best (t3, 704x384): 0.63 to 0.53.
+  - Expressions vary more and look natural in the frames: real smiles, eye squints, clean teeth.
+- **It's far from live.**
+  - Generation took 12.3 min for 8.9 s at 832x448 (RTF 83) and 27 min at 1088x640 (RTF 182) on one H100, with 40 steps and CFG.
+  - Peak VRAM was 46.7 and 59.5 GiB.
+- **Reading:** Live Avatar's speed-up (a 4-step distilled, causal streaming LoRA with no guidance) is what costs likeness and naturalness. The base model's ceiling is clearly higher.
+- **Lip-sync metric:** best lag is -250 to -312 ms at 16 fps, similar to Live Avatar's raw output. It needs David's eyes; the metric is coarse at 16 fps.
+- **David's verdict:** pending.
+
+### Optional tests
+
+- Camera angle: the same runs with `persona4.png` (three-quarter view, looking off-camera). Does she hold her identity and lip sync from the side?
+
+### Pre-flight checks (OptiPlex, no GPU, 2026-12-17)
+
+- **Script review** by a second AI against Live Avatar commit c3c47d0. It found 8 defects, all fixed. The worst was that videos would have been saved outside the run folder because of a missing slash.
+- **Install dry run, Live Avatar environment** (Python 3.10, same commands as `setup_gpu.sh`):
+  - 195 packages resolve together with torch 2.8.0, torchvision 0.23.0 and torchaudio 2.8.0 pinned.
+  - FlashAttention 3 resolves to 3.0.1+20261207 from windreamer.
+  - `pyworld` failed to build only because the OptiPlex has no C++ compiler; the pod setup installs `build-essential`.
+  - `decord` is flagged as "built for a different platform" (its wheel is tagged cp36), but it imports fine.
+- **Install dry run, Qwen3-TTS environment** (Python 3.12): qwen-tts 0.1.1, transformers 4.57.3, torch 2.8.0. All installed packages are compatible and the imports work.
+- **Trust checks:**
+  - uv 0.13.17 and FFmpeg n8.1 static: official GitHub releases, sha256 matches both the published checksum file and GitHub's asset digest.
+  - The FlashAttention 3 wheel was built and published by GitHub Actions, and its sha256 matches GitHub's digest.
+    Its `flash_attn_interface.py` is byte-identical to Dao-AILab/flash-attention at commit 0f82fead0b.
+  - insightface `buffalo_l.zip`: sha256 matches GitHub's digest, from the official deepinsight release.
+- **FlashAttention 3 API:** `flash_attn_varlen_func` returns a plain tensor unless `return_attn_probs=True`. Every keyword Live Avatar passes exists, so its `.unflatten(...)` call works.
+- **Our scripts, tested on CPU:**
+  - `summarize_run.py` on a mock run: generated length, RTF, peak VRAM and the failure-line filter all work.
+  - `metrics.py` on an 8 s synthetic zoom video: identity 0.965 with no drift, and all images render. It took 55 s per 7 s of video on the OptiPlex, so **run metrics here after copying videos back, not on the paid pod.**
+    Mouth-opening landmark noise on a still face is about ±0.003, around 10%. That is the floor for the silence check.
+  - `tts_qwen.py fit`: outputs are exactly 10/30/60 s.
+    Cutting at silences alone left 6.5 s of silence at the end, because sentence pauses in natural speech are only 0.15-0.3 s.
+    The step now cuts after the last sentence end that fits, found from Whisper word timings. Test tails: 30 s clip 2.7 s, 60 s clip 0.6 s, both on complete sentences.
+- **Not checked without a GPU:** FA3 and FP8 actually running, VRAM, and speed. The smoke test covers these.
+
+**Second round (night of 2026-12-17):**
+
+- **`shellcheck`, all levels:** clean after one fix. `run_clip.sh` now stops if it can't enter the Live Avatar folder.
+- **Live Avatar's own code, loaded on CPU:**
+  - All imports work, and its parser accepts our exact flags.
+  - `ENABLE_COMPILE=false` gives `COMPILE: False`.
+  - `persona3_11x6.png` gives 704x384 output with no black bars.
+  - `t5.py` asks for a GPU while importing, so this test stubs that one call.
+- **Rehearsal of `run_clip.sh` with a fake GPU and a fake Live Avatar:**
+  - Normal and detached runs work; the video goes inside the run folder.
+  - A crash gives a non-zero exit and a PROBLEM summary.
+  - A re-used name, a `+` in the audio path and a missing input are all refused.
+  - `FP8=0` and `COMPILE=true` are recorded.
+  - The memory logger always stops, and a local code edit (the 16 fps test) is flagged and recorded.
+- **Download sizes:** Wan2.2-S2V-14B 49.1 GB, LoRA 1.4 GB; `hf` CLI 2.7.0 options checked.
+  The image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404` exists (10.6 GB), and it's the one Runpod's guides use.
+- **Second AI review** found no blocker. Fixed:
+  - Renders now run detached on the pod, so a dropped SSH connection can't kill a paid run.
+  - A download race when setup is re-run.
+  - LoRA check: "LoRA merged successfully." prints even when nothing loaded. The summary now requires "N parameters are loaded" with N > 0.
+  - The first clip drops 3 frames, so 2 clips = 3.72 s, not 3.84 s.
+  - Settings now record local code edits, `sample_fps` and the LoRA revision.
+  - TTS re-makes need a new seed.
+  - Sentence cuts must land in a real pause.
+  - uv now uses only its own Pythons (`only-managed`).
+  - Setup now runs the GPU pieces themselves: `torch.compile`, an FA3 varlen call, an FP8 matmul and Live Avatar's compiled FP8 quantizer. It fails if any of them breaks, so problems show up before the first render.
+- **Reviewer's memory estimate:**
+  - FP8: about 60 GB peak.
+  - bf16: about 74-75 GB of 80, tight; the fallback is `--offload_kv_cache`.
+  - Host RAM: under about 30 GB.
+- **Qwen3-TTS on the OptiPlex CPU:**
+  - The model's files match Hugging Face's sha256.
+  - bf16 is emulated on this CPU (no AVX-512 BF16) and ran on one core: 26 min without finishing the 10 s piece, so it was stopped.
+  - float32 on 6 cores: about 8 s of compute per second of audio.
+
+### Errors and fixes
+
+- **Base Wan2.2 on our pod (2026-12-18):** the official `wan/modules/attention.py` indexes `[0]` on the FA3 output. Our FA3 build returns only the tensor, so the first run (w1_wan_832x448) failed with "unflatten: Provided sizes [1, 30576] don't multiply up to ... (40)".
+  - Fix: a local one-line patch, taking `[0]` only if a tuple comes back. Live Avatar's own copy (`wan_2_2/modules/attention.py:141`) already drops the `[0]`.
+  - Re-run as w1b and w2b. w2_wan_1088x640 was killed before it reached the same failure.
+
+- **AvatarForever on our pod (2026-12-19):** two bugs in the released code (commit de4deb6), each fixed locally.
+  1. **Missing setting:** `inference.py` builds the pipeline without its required `loras` argument, giving `TypeError: ... missing 1 required positional argument: 'loras'`.
+     - Fix: add `loras=[]` on the pod. The released checkpoint already has its adapters merged, and an empty tuple is ModelLedger's own default.
+  2. **transformers version:** its packaging allows any transformers >= 4.52, but `encoder_configurator.py` uses the 4.x Gemma3 layout (`vision_tower.vision_model`). transformers 5.19 fails with `'SiglipVisionModel' object has no attribute 'vision_model'`.
+     - Fix: re-pinned to transformers 4.57.6, with huggingface-hub 0.36.2 and tokenizers 0.22.2, in `scripts/avatarforever_requirements.txt`.
+  - Runs af1/af2 and af1b/af2b failed on these. About 6 min of GPU was lost.
+
+### Notes
+
+### Tracking-sheet row
+
+| Model | Date | GPU | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | RTF (1 GPU) | Peak VRAM | Cost | Pass? |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Live Avatar (official) | | | | | | | | | | | | |
+
+---
+
+## AvatarForever: quality and speed check (Session 4, 2026-12-19)
+
+### Setup
+
+| Field | Value |
+|---|---|
+| Code | github.com/leeruibin/avatarforever at de4deb6 (2026-10-08), plus a local one-line fix (`loras=[]`, see Errors) |
+| Weights | LetsThink/AvatarForever `avatarforever-ltx-2.3-22b.safetensors` (rev 622ea82, 46.2 GB, public) + google/gemma-3-12b-it-qat-q4_0-unquantized (rev 68f7ee4, 24.4 GB, gated: David's token) |
+| Software | Python 3.11, torch 2.11.0+cu130, torchaudio 2.11.0, transformers 4.57.6 (pinned with hashes: `scripts/avatarforever_requirements.txt`), PyTorch SDPA attention (no xformers/FA3) |
+| GPU | H100 80GB HBM3 (Secure Cloud, $4.39/h), same pod as Live Avatar |
+| Inputs | `inputs/persona51_3x2.png` (990x660 crop, same face size as t3), `fish_script10.mp3` (unchanged in the output, stereo), `inputs/af_prompt_p51.txt` (scene description + the model's default motion prompt) |
+| Output | 768x512, 25 fps, 225 frames (9.0 s, the smallest 8n+1 covering the 8.93 s audio) |
+
+### Runs
+
+`denoise_s` is the "Generating" progress bar alone; `call_s` is inference.py's own timer, which includes loading about 70 GB of models (once per stream in live use) and VAE decoding.
+
+| Run | Settings | Video (s) | Frames | Denoise (s) | Denoise fps | Call (s) | Total (s) | Peak VRAM | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| af1c_p51 | defaults (4 sigmas, chunk 4, 1 history chunk), first-frame image, seed 420 | 9.0 | 225 | 11 | 20.5 | 84.6 | 130 | 42.4 GiB | OK |
+| af2c_p51_cache | as af1c + `--ar-history-feature-cache` (ForeverCache) | 9.0 | 225 | 7 | 32.1 | 49.28 | 98 | 44.5 GiB | OK |
+
+### Metrics (reference `persona51_3x2.png`)
+
+| Run | Identity first-5 s mean | Identity last-5 s mean | Drift | BG ΔE end | Flicker | Mouth-audio corr / lag |
+|---|---|---|---|---|---|---|
+| af1c_p51 | 0.575 | 0.457 | 0.118 (min 0.362) | 0.18 (max 0.28) | 0.067 mean, 0.118 p95 | 0.375 at lag 0; 0.385 best, at -40 ms |
+| af2c_p51_cache | 0.471 | 0.342 | 0.129 (min 0.289) | 1.02 (max 1.08) | 0.07 mean, 0.123 p95 | 0.484 at lag 0; 0.485 best, at -40 ms |
+
+### David's verdict (2026-12-18, evening)
+
+- "AvatarForever looks much, much better. We are going in the right direction."
+- He prefers af1c (defaults, 20 fps) to af2c (ForeverCache, 32 fps): the cache makes her mouth and movements too smooth, which gives the telltale AI look. **Keep ForeverCache off.**
+- Next ask: the same 10 s test with an off-angle view (`inputs/new_images/persona41.png`, cropped to `inputs/persona41_3x2.png`).
+
+### Findings (Claude, from frames and metrics)
+
+- **Speed:** 20.5 fps of denoising with defaults, 32 fps with ForeverCache. That's at or above live 25 fps on ONE H100, with no FA3 or compile.
+  - Live Avatar managed about 2.6 fps on the same GPU.
+  - The authors' 27.2 fps claim includes VAE decoding; ours doesn't. Treat this as near-live, to be confirmed in a streaming setup.
+- **Stability:** the background is the steadiest of any model so far (flicker 0.067 against 0.13 for Live Avatar and plain Wan; ΔE 0.2-1.0).
+- **Lip sync:** best so far by the metric. The mouth-audio correlation peaks at -40 ms (one frame), against about -200 ms for Live Avatar.
+- **Motion:** natural expressions, smiles and a wink. Arms mostly on the desk, but at 1.6-2.4 s in both runs she lifts her right hand to her chest despite "arms and hands stay still". The hand looks plausible, if soft.
+- **Likeness and drift:** this is the weak spot.
+  - af1c goes 0.58 to 0.46; af2c goes 0.47 to 0.34. ForeverCache costs some likeness.
+  - Visually she stays the same person, but her face gets rounder and younger than the reference over the clip.
+  - Plain Wan held 0.72 with no drift; Live Avatar t3 went 0.63 to 0.53.
+- **Next ideas:**
+  - ~~`--first-frame-prefix-condition` for drift~~: checked in the code 2026-12-18, it's a no-op with the defaults. `--ar-sink-first-chunk` is on by default, so chunk 0 is already visible to every chunk, and the prefix condition only switches on when chunk 0 isn't visible (`autoregressive.py`, `use_first_frame_prefix`).
+  - A longer clip (60 s+) to see whether drift keeps growing or settles. The authors claim their training prevents drift.
+  - A prompt without the default "gestures should respond naturally" line, to stop the hand lift.
+
+### Session 5: off-angle view, a 40 s clip and new avatars (2026-12-19, 05:40-06:06 UTC, $1.75)
+
+All runs: defaults (4 sigmas, chunk 4, 1 history chunk, no ForeverCache), seed 420, 768x512, 25 fps; batch `batches/session5.txt` via `scripts/run_af_batch.sh`. All 8 OK, sha256-checked. Pictures and crops: see runbook Session 5. 40 s audio = David's `inputs/avatars/fish_script30.mp3` (39.9 s, unedited).
+
+| Run | Picture | Audio | Frames | Denoise s (fps) | Call s | Total s | Peak VRAM |
+|---|---|---|---|---|---|---|---|
+| af3_p41 | persona41 off-angle (~24 deg) | 10 s | 225 | 11 (20.5) | 140.0 | 186 (cold load) | 42.4 GiB |
+| af4_p41_nogesture | same, no "gestures" in the prompt | 10 s | 225 | 10 (22.5) | 50.0 | 93 | 42.4 GiB |
+| af5_p41_40s | persona41 off-angle | 40 s | 1001 | 44 (22.8) | 96.8 | 155 | 42.4 GiB |
+| af6_avA_front_40s | Avatar A front | 40 s | 1001 | 44 (22.8) | 98.2 | 153 | 42.4 GiB |
+| af7_avA_side_40s | Avatar A side (~52 deg, near profile) | 40 s | 1001 | 44 (22.8) | 97.3 | 138 | 42.4 GiB |
+| af8_avB_front_40s | Avatar B front | 40 s | 1001 | 44 (22.8) | 95.9 | 137 | 42.4 GiB |
+| af9_avB_side_40s | Avatar B side (~32 deg) | 40 s | 1001 | 44 (22.8) | 96.0 | 140 | 42.4 GiB |
+| af10_avC_side_40s | Avatar C close-up selfie pose | 40 s | 1001 | 44 (22.8) | 94.0 | 135 | 42.4 GiB |
+
+Metrics (reference: each run's own picture; face = ArcFace similarity, first 5 s mean -> last 5 s mean):
+
+| Run | Face first -> last (min) | Background dE max, flicker | Lip corr at 0 ms; best lag |
+|---|---|---|---|
+| af1c_p51 (Session 4, front, for comparison) | 0.575 -> 0.457 (0.362) | 0.28, 0.067 | 0.375; -40 ms |
+| af3_p41 | 0.546 -> 0.718 (0.222) | 0.44, 0.047 | 0.317; -120 ms |
+| af4_p41_nogesture | 0.553 -> 0.720 (0.247) | 0.50, 0.047 | 0.365; -80 ms |
+| af5_p41_40s | 0.577 -> 0.531 (0.230) | 0.59, 0.047 | 0.529; -40 ms |
+| af6_avA_front_40s | 0.720 -> 0.626 (0.478) | 0.42, 0.043 | 0.551; -40 ms |
+| af7_avA_side_40s | 0.561 -> 0.448 (0.197; 8 samples with no face found, profile) | 6.20*, 0.045 | 0.481; -40 ms |
+| af8_avB_front_40s | 0.695 -> 0.697 (0.514) | 1.09, 0.044 | 0.632; 0 ms |
+| af9_avB_side_40s | 0.619 -> 0.625 (0.249) | 0.97, 0.057 | 0.494; -40 ms |
+| af10_avC_side_40s | 0.627 -> 0.773 (0.207) | 20.77*, 0.170* | 0.524; 0 ms |
+
+\* Not a camera move or scene change: her arms move into the background patch the metric samples (keyboard typing in af7, the selfie arm in af10). The frames show a steady room.
+
+Findings (Claude, from frames and metrics; David's verdict pending):
+- **Speed:** 22.8 fps of denoising on 40 s clips, and VRAM flat at 42.4 GiB whatever the length, so memory doesn't grow as she talks. Model load is about 45 s warm and 90+ s cold (first run after a start).
+- **The hand lift is prompt-driven:** af4 (same seed, only "Expressions and gestures" changed to "Her facial expressions") keeps both hands still for all 10 s; af3 lifts a hand at ~7.5 s. One seed only, but a clean A/B. The 40 s clips all used the "gestures" wording and most show 1-2 quick gestures around 30-37 s, with motion-blurred hands.
+- **No growing drift over 40 s:** face match ends within about 0.1 of where it starts, or higher (af8 0.70 -> 0.70, af9 0.62 -> 0.63). af1c's 10 s front-view drop doesn't continue on longer clips.
+- **Lip sync:** best so far on the 40 s clips (correlation 0.48-0.63 at 0-40 ms), helped by David's slower Fish delivery with pauses.
+- **Angles:** off-angle views work. In af3 and af5 she turns away briefly, then back. A near-profile view (af7) works, but she types on the keyboard and touches her headphones (a hand near her face at ~29 s).
+- **Generalizes across faces and rooms:** Avatars A, B and C keep their identity, outfit and room for 40 s.
+- **Artifacts:** fast hand motions smear (motion blur). C's reaching selfie arm smears at ~36 s, and she puts a hand to her head at the end.
+
+### Session 6: mobile 9:16 format, low light (2026-12-21, 08:30-09:05 UTC, $2.61)
+
+Why: David wants a phone-first look: vertical, a phone propped low and tilted up, dim colored light, phone-camera grain. He made six Midjourney pictures (`inputs/uploads/lowlight1-3.jpeg`, `mediumlight1-3.jpeg`, 1344x2908): three new faces, each in super-low light (a magenta LED strip) and medium-low light. Style only, from two screenshots of real streamers; but the rooms, outfits and poses are copied from those screenshots, so these pictures are for private tests only, not the product. The faces read early to mid 20s, younger than the "about 30" rule; for the product they should read about 30.
+
+All runs: AvatarForever defaults (4 sigmas, chunk 4, 1 history chunk, no ForeverCache), seed 420, **448x800 portrait** (`HEIGHT=800 WIDTH=448`), 25 fps. Pictures pre-cropped to 9:16 (`inputs/mobile_*_9x16.png`, 1344x2400 from y=200); prompts `inputs/af_prompt_mobile_*.txt` (no "gestures"; "her hand/arm stays still"). Batch `batches/session6.txt`, 12 runs, all OK, sha256-checked. The pod start was refused 12 times (host GPU taken) before the 08:29 retry.
+
+| Run | Picture | Audio | Frames | Denoise s (fps) | Call s | Total s | Peak VRAM |
+|---|---|---|---|---|---|---|---|
+| af11_mob_low1_10s | blonde, super-low (magenta LED) | 10 s | 225 | 10 (22.5) | 131.0 | 180 (cold load) | 42.3 GiB |
+| af12_mob_low2_10s | dark hair + bangs, super-low | 10 s | 225 | 9 (25.0) | 47.0 | 93 | 42.3 GiB |
+| af13_mob_low3_10s | red hair, super-low | 10 s | 225 | 9 (25.0) | 46.5 | 89 | 42.3 GiB |
+| af14_mob_med1_10s | pale pink-blonde, medium-low | 10 s | 225 | 9 (25.0) | 48.8 | 113 | 42.3 GiB |
+| af15_mob_med2_10s | dark hair + bangs, medium-low | 10 s | 225 | 9 (25.0) | 50.5 | 107 | 42.3 GiB |
+| af16_mob_med3_10s | red hair, medium-low | 10 s | 225 | 9 (25.0) | 51.4 | 107 | 42.3 GiB |
+| af17_mob_low1_40s | blonde, super-low (magenta LED) | 40 s | 1001 | 41 (24.4) | 89.1 | 155 | 42.4 GiB |
+| af18_mob_low2_40s | dark hair + bangs, super-low | 40 s | 1001 | 41 (24.4) | 108.9 | 212 | 42.4 GiB |
+| af19_mob_low3_40s | red hair, super-low | 40 s | 1001 | 41 (24.4) | 89.8 | 144 | 42.4 GiB |
+| af20_mob_med1_40s | pale pink-blonde, medium-low | 40 s | 1001 | 41 (24.4) | 96.8 | 186 | 42.4 GiB |
+| af21_mob_med2_40s | dark hair + bangs, medium-low | 40 s | 1001 | 41 (24.4) | 100.4 | 150 | 42.4 GiB |
+| af22_mob_med3_40s | red hair, medium-low | 40 s | 1001 | 41 (24.4) | 97.8 | 192 | 42.4 GiB |
+
+Metrics (reference: each run's own 9:16 picture). The background column uses a top-left patch her head can't reach (top 12%, left 22%), because her hair reaches the corners metrics.py samples; mean step = average frame-to-frame color change (flicker) every 5th frame.
+
+| Run | Face first 5 s -> last 5 s (min) | Background, top-left patch: dE max, mean step | Lip corr at 0 ms; best (lag) |
+|---|---|---|---|
+| af11_mob_low1_10s | 0.806 -> 0.737 (0.651) | 2.75, 0.18 | 0.402; 0.414 (40 ms) |
+| af12_mob_low2_10s | 0.620 -> 0.530 (0.469) | 35.13, 2.52 | 0.431; 0.450 (40 ms) |
+| af13_mob_low3_10s | 0.700 -> 0.658 (0.602) | 2.02, 0.15 | 0.442; 0.462 (80 ms) |
+| af14_mob_med1_10s | 0.653 -> 0.753 (0.505; 18 samples with no face) | 1.65, 0.23 | 0.384; 0.404 (80 ms) |
+| af15_mob_med2_10s | 0.737 -> 0.762 (0.568) | 1.00, 0.15 | 0.313; 0.326 (360 ms) |
+| af16_mob_med3_10s | 0.690 -> 0.720 (0.537) | 0.72, 0.16 | 0.281; 0.317 (400 ms) |
+| af17_mob_low1_40s | 0.794 -> 0.575 (0.444) | 4.49, 0.21 | 0.554; 0.565 (40 ms) |
+| af18_mob_low2_40s | 0.775 -> 0.619 (0.418) | 6.64, 0.21 | 0.574; 0.578 (40 ms) |
+| af19_mob_low3_40s | 0.741 -> 0.522 (0.462) | 17.02, 0.36 | 0.562; 0.567 (40 ms) |
+| af20_mob_med1_40s | 0.572 -> 0.667 (0.267; 7 samples with no face) | 2.83, 0.26 | 0.564; 0.564 (0 ms) |
+| af21_mob_med2_40s | 0.720 -> 0.636 (0.462) | 1.64, 0.16 | 0.533; 0.533 (0 ms) |
+| af22_mob_med3_40s | 0.722 -> 0.499 (0.379) | 2.86, 0.23 | 0.572; 0.572 (0 ms) |
+
+Findings (Claude, from frames and metrics; David's verdict pending):
+- **Real-time speed:** 24.4-25 fps of denoising at 448x800 (9% fewer pixels than 768x512, which ran at 22.8). VRAM flat at 42.4 GiB.
+- **Low light doesn't cause flicker or boiling:** the background's frame-to-frame change is as low in the super-low clips (0.15-0.36) as in the medium ones (0.15-0.26), and both rooms stay put. Spikes in the table are her hand or hair entering the patch (af12 at 2.2 s: a quick hand raise; af19: she leans up into the corner at the end).
+- **She behaves like a selfie video:** she leans toward the phone, and several clips end much closer than they start (af17, af19; af11 within 5 s). The 10 s Fish clip drives more of this.
+- **Worst artifact:** af14 (medium, blonde, 10 s) lurches sideways out of frame at about 1-1.6 s (no face found in 18 samples), then her foreground arm sweeps across the lens at about 3 s. The arm reaching toward the camera in the medium pictures is a risk.
+- **Gestures:** a quick hand wave at about 30 s in af18 and af19, the same point as Session 5's gestures, so probably cued by the audio there. In most super-low clips the hand at her collarbone drops away in the first seconds despite the prompt; it doesn't look broken.
+- **Face match:** about 0.95 on the first frames, then 0.5-0.8; ends lower when she leans in or turns (af19 0.74 -> 0.52, af22 0.72 -> 0.50, the redhead in medium light drifts most). Not a steady slide: it dips around 35 s with the gestures and recovers in some clips.
+- **Lip sync:** 0.53-0.57 on the 40 s clips at 0-40 ms, as good as Session 5's best range; lower (0.28-0.44) on the 10 s clip.
+- **Small:** af22 grows something like a white earbud in her ear at about 30 s.
+- Frame sheets: `runs/previews/session6_frames_40s.jpg` and `session6_frames_10s.jpg`.
+
+### Session 7: motion control, a prompt switch and a pose guide (2026-12-22, 01:11-01:35 UTC, $1.78)
+
+Why (David, 2026-12-21): preventing and smoothing bad moves won't be reliable; we need to choreograph her mid-stream or add a motion add-on. A research session, not going live.
+
+What we built (OptiPlex, tested on CPU first; patches in `scripts/af_patches/`, applied by `setup_af.sh` on a clean checkout of AvatarForever de4deb6):
+- **Patch 01, `--prompt-schedule`:** a JSON list of `{t, prompt_file}`. Each 1.28 s generation chunk uses the last prompt whose start time is at or before the chunk's start (chunks start at 0, 1.00, 2.28, 3.56, 4.84, 6.12, 7.40 s...), so a switch lands up to 1.28 s after its `t`. Uses the chunk loop's existing per-chunk hook.
+- **Patch 02, `--lora` + `--reference-video`:** fuses Lightricks' `LTX-2.3-22b-IC-LoRA-Union-Control` (rank 64, ref0.5, revision 20a580c, sha256 a1b888a8...) and feeds a pose video, VAE-encoded once at half size, to every chunk as clean extra tokens for exactly the frames that chunk attends to (its anchor chunk, its history chunk and itself), with matching time and space positions, the way LTX's own IC-LoRA pipeline lays them out for a whole clip. Optional `--reference-attention-strength`. The loader now logs how many LoRA layers matched and refuses a partial match.
+- **Pose guides:** `scripts/pose_guide.py` reads her pose from the picture with DWPose (CPU) and draws OpenPose-style skeleton videos (body + hands, no face points), lossless RGB: `hold` (breathing and a slight head sway) and `move` (3-4 s: the hand comes down from the collarbone to the desk, turning about the elbow, and the head tilts 10 degrees; back at 6-7 s).
+- **Measuring "did she follow it":** `scripts/pose_follow.py` reads her pose in every 5th frame and measures how far her hand, nose and neck are from where the guide put them.
+- An independent reviewer (a second Claude agent) checked the patches before the GPU run: no bug in how the guide is laid out; six risks, all fixed or checked (silent LoRA mismatch, float32 tables, LoRA metadata, a bent wrist in the move guide, 4:2:0 colour blur, guide frame rate).
+
+All runs: picture `inputs/mobile_low2_448x832.png` (David's dark hair + bangs, super-low light; test only), 448x832 portrait, seed 420, AvatarForever defaults (4 sigmas, no ForeverCache). 10 s = `fish_script10.mp3`, 40 s = `fish_script30.mp3`. Prompt `af_prompt_mobile_low2.txt` (s7c/s7e: `_nohand`, without the hand-at-collarbone lines).
+
+| Run | What | Denoise s (fps) | Call s | Total s | Peak VRAM |
+|---|---|---|---|---|---|
+| s7a_base | no control | 11 (20.5) | 315.2 | 367 (cold load: slow network disk) | 42.4 GiB |
+| s7b_hold | pose guide `hold` | 12 (18.8) | 53.4 | 100 | 42.7 GiB |
+| s7c_move | pose guide `move` | 12 (18.8) | 57.8 | 102 | 42.7 GiB |
+| s7d_schedule | prompt switch: normal, "bursts out laughing" from 3.5 s, normal from 6.5 s | 10 (22.5) | 51.7 | 94 | 42.4 GiB |
+| s7e_move_half | `move` at attention strength 0.5 | 15 (15.0) | 55.7 | 102 | 43.5 GiB |
+| s7f_lora_only | LoRA loaded, no guide | 10 (22.5) | 53.1 | 97 | 42.5 GiB |
+| s7g_hold_40s | `hold` over 40 s | 52 (19.2) | 104.4 | 146 | **75.7 GiB** |
+
+Denoise times are whole seconds, so the 10 s fps figures are only good to about 10%.
+
+Does she follow the guide? (`pose_follow.py`, every 0.2 s; pixels at 448x832. "Hand seen" = samples where her hand was found.)
+
+| Run | Hand seen | Hand off its guide spot (mean px) | Nose / neck off (px) | Move: hand drop (guide 170 px) | Move: hand off before 3 s / 4-6 s / after 7 s |
+|---|---|---|---|---|---|
+| s7a_base vs `hold` | 27/45 | 33.6 | 16.5 / 14.4 | | |
+| s7a_base vs `move` | 27/45 | 72.7 | 15.8 / 14.4 | 6 px (stays put) | 18.6 / 192.8 / 176.1 |
+| s7b_hold | 45/45 | **3.3** | 2.3 / 3.2 | | |
+| s7c_move | 45/45 | 7.3 | 5.2 / 5.7 | **158 px** | 2.1 / 16.5 / 2.6 |
+| s7e_move_half | 45/45 | 6.1 | 12.8 / 3.9 | **164 px** | 4.8 / 7.3 / 3.8 |
+| s7f_lora_only vs `hold` | 6/45 | 18.3 | 36.1 / 37.7 | | |
+| s7d_schedule vs `hold` | 27/45 | 29.7 | 46.8 / 12.8 | | |
+| s7g_hold_40s | 201/201 | **5.5** | 12.8 / 3.2 | | |
+
+Quality (`metrics.py`, reference the 448x832 picture; background = metrics.py's default corner patches):
+
+| Run | Face first 5 s -> last 5 s (mean, min) | Background dE max, flicker | Lip corr best (lag) |
+|---|---|---|---|
+| s7a_base | 0.731 -> 0.698 (0.718, 0.64) | 1.54, 0.060 | 0.478 (0 ms) |
+| s7b_hold | 0.851 -> 0.786 (0.820, 0.72) | 4.09, 0.085 | 0.474 (0 ms) |
+| s7c_move | 0.815 -> 0.745 (0.792, 0.64) | 2.31, 0.083 | 0.445 (-40 ms) |
+| s7d_schedule | 0.685 -> 0.450 (0.604, 0.16) | 1.67, 0.064 | 0.344 (80 ms) |
+| s7e_move_half | 0.746 -> 0.638 (0.709, 0.52) | 2.63, 0.088 | 0.420 (0 ms) |
+| s7f_lora_only | 0.680 -> 0.610 (0.649, 0.47) | 3.58, 0.097 | 0.514 (0 ms) |
+| s7g_hold_40s | 0.924 -> 0.577 (0.690, 0.42) | 9.29, 0.102 | 0.546 (40 ms) |
+
+Over time, 40 s clips (same picture family; af18 is Session 6's unguided 40 s run at 448x800): face match at 0/10/20/30/39 s is 0.94/0.67/0.67/0.63/0.71 for af18 and 0.94/0.70/0.67/0.56/0.56 for s7g. The numbers track af18 to 20 s, but the frames (Claude, 2026-12-21, strip at 0/10/20/30/39 s) show s7g's face changing much more by 30-39 s: a broader face, heavier contrast, redder and darker skin, and a blotchy dark-red wall, where af18 still looks like her. So the face score understates it; the earlier claim that the guide (or LoRA) doesn't cause the face drift was wrong. Background dE at the same times: af18 0.2/1.4/1.3/1.8/1.2; s7g 0.4/4.1/6.6/5.8/8.7.
+
+David's verdict (2026-12-21):
+- s7b "it works! she holds her hand right where it is." s7c "also works!" s7e "also works!"
+- s7d: "she doesn't laugh, but makes the gesture. she's 50% of the way there." (Claude: her mouth follows the audio, and the Fish clip has no laugh in it, so the prompt can move her head and body but not make her laugh. A real laugh needs a laugh in the audio.)
+- s7f: "works, i think" (asked what it tested).
+- s7g: "really bad. The video color slowly get's dark and she changes until it's almost unrecognizable. I think we are losing the character here." Average brightness (YAVG) falls from 56-59 at 5-15 s to 46-48 from 20 s.
+
+Findings (Claude, from frames and metrics):
+- **The pose guide controls her.** A LoRA trained on plain LTX-2.3 steers AvatarForever's distilled weights: with `hold` her hand stays within about 3 px of its spot for 10 s (5.5 px over 40 s, no af18-style wave); without it, it wanders (34 px, out of view in 18 of 45 samples). With `move` the hand comes down on cue (158 of 170 px), rests at the desk 4-6 s and returns by 7.3 s, looking natural (no stretched arm or extra fingers in the frames). The face match is higher with a guide (0.82 / 0.79 against 0.72), probably because she stays in her picture's pose.
+- **Half strength still follows the move** (164 px drop) but loosens the head (nose 12.8 px off against 5.2). It runs slower (15 fps), because the attention mask turns off the fast attention path.
+- **The prompt switch works on cue:** calm to 3.2 s, laughing from about 4 s, back to normal at 7.3 s, matching the chunk boundaries (laugh prompt from 3.56 s to 7.40 s). But the laugh is overdone: she throws her head right back, her face is out of view for about 1.5 s (face match min 0.16), and her hand blurs past at 4.9 s and 8.1 s. A milder prompt ("laughs softly, smiling, eyes crinkling") or pairing the prompt with a pose guide should tame it.
+- **The LoRA shifts colour, and over time it adds up.** Loaded with no guide (s7f) it isn't neutral: background change 3.6 against 1.5, and her hand wanders more (seen 6/45). With the 40 s guide, the background colour keeps shifting (dE 8.7 at 39 s against 1.2 in af18): in the frames, the wall goes blotchy and grainy from about 25 s, and her skin turns redder and more contrasty. Likely cause: the LoRA was trained on base LTX-2.3, not AvatarForever's weights. To try: LoRA strength 0.5-0.7; guide on only when needed (the chunk hook can switch it per chunk); or a LoRA trained on AvatarForever itself.
+- **Speed cost:** about 19 fps with a guide against 20.5-25 without at this size (Session 6: 24.4-25 at 448x800). The guide adds tokens to every chunk.
+- **Memory limit with long guides:** VRAM sat at 77.5 GB (75.7 GiB) through the 40 s guided run, against 42.4 GiB for 40 s unguided. The guide is VAE-encoded in one pass before the transformer loads, and the memory it took stays reserved. My CPU estimate (10-19 GB) was too low. A 60 s guide would likely not fit on 80 GB. Fix before longer runs: encode the guide in pieces (or per chunk, which a live stream needs anyway), and/or free the cache after encoding.
+- Lip sync holds up with a guide (0.44-0.55, the same range as unguided).
+
+Open questions and next steps (not done):
+- Fix s7g's drift before any long guided run: does the LoRA alone drift over 40 s (s7f at 40 s)? Does LoRA strength 0.5-0.7 hold the hand and keep her? Can the LoRA be switched on only for chunks with a move (needs a code change: today it is fused into the weights at load)?
+- A real laugh: a new Fish clip with a laugh in it (David makes it; the existing clips stay unedited), paired with the prompt switch timed to it.
+- Live choreography: the guide is a file today. For a stream, generate the pose for each chunk on the fly from a small library of moves (hold, hand down, lean back, laugh, wave) and blend between them. The per-chunk hook already exists.
+- Try lower LoRA strength and depth or edge guides (same Union LoRA) for steadier colour; try a laugh prompt paired with a "lean back" pose.
+- **License note for sharing:** the patched files are LTX-2 Community License code (AvatarForever is a derivative). Section 3(c) requires modified files to carry prominent notices that they were changed, so add a header line to each patched file before publishing the patches; the LoRA and AvatarForever outputs stay under the AUP (non-explicit, labeled as AI).
+
+### Session 8: idle on silence, chat replies, stream rehearsals; voice and prompts only (2026-12-22, 10:17-11:16 UTC, $4.31 for 8 and 8b together)
+
+Why (David, 2026-12-21): focus on prompts and voice, with the pose guide as a backup. When she isn't talking she must act natural (hair, lip bite, head tilt), and not the same way every time. What matters is how often short bursts happen (af14's lurch, af18/af19's wave, s7d's head-throw); slow fading is fine.
+
+How:
+- **No add-on.** AvatarForever defaults (4 sigmas, no ForeverCache), patch 01 (`--prompt-schedule`) only: no LoRA, no guide. Picture `inputs/mobile_low2_448x832.png` (test only), 448x832, seed 420 (i4: 421).
+- **Prompts:** `inputs/s8_prompts.json` (one scene description, a speaking or silent line, and about 20 short actions), turned into schedules by `scripts/director.py`. Idle schedules: calm for 2-5 chunks, then a mannerism for 2-3 chunks (1.28 s each), always ending calm.
+- **Audio:** 60 s and 300 s of digital silence for idle. David's three Fish clips (funny, serious, weird; [bracketed] emotion tags), unedited: byte-identical copies. The rehearsals are his clips with silence gaps between them (24 kHz WAV). Each reply schedule switches from "reading a chat message aloud" (eyes down) to the answer's mood at the pause after the read-out message.
+- **Measuring:** `scripts/burst_finder.py` flags moments that probably look broken: face lost, head jump, hand flung up, sudden whole-picture change, face match under 0.40 (tuned on af14/af18/af19/s7). `scripts/mannerism_sheet.py` (new) makes one row of stills per mannerism (before, 25/50/90%, after), so each prompt can be checked by eye. Every clip has a captioned copy.
+- **8b (overnight follow-up, Claude's choice under David's permission):** after looking at i1-i3, three runs. The five weak mannerisms reworded more plainly and held for 3 chunks (`s8b_idle_v2`), 5 minutes of idle (`s8b_long_idle`, 35 mannerisms from both sets), and a 5.3-minute rehearsal (`s8b_rehearsal5`: the three replies twice, in a different order the second time, with 15-22 s of idle between them).
+
+| Run | What | Video s | Denoise fps | Peak VRAM GiB | Flagged | Look broken (Claude, stills) | Face match first 5 s / last 5 s | Background dE max | Mouth open (mean) |
+|---|---|---|---|---|---|---|---|---|---|
+| `s8_i1_calm` | idle, calm prompt only | 60 | 23.2 | 42.4 | 0 | 0 | 0.84 / 0.82 (min 0.63) | 5.1 | 0.023 |
+| `s8_i2_idleA` | idle, set A (tilt, lip bite, nod, tuck, glance, twirl) | 60 | 23.5 | 42.5 | 0 (+1 asked-for hand) | 0 | 0.83 / 0.81 (min 0.56) | 3.5 | 0.024 |
+| `s8_i3_idleB` | idle, set B (sigh, look aside, chin on hand, necklace, laugh, neck stretch) | 60 | 23.5 | 42.5 | 4 | 1 (quick hand to chest at 9 s); 51-58 s is the neck stretch running on | 0.79 / 0.46 (min 0.31) | 3.8 | 0.025 |
+| `s8_i4_idleA_seed421` | i2's schedule, seed 421 | 60 | 23.5 | 42.5 | 2 (+1 asked) | 1 (arm swipe across the frame at 8.6-9.3 s) | 0.85 / 0.76 (min 0.62) | 4.0 | 0.023 |
+| `s8_i5_moods` | idle moods, 20 s each: reading, dreamy, playful | 60 | 23.5 | 42.4 | 0 | 0 | 0.83 / 0.76 (min 0.58) | 3.7 | 0.029 |
+| `s8_r1_funny` | reads, then answers amused | 32 | 23.6 | 42.4 | 3 | 2 (blurry hand flicks at the frame edge, 21.8 and 30.6 s); 19.6 s is a natural talking gesture | 0.62 / 0.72 (min 0.42) | 2.3 | 0.091 |
+| `s8_r2_serious` | reads, then answers calm and sincere | 32 | 24.0 | 42.4 | 1 | 1: the whole picture darkens over 0.8 s at 18.6 s (brightness 50 to 31) and jumps back at 30.4 s | 0.80 / 0.59 (min 0.45) | 19.6 | 0.067 |
+| `s8_r3_weird` | reads, then answers puzzled, then amused | 32 | 23.6 | 42.4 | 3 | 1 (lurch toward the camera at 26.9 s); a raised finger at 14.6 s and a laughing lean at 25.2 s look natural | 0.73 / 0.59 (min 0.44) | 4.3 | 0.083 |
+| `s8_r4_rehearsal` | 3 replies with 12-15 s idle gaps | 144 | 23.5 | 42.6 | 12 | 4 (27.1 phone vanishes; 43.2 head thrown back and arm flung after the sigh prompt; 109-111 hand swipe and lurch; 128.4 hand sweep) | 0.85 / 0.79 (min 0.23) | 5.3 | 0.064 |
+| `s8b_idle_v2` | idle, the five weak mannerisms reworded (v2), 3 chunks each | 60 | 23.5 | 42.5 | 1 (the asked-for chin on hand: the finder doesn't know the v2 wording) | 0 | 0.83 / 0.77 (min 0.64) | 4.0 | 0.021 |
+| `s8b_long_idle` | 5 minutes of idle: sets A and B in their first wording, 35 mannerisms, 3 sighs | 300 | 23.6 | 48.5 | 10 (+3 asked-for hand) | 4: blurry hand sweeps across the frame at 131.6, 225.7 and 276.3 s, and a small jump cut at 67.8 s. Borderline: the stretch's arm coming down in a blur (216.8 s), a fast hair tuck (288-290 s) | 0.84 / 0.78 (min 0.33) | 8.4 | 0.024 |
+| `s8b_rehearsal5` | the three replies twice (reordered the second time), 15-22 s of idle between | 316 | 23.5 | 43.3 | 35 | about 10 stretches (listed under "Burst rate") | 0.82 / 0.55 (min 0.32) | 16.4 (while her face filled the frame; 3.2 in the last second) | 0.063 |
+
+"Flagged" is the burst finder's count; "look broken" is my judgment of those moments from stills, which David should check by watching. Face match is ArcFace similarity to her picture (laughing, tilting and leaning lower it without any change of identity). Mouth open is the lip gap over face height; her picture is 0.0135.
+
+Speed and memory:
+- Denoising ran at 23.2-24.0 fps at 448x832. That is 94% of real time at 25 fps playback; at David's 20 fps it would keep up with room to spare. Session 6 got 24.4-25 fps at 448x800.
+- Peak VRAM was 42.4-42.6 GiB up to 143 s, 43.3 GiB for the 316 s rehearsal (49 prompts), and 48.5 GiB for the 300 s idle (71 prompts). Every prompt is encoded up front, so a long schedule with many prompts probably costs memory; not checked. A live loop would encode each prompt once and reuse it.
+
+Findings (Claude, from stills, captioned clips and the burst finder; David hasn't watched yet):
+
+- **Idle on silence works.** With 60 s of digital silence her mouth stays closed (mean opening 0.023-0.029, against 0.064-0.091 while talking), she blinks, looks around and smiles, and her face match holds (i1: 0.84 at the start, 0.82 at the end). The calm-only clip had no flagged moment in 60 s. **Five minutes of idle held up.** `s8b_long_idle` ended looking like it started: face match 0.84 in the first 5 s and 0.78 in the last 5 s, and every 20 s stretch averaged 0.61-0.79. The background stayed within dE 5 except for one moment (8.4), and brightness stayed 49-57 throughout. Nothing like the slow darkening of Session 7's guided 40 s clip. The sigh was gentle all 3 times.
+- **Different seed, same schedule, different look.** i4 ran i2's schedule with seed 421: the same mannerisms came out differently (the hair tuck became a hand at her neck, a twirl at chest height; she rested a hand at her collarbone from the start). So one schedule doesn't repeat itself exactly; changing the seed or the order between idle stretches adds variety for free. (Seed 421 also gave her a small print on her shirt that her picture doesn't have; it stays put.)
+- **Which mannerisms show** (12 mannerisms, 2-6 tries each across i2, i3, i4, the rehearsals and the 5-minute idle; judged from the mannerism sheets):
+
+| Mannerism | Shows? | Notes |
+|---|---|---|
+| Hair tuck | Yes, most tries | i2 and the 5-minute idle clearly; i4 went to her neck instead. The hand blurs while it moves (low light, 25 fps), as a phone camera would. |
+| Touches her necklace | Yes | Hand to the collarbone. |
+| Rolls her shoulders, stretches her neck | Yes, every try, and big | In i3 she kept rolling her head for 7 s after the prompt ended (the face check flags it, because her head is tilted with her eyes closed). |
+| Tilts her head and smiles | Yes, subtle | |
+| A slow nod | Subtle | Her head lowers and comes back. |
+| Glances down at chat | Weak as first worded; yes as v2 | v2: "She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back." |
+| Looks off to the side | No as first worded; yes as v2 | v2: "She turns her head to one side and looks away from the camera..." |
+| Rests her chin on her hand | 2 of 6 as first worded (one clear, one hand to her cheek; the others went to her chest or did nothing); clear and held as v2 | v2: "She props her chin on her hand, her fingers curled under her chin, and stays like that." |
+| Twirls a strand of hair | Partly | Her hand rises to her hair or chest, blurred; no clear twirl in any try, v2 included. |
+| A small laugh to herself | A soft smile with her eyes closed; no laugh | Her mouth follows the audio, and silence keeps it shut. |
+| Bites her lower lip | Never (6 tries, v2 included) | Same reason: the mouth belongs to the audio. Not reachable by prompt on silence. |
+| A soft sigh, then settles back | Gentle 4 of 5 times; once a burst | In the rehearsal (40-44 s) she leaned back, then threw her head back with her arm flung up as the prompt switched back to calm. Drop "settles back" or drop the mannerism. |
+
+- **Between replies, mannerisms show less.** In the 5-minute rehearsal (2-chunk mannerisms in 15-22 s gaps after talking) only the tilt, nod, glance down and neck stretch showed; the tuck, necklace, chin on hand, twirl and look aside barely did. In the pure idle clips the same prompts showed much more often.
+- **Wording matters more than length.** The v2 rewrites name a visible body action ("props her chin on her hand, fingers curled under her chin"; "turns her head to one side") instead of a state ("thinking", "glances"). Mouth-only actions (lip bite, laugh) can't be prompted on silence; a laugh needs a laugh in the audio (as s7d showed).
+- **Chat replies match the mood.** Reading: eyes down at the screen in all three, then she looks up when the answer starts (the switch lands on the next chunk). Funny: big smiles and laughing, leaning toward the camera as she starts. Serious: calm, soft eyes, small nods. Weird: eyebrows up and a puzzled look, a raised finger while explaining (well-formed hand), then laughing.
+- **New kinds of break:**
+  - **A prop from the prompt.** In the rehearsal, "reading a chat message aloud" made her lift a red phone into the shot at 6.2 s and read from it (convincing), but at 27.0 s it vanished between two frames. It didn't happen in the single replies. A live loop that wants a phone needs to keep "holding her phone" in the prompts until she puts it down; otherwise say "on the screen in front of her".
+  - **Exposure jumps.** In the serious reply the whole picture darkened over 0.8 s at 18.6 s (brightness 50 to 31, background dE 19.6) and jumped back at 30.4 s. It looks like a phone's auto-exposure; slow, but the jump back is a burst. Not seen in the other clips (the rehearsals hold brightness 46-60 throughout).
+  - **Jump cuts.** Sometimes the picture changes in a single frame, like a cut in an edited video: to a close-up, back out, or a small shift. A scan of all 12 clips for one-frame jumps found 8. In the clips up to 144 s: 2 (r4 27.1 s, the vanishing phone; i3 9.0 s, the quick hand to her chest). In the 5-minute idle: 2 (67.8 s, a small shift; 132.2 s, during a hand sweep). In the 5-minute rehearsal: 4 (77.2 s, a cut to a close-up of her talking; 263.0 s, a blurred face snapping clear; 267.9 s, back to the original framing; 269.2 s, in again). They are not where the model joins its 1.28 s pieces: of 27 sudden changes across the 12 clips (a looser check that also catches fast lurches), 2 landed on a seam, about what chance gives. So the model draws them inside a piece, like a cut in edited video. AvatarForever's README warns of this and advises "a single continuous shot with a fixed camera and no cuts, transitions, angle changes, or viewpoint changes"; our scene line already says that, so wording alone doesn't stop them. She also spends long stretches of the rehearsal closer to the camera than in her picture (the old selfie lean); that is what pulls its face match down to 0.55. She still looks like the same person, and her colours hold.
+  - **Lurching toward the camera** while laughing (r3 26.9 s, rehearsal 109-111 s): the old selfie lean, now tied to laughter in the audio.
+- **Burst rate.** Idle with mannerisms: about 1 broken-looking moment per 2 minutes in 60 s clips (2 in 300 s of i1-i5). Talking: 1-2 per 32 s reply, about 1.7 a minute in the 144 s rehearsal (4 broken of 12 flagged). Most are a blurry hand flick at the frame edge or a lurch; the worst was the sigh's head throw. The 5-minute runs agree. Idle: 4 broken-looking moments in 300 s (0.8 a minute: three blurry hand sweeps across the frame and one small jump cut), plus 2 borderline. Rehearsal: about 10 stretches in 316 s (1.9 a minute). Six came during the two funny answers (laughing hand waves at the top of the frame, her head thrown back at 30.5 s, a lurch at 277 s). There were two stretches of jump cuts (77.2 s, and three cuts at 263-269 s), a hand flick as she starts reading (8.0 s), and a lurch away and back during a weird answer (231-233 s). So talking breaks about twice as often as idling, and laughing most of all. Of the burst finder's 35 flags, about 15 were her face scoring under 0.40 while she was simply close to the camera, tilted or laughing; they look fine.
+- **Lip sync** (mouth opening against loudness, best correlation): serious 0.53, weird 0.32, funny 0.10. The funny clip's low score probably comes from her smiling and laughing with her mouth open through quiet parts; check by watching. Lip sync stays a later priority (David, 2026-12-17).
+
+Next steps (proposed, not done):
+- Keep the mannerisms that showed. Use the v2 wording for chin on hand, looking aside and glancing down. Drop the lip bite and "settles back"; maybe drop the twirl.
+- For laughs and lip bites, add the sound: a short Fish clip with a soft laugh or a sigh, placed in the idle track, timed with the matching prompt.
+- Reading chat: say where she reads (on the screen below the camera, or holding her phone, and keep the phone in every prompt until she puts it down).
+- Add the one-frame jump check to `burst_finder.py`. A live loop could check each piece before it airs and either redo it with another seed or cover the skip (see David's verdict below).
+- The face check should count "face lost" only when the face is gone, not when it's tilted with her eyes closed: the neck stretch and laughs trip it.
+- A pose guide only for the moves the prompt can't make reliably (a lean back, a wave), as a backup, per David's direction.
+
+#### David's verdict on Session 8 (2026-12-23, from the captioned clips)
+
+- **Idle:** i1 (calm only) "quite natural". i5's moods are very subtle; the obvious one is reading chat, where her eyes go down, and that's good.
+- **Replies:** "very very good", with great emotion in all three. In r2 the lighting darkened noticeably, her mouth didn't move for the first couple of words, and the lip sync was badly off at the end. In r4 a little off near the end.
+- **The phone** in r4 looks natural, and putting it down at 27 s looks normal, but a skip follows right after.
+- **Skips** are the main problem: i3 near the end, r1 (two), r3 near the end (the lurch), r4 at about 27 and 52 s, the 5-minute idle at about 68 s, and the 5-minute rehearsal after 260 s. "We need to fix it or mask it. Ruins immersion." His idea: when one happens, freeze the picture or shake the camera, as if the connection or the phone glitched. He noticed that after a skip her voice and mouth line up again.
+- **Mannerisms:**
+  - Keep: looking down at chat, the hair tuck. The hair twirl comes out as a hair brush, which looks fine, so keep it for now. Hair touching in general is weak but doesn't look fake.
+  - Drop: the lip bite, the nod, twisting a strand of hair.
+  - No face touching for now: chin on hand didn't work in i3. He also doubts the sigh and touching her body (the necklace failed in the 5-minute idle). He'd try a plain "touches her hair".
+  - He wants a list of the mannerisms she is known to respond to (below).
+
+Claude's checks after his notes:
+- **The skips he named are the ones the frame check finds.** It flags r4 27.1 and 52.9 s, the 5-minute idle 67.8 s, r3 26.9 s, i3 53.1 s, and the rehearsal 263.0, 267.9 and 269.2 s. r1's two are probably the blurry hand flicks at 21.8 and 30.6 s, which happen over a few frames; the burst finder flags them.
+- **The skips are not a re-sync step:** they don't line up with the seams between the model's 1.28 s pieces (above).
+  - Only one sudden change sits exactly on a seam: r2's brightness jumping back at 30.44 s.
+  - Lip sync in 5-6 s windows is too noisy to show whether it resets after a skip. In r2 the best-fitting delay grows from about 40 ms early on to about 200 ms at the end, which matches what he saw, but the correlations are weak (0.2-0.45).
+- **The first words of r2:** her voice starts at 0.2 s, but her mouth stays at the picture's closed shape until about 2.2 s. The first second of every clip is anchored to the picture. Live, she'd already be running; in test clips, put a second of silence before the voice (the Fish audio itself stays untouched).
+- **AvatarForever has no list of moves.** It takes free text (through the Gemma encoder), and what it can do depends on its training videos, which aren't published. The README gives only a general prompt and the no-cuts advice, so our list has to come from testing.
+
+Skip masking, first look (2026-12-23, OptiPlex, no GPU): David chose "redo the piece" as the fix, with a freeze as the backup.
+- `scripts/mask_skips.py` covers each skip with a 0.48 s freeze while the voice keeps playing.
+- r4: 5 freezes (27.0, 52.8, 123.7, 137.4, 141.1 s), 2.4 s frozen in 144 s.
+- s8b_rehearsal5: 10 freezes (7.8, 30.4, 77.1, 193.7, 215.2, 237.1, 262.8, 267.8, 269.1, 300.7 s), 4.8 s frozen in 316 s.
+- A freeze hides the jump itself. When the framing changed (the close-up at 77 s; 263-269 s), she stays in the new framing afterwards, and only a redo fixes that.
+
+Mannerisms she responds to (after David's verdict; "Claude" means only Claude has judged it from stills):
+
+| Mannerism | Status |
+|---|---|
+| Looks down at chat / her screen | Works (David); the clearest one. Again in s9_idle_loop: "responds well", keep |
+| Hair tuck behind her ear | Works (David). s9_idle_loop: OK, keep |
+| Touches her hair, fingers through it (`hair_touch`, new in Session 9) | Works great (David, s9_idle_loop); keep |
+| Brushes her hair with her fingers (asked as a twirl) | Was kept as a brush after Session 8; **dropped from the loop 2026-12-23** (David: "take out twirling hair... replace with hair touch") |
+| Tilts her head and smiles | Works some of the time (David, s9_idle_loop); looks good when it does; keep. The smile responds well (David) |
+| Turns her head and looks away (v2 wording) | Works some of the time (David, s9_idle_loop); looks good when it does; keep. Not important whether it shows |
+| Rolls her shoulders, stretches her neck | Shows, but big; it ran into i3's end-of-clip skip (Claude) |
+| Chin on hand (v2 wording) | Shows in s8b_idle_v2 at 31 s (Claude), but off limits for now: no face touching (David) |
+| Moods: reading / dreamy / playful | Reading shows; the other two are very subtle (David) |
+| Lip bite, nod, twisting a strand, small laugh | Drop (David; the laugh needs a laugh in the audio) |
+| Sigh, touching her necklace | Doubtful (David); drop unless a sound or a better wording makes them show |
+
+### Session 9: fixing skips by redoing the piece (2026-12-23, overnight, 12:27-13:46 and 14:02-14:23 UTC, $7.11)
+
+David's direction (2026-12-23): fix skips by redoing the piece, with a freeze as the backup. He approved tonight's runs while away (start pod ypj0juaqn3yowj, retry every 20 min until 15:00 UTC, about $5.50 planned, at most $12 including fixes and retests).
+
+**The add-on (patch 03, `scripts/af_patches/03_redo_skips.patch`, applied by `setup_af.sh` after 01 and 02):**
+
+- `--redo-skips TRIES` checks each 1.28 s chunk after the first, once it is denoised.
+  - The check decodes the chunk with 2 latent frames before it and applies `mask_skips.py`'s rule: a one-frame grey change of at least 6 that is more than 3x the median of the 10 frames around it.
+  - A chunk with a skip is denoised again from fresh noise, up to TRIES tries. The first clean try is kept; if none is clean, the try with the smallest jump is.
+  - Earlier chunks are never touched.
+- `--redo-skips-backup` (added tonight after the first results): if every try fails, the chunk before is remade from fresh noise, then the failing chunk again from its own starting noise, so it gets a different history. Once per chunk, never into chunk 0.
+- `--redo-skips-budget` caps redo tries in a run (default 80; a back-up costs 2).
+- A check that fails (out of memory, say) turns checks off for the rest of the run instead of ending it.
+- Each run writes `redo_skips.json` (every flagged chunk, its tries and scores, back-ups).
+- Tests: `dev/tests/test_redo_skips.py`, 40 CPU checks, all pass. The older tests still pass.
+- Two independent reviewer passes (Claude subagents), one before each GPU sitting.
+  - First pass: nothing blocking; it suggested a longer timeout for the 10-minute run, the check-failure guard, the budget, and saving the report earlier. All done.
+  - Second pass: it found that a check failing on a redo try could crash the end-of-run report and lose the run. Fixed and tested before the retest. It also suggested charging a back-up 2 from the budget and requiring enough budget for the earlier chunk's own redos. Done.
+
+**Runs** (448x832, seed 420, same picture, audio and prompts as the clips they repeat; `--redo-skips 3`). "Skips left" is `mask_skips.py` on the final mp4; it agreed with the add-on's own report on every run.
+
+| Run | What | Skips last night | Caught | Redo tries | Back-ups | Skips left | Denoise fps (last night) | Total s (last night) | Peak VRAM GiB |
+|---|---|---|---|---|---|---|---|---|---|
+| s9_r4_redo | s8_r4_rehearsal again, 143.7 s | 5 | 1 | 2 | - | 0 | 20.6 (23.5) | 310 (281) | 42.9 |
+| s9_r5_redo | s8b_rehearsal5 again, 315.9 s | 10 | 8 | 11 | - | 2 | 20.1 (23.5) | 661 (513) | 44.3 |
+| s9_r5_readlead | as s9_r5_redo, each "reading" prompt 1 chunk earlier (`scripts/shift_reads.py`) | - | 12 | 15 | - | 2 (same two) | 20.0 | 587 | 44.3 |
+| s9_long_idle_redo | s8b_long_idle again, 300.2 s | 6 | 7 | 7 | - | 0 | 20.4 (23.6) | 544 (592) | 46.8 |
+| s9_idle_loop | new: 5 min idle, only the mannerisms David kept (set LOOP) | - | 2 | 2 | - | 0 | 20.8 | 541 | 49.6 |
+| s9_stream10 | new: 10.2 min, the three replies 4 times each, 15-22 s idle gaps (LOOP), 8 s lead | - | 21 | 23 | - | 1 (8.0 s) | 20.1 | 1057 | 56.8 |
+| s9_r5_backup | s8b_rehearsal5 again with the back-up on | 10 | 12 | 20 | 2 | 0 | 19.6 (23.5) | 582 (513) | 44.3 |
+
+**Findings:**
+
+- **The redo removes skips.** In the five-minute rehearsal, last night's 10 skips became 0 with the back-up. In the rehearsal and idle reruns, 21 skips became 0. Without the back-up, 5 skips were left in 33 minutes of tonight's video, all at the start of the funny reply; the one run with the back-up (5.3 min) left none.
+  - Before and after frame strips at 77.2 s and 269.2 s of the rehearsal: last night's clip jumps to a new framing in one frame, tonight's runs smoothly through both moments.
+- **The check is calibrated.** With the same seed, each rerun is the same video as last night's up to its first remade chunk (mean grey difference 0.07-0.2, i.e. encoding noise; `scripts/compare_redo.py`). Its first flagged jumps land on exactly the skips `mask_skips.py` found last night (r4 27.12 s; rehearsal5 7.96, 30.52, 77.24 s).
+- **Most skips go on the first redo:** 51 of the 63 flagged chunks tonight (81%), and 56 (89%) within 3 tries. The rest came back at the same moment try after try, as if the chunk's history and audio dictate them.
+  - In both rehearsal runs without the back-up, 8.0 s and 269.2 s failed all 3 tries, both where the funny reply's voice starts; 8.0 s also failed in the stream. 8.0 s fails every time because the first 7.4 s are identical in every run.
+  - Moving the "reading" prompt a chunk earlier (s9_r5_readlead) changed nothing, so the cause is the clip's start, not the prompt switch.
+  - The back-up fixed both (and a third, at 194.3 s in that run): after remaking the chunk before, the failing chunk came out clean on its first new try.
+- **Caveat at 8.0 s:** the cut is gone, but she still flicks her hand quickly toward the camera as the funny reply starts. That is a fast gesture, not a skip, and it happens in every version; the skip check doesn't flag gestures.
+- **Cost:**
+  - Denoising slows from about 23.5 to about 20 fps, a 15-20% cost: about 0.16 s of checking per chunk, plus the remade chunks.
+  - Total run time rose by 10-29% on the reruns; s9_long_idle_redo was faster than last night's run (other startup times vary).
+  - Peak VRAM is within 1 GiB of last night's.
+  - For live use, a chunk would need 1.28 s plus about 1.5 s per redo before it airs, which fits the delay David accepts.
+- **Quality isn't hurt:** face match (mean over the clip) is 0.63 against 0.55 last night (rehearsal5) and 0.63 against 0.64 (r4). Lip-sync correlation is 0.66-0.67 against 0.68-0.69, and background colour shift is about the same.
+- **The 10-minute stream** ran without trouble at 56.8 GiB peak (91 prompts encoded up front): 1 skip left (8.0 s, before the back-up existed).
+  - No drift builds up over 10 minutes: face match 0.82 in the first 5 s and 0.73 in the last 5 s (mean 0.60; the 5-minute rehearsal ended at 0.55). Per minute it stays at 0.53-0.66 with no downward trend; it is lower while she talks and laughs than in idle. Background colour shift at the end is dE 3.8 (max 9.6). Lip-sync correlation 0.665, with the mouth 80 ms behind.
+- **Drift in the idle runs** (`metrics.py`, face match first 5 s → last 5 s):
+  - s9_idle_loop: 0.84 → 0.78, mean 0.74 (the highest of any run 2 minutes or longer), background dE 4.3 at the end (max 5.8). Her mouth stays shut (mean opening 0.022 against 0.0135 in the picture).
+  - s9_long_idle_redo: 0.84 → 0.59, mean 0.68 (last night 0.84 → 0.78, mean 0.70). Means over 30 s stay at 0.68-0.78 until 210 s, then drop to 0.55-0.61 for the last 90 s, starting around the sigh at 236 s (face match 0.08 there). The last frame (`metrics/first_last.jpg`) shows her head turned and tilted, looking down past the camera with her hair tucked back. That pose lowers face match by itself; whether her face also changed a little can't be told from one frame.
+    - Last night's run of the same schedule dipped to 0.61 twice (30-60 s, 90-120 s) and recovered to 0.78, so this is one long dip, not drift that keeps growing. It uses the old A+B mannerism sets, including the sigh David has since dropped.
+  - Per 30 s, s9_idle_loop stays at 0.68-0.80 throughout (0.75 in the last 30 s).
+- **Bursts** (`scripts/burst_finder.py`; on 2026-12-23 `hair_touch` and the v2 hand mannerisms were added to its list of asked-for hand moves, which had been missing, and s9_idle_loop and s9_stream10 were recounted):
+  - s9_idle_loop: 4 in 5 min (0.8/min, Session 8's idle rate), down from 7 before the fix. Three are fast picture changes during one hair touch (142-151 s), worth a look; the fourth is a hand rising during calm at 225.8 s.
+  - s9_stream10: 41 in 10.2 min (4.0/min; 45 before the fix). 35 fall in replies or reading, and 23 are only face-match dips to 0.30-0.40, just under the finder's 0.40 line, while she talks or laughs. Not judged by eye yet.
+  - s9_long_idle_redo: 6 in 5 min (1.2/min); it has no hair touch, so it wasn't recounted.
+- Freeze copies (`video_masked*.mp4`) are on the page for every run; with 0 skips they are the same as the video.
+
+**Extra (David's "fun little test if you have time", on the OptiPlex, no GPU):** `scripts/game_mockup.py RUN OUT.mp4` makes a game-stream mock-up, `runs/s9_r5_backup/game_mockup.mp4` (60 s, 720x1280).
+- Her clip is the facecam on top. Below it is an original arcade game drawn in Python and played by a bot: a glowing orb catches falling pink stars and dodges purple spikes, with a score, a combo counter and soft blips under her voice.
+- The game sits below the camera, so when she glances down "at her screen" she seems to watch it.
+- Every frame is labelled AI-generated. Nothing comes from an existing game or from other people's footage.
+
+#### David's verdict on s9_idle_loop (2026-12-23, the first Session 9 clip he watched)
+
+- "Your skip fix works great!" ("we are so close"; only "very minor things" left).
+- Head turn and head tilt: work only some of the time, but look good when they happen. Keep them; they aren't important gestures, so it's fine either way.
+- Hair touch: works great, keep. Eyes down to chat and the smile: she responds well, keep. Hair tuck: OK, keep.
+- Twirling hair: take it out and use hair touch instead. Done the same day: `idle_sets.LOOP` in `inputs/s8_prompts.json` is now glance_chat_v2, hair_tuck, hair_touch, look_aside_v2, head_tilt (hair touch was already in the loop, so it now comes up as often as each of the others). Backup: scratchpad `s8_prompts.json.bak-s9-verdict`.
+- He'll watch the rest of the Session 9 clips later.
+
+#### David's notes on s9_stream10 (2026-12-23) and what the frames show (Claude)
+
+- **192-194 s, "she reacts to the prompt too quick" (David's guess): right.** No one-frame cut; two bursts of fast motion, about 0.2 s each, at 192.4 s (2 s into the twirl prompt, the hand whipping up) and 193.3 s (0.3 s after the switch back to calm at 193.0 s, the hand dropping). The twirl is now out of the loop.
+- **289-291 s, "a very slight skip... maybe our freeze mask?": a real small skip at 290.60 s, not the freeze** (this clip's only freeze is at 7.8 s). Her head jumps a little closer and higher between two frames (`runs/s9_stream10/skip_290.6s_strip.png`). Grey change 3.4, 6.8x the frames around it: about half the add-on's minimum of 6, so it wasn't caught. (Just before it, chunk 225's skip at 288.44 s was caught and redone clean.)
+  - A stricter rule, change >= 3 and > 5x the 10 frames around it, flags 9 spots in the 10 minutes (29.08, 75.16, 211.44, 267.6, 290.6, 330.32, 355.92, 480.36, 583.64). From before/after frame pairs (`runs/s9_stream10/small_skips_pairs.png`) most are small head or framing jumps; 355.92 and 583.64 are unclear (a hand or the phone entering). About 1 a minute, so about 9 more redos per 10 min, roughly 14 s more compute.
+- **320-322 s, "she doesn't say the word honestly": confirmed.** The voice is loud 321.04-321.72 s while her mouth stays at its silent opening (0.022-0.026; closed in the picture is 0.0135). She starts moving her lips again at 322.3 s.
+  - The word comes after 1.3 s of silence inside David's clip and starts exactly at chunk 251 (321.0 s): the chunk seems to carry on from the silent stretch with her mouth shut.
+  - The same pattern (voice above -30 dB for 0.3 s or more, mouth below 0.035) appears 7 times in the 10 minutes (126.4, 174.3, 265.5, 316.2, 321.0, 380.6, 571.3 s). Every one follows a pause: 72-100% of the second before is quiet. 321.0 s is the longest (0.7 s); the others are 0.3-0.5 s. It matches Session 8's r2, which missed its first words.
+  - Ideas: a mouth check in the redo loop (voice loud and mouth shut → redo the chunk) or a prompt line about the first word after a pause. David's audio isn't edited.
+
+Not done yet: David hasn't watched the other Session 9 clips (s9_r5_backup, s9_long_idle_redo, the game mock-up).
+
+#### David's reply on s9_stream10 (2026-12-23 evening)
+
+- The freeze at 7.8 s: "not even noticeable, don't bother".
+- The stricter skip rule: he asked for its 9 timestamps to judge them himself (given: 0:29.1, 1:15.2, 3:31.4, 4:27.6, 4:50.6, 5:30.3, 5:55.9, 8:00.4, 9:43.6). Not built until he has judged them.
+- Missed words: "I think we should try and fix this, it does ruin the immersion."
+- "We are so so far ahead than we were just a couple of days ago."
+
+### Session 10 prep: fixing missed words (2026-12-23/24, on the OptiPlex, no GPU)
+
+**The check.** `scripts/mouth_check.py` holds the rule and a helper for the redo loop.
+- Per output frame of the chunk being checked: the voice is loud (RMS above -30 dB, metrics.py's measure) and her mouth is shut (inner-lip gap / face height below 0.035 from insightface's 68 landmarks, also metrics.py's measure) in that frame and the next 2. A missed word is at least 0.3 s of such frames. Up to 2 quiet or unmeasured frames may sit inside a run; an open mouth ends it; frames with no face never count.
+- `mouth_check.py scan RUN` lists the missed words in a finished run, chunk by chunk, as the in-loop check would (from `RUN/metrics/per_frame.csv`, or `--measure`).
+  - s9_stream10: 6 (126.44, 174.28, 265.48, 316.16, 321.04 "honestly", 571.32 s). The 7th stretch found by hand (380.56 s) is the mouth closing as a word trails off (-27 to -31 dB) and is rightly not counted.
+  - s8b_rehearsal5 and s9_r5_redo: 2 each (65.1, 130.4 s); s9_r5_readlead 1; s8_r4_rehearsal and s9_r4_redo 1 each (58.1 s). The idle runs: 0.
+- **Patch 04** (`scripts/af_patches/04_missed_words.patch`, on top of 03; `--redo-mouth-cmd CMD`, needs `--redo-skips 2` or more): after the skip check, each chunk's own frames go to the helper, which runs in its own process and Python environment because insightface and onnxruntime need numpy 1.x and AvatarForever has numpy 2.4.
+  - The chunk's score is the biggest jump plus 10 x the longest missed word in seconds. A missed word is redone like a skip, the back-up included.
+  - If the helper fails, the mouth check turns off for the rest of the run and the skip check goes on. The helper is closed at the end, also after an error.
+  - `redo_skips.json` gains a `mouth` section and each try a `missed` list.
+  - Also new: `--redo-skips-backup` or `--redo-mouth-cmd` without `--redo-skips` 2+ now stops with a message (it used to be a silent no-op; the second reviewer's note from Session 9).
+  - Applied with 01-03 on a fresh de4deb6 (with the loras fix), the result is identical to `dev/avatarforever`.
+- **Speed.** The two face models take turns, and by default each keeps its idle threads spinning, which starves the other: 129 ms a frame on the OptiPlex, 40 ms with spinning off (same landmarks). The helper reopens both without spinning and with at most 8 threads.
+  - It measures every 2nd frame, and only frames near loud ones; silent chunks cost nothing.
+  - On the OptiPlex: 0.27-0.92 s per talking chunk. The pod has 28 vCPUs; its speed will be read from the run.
+- **Tests (all pass):**
+  - `dev/tests/test_mouth_check.py`: 19 checks. The rule's edge cases. The helper's loudness against metrics.py's: the same speech frames at -30 dB on 99.47%, and the same 6 missed words in s9_stream10. That needed the helper to drop everything above 8 kHz as metrics.py's resampling does; before, 98.2%. The protocol.
+  - `dev/tests/test_redo_skips.py` section 8: 13 new checks, 53 in all. Through a fake helper: score and timing; a chunk redone for its missed word; a missed word on every try backs up; a helper that crashes or never starts turns the mouth check off and every chunk is still skip-checked; option parsing and the guard.
+  - End to end on real frames: the patched pipeline's client (AvatarForever environment) with the helper (its own environment, built from the lock below), on 11 chunks of s9_stream10. The 4 chunks with known misses are flagged, "honestly" as 321.04-321.76 s; the 7 others aren't.
+- **Independent review** (a Claude subagent, read-only, before any GPU time):
+  - BLOCKING, fixed: when a chunk had no speech, the helper sent two answer lines back to back. The client's select() on Python's buffered pipe reader could then wait for a line already sitting in the buffer, time out after 120 s, and switch the mouth check off for the rest of the run. The stream has 177 such chunks.
+    - Fix: one answer line per request (a chunk needing no frames gets its whole answer in one line), and the client reads the pipe into its own buffer.
+    - Tests: two lines in one write are both read at once; a helper that never needs frames keeps the check on through the whole run.
+  - BLOCKING, fixed: the launcher's default run limit (30 min) was too tight for this run; now 60 min.
+  - Also fixed: a redo budget of 160 for this run (back-ups cost more); a helper that fails to start is killed; the helper's setup and smoke test run on every launch; the helper refuses to start without its model files (insightface would otherwise download them).
+  - Noted, not changed:
+    - Sending frames has no timeout of its own (the run limit covers a hung helper).
+    - `check_seconds` now includes the mouth check (`mouth.seconds` gives it alone).
+    - A missed word split across a chunk seam (4 + 5 frames, say) reaches 8 frames in neither chunk; `scan` has the same limit, so comparisons stay fair.
+    - A 0.32 s miss (score 3.2) ranks above any skip (6 or more), but a 0.7 s miss (7.0) ranks below a jump of 6.5.
+    - The LTX license's change notices: before the patches are shared, each touched file needs a header notice (patches 01 and 02 have none yet).
+- **Pod setup.** `scripts/setup_mouth.sh` makes `/workspace/mouthvenv` (Python 3.10) from `scripts/mouth_requirements.txt`: the versions of the tested localcheck/venv, pinned with checksums, with opencv's headless build, installed with `--no-deps`.
+  - The two face models (det_10g.onnx and 1k3d68.onnx, sha256 checked) are copied from the OptiPlex. The helper refuses to start without them (otherwise insightface would quietly download its models).
+  - A smoke test closes the setup. `scripts/mouth_helper.sh` wraps the helper as one path, because batch lines split extra args on spaces.
+  - Tested on a stand-in workspace on the OptiPlex.
+- **License:** insightface's pretrained buffalo_l models are for non-commercial research use (InsightFace's terms), which is fine while testing. For market, the mouth measure needs a model whose license allows commercial use, e.g. MediaPipe's face landmarker (Apache 2.0), retuned.
+- **Planned GPU test:** `batches/session10.txt`: s9_stream10 again, same seed and inputs, with `--redo-skips 3 --redo-skips-backup --redo-mouth-cmd /workspace/scripts/mouth_helper.sh`. Launcher: scratchpad `s10_launch.sh`. Waiting for David's go.
+
+### Session 10: what can she do, and the missed-word fix (2026-12-24, 20:15-21:48 UTC, Secure H100 SXM, about $6.75)
+
+New pod `cgg3uzdxkyrqsn` (US-NE-1): the old pod's host was full for 12 hours (33 refused starts). Fresh setup took 18 minutes. Batch `session10c`, run on the phone picture (mobile_low2, 448x832) unless noted, with your Fish clips. Every run had the skip fix with the back-up (`--redo-skips 3 --redo-skips-backup`) and the missed-word check (`--redo-mouth-cmd`). Verdicts are Claude's, from stills (`mannerisms.jpg`, one row per prompt); David hasn't watched yet.
+
+#### Exploration: what she can and can't do
+
+| Test | Seed 420 | Seed 421 | Verdict |
+|---|---|---|---|
+| Count on her fingers, a prompt per number (phone) | hand up, 3-4 fingers whatever the number | open hand, fingers don't follow | **can't** |
+| Count, one prompt for all five (phone) | open hand, all five fingers, held | same | **can't** |
+| Count, a prompt per number (desk picture, 768x512) | open palm, all five fingers, every number; the hand itself is very well drawn | - | **can't** (but good hands) |
+| Phone: reach down out of view, bring it up, type, put it back | all four steps | all four steps | **can** |
+| Chips: bring up the bag, eat one, chew, "mmm, so good", put it down | all steps; the bag turns from orange to yellow | all steps | **can** (objects can change look) |
+| Mug: pick up, sip, set down | yes (motion blur) | yes (a white cup with a print) | **can** |
+| Water bottle: pick up, drink, set down | tips it at her forehead, not her mouth | drinks from it | **sometimes** |
+| Wave at a new viewer | yes | yes | **can** |
+| Shock, then face in her hands, then lowers them | face in hands 33-37 s, hands down to her cheeks | same | **can** |
+| Point top right, top left, down (silent) | points up but to the same place both times, hand stays up between | up-right, lowers, top-left partly | **partly**: up yes, left vs right unreliable, down weak |
+| Hand over the lens, then pulls away (phone camera turning on) | hand hovers in front of the lens 1.5-3.4 s | palm covers the lens 1.6-4.2 s | **can** |
+| "Be right back": stands up, leaves, empty chair, comes back, sits | all steps; she walks off into the room and returns | all steps | **can** (surprise) |
+| Jumping jacks: stand, jumping jacks, sit | stands, arms go up | stands, arms up | **partly** (from stills; watch it) |
+| TikTok-style dance: stand, dance, sit | stands and dances with her arms; still standing when told to sit | stands, dances, sits | **partly** |
+| Dance in her chair | arm moves | arm moves | **can** (small) |
+| Game reactions (6 cues from the game) | groans at the hit, smiles at "Yes!", laughs at "Yesss" | big: fist pumps on "Yes!" and "Let's gooo", shouts at "NOOO" | **can**; the reaction follows the voice |
+
+- **Whole-body moves work better than expected.** Standing up, walking away and coming back held her face across the empty chair, in both seeds. When she stands, the model invents the clothes it can't see: seed 421 gains jeans and a red print on her shirt.
+- **Counting fails every way we tried.** The model knows "hand up", not "three fingers".
+- **Objects appear from below the frame and work** (phone, chips, mug, bottle), but they can change look while in use (seed 420's chip bag).
+- **Known gap in the missed-word check:** "mmm" is said with the lips closed, so the check flags it as a missed word. In s10x_hands_objects it spent 10 tries and a back-up on "mmm, so good" without changing anything, and kept the last try (no harm, about 30 s of wasted time). Fix: skip the check while she hums, or let the schedule switch it off for a prompt.
+- **Skips:** 0 left in 8 of 9 videos; s10x_get_up has 1 left, at 66.76 s, as she sits back down after the dance (change 19.3). Between 0 and 6 pieces per video had a skip on the first try.
+- **Speed:** 9.6-15 fps of denoising with both checks, against about 20 with the skip check alone in Session 9. The mouth check takes 23-41 s per video (about 0.4 s per second of video). Peak VRAM 42.7-43.5 GiB.
+- **Tools:**
+  - `scripts/explore.py` builds the videos (clip templates joined end to end, each starting on a chunk edge) and plans the game reactions.
+  - `scripts/explore_post.py` makes the viewing copies: `cards` (placeholder screenshot cards where she should point) and `camstart` (the video from the last frame her hand covers the lens).
+- **Fixed today:** when a back-up redid a piece just before a prompt switch, the captions and `mannerism_sheet.py` read that switch twice. The result was a duplicate caption or a backwards row. `caption_prompts.py` and `burst_finder.schedule_of` now keep the last line logged per piece. Affected: s10x_hands_objects_s421 and s9_r5_backup (captions remade); every other run reads the same as before.
+
+#### The missed-word test (s10_stream10_mouth)
+
+s9_stream10 again: same audio, schedule and seed, now with the back-up on and the missed-word check (patch 04). 612.8 s of video in 27.5 min (12.8 fps of denoising); peak VRAM 57.2 GiB (89 prompts).
+
+- **The missed-word redo does not work.** 4 pieces had a missed word on the first try, and all 4 still had it after 6 tries each, back-ups included. Every try kept her mouth shut over the same stretch, to within 0.04 s. Fresh noise changes her hands and head, not her mouth on these words.
+- **Count:** 4 in the final video (63.12, 126.44, 174.32, 571.32 s), against 6 in s9_stream10 (126.44, 174.28, 265.48, 316.16, 321.04 "honestly", 571.32). An independent recount of each finished video (`mouth_check.py scan --measure`) gives the same lists. The two that went away, "honestly" included, went by luck: after the first redo, at 8 s, the video took a different path. Nothing redone fixed them.
+- **They sit on particular words in David's clips:**
+  - The serious reply's first answer word (about 5.4-5.9 s into that clip) is missed in 3 of its 4 plays in s9 and 2 of 4 here.
+  - A word about 17.5 s into the weird reply is missed in the same 2 of 4 plays in both runs.
+  - So the shut mouth comes from the audio there, together with the frames just before (she has just looked up from reading, or has just finished a phrase), not from chance.
+- **Close-ups** (`runs/s10_stream10_mouth/missed_words.jpg`): at all 4 spots her lips stay closed in a smile while the voice plays.
+- **Cost of the check:** 325 s of the 27.5 min (0.53 s per second of video).
+- **Skips:** 22 pieces had one on the first try (58 redo tries, 6 back-ups); 1 is left, a small one at 260.28 s (change 6.3, just over the 6 threshold). The funny reply's opening skip at 8 s, which needed the back-up in Session 9, was fixed again.
+- **Ideas, not tried:**
+  - Change what the model hears for that piece only, not what viewers hear. For example, the model gets a copy of the audio with that word louder or slightly earlier, while the stream plays David's clip untouched. David's rule on his audio is about what airs, so ask him first.
+  - Redo the piece with a prompt that names talking ("her lips move clearly as she talks").
+  - Ask David what is said at those spots: if it is a hum or a soft "mm", a shut mouth is right.
+
+**The OptiPlex ran out of memory (2026-12-24, 14:51 PST).** `mouth_check.py scan --measure` held all of the 10-minute stream's decoded frames at once (17 GB on a 16 GB machine). The kernel stopped it, and the tmux window closed with it.
+- Fixed:
+  - The scan now streams frames from ffmpeg one at a time and measures only the wanted ones.
+  - Its 8 kHz audio filter now runs in 6 s blocks with 0.74 s of overlap. One FFT over 10 minutes needed more than 2.4 GB; audio up to one block still goes in a single FFT, as before.
+- Checked:
+  - Old and new give the same missed words on s10x_game and s10x_hands_objects.
+  - The loudness agrees within 0.01 dB on every frame above -45 dB, and no frame crosses -30 dB differently.
+  - `test_mouth_check.py`: ALL PASS.
+  - Peak memory is now about 0.95 GB for 10 minutes.
+- Every heavy check on the OptiPlex now runs under a hard cap (`systemd-run --user --scope -p MemoryMax=... -p MemorySwapMax=0`), so a mistake stops the job, not the machine.
+
+### Live test bench (built 2026-12-25 on the OptiPlex; not yet run on the GPU)
+
+David asked to watch her live and prompt her himself (plan in `live_bench_plan.md`, approved 2026-12-25). The page is http://10.0.0.181:8000/live/ while a session runs.
+
+- **How it works.** `scripts/live_af.py` on the pod runs AvatarForever endlessly on silence, in 1.28 s chunks, with the skip redo and back-up on (`--redo-skips 3`, back-up on, no cap). Patch `05_live.patch` adds a per-chunk hook to the chunk loop: it picks each chunk's prompt from `scripts/live_director.py` and hands out the finished frames. An SSH tunnel brings them to `scripts/live_relay.py` on the OptiPlex, which plays them on the page and records; `serve_site.py` forwards /live/ to it.
+- **The director.** When David types nothing she rotates through the idle loop's kept mannerisms (eyes down to chat, hair tuck, hair touch, head turn, head tilt + smile) with 3-5 calm chunks between them. A typed prompt waits for the mannerism in progress to end, then one calm chunk (two after one of David's prompts), then runs for 1, 3, 5 or 10 s (1, 3, 4 or 8 chunks). By default his text replaces the action inside the usual scene wording; a tick box sends it as the whole prompt.
+- **What the page shows.** The video; a clock; the prompt on screen now (idle, calm or his); the waiting prompts with when each will show; frame rates (the GPU's, playback, video in hand); skip-fix totals; GPU memory. Playback speed follows the GPU (with a max-fps slider), keeping about 3 s in hand.
+- **Recording.** The Record button saves a normal gallery run (`runs/live_<date>/`): `video.mp4` and `video_captioned.mp4` with the panel beside the video (clock, prompt now, waiting prompts, David's text box as he types, what he sent, frame rates).
+- **Stopping.** The pod switches itself off after 5 minutes with no prompt or "I'm still here" click, after 2 minutes without the OptiPlex, or from the Stop button; a watchdog does it even if the generator hangs. The pod's server-side stopAt stays the last backstop. Sessions restart every 20 minutes with the models still loaded (a new seed), so the redo log and memory don't grow.
+- **A chunk airs only when it is final:** chunk j goes out once chunk j+1 is done, so a back-up (which redoes the chunk before) never changes what was shown. This adds 1.28 s of delay.
+- **Seams between chunks (CPU test on real latents from s9_idle_loop, the VAE from the checkpoint).** Decoding each chunk alone could show a seam that one whole-video decode doesn't. Decoding from 2 latent frames back (what the skip check already decodes) adds 0.37 to the one-frame change at a join, against a median of 4.1 and the skip threshold of 6; from 4 back it is exact. The bench reuses the skip check's frames (no extra GPU time); `--decode-back 4 --decode-ahead 2` is the exact fallback.
+- **Tests (CPU).** `dev/tests/test_live.py`: ALL PASS. It covers the hook in the real chunk loop (one call per chunk, output unchanged, stop works), each chunk sent once with its kept try's frames through redos and a back-up, and the director's rules. `test_redo_skips.py` and `test_prompt_schedule.py` still pass with patch 05. All five patches apply in order to a clean clone. A stand-in model (`live_af.py --fake`) drove the whole chain on the OptiPlex: prompts waited as planned, a recording saved both copies, and the restart button, the idle auto-stop and the link-loss auto-stop all fired. The gallery, uploads, KashKick and seeking were unchanged on a test copy of the server.
+- **Independent review (two rounds, a fresh AI reviewer, 2026-12-25).** Round 1 found ways the pod could keep billing until stopAt (about 3 h, about $13): a crash skipped the self-stop; a frozen relay kept its socket open, so the link rule never fired and a blocking send could deadlock the auto-stop; a restart request disabled every auto-stop; a Stop during model load was lost; nothing stopped a hung load. Also: a relay exit lost a recording in progress, and a recorder race. All fixed:
+  - Link loss is judged by silence (the relay sends every 0.5 s) with 15 s socket timeouts.
+  - No send on a stop path can block. The watchdog can't die and never calls into CUDA.
+  - A pod stop overrides a restart and survives a session change.
+  - The model load has a 15 min deadline. The bench refuses to start without the stop command and the pod's id and key.
+  - On the pod, `scripts/live_run.sh` switches the pod off after any exit except code 10 (Stop with "keep the pod on") or 11 (port busy). It kills the bench if its heartbeat file is 240 s stale, and runs only one bench at a time.
+  - Recordings are written as fragmented mp4 (playable if killed), then remuxed; the relay finishes saving before it exits.
+
+  Round 2 found the GPU-hang freeze, a `start` that reported success on failure, and a double start that would stop a working bench; fixed. Tests: `test_live.py` sections 5-6 (stop paths, text-encoder offload), ALL PASS. The launcher was tested with a stand-in Python and `runpodctl`: normal exit and crash switch off; codes 10 and 11 don't; a second launcher refuses; a frozen bench is killed and the pod switched off.
+- Video kept in hand raised from 3 s to 5 s: in the stand-in, two pieces in a row with 2 and 3 tries drained 3 s and playback paused.
+- 12-minute soak with the stand-in (3-minute sessions, a prompt every minute, a 2-minute recording): 3 sessions and 2 rollovers, 381 pieces with 58 simulated redo tries and 9 back-ups, no playback pauses with 5 s in hand (playing 19.4 fps), no errors. Memory flat: bench 231 then 161 MB, relay 33 then 35 MB.
+- Static check on the CPU: all 37 pipeline settings and 19 `inference.py` arguments the bench uses exist in the AvatarForever code, and it builds the pipeline exactly as `inference.py` does.
+- Page fixes from reading its script: a refused prompt (10 already waiting) now shows its reason under the text box instead of "Sent"; the video reconnects by itself after the relay was down or restarted.
+- Fallback if the GPU runs out of memory: `--gemma-offload` keeps the text encoder in CPU memory between prompts (a few seconds more per new prompt).
+- Not yet measured: VRAM with Gemma kept loaded (estimate about 66-71 of 80 GiB), real speed with the check (about 20 fps expected), the delay from Send to her reacting, the stop command on the pod.
+- **GPU test deferred (2026-12-27).** The gallery server was restarted on David's go, so /live/ is served now (relay off: the "bench off" page). The pod's start was refused (its host is full); David: "let's not do it tonight then".
+
+#### Prompt ratings (David asked 2026-12-26; built and tested on the OptiPlex 2026-12-27)
+
+- **On the live page,** a "Rate her prompts" box lists the last 8 prompts she has shown, newest first: idle mannerisms, calm stretches and his typed prompts. Each has three buttons, Good (the prompt works), Acceptable (it doesn't always work or quite do what it should, but looks natural) and Bad (it doesn't work at all). A second click on another button changes the rating, and on the same button clears it. The list stops moving while the mouse is over it, so a new prompt can't push the row being clicked.
+- **Saved at once** to `prompt_ratings.json` (project folder) through `scripts/prompt_ratings.py`. Each rating keeps the words given to the model, the kind, the duration for a typed prompt, the session, seed, chunk and time, and the recording and the time in it if one was running. It also rewrites `prompt_ratings.md` and the gallery page http://10.0.0.181:8000/prompt_ratings.html (linked from the gallery and the live page). Those group the ratings by prompt (the same words, whatever the case, spacing or final full stop) into Good, Acceptable and Bad by each one's most common rating, with every rating listed below.
+- Each row shows that prompt's ratings so far. A recording's caption panel shows "RATED GOOD: ..." for 5 s, and its `settings.json` lists the ratings made during it. Ratings made with the stand-in model are saved but left out of the summary.
+- **Seeded with David's earlier verdicts** (Claude's reading of his words in "David's verdict on Session 8" and "on s9_idle_loop"; source "earlier verdict" in the file):
+  - Good: calm, eyes down to chat, hair touch.
+  - Acceptable: head tilt + smile, head turn ("work only some of the time, but look good when they do"), hair tuck ("OK"; Claude read it as acceptable).
+  - Bad: chin on hand, necklace.
+  - The dropped ones (lip bite, nod, twisting a strand, twirl, sigh) are listed without a rating.
+- **Tests:** `python3 -I -W ignore dev/tests/test_ratings.py SCRATCH_DIR`, 42 checks, ALL PASS. They cover the file (replacing, clearing, grouping, the stand-in model's ratings left out, a damaged file refused and left alone, escaping in the page), the relay's list (one entry per showing, even when first seen mid-way, a new session, scrolling out, recordings, a relay restart reading the counts back) and the endpoint (only from the live page, 404, 400 and 500 with reasons). `test_live.py` still passes.
+  - A stand-in run through a spare copy of the site server rated prompts, a typed prompt during a recording, and changed a rating. The run's settings and captions showed them, and the seed was saved even for a relay that joined mid-session (the bench now sends its seed in every status message).
+  - That run caught a name clash that the unit tests missed: the new rating method replaced the relay's playback-rate method and stopped playback. It was renamed, and a check was added.
+  - The page's script was parsed with QuickJS (PyPI `quickjs` in a scratch venv): no syntax errors.
+
+### License and path to market
+
+- **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.
+  - Free commercial use below $10M annual revenue (affiliates counted).
+  - Attachment A brings in LTX's Acceptable Use Policy, which bans sexually explicit content, presenting output as human-made, and using outputs to train other AI models. It also binds self-hosted use (see CLAUDE.md, LTX-2.5 facts).
+  - Gemma 3 is under the Gemma Terms of Use. Its prohibited-use policy (not re-read this session) must be checked before any product use.
+- **Path to market:** fine for a non-explicit, AI-labeled product under $10M revenue. Not usable for explicit content.
+  - Fine-tuning it on our persona would be an LTX derivative under the same license.
+  - For an explicit product, the fallback stays a Wan-based model (Apache 2.0).
+
+### Tracking-sheet row
+
+| Model | Date | GPU | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | RTF (1 GPU) | Peak VRAM | Cost | Pass? |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AvatarForever (LTX-2.3 22B) | 2026-12-19 | H100 80 GB | pending David | pending David | pending David | pending David | pending David | pending David | 1.22 denoise (0.78 with ForeverCache); 9.4 incl. model load | 44.5 GiB | ~$1.71 | pending |

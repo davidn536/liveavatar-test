@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/s8_r1_funny/video.mp4",
+    "frames": 801,
+    "fps": 25.0,
+    "duration_s": 32.04,
+    "width": 448,
+    "height": 832
+  },
+  "identity": {
+    "samples": 67,
+    "first_5s_mean": 0.616,
+    "last_5s_mean": 0.717,
+    "min": 0.425,
+    "mean": 0.637,
+    "frames_without_face": 0,
+    "drift_first_minus_last": -0.101
+  },
+  "background": {
+    "dE_last_1s": 1.75,
+    "dE_max": 2.32,
+    "flicker_mean": 0.068,
+    "flicker_p95": 0.116
+  },
+  "mouth": {
+    "reference_open": 0.0135,
+    "mean_open": 0.0913,
+    "p95_open": 0.1487,
+    "audio_present": true,
+    "corr_at_lag0": 0.04,
+    "best_lag_frames": 4,
+    "best_lag_ms": 160,
+    "best_corr": 0.101
+  }
+}

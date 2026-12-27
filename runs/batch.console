@@ -1,0 +1,16 @@
+[20:46:29] BATCH START: 7 runs from /workspace/inputs/session2.txt
+[20:46:29] run 1/7 t1_p3_calm: defaults 
+[20:55:16] run 1/7 t1_p3_calm finished rc=0: t1_p3_calm: OK (exit code 0)
+[20:55:16] run 2/7 t2_p51: defaults 
+[21:02:00] run 2/7 t2_p51 finished rc=0: t2_p51: OK (exit code 0)
+[21:02:00] run 3/7 t3_p51_tight: defaults 
+[21:08:23] run 3/7 t3_p51_tight finished rc=0: t3_p51_tight: OK (exit code 0)
+[21:08:23] run 4/7 t4_p51_832x448: SIZE=832*480 
+[21:12:40] run 4/7 t4_p51_832x448 finished rc=1: t4_p51_832x448: PROBLEM (exit code 1)
+[21:12:40] run 5/7 t5_p51_1280x704: SIZE=1280*720 --offload_kv_cache
+[21:18:10] run 5/7 t5_p51_1280x704 finished rc=1: t5_p51_1280x704: PROBLEM (exit code 1)
+[21:18:10] run 6/7 t6_p51_fps16: defaults SAMPLE_FPS=16 
+[21:24:09] run 6/7 t6_p51_fps16 finished rc=0: t6_p51_fps16: OK (exit code 0)
+[21:24:09] run 7/7 t7_p51_bf16: FP8=0 
+[21:29:24] run 7/7 t7_p51_bf16 finished rc=0: t7_p51_bf16: OK (exit code 0)
+[21:29:24] BATCH DONE

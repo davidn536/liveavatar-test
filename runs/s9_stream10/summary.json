@@ -1,0 +1,16 @@
+{
+  "run": "s9_stream10",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 612.84,
+  "frames": 15321,
+  "has_audio": true,
+  "total_s": 1057,
+  "call_s": 1017.59,
+  "denoise_s": 761,
+  "fps_denoise": 20.1,
+  "rtf_call": 1.66,
+  "rtf_total": 1.72,
+  "peak_vram_gib": 56.8
+}

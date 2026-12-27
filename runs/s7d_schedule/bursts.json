@@ -1,0 +1,36 @@
+{
+ "run": "s7d_schedule",
+ "duration_s": 9.0,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 2,
+ "bursts_per_minute": 13.33,
+ "events": [
+  {
+   "start": 4.8,
+   "end": 5.6,
+   "reasons": {
+    "face_off": "face match 0.21",
+    "face_lost": "1.08 s without a face"
+   },
+   "prompt": "prompt 2",
+   "asked_for": false
+  },
+  {
+   "start": 6.64,
+   "end": 6.8,
+   "reasons": {
+    "face_lost": "",
+    "face_off": "face match 0.16",
+    "head_jump": "head moved 52 px in 0.2 s"
+   },
+   "prompt": "prompt 2",
+   "asked_for": false
+  }
+ ]
+}

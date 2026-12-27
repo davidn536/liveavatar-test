@@ -1,0 +1,98 @@
+{
+ "run": "s9_long_idle_redo",
+ "duration_s": 300.2,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 6,
+ "bursts_per_minute": 1.2,
+ "events": [
+  {
+   "start": 28.2,
+   "end": 28.2,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "rolls her shoulders, stretches her neck (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 30.4,
+   "end": 30.4,
+   "reasons": {
+    "head_jump": "head moved 59 px in 0.2 s"
+   },
+   "prompt": "rolls her shoulders, stretches her neck (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 46.8,
+   "end": 46.8,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 83.04,
+   "end": 83.52,
+   "reasons": {
+    "face_off": "face match 0.29"
+   },
+   "prompt": "a soft sigh, then settles back (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 113.4,
+   "end": 113.4,
+   "reasons": {
+    "hand_up": "hand rose 104 px to above her shoulders"
+   },
+   "prompt": "rests her chin on her hand (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 235.68,
+   "end": 236.64,
+   "reasons": {
+    "face_off": "face match 0.08"
+   },
+   "prompt": "a soft sigh, then settles back (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 268.2,
+   "end": 268.2,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "twirls a strand of hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 289.84,
+   "end": 290.0,
+   "reasons": {
+    "sudden": "picture change 11.0",
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 291.0,
+   "end": 291.32,
+   "reasons": {
+    "hand_up": "hand rose 232 px to above her shoulders",
+    "sudden": "picture change 15.8"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": false
+  }
+ ]
+}

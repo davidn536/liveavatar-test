@@ -1,0 +1,249 @@
+{
+  "max_tries": 3,
+  "budget": 80,
+  "backup": true,
+  "backups": [
+    {
+      "chunk": 40,
+      "backup_to": 39
+    }
+  ],
+  "min_change": 6.0,
+  "ratio": 3.0,
+  "chunks_checked": 69,
+  "checks": 81,
+  "check_seconds": 55.7,
+  "chunks_with_a_skip_on_first_try": 2,
+  "redo_tries": 12,
+  "chunks_still_with_a_skip": 0,
+  "chunks": [
+    {
+      "from_s": 49.64,
+      "to_s": 50.92,
+      "tries": [
+        {
+          "score": 4.4,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 49.64,
+              "to_s": 50.24,
+              "s": 0.44
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": [],
+          "missed": []
+        },
+        {
+          "score": 4.4,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 49.64,
+              "to_s": 50.24,
+              "s": 0.44
+            }
+          ]
+        },
+        {
+          "score": 4.0,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 49.64,
+              "to_s": 50.16,
+              "s": 0.4
+            }
+          ]
+        },
+        {
+          "score": 4.4,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 49.64,
+              "to_s": 50.24,
+              "s": 0.44
+            }
+          ]
+        }
+      ],
+      "chunk": 39,
+      "kept_try": 3
+    },
+    {
+      "from_s": 50.92,
+      "to_s": 52.2,
+      "tries": [
+        {
+          "score": 6.4,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 51.44,
+              "to_s": 52.08,
+              "s": 0.64
+            }
+          ]
+        },
+        {
+          "score": 7.6,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 51.32,
+              "to_s": 52.08,
+              "s": 0.76
+            }
+          ]
+        },
+        {
+          "score": 7.6,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 51.32,
+              "to_s": 52.08,
+              "s": 0.76
+            }
+          ]
+        },
+        {
+          "score": 7.6,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 51.32,
+              "to_s": 52.08,
+              "s": 0.76
+            }
+          ]
+        },
+        {
+          "score": 7.6,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 51.32,
+              "to_s": 52.08,
+              "s": 0.76
+            }
+          ]
+        },
+        {
+          "score": 7.6,
+          "jumps": [],
+          "missed": [
+            {
+              "from_s": 51.32,
+              "to_s": 52.08,
+              "s": 0.76
+            }
+          ]
+        }
+      ],
+      "chunk": 40,
+      "kept_try": 3
+    },
+    {
+      "from_s": 53.48,
+      "to_s": 54.76,
+      "tries": [
+        {
+          "score": 12.86,
+          "jumps": [
+            {
+              "at_s": 54.32,
+              "change": 8.2,
+              "median": 2.2
+            },
+            {
+              "at_s": 54.36,
+              "change": 12.9,
+              "median": 3.1
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 13.82,
+          "jumps": [
+            {
+              "at_s": 54.4,
+              "change": 13.8,
+              "median": 2.4
+            },
+            {
+              "at_s": 54.44,
+              "change": 10.7,
+              "median": 2.4
+            },
+            {
+              "at_s": 54.48,
+              "change": 9.9,
+              "median": 2.4
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 0.0,
+          "jumps": [],
+          "missed": []
+        }
+      ],
+      "chunk": 42,
+      "kept_try": 2
+    },
+    {
+      "from_s": 76.52,
+      "to_s": 77.8,
+      "tries": [
+        {
+          "score": 20.06,
+          "jumps": [
+            {
+              "at_s": 76.52,
+              "change": 9.0,
+              "median": 0.9
+            },
+            {
+              "at_s": 77.28,
+              "change": 20.1,
+              "median": 3.3
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 0.0,
+          "jumps": [],
+          "missed": []
+        }
+      ],
+      "chunk": 60,
+      "kept_try": 1
+    }
+  ],
+  "mouth": {
+    "helper": {
+      "ready": true,
+      "frames": 2233,
+      "fps": 25.0,
+      "rule": {
+        "loud_db": -30.0,
+        "shut": 0.035,
+        "lag": 2,
+        "max_gap": 2,
+        "min_frames": 8
+      }
+    },
+    "failed": null,
+    "seconds": 38.1,
+    "chunks_with_a_missed_word_on_first_try": 2,
+    "chunks_still_with_a_missed_word": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "run": "af14_mob_med1_10s",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x800",
+  "video_s": 9.0,
+  "frames": 225,
+  "has_audio": true,
+  "total_s": 113,
+  "call_s": 48.81,
+  "denoise_s": 9,
+  "fps_denoise": 25.0,
+  "rtf_call": 5.42,
+  "rtf_total": 12.56,
+  "peak_vram_gib": 42.3
+}

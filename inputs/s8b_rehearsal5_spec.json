@@ -1,0 +1,9 @@
+{"_about": "Session 8b: 5-minute stream rehearsal, David's three replies twice (unedited) with 18-22 s idle gaps. Drift and burst rate over a stream-like stretch.",
+ "lead_s": 8, "seed": 9,
+ "items": [
+  {"audio": "inputs/s8_fish_funny.mp3",   "read_end": 5.79, "answer": "answer_funny",   "gap_after": 20},
+  {"audio": "inputs/s8_fish_serious.mp3", "read_end": 4.62, "answer": "answer_serious", "gap_after": 22},
+  {"audio": "inputs/s8_fish_weird.mp3",   "read_end": 7.85, "answer": "answer_weird",   "gap_after": 18},
+  {"audio": "inputs/s8_fish_serious.mp3", "read_end": 4.62, "answer": "answer_serious", "gap_after": 20},
+  {"audio": "inputs/s8_fish_weird.mp3",   "read_end": 7.85, "answer": "answer_weird",   "gap_after": 22},
+  {"audio": "inputs/s8_fish_funny.mp3",   "read_end": 5.79, "answer": "answer_funny",   "gap_after": 15}]}

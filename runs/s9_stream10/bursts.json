@@ -1,0 +1,475 @@
+{
+ "run": "s9_stream10",
+ "duration_s": 612.84,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 41,
+ "bursts_per_minute": 4.01,
+ "events": [
+  {
+   "start": 7.96,
+   "end": 7.96,
+   "reasons": {
+    "sudden": "picture change 11.1"
+   },
+   "prompt": "READING a chat message aloud",
+   "asked_for": false
+  },
+  {
+   "start": 14.6,
+   "end": 14.8,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders",
+    "sudden": "picture change 9.1"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 30.48,
+   "end": 30.8,
+   "reasons": {
+    "sudden": "picture change 13.1",
+    "face_off": "face match 0.13",
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 43.8,
+   "end": 43.8,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 60.0,
+   "end": 60.0,
+   "reasons": {
+    "face_off": "face match 0.40"
+   },
+   "prompt": "READING a chat message aloud",
+   "asked_for": false
+  },
+  {
+   "start": 77.76,
+   "end": 78.24,
+   "reasons": {
+    "face_off": "face match 0.37"
+   },
+   "prompt": "ANSWER (serious): calm and sincere",
+   "asked_for": false
+  },
+  {
+   "start": 99.4,
+   "end": 99.4,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 106.4,
+   "end": 106.4,
+   "reasons": {
+    "hand_up": "hand rose 132 px to above her shoulders"
+   },
+   "prompt": "twirls a strand of hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 125.2,
+   "end": 125.2,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 127.0,
+   "end": 127.0,
+   "reasons": {
+    "head_jump": "head moved 52 px in 0.2 s"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 127.68,
+   "end": 127.68,
+   "reasons": {
+    "face_off": "face match 0.39"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 129.6,
+   "end": 129.6,
+   "reasons": {
+    "face_off": "face match 0.40"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 138.72,
+   "end": 138.72,
+   "reasons": {
+    "face_off": "face match 0.39"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 151.44,
+   "end": 151.6,
+   "reasons": {
+    "sudden": "picture change 13.9",
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 153.2,
+   "end": 153.28,
+   "reasons": {
+    "sudden": "picture change 11.0"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 169.44,
+   "end": 169.44,
+   "reasons": {
+    "face_off": "face match 0.38"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 177.12,
+   "end": 177.6,
+   "reasons": {
+    "face_off": "face match 0.37"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 181.44,
+   "end": 181.44,
+   "reasons": {
+    "face_off": "face match 0.38"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 183.36,
+   "end": 183.36,
+   "reasons": {
+    "face_off": "face match 0.39"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 184.32,
+   "end": 184.32,
+   "reasons": {
+    "face_off": "face match 0.35"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 192.48,
+   "end": 192.6,
+   "reasons": {
+    "sudden": "picture change 8.3",
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "twirls a strand of hair (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 193.32,
+   "end": 193.32,
+   "reasons": {
+    "sudden": "picture change 9.1"
+   },
+   "prompt": "calm: relaxed, watching her screen (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 214.08,
+   "end": 214.08,
+   "reasons": {
+    "face_off": "face match 0.40"
+   },
+   "prompt": "READING a chat message aloud",
+   "asked_for": false
+  },
+  {
+   "start": 216.0,
+   "end": 216.0,
+   "reasons": {
+    "face_off": "face match 0.39"
+   },
+   "prompt": "READING a chat message aloud",
+   "asked_for": false
+  },
+  {
+   "start": 218.88,
+   "end": 219.36,
+   "reasons": {
+    "face_off": "face match 0.39"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 222.24,
+   "end": 222.24,
+   "reasons": {
+    "face_off": "face match 0.35"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 223.4,
+   "end": 223.4,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 225.12,
+   "end": 226.4,
+   "reasons": {
+    "face_off": "face match 0.39",
+    "sudden": "picture change 9.0",
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 231.0,
+   "end": 231.0,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 237.6,
+   "end": 238.08,
+   "reasons": {
+    "face_off": "face match 0.32"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 304.0,
+   "end": 304.2,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 311.04,
+   "end": 311.04,
+   "reasons": {
+    "face_off": "face match 0.39"
+   },
+   "prompt": "READING a chat message aloud",
+   "asked_for": false
+  },
+  {
+   "start": 347.4,
+   "end": 347.4,
+   "reasons": {
+    "hand_up": "hand rose 77 px to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 367.8,
+   "end": 368.0,
+   "reasons": {
+    "sudden": "picture change 12.5",
+    "hand_up": "hand rose 266 px to above her shoulders"
+   },
+   "prompt": "READING a chat message aloud",
+   "asked_for": false
+  },
+  {
+   "start": 369.04,
+   "end": 369.08,
+   "reasons": {
+    "sudden": "picture change 8.7"
+   },
+   "prompt": "READING a chat message aloud",
+   "asked_for": false
+  },
+  {
+   "start": 372.96,
+   "end": 373.92,
+   "reasons": {
+    "face_off": "face match 0.38"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 390.72,
+   "end": 390.72,
+   "reasons": {
+    "face_off": "face match 0.40"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 393.12,
+   "end": 393.12,
+   "reasons": {
+    "face_off": "face match 0.30"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 406.48,
+   "end": 406.6,
+   "reasons": {
+    "sudden": "picture change 8.7",
+    "hand_up": "hand rose 292 px to above her shoulders"
+   },
+   "prompt": "v2: turns her head away, thinking (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 433.2,
+   "end": 433.2,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 435.0,
+   "end": 435.36,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders",
+    "face_off": "face match 0.39"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 440.64,
+   "end": 440.64,
+   "reasons": {
+    "face_off": "face match 0.37"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 442.56,
+   "end": 442.56,
+   "reasons": {
+    "face_off": "face match 0.36"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 454.6,
+   "end": 454.6,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 480.48,
+   "end": 480.48,
+   "reasons": {
+    "face_off": "face match 0.39"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 481.8,
+   "end": 481.8,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "ANSWER (funny): amused, laughing softly",
+   "asked_for": false
+  },
+  {
+   "start": 497.2,
+   "end": 497.4,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 545.28,
+   "end": 545.28,
+   "reasons": {
+    "face_off": "face match 0.34"
+   },
+   "prompt": "calm: relaxed, watching her screen (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 553.2,
+   "end": 553.4,
+   "reasons": {
+    "hand_up": "hand rose 156 px to above her shoulders"
+   },
+   "prompt": "touches her hair (silent)",
+   "asked_for": true
+  },
+  {
+   "start": 601.2,
+   "end": 601.2,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "run": "s8_i5_moods",
+ "duration_s": 60.2,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 0,
+ "bursts_per_minute": 0.0,
+ "events": []
+}

@@ -1,0 +1,81 @@
+{
+ "run": "af18_mob_low2_40s",
+ "duration_s": 40.04,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 48,
+  "hand_rise_px": 64,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 7,
+ "bursts_per_minute": 10.49,
+ "events": [
+  {
+   "start": 8.08,
+   "end": 8.32,
+   "reasons": {
+    "sudden": "picture change 8.8",
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 21.0,
+   "end": 21.0,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 25.68,
+   "end": 26.4,
+   "reasons": {
+    "sudden": "picture change 10.9",
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 30.0,
+   "end": 30.0,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 32.32,
+   "end": 32.8,
+   "reasons": {
+    "sudden": "picture change 12.0",
+    "hand_up": "hand rose 281 px to above her shoulders"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 33.4,
+   "end": 33.4,
+   "reasons": {
+    "sudden": "picture change 8.3"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 35.0,
+   "end": 35.0,
+   "reasons": {
+    "hand_up": "hand rose 238 px to above her shoulders"
+   },
+   "prompt": null,
+   "asked_for": false
+  }
+ ]
+}

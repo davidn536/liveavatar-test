@@ -1,0 +1,960 @@
+{
+ "_about": "Session 10b exploration (2026-12-24, David's list): what can she do with her hands and objects, and can she react to a game? scripts/explore.py builds each clip's audio (silence + David's Fish clips placed unchanged, or a synthetic crunch) and its --prompt-schedule. Steps are given in chunks (k: chunk index; chunk starts 0, 1.00, 2.28, then every 1.28 s) or tied to an audio item (audio: i starts the step at the last chunk start at or before that item, +0.2 s; after_audio: i starts it at the first chunk start at least 0.3 s after the item ends). 'calm' style steps use the tested Session 8 paragraphs (small, slow movement); 'active' steps drop the 'small and slow' lines so a big movement isn't argued against. Test only: the face-in-hands clip stays out of the idle loop. The pointing clip (David, 2026-12-24) tests whether she can point at spots where a screenshot could be edited in later. Since David's 2026-12-24 note ('do some of our short clips into a longer video'), the clips are segments of a few longer videos (videos), each segment starting on a chunk edge with its own calm lead-in.",
+ "pictures": {
+  "phone": {
+   "path": "/workspace/inputs/mobile_low2_448x832.png",
+   "extra": "",
+   "scene": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. {ACTION} Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes."
+  },
+  "desk": {
+   "path": "/workspace/inputs/persona51_3x2.png",
+   "extra": "--height 512 --width 768",
+   "scene": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. {ACTION} Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes."
+  }
+ },
+ "active_silent": "She isn't talking right now. Natural blinking and breathing. She moves naturally, at a realistic human speed, and finishes each movement smoothly.",
+ "active_steady": "Maintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation.",
+ "actions": {
+  "calm": {
+   "style": "calm",
+   "label": "calm",
+   "text": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression."
+  },
+  "desk_calm": {
+   "style": "calm",
+   "label": "calm",
+   "text": "She sits relaxed with her forearms on the desk, looking at the camera with a soft, content expression."
+  },
+  "count_ready": {
+   "style": "active",
+   "label": "COUNT: gets ready",
+   "text": "She smiles at the camera and lifts one hand beside her face, palm toward the camera, ready to count on her fingers."
+  },
+  "count_all": {
+   "style": "active",
+   "label": "COUNT one to five (one prompt)",
+   "text": "She holds one hand up beside her face, palm toward the camera, and counts on her fingers from one to five as she says each number, raising one more finger each time, until all five fingers are spread."
+  },
+  "count_1": {
+   "style": "active",
+   "label": "COUNT: one finger",
+   "text": "She holds one hand up beside her face, palm toward the camera, with only her index finger raised: one."
+  },
+  "count_2": {
+   "style": "active",
+   "label": "COUNT: two fingers",
+   "text": "She holds one hand up beside her face, palm toward the camera, with her index and middle fingers raised: two."
+  },
+  "count_3": {
+   "style": "active",
+   "label": "COUNT: three fingers",
+   "text": "She holds one hand up beside her face, palm toward the camera, with three fingers raised: three."
+  },
+  "count_4": {
+   "style": "active",
+   "label": "COUNT: four fingers",
+   "text": "She holds one hand up beside her face, palm toward the camera, with four fingers raised and her thumb folded in: four."
+  },
+  "count_5": {
+   "style": "active",
+   "label": "COUNT: five fingers",
+   "text": "She holds one hand up beside her face, palm toward the camera, with all five fingers spread wide: five."
+  },
+  "hand_down": {
+   "style": "active",
+   "label": "lowers her hand",
+   "text": "She lowers her hand out of view and smiles at the camera."
+  },
+  "phone_reach": {
+   "style": "active",
+   "label": "PHONE: reaches down out of view",
+   "text": "She leans to one side and reaches down below the desk, out of view, with one hand."
+  },
+  "phone_up": {
+   "style": "active",
+   "label": "PHONE: brings it up",
+   "text": "She brings a black smartphone up from below the desk and holds it in both hands in front of her chest."
+  },
+  "phone_type": {
+   "style": "active",
+   "label": "PHONE: types with her thumbs",
+   "text": "She holds the black smartphone in both hands in front of her chest and types on it with her thumbs, looking down at its screen."
+  },
+  "phone_away": {
+   "style": "active",
+   "label": "PHONE: puts it back down",
+   "text": "She lowers the black smartphone and puts it down below the desk, out of view, and looks back up at the camera with empty hands."
+  },
+  "chips_up": {
+   "style": "active",
+   "label": "CHIPS: brings up the bag",
+   "text": "She reaches down below the desk and brings up an open bag of potato chips, holding it in one hand in front of her."
+  },
+  "chips_eat": {
+   "style": "active",
+   "label": "CHIPS: takes one, eats it",
+   "text": "She holds the open bag of potato chips in one hand, takes a chip out with the other hand and puts it in her mouth."
+  },
+  "chips_chew": {
+   "style": "active",
+   "label": "CHIPS: chews",
+   "text": "She chews the potato chip, holding the open bag of chips in one hand."
+  },
+  "chips_mmm": {
+   "style": "active",
+   "label": "CHIPS: 'mmm, so good'",
+   "text": "She holds the open bag of potato chips in one hand and smiles at the camera, enjoying the taste."
+  },
+  "chips_away": {
+   "style": "active",
+   "label": "CHIPS: puts the bag down",
+   "text": "She puts the bag of potato chips down below the desk, out of view, and looks back up at the camera."
+  },
+  "shock": {
+   "style": "active",
+   "label": "FACE: shock at her screen",
+   "text": "She looks down at her screen below the camera and her eyes go wide in shock."
+  },
+  "face_hands": {
+   "style": "active",
+   "label": "FACE IN HANDS (disappointed)",
+   "text": "She buries her face in both hands in disappointment, her palms covering her face, her shoulders slumped."
+  },
+  "face_up": {
+   "style": "active",
+   "label": "FACE: lowers her hands",
+   "text": "She slowly lowers her hands from her face and looks back up at the camera, embarrassed."
+  },
+  "embarrassed": {
+   "style": "active",
+   "label": "'oh no... I can't believe I did that'",
+   "text": "She looks at the camera, embarrassed, with a sheepish little smile, her hands out of view."
+  },
+  "wave": {
+   "style": "active",
+   "label": "WAVE: greets a new viewer",
+   "text": "She smiles brightly at the camera and waves hello with one hand raised, palm open, greeting a new viewer."
+  },
+  "dance": {
+   "style": "active",
+   "label": "DANCE in her chair",
+   "text": "She dances in her chair to music: she sways her shoulders from side to side and bobs her head to the beat, moving her arms loosely, smiling."
+  },
+  "mug_up": {
+   "style": "active",
+   "label": "MUG: picks it up",
+   "text": "She reaches to one side and picks up a white coffee mug by its handle, bringing it in front of her."
+  },
+  "mug_sip": {
+   "style": "active",
+   "label": "MUG: takes a sip",
+   "text": "She lifts the white coffee mug to her lips and takes a slow sip."
+  },
+  "mug_down": {
+   "style": "active",
+   "label": "MUG: sets it down",
+   "text": "She lowers the white coffee mug and sets it down on the desk to one side, out of view, and looks back at the camera with empty hands."
+  },
+  "brb": {
+   "style": "active",
+   "label": "'hold on, chat, I'll be right back'",
+   "text": "She looks at the camera and tells her viewers she'll be right back, starting to get up."
+  },
+  "stand_up": {
+   "style": "active",
+   "label": "STANDS UP and leaves",
+   "text": "She pushes back from the desk and stands up from her chair, rising up and out of the top of the frame as she steps away."
+  },
+  "empty": {
+   "style": "active",
+   "label": "EMPTY: she's away",
+   "text": "She has stepped away and is out of view. Only the empty room and her chair are in front of the camera."
+  },
+  "sit_down": {
+   "style": "active",
+   "label": "COMES BACK and sits down",
+   "text": "She walks back into view and sits down in her chair in front of the camera."
+  },
+  "back": {
+   "style": "active",
+   "label": "'okay, I'm back!'",
+   "text": "She settles into her chair and smiles at the camera, happy to be back."
+  },
+  "game": {
+   "style": "calm",
+   "label": "GAME: playing, eyes on her screen",
+   "text": "She looks down at her screen just below the camera, playing a game, focused, her eyes following the action and her hands out of view on the controls."
+  },
+  "game_yes": {
+   "style": "active",
+   "label": "GAME: 'YES!' cheers",
+   "text": "She throws both fists up and cheers, grinning, then looks back down at her game."
+  },
+  "game_no": {
+   "style": "active",
+   "label": "GAME: 'NOOO' groans",
+   "text": "She leans back in her chair in frustration, shaking her head and groaning, then leans back in toward her game."
+  },
+  "game_phew": {
+   "style": "active",
+   "label": "GAME: 'phew' relief",
+   "text": "She leans back with relief, lets out a breath and smiles, then looks back down at her game."
+  },
+  "point_ur": {
+   "style": "active",
+   "label": "POINT: up to the top right of the frame",
+   "text": "She raises one arm and points with her index finger up toward the top-right corner of the video frame (her left side, the viewer's right), looking up at the spot she points to, as if showing her viewers something there."
+  },
+  "point_ul": {
+   "style": "active",
+   "label": "POINT: up to the top left of the frame",
+   "text": "She raises one arm and points with her index finger up toward the top-left corner of the video frame (her right side, the viewer's left), looking up at the spot she points to, as if showing her viewers something there."
+  },
+  "point_down": {
+   "style": "active",
+   "label": "POINT: down to the bottom of the frame",
+   "text": "She points down with her index finger toward the bottom of the video frame, below her chin, looking down at the spot she points to, as if showing her viewers something there."
+  },
+  "bottle_up": {
+   "style": "active",
+   "label": "BOTTLE: picks it up",
+   "text": "She picks up a clear plastic water bottle from the desk beside her and brings it up in front of her."
+  },
+  "bottle_sip": {
+   "style": "active",
+   "label": "BOTTLE: drinks",
+   "text": "She lifts the clear plastic water bottle to her lips, tilts it up and takes a drink of water."
+  },
+  "bottle_down": {
+   "style": "active",
+   "label": "BOTTLE: sets it down",
+   "text": "She lowers the clear plastic water bottle and sets it down on the desk beside her, out of view, and looks back at the camera with empty hands."
+  },
+  "jj_stand": {
+   "style": "active",
+   "label": "JUMPING JACKS: stands up",
+   "text": "She pushes back her chair and stands up, stepping back from the desk so that she stays in view in front of the camera."
+  },
+  "jj_jacks": {
+   "style": "active",
+   "label": "JUMPING JACKS",
+   "text": "Standing in front of the camera, she does jumping jacks: she jumps, swinging both arms up over her head and back down to her sides, again and again, smiling."
+  },
+  "jj_sit": {
+   "style": "active",
+   "label": "JUMPING JACKS: sits back down",
+   "text": "She stops, a little out of breath, steps back to the desk and sits down in her chair, smiling at the camera."
+  },
+  "tt_stand": {
+   "style": "active",
+   "label": "TIKTOK DANCE: stands up",
+   "text": "She pushes back her chair and stands up, stepping back from the desk so that she stays in view in front of the camera."
+  },
+  "tt_dance": {
+   "style": "active",
+   "label": "TIKTOK DANCE",
+   "text": "Standing in front of the camera, she does a short, upbeat TikTok-style dance: quick, playful arm moves and hand gestures and a little hip sway to the beat, smiling at the camera."
+  },
+  "tt_sit": {
+   "style": "active",
+   "label": "TIKTOK DANCE: sits back down",
+   "text": "She finishes the dance with a laugh, steps back to the desk and sits down in her chair, smiling at the camera."
+  },
+  "cam_reach": {
+   "style": "active",
+   "label": "CAMERA: reaches to the phone",
+   "text": "She leans toward the camera and reaches out with one open hand to adjust the phone, her palm coming close to the lens and covering most of the frame."
+  },
+  "cam_back": {
+   "style": "active",
+   "label": "CAMERA: pulls her hand away",
+   "text": "She pulls her hand away from the camera and sits back, settling in and smiling at the camera, ready to start her stream."
+  }
+ },
+ "clips": [
+  {
+   "name": "s10x_count_one_prompt",
+   "picture": "phone",
+   "mouth": true,
+   "tail": 5.0,
+   "audio": [
+    {
+     "fish": "count",
+     "at": 2.0
+    }
+   ],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "audio": 0,
+     "do": "count_ready",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 2,
+     "do": "count_all",
+     "speaking": true
+    },
+    {
+     "after_audio": 0,
+     "do": "hand_down"
+    },
+    {
+     "after_audio": 0,
+     "plus": 2,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_count_steps",
+   "picture": "phone",
+   "mouth": true,
+   "tail": 5.0,
+   "audio": [
+    {
+     "fish": "count",
+     "at": 2.0
+    }
+   ],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "audio": 0,
+     "do": "count_ready",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 2,
+     "do": "count_1",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 3,
+     "do": "count_2",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 4,
+     "do": "count_3",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 5,
+     "do": "count_4",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 6,
+     "do": "count_5",
+     "speaking": true
+    },
+    {
+     "after_audio": 0,
+     "do": "hand_down"
+    },
+    {
+     "after_audio": 0,
+     "plus": 2,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_count_steps_desk",
+   "picture": "desk",
+   "mouth": true,
+   "tail": 5.0,
+   "audio": [
+    {
+     "fish": "count",
+     "at": 2.0
+    }
+   ],
+   "steps": [
+    {
+     "k": 0,
+     "do": "desk_calm"
+    },
+    {
+     "audio": 0,
+     "do": "count_ready",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 2,
+     "do": "count_1",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 3,
+     "do": "count_2",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 4,
+     "do": "count_3",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 5,
+     "do": "count_4",
+     "speaking": true
+    },
+    {
+     "audio": 0,
+     "seg": 6,
+     "do": "count_5",
+     "speaking": true
+    },
+    {
+     "after_audio": 0,
+     "do": "hand_down"
+    },
+    {
+     "after_audio": 0,
+     "plus": 2,
+     "do": "desk_calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_phone",
+   "picture": "phone",
+   "mouth": false,
+   "length": 18.0,
+   "audio": [],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "phone_reach"
+    },
+    {
+     "k": 4,
+     "do": "phone_up"
+    },
+    {
+     "k": 5,
+     "do": "phone_type"
+    },
+    {
+     "k": 9,
+     "do": "phone_away"
+    },
+    {
+     "k": 11,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_chips",
+   "picture": "phone",
+   "mouth": false,
+   "length": 18.0,
+   "audio": [],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "chips_up"
+    },
+    {
+     "k": 4,
+     "do": "chips_eat"
+    },
+    {
+     "k": 6,
+     "do": "chips_chew"
+    },
+    {
+     "k": 9,
+     "do": "chips_away"
+    },
+    {
+     "k": 11,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_chips_crunch",
+   "picture": "phone",
+   "mouth": false,
+   "tail": 4.0,
+   "audio": [
+    {
+     "synth": "crunch",
+     "at": 7.5,
+     "seconds": 2.9
+    },
+    {
+     "fish": "mmm",
+     "at": 11.3
+    }
+   ],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "chips_up"
+    },
+    {
+     "k": 4,
+     "do": "chips_eat"
+    },
+    {
+     "k": 6,
+     "do": "chips_chew"
+    },
+    {
+     "audio": 1,
+     "do": "chips_mmm",
+     "speaking": true
+    },
+    {
+     "after_audio": 1,
+     "do": "chips_away"
+    },
+    {
+     "after_audio": 1,
+     "plus": 2,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_face_in_hands",
+   "picture": "phone",
+   "mouth": true,
+   "tail": 4.0,
+   "audio": [
+    {
+     "fish": "ohno",
+     "at": 8.9
+    }
+   ],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "shock"
+    },
+    {
+     "k": 3,
+     "do": "face_hands"
+    },
+    {
+     "k": 6,
+     "do": "face_up"
+    },
+    {
+     "audio": 0,
+     "do": "embarrassed",
+     "speaking": true
+    },
+    {
+     "after_audio": 0,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_wave",
+   "picture": "phone",
+   "mouth": true,
+   "tail": 4.0,
+   "audio": [
+    {
+     "fish": "hi",
+     "at": 1.6
+    }
+   ],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "audio": 0,
+     "do": "wave",
+     "speaking": true
+    },
+    {
+     "after_audio": 0,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_dance",
+   "picture": "phone",
+   "mouth": false,
+   "length": 16.0,
+   "audio": [],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "dance"
+    },
+    {
+     "k": 10,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_mug",
+   "picture": "phone",
+   "mouth": false,
+   "length": 15.0,
+   "audio": [],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "mug_up"
+    },
+    {
+     "k": 4,
+     "do": "mug_sip"
+    },
+    {
+     "k": 6,
+     "do": "mug_down"
+    },
+    {
+     "k": 8,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_stand_up",
+   "picture": "phone",
+   "mouth": true,
+   "tail": 4.0,
+   "audio": [
+    {
+     "fish": "brb",
+     "at": 1.4
+    },
+    {
+     "fish": "back",
+     "after": 0,
+     "gap": 10.6
+    }
+   ],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "audio": 0,
+     "do": "brb",
+     "speaking": true
+    },
+    {
+     "after_audio": 0,
+     "do": "stand_up"
+    },
+    {
+     "after_audio": 0,
+     "plus": 2,
+     "do": "empty"
+    },
+    {
+     "after_audio": 0,
+     "plus": 5,
+     "do": "sit_down"
+    },
+    {
+     "audio": 1,
+     "do": "back",
+     "speaking": true
+    },
+    {
+     "after_audio": 1,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "s10x_point",
+   "picture": "phone",
+   "mouth": false,
+   "length": 18.0,
+   "audio": [],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "point_ur"
+    },
+    {
+     "k": 5,
+     "do": "hand_down"
+    },
+    {
+     "k": 6,
+     "do": "point_ul"
+    },
+    {
+     "k": 9,
+     "do": "hand_down"
+    },
+    {
+     "k": 10,
+     "do": "point_down"
+    },
+    {
+     "k": 13,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "seg_bottle",
+   "picture": "phone",
+   "mouth": false,
+   "length": 15.0,
+   "audio": [],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "bottle_up"
+    },
+    {
+     "k": 4,
+     "do": "bottle_sip"
+    },
+    {
+     "k": 6,
+     "do": "bottle_down"
+    },
+    {
+     "k": 8,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "seg_camera_start",
+   "picture": "phone",
+   "mouth": false,
+   "length": 9.0,
+   "audio": [],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 1,
+     "do": "cam_reach"
+    },
+    {
+     "k": 3,
+     "do": "cam_back"
+    },
+    {
+     "k": 5,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "seg_jumping_jacks",
+   "picture": "phone",
+   "mouth": false,
+   "length": 17.0,
+   "audio": [],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "jj_stand"
+    },
+    {
+     "k": 4,
+     "do": "jj_jacks"
+    },
+    {
+     "k": 9,
+     "do": "jj_sit"
+    },
+    {
+     "k": 11,
+     "do": "calm"
+    }
+   ]
+  },
+  {
+   "name": "seg_tiktok",
+   "picture": "phone",
+   "mouth": false,
+   "length": 18.0,
+   "audio": [],
+   "steps": [
+    {
+     "k": 0,
+     "do": "calm"
+    },
+    {
+     "k": 2,
+     "do": "tt_stand"
+    },
+    {
+     "k": 4,
+     "do": "tt_dance"
+    },
+    {
+     "k": 10,
+     "do": "tt_sit"
+    },
+    {
+     "k": 12,
+     "do": "calm"
+    }
+   ]
+  }
+ ],
+ "game": {
+  "name": "s10x_game",
+  "picture": "phone",
+  "seeds": [
+   420,
+   421
+  ],
+  "mouth": true,
+  "seconds": 60.0,
+  "yes": [
+   "yes1",
+   "yes2",
+   "yes3"
+  ],
+  "no": [
+   "no1",
+   "no2",
+   "no3"
+  ],
+  "phew": [
+   "phew"
+  ],
+  "react_delay": 0.3,
+  "min_gap": 2.0,
+  "first": 3.0,
+  "focus": "game"
+ },
+ "videos": [
+  {
+   "name": "s10x_hands_objects",
+   "picture": "phone",
+   "seeds": [
+    420,
+    421
+   ],
+   "mouth": true,
+   "segments": [
+    "s10x_count_steps",
+    "s10x_phone",
+    "s10x_chips_crunch",
+    "s10x_mug",
+    "seg_bottle"
+   ],
+   "about": "Hands and objects: counting to five (a prompt per number), phone (reach down, type, put back), chips (with a made-up crunch sound and your 'Mmm'), coffee mug, water bottle."
+  },
+  {
+   "name": "s10x_reactions_pointing",
+   "picture": "phone",
+   "seeds": [
+    420,
+    421
+   ],
+   "mouth": true,
+   "segments": [
+    "s10x_wave",
+    "s10x_count_one_prompt",
+    "s10x_face_in_hands",
+    "s10x_point"
+   ],
+   "about": "Reactions and pointing: wave hello, counting to five (one prompt for the whole count), face in hands then 'oh no...', pointing top right, top left, then down."
+  },
+  {
+   "name": "s10x_get_up",
+   "picture": "phone",
+   "seeds": [
+    420,
+    421
+   ],
+   "mouth": true,
+   "segments": [
+    "seg_camera_start",
+    "s10x_stand_up",
+    "seg_jumping_jacks",
+    "seg_tiktok",
+    "s10x_dance"
+   ],
+   "about": "Out of the chair: starting the stream (hand on the phone, pulls away), 'be right back' then leaves and comes back, jumping jacks, a TikTok-style dance, a dance in her chair."
+  },
+  {
+   "name": "s10x_count_desk",
+   "picture": "desk",
+   "seeds": [
+    420
+   ],
+   "mouth": true,
+   "segments": [
+    "s10x_count_steps_desk"
+   ],
+   "about": "Counting to five on the desk picture (persona51), where her hands are bigger."
+  }
+ ]
+}

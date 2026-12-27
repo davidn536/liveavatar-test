@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/w2b_wan_1088x640/video.mp4",
+    "frames": 139,
+    "fps": 16.0,
+    "duration_s": 8.69,
+    "width": 1088,
+    "height": 640
+  },
+  "identity": {
+    "samples": 18,
+    "first_5s_mean": 0.718,
+    "last_5s_mean": 0.718,
+    "min": 0.622,
+    "mean": 0.716,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.0
+  },
+  "background": {
+    "dE_last_1s": 1.25,
+    "dE_max": 1.38,
+    "flicker_mean": 0.125,
+    "flicker_p95": 0.212
+  },
+  "mouth": {
+    "reference_open": 0.0352,
+    "mean_open": 0.0711,
+    "p95_open": 0.169,
+    "audio_present": true,
+    "corr_at_lag0": 0.188,
+    "best_lag_frames": -4,
+    "best_lag_ms": -250,
+    "best_corr": 0.376
+  }
+}

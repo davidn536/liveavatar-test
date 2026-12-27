@@ -1,0 +1,27 @@
+[
+ {
+  "segment": "s10x_count_steps",
+  "start": 0.0,
+  "end": 18.92
+ },
+ {
+  "segment": "s10x_phone",
+  "start": 18.92,
+  "end": 38.12
+ },
+ {
+  "segment": "s10x_chips_crunch",
+  "start": 38.12,
+  "end": 58.6
+ },
+ {
+  "segment": "s10x_mug",
+  "start": 58.6,
+  "end": 73.96
+ },
+ {
+  "segment": "seg_bottle",
+  "start": 73.96,
+  "end": 89.32
+ }
+]

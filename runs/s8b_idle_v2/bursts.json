@@ -1,0 +1,24 @@
+{
+ "run": "s8b_idle_v2",
+ "duration_s": 60.2,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 1,
+ "bursts_per_minute": 1.0,
+ "events": [
+  {
+   "start": 31.2,
+   "end": 31.2,
+   "reasons": {
+    "hand_up": "hand rose 175 px to above her shoulders"
+   },
+   "prompt": "v2: props her chin on her hand (silent)",
+   "asked_for": false
+  }
+ ]
+}

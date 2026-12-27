@@ -1,0 +1,32 @@
+{
+  "run": "t4_p51_832x448",
+  "rc": 1,
+  "lora_merged_line": true,
+  "lora_params_loaded": 896,
+  "lora_params_unexpected": 0,
+  "lora_loaded": true,
+  "compile_line": "COMPILE: False",
+  "audio_s": 8.93,
+  "fps": 25.0,
+  "clips": 5,
+  "generated_s": 9.48,
+  "total_s": 255,
+  "load_s": 182,
+  "gen_s": 73,
+  "rtf_gen": null,
+  "rtf_total": null,
+  "peak_vram_gib": 75.4,
+  "video": null,
+  "problem_lines": [
+    "[rank0]: Traceback (most recent call last):",
+    "[rank0]: RuntimeError: The expanded size of the tensor (2800) must match the existing size (3640) at non-singleton dimension 1.  Target sizes: [1, 2800, 40, 128].  Tensor sizes: [3640, 40, 128]",
+    "E1218 21:12:38.508000 3757 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 3824) of binary: /workspace/venv/bin/python",
+    "Traceback (most recent call last):",
+    "  File \"/workspace/venv/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 357, in wrapper",
+    "    raise ChildFailedError(",
+    "torch.distributed.elastic.multiprocessing.errors.ChildFailedError: ",
+    "minimal_inference/s2v_streaming_interact.py FAILED",
+    "  error_file: <N/A>",
+    "  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html"
+  ]
+}

@@ -1,0 +1,14 @@
+[
+ {
+  "t": 0,
+  "prompt_file": "af_prompt_mobile_low2.txt"
+ },
+ {
+  "t": 3.5,
+  "prompt_file": "af_prompt_mobile_low2_laugh.txt"
+ },
+ {
+  "t": 6.5,
+  "prompt_file": "af_prompt_mobile_low2.txt"
+ }
+]

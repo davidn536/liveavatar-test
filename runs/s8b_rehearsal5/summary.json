@@ -1,0 +1,16 @@
+{
+  "run": "s8b_rehearsal5",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 315.88,
+  "frames": 7897,
+  "has_audio": true,
+  "total_s": 513,
+  "call_s": 469.56,
+  "denoise_s": 336,
+  "fps_denoise": 23.5,
+  "rtf_call": 1.49,
+  "rtf_total": 1.62,
+  "peak_vram_gib": 43.3
+}

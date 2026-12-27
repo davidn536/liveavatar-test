@@ -1,0 +1,16 @@
+{
+  "run": "s8_i3_idleB",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 60.2,
+  "frames": 1505,
+  "has_audio": true,
+  "total_s": 164,
+  "call_s": 120.32,
+  "denoise_s": 64,
+  "fps_denoise": 23.5,
+  "rtf_call": 2.0,
+  "rtf_total": 2.72,
+  "peak_vram_gib": 42.5
+}

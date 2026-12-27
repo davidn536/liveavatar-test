@@ -1,0 +1,43 @@
+{
+ "run": "s8_i4_idleA_seed421",
+ "duration_s": 60.2,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 2,
+ "bursts_per_minute": 1.99,
+ "events": [
+  {
+   "start": 1.8,
+   "end": 1.8,
+   "reasons": {
+    "hand_up": "hand rose 186 px to above her shoulders"
+   },
+   "prompt": "calm: relaxed, watching her screen (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 8.6,
+   "end": 9.32,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders",
+    "sudden": "picture change 8.1"
+   },
+   "prompt": "calm: relaxed, watching her screen (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 31.4,
+   "end": 31.4,
+   "reasons": {
+    "hand_up": "hand rose 123 px to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/s9_r4_redo/video.mp4",
+    "frames": 3593,
+    "fps": 25.0,
+    "duration_s": 143.72,
+    "width": 448,
+    "height": 832
+  },
+  "identity": {
+    "samples": 300,
+    "first_5s_mean": 0.848,
+    "last_5s_mean": 0.687,
+    "min": 0.325,
+    "mean": 0.625,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.161
+  },
+  "background": {
+    "dE_last_1s": 2.42,
+    "dE_max": 6.21,
+    "flicker_mean": 0.069,
+    "flicker_p95": 0.113
+  },
+  "mouth": {
+    "reference_open": 0.0135,
+    "mean_open": 0.0643,
+    "p95_open": 0.1404,
+    "audio_present": true,
+    "corr_at_lag0": 0.667,
+    "best_lag_frames": 1,
+    "best_lag_ms": 40,
+    "best_corr": 0.674
+  }
+}

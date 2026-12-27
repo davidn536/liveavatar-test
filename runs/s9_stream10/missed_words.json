@@ -1,0 +1,49 @@
+{
+ "run": "s9_stream10",
+ "source": "measured here (3250 frames in 173 s, every 2, det 320)",
+ "rule": {
+  "loud_db": -30.0,
+  "shut": 0.035,
+  "lag": 2,
+  "max_gap": 2,
+  "min_frames": 8
+ },
+ "missed_words": [
+  {
+   "chunk": 99,
+   "from_s": 126.44,
+   "to_s": 126.84,
+   "seconds": 0.32
+  },
+  {
+   "chunk": 136,
+   "from_s": 174.28,
+   "to_s": 174.76,
+   "seconds": 0.4
+  },
+  {
+   "chunk": 207,
+   "from_s": 265.48,
+   "to_s": 265.8,
+   "seconds": 0.32
+  },
+  {
+   "chunk": 247,
+   "from_s": 316.16,
+   "to_s": 316.48,
+   "seconds": 0.32
+  },
+  {
+   "chunk": 251,
+   "from_s": 321.04,
+   "to_s": 321.76,
+   "seconds": 0.68
+  },
+  {
+   "chunk": 446,
+   "from_s": 571.32,
+   "to_s": 571.64,
+   "seconds": 0.32
+  }
+ ]
+}

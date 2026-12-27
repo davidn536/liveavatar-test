@@ -1,0 +1,10 @@
+# Session 8b (2026-12-22, overnight follow-up at Claude's discretion; David allowed one batch, about $6 at most).
+# Same pod, picture, settings as Session 8 (448x832, seed 420, no add-on). From Session 8's first idle clips: calm idle
+# is steady (i1: 0 bursts, face match 0.84 -> 0.82) and body mannerisms show (hair tuck, necklace, sigh, neck stretch),
+# but subtle face-only ones mostly don't (lip bite, look aside, glance, chin on hand, twirl).
+#   long_idle    5 min of silence cycling all 12 mannerisms (35 of them): drift and burst rate over a longer stretch
+#   rehearsal5   5.3 min: David's three replies twice, with 18-22 s idle gaps: drift and bursts in a stream-like stretch
+#   idle_v2      60 s: the five weak mannerisms reworded more clearly and held for 3 chunks (3.8 s)
+s8b_idle_v2     | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/silence_60s.wav     | /workspace/inputs/s8_calm_silent.txt     | --prompt-schedule /workspace/inputs/s8b_idle_v2.json
+s8b_long_idle   | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/silence_300s.wav    | /workspace/inputs/s8_calm_silent.txt     | --prompt-schedule /workspace/inputs/s8_idle_long.json
+s8b_rehearsal5  | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s8b_rehearsal5.wav  | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s8b_rehearsal5.json

@@ -1,0 +1,32 @@
+{
+  "run": "smoke",
+  "rc": 0,
+  "lora_merged_line": true,
+  "lora_params_loaded": 896,
+  "lora_params_unexpected": 0,
+  "lora_loaded": true,
+  "compile_line": "COMPILE: False",
+  "audio_s": 17.72,
+  "fps": 25.0,
+  "clips": 2,
+  "generated_s": 3.72,
+  "total_s": 419,
+  "load_s": 241,
+  "gen_s": 178,
+  "rtf_gen": 47.85,
+  "rtf_total": 112.63,
+  "peak_vram_gib": 60.4,
+  "video": {
+    "file": "video.mp4",
+    "duration_s": 3.72,
+    "width": 704,
+    "height": 384,
+    "fps": "25/1",
+    "frames": "93",
+    "has_audio": true,
+    "all_mp4s": [
+      "video.mp4"
+    ]
+  },
+  "problem_lines": []
+}

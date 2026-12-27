@@ -1,0 +1,49 @@
+run w1_wan_832x448: base Wan2.2-S2V (no Live Avatar), size=832*480 steps=40 guide=4.5 seed=420
+[1797631734] [2026-12-18 22:08:54,767] INFO: Generation job args: Namespace(task='s2v-14B', size='832*480', frame_num=81, ckpt_dir='/workspace/LiveAvatar/ckpt/Wan2.2-S2V-14B', offload_model=True, ulysses_size=1, t5_fsdp=False, t5_cpu=False, dit_fsdp=False, save_file='/workspace/runs/w1_wan_832x448/video.mp4', prompt='An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. She sits still and relaxed with her forearms resting on the desk, speaking softly to the camera with a gentle smile, small nods and slight head tilts. Her arms and hands stay still on the desk. Realistic photo style, steady camera, sharp focus, soft light on her face.', use_prompt_extend=False, prompt_extend_method='local_qwen', prompt_extend_model=None, prompt_extend_target_lang='zh', base_seed=420, image='/workspace/inputs/persona51_tight.png', sample_solver='unipc', sample_steps=40, sample_shift=3, sample_guide_scale=4.5, convert_model_dtype=True, src_root_path=None, refert_num=77, replace_flag=False, use_relighting_lora=False, num_clip=None, audio='/workspace/inputs/fish_script10.mp3', enable_tts=False, tts_prompt_audio=None, tts_prompt_text=None, tts_text=None, pose_video=None, start_from_ref=False, infer_frames=80)
+[1797631734] [2026-12-18 22:08:54,767] INFO: Generation model config: {'__name__': 'Config: Wan S2V 14B', 't5_model': 'umt5_xxl', 't5_dtype': torch.bfloat16, 'text_len': 512, 'param_dtype': torch.bfloat16, 'num_train_timesteps': 1000, 'sample_fps': 16, 'sample_neg_prompt': '画面模糊，最差质量，画面模糊，细节模糊不清，情绪激动剧烈，手快速抖动，字幕，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走', 'frame_num': 81, 't5_checkpoint': 'models_t5_umt5-xxl-enc-bf16.pth', 't5_tokenizer': 'google/umt5-xxl', 'vae_checkpoint': 'Wan2.1_VAE.pth', 'vae_stride': (4, 8, 8), 'wav2vec': 'wav2vec2-large-xlsr-53-english', 'num_heads': 40, 'transformer': {'__name__': 'Config: Transformer config for WanModel_S2V', 'patch_size': (1, 2, 2), 'dim': 5120, 'ffn_dim': 13824, 'freq_dim': 256, 'num_heads': 40, 'num_layers': 40, 'window_size': (-1, -1), 'qk_norm': True, 'cross_attn_norm': True, 'eps': 1e-06, 'enable_adain': True, 'adain_mode': 'attn_norm', 'audio_inject_layers': [0, 4, 8, 12, 16, 20, 24, 27, 30, 33, 36, 39], 'zero_init': True, 'zero_timestep': True, 'enable_motioner': False, 'add_last_motion': True, 'trainable_token': False, 'enable_tsm': False, 'enable_framepack': True, 'framepack_drop_mode': 'padd', 'audio_dim': 1024, 'motion_frames': 73, 'cond_dim': 16}, 'drop_first_motion': True, 'sample_shift': 3, 'sample_steps': 40, 'sample_guide_scale': 4.5}
+[1797631734] [2026-12-18 22:08:54,767] INFO: Input prompt: An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. She sits still and relaxed with her forearms resting on the desk, speaking softly to the camera with a gentle smile, small nods and slight head tilts. Her arms and hands stay still on the desk. Realistic photo style, steady camera, sharp focus, soft light on her face.
+[1797631734] [2026-12-18 22:08:54,844] INFO: Input image: /workspace/inputs/persona51_tight.png
+[1797631734] [2026-12-18 22:08:54,844] INFO: Creating WanS2V pipeline.
+[1797631785] [2026-12-18 22:09:45,038] INFO: loading /workspace/LiveAvatar/ckpt/Wan2.2-S2V-14B/models_t5_umt5-xxl-enc-bf16.pth
+[1797631796] [2026-12-18 22:09:56,510] INFO: loading /workspace/LiveAvatar/ckpt/Wan2.2-S2V-14B/Wan2.1_VAE.pth
+[1797631796] [2026-12-18 22:09:56,919] INFO: Creating WanModel from /workspace/LiveAvatar/ckpt/Wan2.2-S2V-14B
+[1797631810] Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:04<00:12,  4.15s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:08<00:08,  4.24s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:12<00:04,  4.20s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  2.99s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.44s/it]
+[1797631810] There are modules in WanModel_S2V that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[1797631811] [2026-12-18 22:10:11,094] INFO: Generating video ...
+[1797631842]   0%|          | 0/40 [00:00<?, ?it/s]  0%|          | 0/40 [00:00<?, ?it/s]
+[1797631842] Traceback (most recent call last):
+[1797631842]   File "/workspace/Wan2.2/generate.py", line 575, in <module>
+[1797631842]     generate(args)
+[1797631842]   File "/workspace/Wan2.2/generate.py", line 496, in generate
+[1797631842]     video = wan_s2v.generate(
+[1797631842]   File "/workspace/Wan2.2/wan/speech2video.py", line 623, in generate
+[1797631842]     noise_pred_cond = self.noise_model(
+[1797631842]   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+[1797631842]     return self._call_impl(*args, **kwargs)
+[1797631842]   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+[1797631842]     return forward_call(*args, **kwargs)
+[1797631842]   File "/workspace/Wan2.2/wan/modules/s2v/model_s2v.py", line 846, in forward
+[1797631842]     x = block(x, **kwargs)
+[1797631842]   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+[1797631842]     return self._call_impl(*args, **kwargs)
+[1797631842]   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+[1797631842]     return forward_call(*args, **kwargs)
+[1797631842]   File "/workspace/Wan2.2/wan/modules/s2v/model_s2v.py", line 218, in forward
+[1797631842]     y = self.self_attn(norm_x, seq_lens, grid_sizes, freqs)
+[1797631842]   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+[1797631842]     return self._call_impl(*args, **kwargs)
+[1797631842]   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+[1797631842]     return forward_call(*args, **kwargs)
+[1797631842]   File "/workspace/Wan2.2/wan/modules/s2v/model_s2v.py", line 171, in forward
+[1797631842]     x = flash_attention(
+[1797631842]   File "/workspace/Wan2.2/wan/modules/attention.py", line 110, in flash_attention
+[1797631842]     deterministic=deterministic)[0].unflatten(0, (b, lq))
+[1797631842]   File "/workspace/venv/lib/python3.10/site-packages/torch/_tensor.py", line 1433, in unflatten
+[1797631842]     return super().unflatten(dim, sizes)
+[1797631842] RuntimeError: unflatten: Provided sizes [1, 30576] don't multiply up to the size of dim 0 (40) in the input tensor
+{"run": "w1_wan_832x448", "status": "PROBLEM", "rc": 1, "output_size": "", "video_s": null, "frames": null, "load_s": 137, "gen_s": 34, "total_s": 171, "rtf_gen": null, "rtf_total": null, "peak_vram_gib": 42.8}
+==== w1_wan_832x448: PROBLEM (exit code 1)
+run w2_wan_1088x640: base Wan2.2-S2V (no Live Avatar), size=1024*704 steps=40 guide=4.5 seed=420
+Terminated
+{"run": "w2_wan_1088x640", "status": "PROBLEM", "rc": 143, "output_size": "", "video_s": null, "frames": null, "load_s": null, "gen_s": null, "total_s": 42, "rtf_gen": null, "rtf_total": null, "peak_vram_gib": 0.0}
+==== w2_wan_1088x640: PROBLEM (exit code 143)

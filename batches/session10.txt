@@ -1,0 +1,7 @@
+# Session 10 (2026-12-24): missed words. s9_stream10 again (same picture, audio, prompts and seed, so the video is the
+# same up to the first remade chunk), with the skip back-up on and the new mouth check (patch 04): a chunk where her
+# voice is loud but her mouth stays shut for 0.3 s or more is remade, like a chunk with a skip. Last night's video had
+# 6 such missed words (126.4, 174.3, 265.5, 316.2, 321.0 "honestly", 571.3 s; scripts/mouth_check.py scan) and 1 skip
+# left (8.0 s). Budget 160 redo tries (80 could run out: back-ups cost more, and last night used 23 for skips alone).
+# The run limit is 60 min (last night 18 min; the mouth check and back-ups add some). The prompt schedule still has the hair twirl (built before David dropped it), to keep the comparison.
+s10_stream10_mouth | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s9_stream10.wav | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s9_stream10.json --redo-skips 3 --redo-skips-backup --redo-skips-budget 160 --redo-mouth-cmd /workspace/scripts/mouth_helper.sh

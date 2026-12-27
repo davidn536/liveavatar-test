@@ -1,0 +1,4 @@
+[00:39:34] BATCH START: 1 runs from /workspace/inputs/session4.txt
+[00:39:34] run 1/1 t8_p51_tight_slow: defaults 
+[00:50:13] run 1/1 t8_p51_tight_slow finished rc=0: t8_p51_tight_slow: OK (exit code 0)
+[00:50:13] BATCH DONE

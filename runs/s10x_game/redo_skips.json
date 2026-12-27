@@ -1,0 +1,127 @@
+{
+  "max_tries": 3,
+  "budget": 80,
+  "backup": true,
+  "backups": [],
+  "min_change": 6.0,
+  "ratio": 3.0,
+  "chunks_checked": 47,
+  "checks": 51,
+  "check_seconds": 44.3,
+  "chunks_with_a_skip_on_first_try": 3,
+  "redo_tries": 4,
+  "chunks_still_with_a_skip": 0,
+  "chunks": [
+    {
+      "from_s": 3.56,
+      "to_s": 4.84,
+      "tries": [
+        {
+          "score": 7.42,
+          "jumps": [
+            {
+              "at_s": 4.76,
+              "change": 7.4,
+              "median": 1.1
+            },
+            {
+              "at_s": 4.8,
+              "change": 6.8,
+              "median": 1.2
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 0.0,
+          "jumps": [],
+          "missed": []
+        }
+      ],
+      "chunk": 3,
+      "kept_try": 1
+    },
+    {
+      "from_s": 27.88,
+      "to_s": 29.16,
+      "tries": [
+        {
+          "score": 17.27,
+          "jumps": [
+            {
+              "at_s": 27.96,
+              "change": 12.3,
+              "median": 3.2
+            },
+            {
+              "at_s": 28.0,
+              "change": 17.3,
+              "median": 5.3
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 22.7,
+          "jumps": [
+            {
+              "at_s": 28.04,
+              "change": 22.7,
+              "median": 2.1
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 0.0,
+          "jumps": [],
+          "missed": []
+        }
+      ],
+      "chunk": 22,
+      "kept_try": 2
+    },
+    {
+      "from_s": 33.0,
+      "to_s": 34.28,
+      "tries": [
+        {
+          "score": 7.91,
+          "jumps": [
+            {
+              "at_s": 33.64,
+              "change": 7.9,
+              "median": 0.3
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 0.0,
+          "jumps": [],
+          "missed": []
+        }
+      ],
+      "chunk": 26,
+      "kept_try": 1
+    }
+  ],
+  "mouth": {
+    "helper": {
+      "ready": true,
+      "frames": 1500,
+      "fps": 25.0,
+      "rule": {
+        "loud_db": -30.0,
+        "shut": 0.035,
+        "lag": 2,
+        "max_gap": 2,
+        "min_frames": 8
+      }
+    },
+    "failed": null,
+    "seconds": 32.4,
+    "chunks_with_a_missed_word_on_first_try": 0,
+    "chunks_still_with_a_missed_word": 0
+  }
+}

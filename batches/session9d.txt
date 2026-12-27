@@ -1,0 +1,5 @@
+# Session 9d (2026-12-23, overnight, fix and retest): s9_r5_redo again with --redo-skips-backup. In 9a-9c the only
+# skips three redos could not fix were where the funny reply's voice starts (8.0 s and 269.2 s in rehearsal5); the
+# first 7.4 s are identical in every run, so a redo always starts from the same history. With the back-up, a chunk
+# whose every try fails makes the chunk before it again from fresh noise, then itself again.
+s9_r5_backup | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s8b_rehearsal5.wav | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s8b_rehearsal5.json --redo-skips 3 --redo-skips-backup

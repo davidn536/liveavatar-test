@@ -1,0 +1,16 @@
+{
+  "run": "s9_long_idle_redo",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 300.2,
+  "frames": 7505,
+  "has_audio": true,
+  "total_s": 544,
+  "call_s": 493.85,
+  "denoise_s": 368,
+  "fps_denoise": 20.4,
+  "rtf_call": 1.65,
+  "rtf_total": 1.81,
+  "peak_vram_gib": 46.8
+}

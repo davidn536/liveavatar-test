@@ -1,0 +1,33 @@
+{
+  "max_tries": 3,
+  "budget": 80,
+  "backup": true,
+  "backups": [],
+  "min_change": 6.0,
+  "ratio": 3.0,
+  "chunks_checked": 15,
+  "checks": 15,
+  "check_seconds": 27.9,
+  "chunks_with_a_skip_on_first_try": 0,
+  "redo_tries": 0,
+  "chunks_still_with_a_skip": 0,
+  "chunks": [],
+  "mouth": {
+    "helper": {
+      "ready": true,
+      "frames": 474,
+      "fps": 25.0,
+      "rule": {
+        "loud_db": -30.0,
+        "shut": 0.035,
+        "lag": 2,
+        "max_gap": 2,
+        "min_frames": 8
+      }
+    },
+    "failed": null,
+    "seconds": 24.0,
+    "chunks_with_a_missed_word_on_first_try": 0,
+    "chunks_still_with_a_missed_word": 0
+  }
+}

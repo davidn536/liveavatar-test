@@ -1,0 +1,19 @@
+{
+ "run": "s9_r5_readlead",
+ "source": "metrics/per_frame.csv (every frame)",
+ "rule": {
+  "loud_db": -30.0,
+  "shut": 0.035,
+  "lag": 2,
+  "max_gap": 2,
+  "min_frames": 8
+ },
+ "missed_words": [
+  {
+   "chunk": 51,
+   "from_s": 65.12,
+   "to_s": 65.44,
+   "seconds": 0.32
+  }
+ ]
+}

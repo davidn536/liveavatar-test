@@ -1,0 +1,33 @@
+{
+  "run": "t2_p51",
+  "rc": 0,
+  "lora_merged_line": true,
+  "lora_params_loaded": 896,
+  "lora_params_unexpected": 0,
+  "lora_loaded": true,
+  "compile_line": "COMPILE: False",
+  "audio_s": 8.93,
+  "fps": 25.0,
+  "clips": 5,
+  "generated_s": 9.48,
+  "total_s": 400,
+  "load_s": 195,
+  "gen_s": 205,
+  "rtf_gen": 21.62,
+  "rtf_total": 42.19,
+  "peak_vram_gib": 60.9,
+  "video": {
+    "file": "video.mp4",
+    "duration_s": 8.93,
+    "width": 704,
+    "height": 384,
+    "fps": "25/1",
+    "frames": "223",
+    "has_audio": true,
+    "all_mp4s": [
+      "video_synced.mp4",
+      "video.mp4"
+    ]
+  },
+  "problem_lines": []
+}

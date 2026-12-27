@@ -1,0 +1,22 @@
+[20:33:18] BATCH START: 10 runs from /workspace/inputs/session10c.txt
+[20:33:18] run 1/10: s10x_hands_objects START
+[20:39:10] run 1/10: s10x_hands_objects END rc=0 status=OK
+[20:39:10] run 2/10: s10x_hands_objects_s421 START
+[20:47:20] run 2/10: s10x_hands_objects_s421 END rc=0 status=OK
+[20:47:20] run 3/10: s10x_reactions_pointing START
+[20:52:06] run 3/10: s10x_reactions_pointing END rc=0 status=OK
+[20:52:06] run 4/10: s10x_reactions_pointing_s421 START
+[20:56:43] run 4/10: s10x_reactions_pointing_s421 END rc=0 status=OK
+[20:56:43] run 5/10: s10x_get_up START
+[21:02:13] run 5/10: s10x_get_up END rc=0 status=OK
+[21:02:13] run 6/10: s10x_get_up_s421 START
+[21:07:28] run 6/10: s10x_get_up_s421 END rc=0 status=OK
+[21:07:28] run 7/10: s10x_count_desk START
+[21:10:33] run 7/10: s10x_count_desk END rc=0 status=OK
+[21:10:33] run 8/10: s10x_game START
+[21:15:03] run 8/10: s10x_game END rc=0 status=OK
+[21:15:03] run 9/10: s10x_game_s421 START
+[21:19:22] run 9/10: s10x_game_s421 END rc=0 status=OK
+[21:19:22] run 10/10: s10_stream10_mouth START
+[21:46:57] run 10/10: s10_stream10_mouth END rc=0 status=OK
+[21:46:57] BATCH DONE

@@ -1,0 +1,16 @@
+{
+  "run": "af1c_p51",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "768x512",
+  "video_s": 9.0,
+  "frames": 225,
+  "has_audio": true,
+  "total_s": 130,
+  "call_s": 84.6,
+  "denoise_s": 11,
+  "fps_denoise": 20.5,
+  "rtf_call": 9.4,
+  "rtf_total": 14.44,
+  "peak_vram_gib": 42.4
+}

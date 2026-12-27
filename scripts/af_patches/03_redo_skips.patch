@@ -1,0 +1,529 @@
+diff --git a/inference.py b/inference.py
+index e3fd676..0647a32 100644
+--- a/inference.py
++++ b/inference.py
+@@ -70,6 +70,24 @@ def build_arg_parser() -> argparse.ArgumentParser:
+         help="Guide size = output size / this. Default: from the LoRA metadata or a refX.Y file name.",
+     )
+     generation.add_argument("--reference-attention-strength", type=float, default=1.0)
++    # Local change (Live Avatar test, 2026-12-23): redo chunks that contain a skip (a one-frame jump in the picture).
++    generation.add_argument(
++        "--redo-skips",
++        type=int,
++        default=1,
++        metavar="TRIES",
++        help="Check each chunk after the first for a skip and denoise it again from fresh noise, up to TRIES tries "
++        "in all (1 = off). Writes redo_skips.json next to the output.",
++    )
++    generation.add_argument("--redo-skips-min-change", type=float, default=6.0)
++    generation.add_argument(
++        "--redo-skips-budget", type=int, default=80, help="Redo tries allowed in the whole run (default 80)."
++    )
++    generation.add_argument(
++        "--redo-skips-backup",
++        action="store_true",
++        help="When every try of a chunk has a skip, redo the chunk before it too (once), then the chunk again.",
++    )
+     generation.add_argument(
+         "--prompt-schedule",
+         type=Path,
+@@ -297,7 +315,13 @@ def main() -> None:
+             reference_video_path=None if args.reference_video is None else str(args.reference_video),
+             reference_downscale_factor=reference_downscale_factor or 1,
+             reference_attention_strength=args.reference_attention_strength,
++            redo_skips_tries=args.redo_skips,
++            redo_skips_min_change=args.redo_skips_min_change,
++            redo_skips_budget=args.redo_skips_budget,
++            redo_skips_backup=args.redo_skips_backup,
+         )
++        if getattr(pipeline, "last_redo_skips", None) is not None:  # before the decode, so a late failure keeps it
++            (Path(output_path).parent / "redo_skips.json").write_text(json.dumps(pipeline.last_redo_skips, indent=2))
+ 
+         encode_video(
+             video=video,
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+index 6f9664c..73ec60d 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+@@ -1,11 +1,14 @@
+ from __future__ import annotations
+ 
+ import logging
+-from dataclasses import dataclass, replace
+-from collections.abc import Iterator
++import time
++from dataclasses import dataclass, field, replace
++from collections.abc import Callable, Iterator
+ from typing import Literal
+ 
++import numpy as np
+ import torch
++import torch.nn.functional as F
+ 
+ from ltx_core.components.guiders import CFGGuider, STGGuider
+ from ltx_core.conditioning import (
+@@ -122,6 +125,134 @@ def prompt_index_for_latent_frame(
+     return idx, start_s
+ 
+ 
++# Local change (Live Avatar test, 2026-12-23): "redo skips". A skip is a one-frame jump in the picture (the model
++# drawing a cut, like an edit in a video). After each AR chunk, the chunk is decoded with two latent frames before it
++# and checked with the same rule as the project's scripts/mask_skips.py: on greyscale frames at a quarter of the
++# size, a frame-to-frame change of at least min_change and more than ratio x the median change of the 10 frames
++# around it. A chunk with a skip is denoised again from fresh noise (see autoregressive_euler_denoising_loop).
++@dataclass
++class RedoSkips:
++    decoder_factory: Callable[[], VideoDecoder]
++    tiling_config: TilingConfig | None
++    fps: float
++    seed: int
++    max_tries: int = 3
++    budget: int | None = None  # redo tries (and back-ups) allowed in the whole run
++    backup: bool = False  # when every try of a chunk fails, redo the chunk before it too (once)
++    min_change: float = 6.0
++    ratio: float = 3.0
++    context_latent_frames: int = 2
++    decoder: VideoDecoder | None = None
++    chunks: dict = field(default_factory=dict)
++    checked: int = 0
++    check_seconds: float = 0.0
++    log: list = field(default_factory=list)  # filled by the AR loop: kept tries and back-ups
++
++    def report(self) -> dict:
++        kept_by_loop = {e["chunk"]: e["kept_try"] for e in self.log if "kept_try" in e}  # the last pass wins
++
++        def kept(k, tries):
++            if k in kept_by_loop and kept_by_loop[k] < len(tries):  # a try whose check raised is not in tries
++                return kept_by_loop[k]
++            clean = [i for i, t in enumerate(tries) if t["score"] == 0]
++            return clean[0] if clean else min(range(len(tries)), key=lambda i: tries[i]["score"])
++
++        with_skip = {k: v for k, v in self.chunks.items() if any(t["score"] > 0 for t in v["tries"])}
++        rows = [dict(v, chunk=k, kept_try=kept(k, v["tries"])) for k, v in sorted(with_skip.items())]
++        backups = [e for e in self.log if "backup_to" in e]
++        return {
++            "max_tries": self.max_tries,
++            "budget": self.budget,
++            "backup": self.backup,
++            "backups": backups,
++            "min_change": self.min_change,
++            "ratio": self.ratio,
++            "chunks_checked": self.checked - sum(len(v["tries"]) - 1 for v in self.chunks.values()),
++            "checks": self.checked,
++            "check_seconds": round(self.check_seconds, 1),
++            "chunks_with_a_skip_on_first_try": sum(1 for r in rows if r["tries"][0]["score"] > 0),
++            "redo_tries": self.checked - len(self.chunks),
++            "chunks_still_with_a_skip": sum(1 for r in rows if r["tries"][r["kept_try"]]["score"] > 0),
++            "chunks": rows,
++        }
++
++
++def skip_jumps(gray: torch.Tensor, first: int, min_change: float, ratio: float) -> list[tuple[int, float, float]]:
++    """One-frame jumps in gray [F, h, w]: (frame index, change, median change around it), for frames >= first."""
++    d = (gray[1:] - gray[:-1]).abs().mean(dim=(1, 2)).float().cpu().numpy()
++    d = np.concatenate([[0.0], d])  # d[i]: change from frame i-1 to frame i
++    jumps = []
++    for i in range(max(first, 2), len(d)):
++        ctx = np.concatenate([d[max(1, i - 5):i], d[i + 1:i + 6]])
++        med = float(np.median(ctx)) if ctx.size else 0.0
++        if d[i] >= min_change and d[i] > ratio * med:
++            jumps.append((i, float(d[i]), med))
++    return jumps
++
++
++def frames_to_small_gray(frames: torch.Tensor) -> torch.Tensor:
++    """[F, H, W, 3] uint8 RGB -> [F, H/4, W/4] float grey (BT.601 weights, bilinear, like cv2.resize)."""
++    x = frames.float()
++    gray = 0.299 * x[..., 0] + 0.587 * x[..., 1] + 0.114 * x[..., 2]
++    h, w = gray.shape[1] // 4, gray.shape[2] // 4
++    return F.interpolate(gray[:, None], size=(h, w), mode="bilinear", align_corners=False)[:, 0]
++
++
++def make_skip_check(cfg: RedoSkips, video_tools, prefix_token_count: int):
++    target = video_tools.target_shape
++    tokens_per_frame = video_tools.patchifier.get_token_count(target._replace(frames=1))
++
++    def check(video_state: LatentState, chunk_idx: int, frame_start: int, frame_end: int, attempt: int) -> float:
++        t0 = time.perf_counter()
++        first_latent = max(0, frame_start - cfg.context_latent_frames)
++        tokens = video_state.latent[
++            :, prefix_token_count + first_latent * tokens_per_frame : prefix_token_count + frame_end * tokens_per_frame
++        ]
++        latent = video_tools.patchifier.unpatchify(tokens, output_shape=target._replace(frames=frame_end - first_latent))
++        if cfg.decoder is None:
++            cfg.decoder = cfg.decoder_factory()
++        generator = torch.Generator(device=latent.device).manual_seed(cfg.seed + 104729)
++        frames = torch.cat(list(vae_decode_video(latent, cfg.decoder, cfg.tiling_config, generator)), dim=0)
++        # Decoded frame w is output frame VAE_TEMPORAL_SCALE * first_latent + w; the chunk starts at frame `first`.
++        first = 1 + VAE_TEMPORAL_SCALE * (frame_start - first_latent - 1)
++        jumps = skip_jumps(frames_to_small_gray(frames), first, cfg.min_change, cfg.ratio)
++        score = max((c for _, c, _ in jumps), default=0.0)
++        base = VAE_TEMPORAL_SCALE * first_latent
++        entry = cfg.chunks.setdefault(
++            chunk_idx,
++            {
++                "from_s": round((base + first) / cfg.fps, 2),
++                "to_s": round((base + frames.shape[0]) / cfg.fps, 2),
++                "tries": [],
++            },
++        )
++        entry["tries"].append(
++            {
++                "score": round(score, 2),
++                "jumps": [{"at_s": round((base + i) / cfg.fps, 2), "change": round(c, 1), "median": round(m, 1)} for i, c, m in jumps],
++            }
++        )
++        if latent.is_cuda:
++            torch.cuda.synchronize()
++        cfg.check_seconds += time.perf_counter() - t0
++        cfg.checked += 1
++        if jumps:
++            logger.info(
++                "redo skips: chunk %d (%.2f-%.2f s), try %d (up to %d a pass): jump at %s",
++                chunk_idx,
++                entry["from_s"],
++                entry["to_s"],
++                attempt + 1,
++                cfg.max_tries,
++                ", ".join(f"{j['at_s']:.2f} s ({j['change']} vs {j['median']})" for j in entry["tries"][-1]["jumps"]),
++            )
++        elif attempt > 0:
++            logger.info("redo skips: chunk %d, try %d (up to %d a pass) is clean", chunk_idx, attempt + 1, cfg.max_tries)
++        return score
++
++    return check
++
++
+ @dataclass
+ class _FastA2VidModules:
+     text_encoder: GemmaTextEncoder
+@@ -648,6 +779,7 @@ class A2VidDistilledPipeline:
+         reference_latent: torch.Tensor | None = None,
+         reference_downscale_factor: int = 1,
+         reference_attention_strength: float = 1.0,
++        redo_skips: RedoSkips | None = None,
+     ) -> LatentState:
+         video_state, video_tools = noise_video_state(
+             output_shape=output_shape,
+@@ -708,6 +840,21 @@ class A2VidDistilledPipeline:
+             reference_positions=reference_positions,
+             reference_tokens_per_frame=reference_tokens_per_frame,
+             reference_attention_strength=reference_attention_strength,
++            chunk_check_fn=(
++                make_skip_check(redo_skips, video_tools, video_state.conditioning_prefix_token_count)
++                if redo_skips is not None
++                else None
++            ),
++            chunk_max_tries=redo_skips.max_tries if redo_skips is not None else 1,
++            redo_generator=(
++                torch.Generator(device=self.device).manual_seed(redo_skips.seed + 1_000_003)
++                if redo_skips is not None
++                else None
++            ),
++            redo_noise_scale=float(noise_scale),
++            redo_budget=redo_skips.budget if redo_skips is not None else None,
++            redo_backup=redo_skips.backup if redo_skips is not None else False,
++            redo_log=redo_skips.log if redo_skips is not None else None,
+         )
+         video_state = video_tools.clear_conditioning(video_state)
+         return video_tools.unpatchify(video_state)
+@@ -993,6 +1140,10 @@ class A2VidDistilledPipeline:
+         reference_video_path: str | None = None,
+         reference_downscale_factor: int = 1,
+         reference_attention_strength: float = 1.0,
++        redo_skips_tries: int = 1,
++        redo_skips_min_change: float = 6.0,
++        redo_skips_budget: int | None = None,
++        redo_skips_backup: bool = False,
+     ) -> tuple[Iterator[torch.Tensor], Audio]:
+         if inference_behavior not in ("default", "ar"):
+             raise ValueError(
+@@ -1076,6 +1227,7 @@ class A2VidDistilledPipeline:
+         self.last_audio_latent = None
+         self.last_stage1_video_latent = None
+         self.last_final_video_latent = None
++        self.last_redo_skips = None
+ 
+         fast_modules = (
+             self._get_fast_modules(stage_mode=stage_mode, transformer_extra_config=transformer_extra_config)
+@@ -1242,6 +1394,20 @@ class A2VidDistilledPipeline:
+ 
+         if inference_behavior == "ar":
+             total_video_latent_frames = self._total_video_latent_frames(output_shape)
++            redo_cfg = None
++            if redo_skips_tries > 1:
++                redo_cfg = RedoSkips(
++                    decoder_factory=lambda: (
++                        fast_modules.video_decoder if fast_modules is not None else self.model_ledger.video_decoder()
++                    ),
++                    tiling_config=tiling_config,
++                    fps=frame_rate,
++                    seed=seed,
++                    max_tries=redo_skips_tries,
++                    budget=redo_skips_budget,
++                    backup=redo_skips_backup,
++                    min_change=redo_skips_min_change,
++                )
+ 
+             video_state = self._denoise_video_only_ar(
+                 output_shape=output_shape,
+@@ -1270,7 +1436,22 @@ class A2VidDistilledPipeline:
+                 reference_latent=reference_latent,
+                 reference_downscale_factor=reference_downscale_factor,
+                 reference_attention_strength=reference_attention_strength,
++                redo_skips=redo_cfg,
+             )
++            if redo_cfg is not None:
++                redo_cfg.decoder = None
++                self.last_redo_skips = redo_cfg.report()
++                logger.info(
++                    "redo skips: %d chunks checked (%.1f s of checks); %d had a skip on the first try, %d redo tries, "
++                    "%d back-ups, %d still have one",
++                    self.last_redo_skips["chunks_checked"],
++                    self.last_redo_skips["check_seconds"],
++                    self.last_redo_skips["chunks_with_a_skip_on_first_try"],
++                    self.last_redo_skips["redo_tries"],
++                    len(self.last_redo_skips["backups"]),
++                    self.last_redo_skips["chunks_still_with_a_skip"],
++                )
++                cleanup_memory()
+         else:
+             video_state = denoise_video_only(
+                 output_shape=output_shape,
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py b/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
+index 2e6aa5e..137e2b2 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
+@@ -82,6 +82,10 @@ class ARA2VidDistilledPipeline(A2VidDistilledPipeline):
+         reference_video_path: str | None = None,
+         reference_downscale_factor: int = 1,
+         reference_attention_strength: float = 1.0,
++        redo_skips_tries: int = 1,
++        redo_skips_min_change: float = 6.0,
++        redo_skips_budget: int | None = None,
++        redo_skips_backup: bool = False,
+     ) -> tuple[Iterator[torch.Tensor], Audio]:
+         return super().__call__(
+             prompt=prompt,
+@@ -124,6 +128,10 @@ class ARA2VidDistilledPipeline(A2VidDistilledPipeline):
+             reference_video_path=reference_video_path,
+             reference_downscale_factor=reference_downscale_factor,
+             reference_attention_strength=reference_attention_strength,
++            redo_skips_tries=redo_skips_tries,
++            redo_skips_min_change=redo_skips_min_change,
++            redo_skips_budget=redo_skips_budget,
++            redo_skips_backup=redo_skips_backup,
+         )
+ 
+ 
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py b/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py
+index 752d98a..9dd875b 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import logging
+ import math
+ from dataclasses import replace
+ from typing import Callable, Literal
+@@ -473,8 +474,32 @@ def autoregressive_euler_denoising_loop(
+     reference_positions: torch.Tensor | None = None,
+     reference_tokens_per_frame: int = 0,
+     reference_attention_strength: float = 1.0,
++    chunk_check_fn: Callable[[LatentState, int, int, int, int], float] | None = None,
++    chunk_max_tries: int = 1,
++    redo_generator: torch.Generator | None = None,
++    redo_noise_scale: float = 1.0,
++    redo_budget: int | None = None,
++    redo_backup: bool = False,
++    redo_log: list[dict] | None = None,
+ ) -> tuple[LatentState, LatentState]:
+-    """Run chunk-wise prefix-growing denoising for joint video-audio generation."""
++    """Run chunk-wise prefix-growing denoising for joint video-audio generation.
++
++    Local change (Live Avatar test, 2026-12-23), "redo skips": if chunk_check_fn is given, every chunk after the
++    first is checked once its last step is done (chunk_check_fn(video_state, chunk_idx, frame_start, frame_end, try)
++    returns 0 when the chunk looks fine, else a positive score: the size of its worst one-frame jump). A chunk that
++    fails is denoised again from fresh noise (drawn from redo_generator, scaled like the original noise), up to
++    chunk_max_tries tries in all. The first clean try is kept; if none is clean, the try with the smallest score is.
++    Chunks before it are never touched, so the redo continues from what came before. redo_budget caps the redo
++    tries in the whole run (None = no cap). A check that raises is logged and turns the checks off for the rest of
++    the run, so it cannot end the run. Without chunk_check_fn the loop is unchanged.
++
++    redo_backup (Session 9): when every try of chunk k fails, back up once: chunk k-1 (never chunk 0, the sink) is
++    denoised again from fresh noise, then chunk k from its own starting noise, so chunk k gets a different history.
++    A chunk is backed up from at most once, and a backed-up chunk k-1 is not backed up from in turn. A back-up costs
++    2 of redo_budget and happens only while at least chunk_max_tries + 1 is left. The try index
++    passed to chunk_check_fn counts every try a chunk has had. redo_log, if given, receives one entry per finished
++    pass of a checked chunk ({"chunk", "kept_try", "score"}) and one per back-up ({"chunk", "backup_to"}).
++    """
+     if reference_tokens is not None:
+         if reference_positions is None or reference_tokens_per_frame <= 0:
+             raise ValueError("reference_tokens need reference_positions and reference_tokens_per_frame.")
+@@ -590,13 +615,14 @@ def autoregressive_euler_denoising_loop(
+                 token_count=first_frame_audio_prefix_token_count,
+             )
+ 
+-        for chunk_idx, ((frame_start, frame_end), (audio_start, audio_end)) in enumerate(
+-            zip(video_chunk_ranges, audio_chunk_ranges, strict=True)
+-        ):
+-            if chunk_idx < start_chunk_idx:
+-                continue
+-            if chunk_idx >= end_chunk_idx:
+-                break
++        if len(video_chunk_ranges) != len(audio_chunk_ranges):
++            raise ValueError("video and audio chunk ranges differ in length.")
++        tries_done: dict[int, int] = {}  # every try each chunk has had, over all passes (redo skips)
++        start_slices: dict[int, tuple[torch.Tensor, torch.Tensor]] = {}  # a chunk's starting video/audio slices
++        backed_up: set[int] = set()
++        chunk_idx = start_chunk_idx
++        while chunk_idx < end_chunk_idx:  # a for-loop over the chunks that a back-up can step back in
++            (frame_start, frame_end), (audio_start, audio_end) = video_chunk_ranges[chunk_idx], audio_chunk_ranges[chunk_idx]
+             if audio_end <= audio_start:
+                 raise ValueError(
+                     "AR audio chunk mapping produced an empty chunk. "
+@@ -635,7 +661,17 @@ def autoregressive_euler_denoising_loop(
+                     relative_positions=relative_positions,
+                 )
+ 
+-            for step_idx, _sigma in enumerate(sigmas[:-1]):
++            redo_start_video = redo_start_audio = None
++            if chunk_check_fn is not None and chunk_idx > 0:
++                redo_start_video = video_state.latent[:, video_start:video_end].clone()
++                redo_start_audio = audio_state.latent[:, audio_start:audio_end].clone()
++                start_slices[chunk_idx] = (redo_start_video, redo_start_audio)
++                for old in [k for k in start_slices if k < chunk_idx - 1]:
++                    del start_slices[old]
++            redo_tries: list[tuple[float, torch.Tensor, torch.Tensor]] = []
++            back_up = False
++            step_idx = 0
++            while step_idx < len(sigmas) - 1:  # a for-loop over the steps that a redo can restart
+                 current_video_state, current_video_slice = _select_ar_chunk_state(
+                     video_state,
+                     chunk_token_ranges=video_token_ranges,
+@@ -725,6 +761,116 @@ def autoregressive_euler_denoising_loop(
+                 audio_state = replace(audio_state, latent=new_audio_latent)
+ 
+                 progress.update(1)
++                step_idx += 1
++                if step_idx == len(sigmas) - 1 and redo_start_video is not None:
++                    try:
++                        score = float(
++                            chunk_check_fn(video_state, chunk_idx, frame_start, frame_end, tries_done.get(chunk_idx, 0))
++                        )
++                    except Exception:  # noqa: BLE001 - a failed check must not end a long paid run
++                        logging.getLogger(__name__).exception(
++                            "redo skips: the check failed on chunk %d; checks are off for the rest of the run", chunk_idx
++                        )
++                        chunk_check_fn = None
++                        if torch.cuda.is_available():
++                            torch.cuda.empty_cache()
++                        score = 0.0
++                    tries_done[chunk_idx] = tries_done.get(chunk_idx, 0) + 1
++                    redo_tries.append(
++                        (
++                            score,
++                            video_state.latent[:, video_start:video_end].clone(),
++                            audio_state.latent[:, audio_start:audio_end].clone(),
++                        )
++                    )
++                    if score > 0 and len(redo_tries) < chunk_max_tries and (redo_budget is None or redo_budget > 0):
++                        if redo_budget is not None:
++                            redo_budget -= 1
++                        progress.total += len(sigmas) - 1
++                        progress.refresh()
++                        # Same form as the original noising: noise * mask * scale + clean * (1 - mask * scale).
++                        fresh = torch.randn(
++                            redo_start_video.shape,
++                            generator=redo_generator,
++                            device=redo_start_video.device,
++                            dtype=redo_start_video.dtype,
++                        )
++                        scaled_mask = video_state.denoise_mask[:, video_start:video_end] * redo_noise_scale
++                        clean = video_state.clean_latent[:, video_start:video_end]
++                        new_video_latent = video_state.latent.clone()
++                        new_video_latent[:, video_start:video_end] = (
++                            fresh * scaled_mask + clean * (1 - scaled_mask)
++                        ).to(redo_start_video.dtype)
++                        video_state = replace(video_state, latent=new_video_latent)
++                        new_audio_latent = audio_state.latent.clone()
++                        new_audio_latent[:, audio_start:audio_end] = redo_start_audio
++                        audio_state = replace(audio_state, latent=new_audio_latent)
++                        chunk_feature_cache = ARFeatureCache() if history_feature_cache else None
++                        step_idx = 0
++                    elif (
++                        score > 0
++                        and redo_backup
++                        and chunk_check_fn is not None
++                        and chunk_idx - 1 >= max(1, start_chunk_idx)
++                        and chunk_idx not in backed_up
++                        and (chunk_idx - 1) in start_slices
++                        and (redo_budget is None or redo_budget >= chunk_max_tries + 1)
++                    ):
++                        # Back up: chunk k back to its starting noise, chunk k-1 to fresh noise, then go again from k-1.
++                        # It costs two passes (k-1, then k), and needs budget left for k-1's own redos.
++                        if redo_budget is not None:
++                            redo_budget -= 2
++                        backed_up.update((chunk_idx, chunk_idx - 1))
++                        progress.total += 2 * (len(sigmas) - 1)
++                        progress.refresh()
++                        prev = chunk_idx - 1
++                        pv0 = video_prefix_token_count + video_chunk_ranges[prev][0] * video_tokens_per_frame
++                        pv1 = video_prefix_token_count + video_chunk_ranges[prev][1] * video_tokens_per_frame
++                        pa0, pa1 = audio_chunk_ranges[prev]
++                        prev_start_video, prev_start_audio = start_slices[prev]
++                        fresh = torch.randn(
++                            prev_start_video.shape,
++                            generator=redo_generator,
++                            device=prev_start_video.device,
++                            dtype=prev_start_video.dtype,
++                        )
++                        scaled_mask = video_state.denoise_mask[:, pv0:pv1] * redo_noise_scale
++                        clean = video_state.clean_latent[:, pv0:pv1]
++                        new_video_latent = video_state.latent.clone()
++                        new_video_latent[:, pv0:pv1] = (fresh * scaled_mask + clean * (1 - scaled_mask)).to(
++                            prev_start_video.dtype
++                        )
++                        new_video_latent[:, video_start:video_end] = redo_start_video
++                        video_state = replace(video_state, latent=new_video_latent)
++                        new_audio_latent = audio_state.latent.clone()
++                        new_audio_latent[:, pa0:pa1] = prev_start_audio
++                        new_audio_latent[:, audio_start:audio_end] = redo_start_audio
++                        audio_state = replace(audio_state, latent=new_audio_latent)
++                        if redo_log is not None:
++                            redo_log.append({"chunk": chunk_idx, "backup_to": prev})
++                        logging.getLogger(__name__).info(
++                            "redo skips: chunk %d failed every try; backing up to redo chunk %d first", chunk_idx, prev
++                        )
++                        back_up = True
++                        break
++                    elif score > 0 and len(redo_tries) > 1:
++                        best = min(range(len(redo_tries)), key=lambda i: redo_tries[i][0])
++                        new_video_latent = video_state.latent.clone()
++                        new_video_latent[:, video_start:video_end] = redo_tries[best][1]
++                        video_state = replace(video_state, latent=new_video_latent)
++                        new_audio_latent = audio_state.latent.clone()
++                        new_audio_latent[:, audio_start:audio_end] = redo_tries[best][2]
++                        audio_state = replace(audio_state, latent=new_audio_latent)
++                    if redo_log is not None and step_idx == len(sigmas) - 1:
++                        best = min(range(len(redo_tries)), key=lambda i: redo_tries[i][0])
++                        first_try = tries_done[chunk_idx] - len(redo_tries)
++                        redo_log.append(
++                            {"chunk": chunk_idx, "kept_try": first_try + best, "score": redo_tries[best][0]}
++                        )
++
++            if back_up:
++                chunk_idx -= 1
++                continue
+ 
+             if derive_channel_condition_from_first_chunk and chunk_idx == 0 and video_state.channel_condition is None:
+                 video_state = replace(
+@@ -747,6 +893,7 @@ def autoregressive_euler_denoising_loop(
+                     prefix_token_count=0,
+                     token_count=first_frame_audio_prefix_token_count,
+                 )
++            chunk_idx += 1
+     finally:
+         progress.close()
+ 

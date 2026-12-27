@@ -1,0 +1,38 @@
+/home/davidn333/liveavatar-test/localcheck/venv/lib/python3.10/site-packages/insightface/utils/transform.py:68: FutureWarning: `rcond` parameter will change to the default of machine precision times ``max(M, N)`` where M and N are the input matrix dimensions.
+To use the future default and silence this warning we advise to pass `rcond=None`, to keep using the old, explicitly pass `rcond=-1`.
+  P = np.linalg.lstsq(X_homo, Y)[0].T # Affine matrix. 3 x 4
+{
+  "video": {
+    "path": "runs/af18_mob_low2_40s/video.mp4",
+    "frames": 1001,
+    "fps": 25.0,
+    "duration_s": 40.04,
+    "width": 448,
+    "height": 800
+  },
+  "identity": {
+    "samples": 84,
+    "first_5s_mean": 0.775,
+    "last_5s_mean": 0.619,
+    "min": 0.418,
+    "mean": 0.675,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.156
+  },
+  "background": {
+    "dE_last_1s": 1.24,
+    "dE_max": 8.16,
+    "flicker_mean": 0.115,
+    "flicker_p95": 0.31
+  },
+  "mouth": {
+    "reference_open": 0.0135,
+    "mean_open": 0.073,
+    "p95_open": 0.1474,
+    "audio_present": true,
+    "corr_at_lag0": 0.574,
+    "best_lag_frames": 1,
+    "best_lag_ms": 40,
+    "best_corr": 0.578
+  }
+}

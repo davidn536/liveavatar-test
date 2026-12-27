@@ -1,0 +1,10 @@
+# Session 9b (2026-12-23, overnight): only if 9a shows the redo works. All with --redo-skips 3, 448x832, seed 420.
+#   r5_readlead    = s9_r5_redo with each "reading" prompt one chunk earlier (scripts/shift_reads.py): 9a's two skips
+#                    that three redos could not fix were both where the reading prompt and her voice start together
+#   long_idle_redo = s8b_long_idle (5 min idle, all 12 first-wording mannerisms) with the redo on
+#   idle_loop      = 5 min idle with only the mannerisms David says she responds to (eyes down to chat, hair tuck,
+#                    hair touch, hair twirl/brush, head turn, head tilt); no face touching
+#   (stream10 moved to session9c.txt, so it can use whichever reading timing wins)
+s9_r5_readlead    | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s8b_rehearsal5.wav | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s9_r5_readlead.json --redo-skips 3
+s9_long_idle_redo | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/silence_300s.wav | /workspace/inputs/s8_calm_silent.txt     | --prompt-schedule /workspace/inputs/s8_idle_long.json --redo-skips 3
+s9_idle_loop      | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/silence_300s.wav | /workspace/inputs/s8_calm_silent.txt     | --prompt-schedule /workspace/inputs/s9_idle_loop.json --redo-skips 3

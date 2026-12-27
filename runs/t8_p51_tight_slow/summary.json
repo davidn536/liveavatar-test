@@ -1,0 +1,33 @@
+{
+  "run": "t8_p51_tight_slow",
+  "rc": 0,
+  "lora_merged_line": true,
+  "lora_params_loaded": 896,
+  "lora_params_unexpected": 0,
+  "lora_loaded": true,
+  "compile_line": "COMPILE: False",
+  "audio_s": 8.93,
+  "fps": 25.0,
+  "clips": 5,
+  "generated_s": 9.48,
+  "total_s": 635,
+  "load_s": 408,
+  "gen_s": 227,
+  "rtf_gen": 23.95,
+  "rtf_total": 66.98,
+  "peak_vram_gib": 60.3,
+  "video": {
+    "file": "video.mp4",
+    "duration_s": 8.93,
+    "width": 704,
+    "height": 384,
+    "fps": "25/1",
+    "frames": "221",
+    "has_audio": true,
+    "all_mp4s": [
+      "video_synced.mp4",
+      "video.mp4"
+    ]
+  },
+  "problem_lines": []
+}

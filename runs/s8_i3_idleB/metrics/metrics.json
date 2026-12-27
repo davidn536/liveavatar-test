@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/s8_i3_idleB/video.mp4",
+    "frames": 1505,
+    "fps": 25.0,
+    "duration_s": 60.2,
+    "width": 448,
+    "height": 832
+  },
+  "identity": {
+    "samples": 126,
+    "first_5s_mean": 0.789,
+    "last_5s_mean": 0.462,
+    "min": 0.31,
+    "mean": 0.668,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.327
+  },
+  "background": {
+    "dE_last_1s": 1.54,
+    "dE_max": 3.81,
+    "flicker_mean": 0.065,
+    "flicker_p95": 0.111
+  },
+  "mouth": {
+    "reference_open": 0.0135,
+    "mean_open": 0.0251,
+    "p95_open": 0.034,
+    "audio_present": false,
+    "corr_at_lag0": null,
+    "best_lag_frames": null,
+    "best_lag_ms": null,
+    "best_corr": null
+  }
+}

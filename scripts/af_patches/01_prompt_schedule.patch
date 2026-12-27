@@ -1,0 +1,216 @@
+diff --git a/inference.py b/inference.py
+index 08687ec..0de94d4 100644
+--- a/inference.py
++++ b/inference.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import argparse
++import json
+ import logging
+ import time
+ from pathlib import Path
+@@ -47,6 +48,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
+     generation = parser.add_argument_group("generation")
+     generation.add_argument("--audio-path", type=Path, required=True)
+     generation.add_argument("--prompt", default=DEFAULT_PROMPT)
++    generation.add_argument(
++        "--prompt-schedule",
++        type=Path,
++        default=None,
++        help=(
++            "JSON list of {\"t\": seconds, \"prompt\": text} or {\"t\": seconds, \"prompt_file\": path}, "
++            "first t = 0. Each AR chunk uses the last prompt starting at or before it. Replaces --prompt."
++        ),
++    )
+     generation.add_argument("--seed", type=int, default=42)
+     generation.add_argument("--height", type=int, default=512)
+     generation.add_argument("--width", type=int, default=768)
+@@ -123,6 +133,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
+     return parser
+ 
+ 
++def load_prompt_schedule(path: Path | None) -> list[tuple[float, str]] | None:
++    if path is None:
++        return None
++    schedule = []
++    for entry in json.loads(path.read_text()):
++        if ("prompt" in entry) == ("prompt_file" in entry):
++            raise ValueError(f"each prompt-schedule entry needs exactly one of prompt / prompt_file: {entry}")
++        text = entry["prompt"] if "prompt" in entry else (path.parent / entry["prompt_file"]).read_text()
++        schedule.append((float(entry["t"]), text.strip()))
++    return schedule
++
++
+ def main() -> None:
+     args = build_arg_parser().parse_args()
+     logging.basicConfig(
+@@ -186,6 +208,7 @@ def main() -> None:
+             ar_first_frame_channel_condition_from_first_chunk=derive_channel_condition_from_first_chunk,
+             ar_channel_condition_current_chunk_only=args.first_frame_channel_condition,
+             fast_infer=args.fast_infer,
++            prompt_schedule=load_prompt_schedule(args.prompt_schedule),
+         )
+ 
+         encode_video(
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+index 58c8e3f..0ead1aa 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+@@ -78,6 +78,28 @@ SigmaSchedule = list[float] | tuple[float, ...] | torch.Tensor | None
+ STGMode = Literal["stg_av", "stg_v"]
+ logger = logging.getLogger(__name__)
+ 
++VAE_TEMPORAL_SCALE = 8  # latent frame k > 0 covers pixel frames 8k-7 .. 8k
++
++
++def _validate_prompt_schedule(schedule) -> list[tuple[float, str]]:
++    schedule = [(float(t), str(text)) for t, text in schedule]
++    if not schedule or schedule[0][0] != 0.0:
++        raise ValueError("prompt_schedule must start with an entry at t=0.")
++    if any(later[0] <= earlier[0] for earlier, later in zip(schedule, schedule[1:])):
++        raise ValueError("prompt_schedule times must strictly increase.")
++    if any(not text.strip() for _, text in schedule):
++        raise ValueError("prompt_schedule has an empty prompt.")
++    return schedule
++
++
++def prompt_index_for_latent_frame(
++    frame_start: int, frame_rate: float, schedule_times: list[float]
++) -> tuple[int, float]:
++    """Index of the last scheduled prompt starting at or before this latent frame, and its time in s."""
++    start_s = max(0, VAE_TEMPORAL_SCALE * frame_start - (VAE_TEMPORAL_SCALE - 1)) / frame_rate
++    idx = max(i for i, t in enumerate(schedule_times) if t <= start_s + 1e-6)
++    return idx, start_s
++
+ 
+ @dataclass
+ class _FastA2VidModules:
+@@ -601,6 +623,7 @@ class A2VidDistilledPipeline:
+         derive_channel_condition_from_first_chunk: bool = False,
+         channel_condition_current_chunk_only: bool = False,
+         noise_scale: float = 1.0,
++        denoise_fn_builder_for_chunk=None,
+     ) -> LatentState:
+         video_state, video_tools = noise_video_state(
+             output_shape=output_shape,
+@@ -646,6 +669,7 @@ class A2VidDistilledPipeline:
+             first_frame_prefix_condition=ar_first_frame_prefix_condition,
+             first_frame_condition_position=ar_first_frame_condition_position,
+             rope_max_temporal_index=ar_rope_max_temporal_index,
++            denoise_fn_builder_for_chunk=denoise_fn_builder_for_chunk,
+         )
+         video_state = video_tools.clear_conditioning(video_state)
+         return video_tools.unpatchify(video_state)
+@@ -927,6 +951,7 @@ class A2VidDistilledPipeline:
+         decode_temporal_prefix_latent: torch.Tensor | None = None,
+         stage2_decode_temporal_prefix_latent: torch.Tensor | None = None,
+         decode_temporal_prefix_drop_frames: int = 1,
++        prompt_schedule: list[tuple[float, str]] | None = None,
+     ) -> tuple[Iterator[torch.Tensor], Audio]:
+         if inference_behavior not in ("default", "ar"):
+             raise ValueError(
+@@ -963,6 +988,14 @@ class A2VidDistilledPipeline:
+                 raise ValueError("ar_history_chunk_count must be non-negative.")
+         if decode_temporal_prefix_drop_frames < 0:
+             raise ValueError("decode_temporal_prefix_drop_frames must be non-negative.")
++        if prompt_schedule is not None:
++            prompt_schedule = _validate_prompt_schedule(prompt_schedule)
++            if inference_behavior != "ar" or stage_mode != "one-stage":
++                raise ValueError("prompt_schedule needs inference_behavior='ar' and stage_mode='one-stage'.")
++            if guidance_scale != 1.0 or stg_scale != 0.0 or fast_infer or enhance_prompt:
++                raise ValueError(
++                    "prompt_schedule supports only guidance_scale=1, stg_scale=0, fast_infer=False and enhance_prompt=False."
++                )
+ 
+         assert_resolution(height=height, width=width, is_two_stage=(stage_mode == "two-stage"))
+ 
+@@ -999,15 +1032,27 @@ class A2VidDistilledPipeline:
+             else None
+         )
+ 
+-        v_context_p, a_context_p, v_context_n, a_context_n = self._encode_guidance_contexts(
+-            prompt=prompt,
+-            negative_prompt=negative_prompt,
+-            images=images,
+-            enhance_prompt=enhance_prompt,
+-            guidance_scale=guidance_scale,
+-            text_encoder=fast_modules.text_encoder if fast_modules is not None else None,
+-            embeddings_processor=fast_modules.embeddings_processor if fast_modules is not None else None,
+-        )
++        schedule_contexts = None
++        if prompt_schedule is not None:
++            schedule_outputs = encode_prompts([text for _, text in prompt_schedule], self.model_ledger)
++            schedule_contexts = [(out.video_encoding, out.audio_encoding) for out in schedule_outputs]
++            logger.info(
++                "prompt schedule: %d prompts at %s s",
++                len(prompt_schedule),
++                ", ".join(f"{t:g}" for t, _ in prompt_schedule),
++            )
++            v_context_p, a_context_p = schedule_contexts[0]
++            v_context_n = a_context_n = None
++        else:
++            v_context_p, a_context_p, v_context_n, a_context_n = self._encode_guidance_contexts(
++                prompt=prompt,
++                negative_prompt=negative_prompt,
++                images=images,
++                enhance_prompt=enhance_prompt,
++                guidance_scale=guidance_scale,
++                text_encoder=fast_modules.text_encoder if fast_modules is not None else None,
++                embeddings_processor=fast_modules.embeddings_processor if fast_modules is not None else None,
++            )
+ 
+         decoded_audio = decode_audio_from_file(audio_path, self.device, audio_start_time, audio_max_duration)
+         decoded_audio = ensure_stereo_audio(decoded_audio)
+@@ -1042,6 +1087,23 @@ class A2VidDistilledPipeline:
+             name="stage1_sigmas",
+         )
+ 
++        make_denoising_func_for_chunk = None
++        if schedule_contexts is not None:
++            schedule_times = [t for t, _ in prompt_schedule]
++
++            def make_denoising_func_for_chunk(chunk_idx: int, frame_start: int, frame_end: int):
++                idx, start_s = prompt_index_for_latent_frame(frame_start, frame_rate, schedule_times)
++                logger.info(
++                    "prompt schedule: chunk %d (latent frames %d-%d, from %.2f s) uses prompt %d",
++                    chunk_idx,
++                    frame_start,
++                    frame_end - 1,
++                    start_s,
++                    idx,
++                )
++                v_ctx, a_ctx = schedule_contexts[idx]
++                return simple_denoising_func(video_context=v_ctx, audio_context=a_ctx, transformer=transformer)
++
+         def make_denoising_func():
+             if guidance_scale == 1.0 and stg_scale == 0.0:
+                 return simple_denoising_func(
+@@ -1127,6 +1189,7 @@ class A2VidDistilledPipeline:
+                 and first_frame_channel_condition_latent is None,
+                 channel_condition_current_chunk_only=ar_channel_condition_current_chunk_only,
+                 noise_scale=stage_1_sigmas[0],
++                denoise_fn_builder_for_chunk=make_denoising_func_for_chunk,
+             )
+         else:
+             video_state = denoise_video_only(
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py b/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
+index e9c42e1..c5c4a09 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
+@@ -78,6 +78,7 @@ class ARA2VidDistilledPipeline(A2VidDistilledPipeline):
+         first_frame_channel_condition_mode: Literal["add", "gated"] = "add",
+         ar_first_frame_channel_condition_from_first_chunk: bool = False,
+         ar_channel_condition_current_chunk_only: bool = False,
++        prompt_schedule: list[tuple[float, str]] | None = None,
+     ) -> tuple[Iterator[torch.Tensor], Audio]:
+         return super().__call__(
+             prompt=prompt,
+@@ -116,6 +117,7 @@ class ARA2VidDistilledPipeline(A2VidDistilledPipeline):
+             ar_first_frame_prefix_condition=ar_first_frame_prefix_condition,
+             ar_first_frame_condition_position=ar_first_frame_condition_position,
+             ar_rope_max_temporal_index=ar_rope_max_temporal_index,
++            prompt_schedule=prompt_schedule,
+         )
+ 
+ 

@@ -1,0 +1,16 @@
+{
+  "run": "s10x_hands_objects_s421",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 89.32,
+  "frames": 2233,
+  "has_audio": true,
+  "total_s": 488,
+  "call_s": 398.05,
+  "denoise_s": 179,
+  "fps_denoise": 12.5,
+  "rtf_call": 4.46,
+  "rtf_total": 5.46,
+  "peak_vram_gib": 43.5
+}

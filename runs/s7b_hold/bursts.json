@@ -1,0 +1,14 @@
+{
+ "run": "s7b_hold",
+ "duration_s": 9.0,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 0,
+ "bursts_per_minute": 0.0,
+ "events": []
+}

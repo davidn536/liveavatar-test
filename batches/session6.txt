@@ -1,0 +1,16 @@
+# Session 6 (prepared 2026-12-20): AvatarForever, mobile format. Portrait 448x800 (run with HEIGHT=800 WIDTH=448), 25 fps,
+# defaults (no ForeverCache), seed 420, prompts without "gestures". David's six Midjourney pictures:
+# three faces, each in super-low (magenta LED) and medium-low light. The 10 s Fish clip first, then the 40 s one.
+# NAME | IMAGE | AUDIO | PROMPT | EXTRA ARGS
+af11_mob_low1_10s | /workspace/inputs/mobile_low1_9x16.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_low1.txt
+af12_mob_low2_10s | /workspace/inputs/mobile_low2_9x16.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_low2.txt
+af13_mob_low3_10s | /workspace/inputs/mobile_low3_9x16.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_low3.txt
+af14_mob_med1_10s | /workspace/inputs/mobile_med1_9x16.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_med1.txt
+af15_mob_med2_10s | /workspace/inputs/mobile_med2_9x16.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_med2.txt
+af16_mob_med3_10s | /workspace/inputs/mobile_med3_9x16.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_med3.txt
+af17_mob_low1_40s | /workspace/inputs/mobile_low1_9x16.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_mobile_low1.txt
+af18_mob_low2_40s | /workspace/inputs/mobile_low2_9x16.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_mobile_low2.txt
+af19_mob_low3_40s | /workspace/inputs/mobile_low3_9x16.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_mobile_low3.txt
+af20_mob_med1_40s | /workspace/inputs/mobile_med1_9x16.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_mobile_med1.txt
+af21_mob_med2_40s | /workspace/inputs/mobile_med2_9x16.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_mobile_med2.txt
+af22_mob_med3_40s | /workspace/inputs/mobile_med3_9x16.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_mobile_med3.txt

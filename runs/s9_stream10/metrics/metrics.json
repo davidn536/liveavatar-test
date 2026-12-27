@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/s9_stream10/video.mp4",
+    "frames": 15321,
+    "fps": 25.0,
+    "duration_s": 612.84,
+    "width": 448,
+    "height": 832
+  },
+  "identity": {
+    "samples": 1277,
+    "first_5s_mean": 0.819,
+    "last_5s_mean": 0.727,
+    "min": 0.131,
+    "mean": 0.603,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.092
+  },
+  "background": {
+    "dE_last_1s": 3.78,
+    "dE_max": 9.56,
+    "flicker_mean": 0.07,
+    "flicker_p95": 0.113
+  },
+  "mouth": {
+    "reference_open": 0.0135,
+    "mean_open": 0.0649,
+    "p95_open": 0.1443,
+    "audio_present": true,
+    "corr_at_lag0": 0.66,
+    "best_lag_frames": 2,
+    "best_lag_ms": 80,
+    "best_corr": 0.665
+  }
+}

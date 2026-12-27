@@ -1,0 +1,24 @@
+{
+ "run": "s8_r2_serious",
+ "duration_s": 31.72,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 1,
+ "bursts_per_minute": 1.89,
+ "events": [
+  {
+   "start": 30.44,
+   "end": 30.44,
+   "reasons": {
+    "sudden": "picture change 8.7"
+   },
+   "prompt": "ANSWER (serious): calm and sincere",
+   "asked_for": false
+  }
+ ]
+}

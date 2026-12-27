@@ -1,0 +1,16 @@
+{
+  "run": "af2c_p51_cache",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "768x512",
+  "video_s": 9.0,
+  "frames": 225,
+  "has_audio": true,
+  "total_s": 98,
+  "call_s": 49.28,
+  "denoise_s": 7,
+  "fps_denoise": 32.1,
+  "rtf_call": 5.48,
+  "rtf_total": 10.89,
+  "peak_vram_gib": 44.5
+}

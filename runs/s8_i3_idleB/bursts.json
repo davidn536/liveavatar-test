@@ -1,0 +1,52 @@
+{
+ "run": "s8_i3_idleB",
+ "duration_s": 60.2,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 4,
+ "bursts_per_minute": 3.99,
+ "events": [
+  {
+   "start": 9.04,
+   "end": 9.04,
+   "reasons": {
+    "sudden": "picture change 21.4"
+   },
+   "prompt": "calm: relaxed, watching her screen (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 51.36,
+   "end": 51.6,
+   "reasons": {
+    "face_off": "face match 0.39",
+    "head_jump": "head moved 113 px in 0.2 s"
+   },
+   "prompt": "calm: relaxed, watching her screen (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 53.2,
+   "end": 53.2,
+   "reasons": {
+    "head_jump": "head moved 112 px in 0.2 s"
+   },
+   "prompt": "calm: relaxed, watching her screen (silent)",
+   "asked_for": false
+  },
+  {
+   "start": 54.24,
+   "end": 58.08,
+   "reasons": {
+    "face_off": "face match 0.36"
+   },
+   "prompt": "calm: relaxed, watching her screen (silent)",
+   "asked_for": false
+  }
+ ]
+}

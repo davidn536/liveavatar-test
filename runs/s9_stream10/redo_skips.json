@@ -1,0 +1,512 @@
+{
+  "max_tries": 3,
+  "budget": 80,
+  "min_change": 6.0,
+  "ratio": 3.0,
+  "chunks_checked": 478,
+  "checks": 501,
+  "check_seconds": 75.2,
+  "chunks_with_a_skip_on_first_try": 21,
+  "redo_tries": 23,
+  "chunks_still_with_a_skip": 1,
+  "chunks": [
+    {
+      "from_s": 7.4,
+      "to_s": 8.68,
+      "tries": [
+        {
+          "score": 11.53,
+          "jumps": [
+            {
+              "at_s": 7.96,
+              "change": 11.5,
+              "median": 2.4
+            }
+          ]
+        },
+        {
+          "score": 15.53,
+          "jumps": [
+            {
+              "at_s": 8.04,
+              "change": 15.5,
+              "median": 0.6
+            }
+          ]
+        },
+        {
+          "score": 16.06,
+          "jumps": [
+            {
+              "at_s": 8.04,
+              "change": 16.1,
+              "median": 4.3
+            }
+          ]
+        }
+      ],
+      "chunk": 6,
+      "kept_try": 0
+    },
+    {
+      "from_s": 9.96,
+      "to_s": 11.24,
+      "tries": [
+        {
+          "score": 7.18,
+          "jumps": [
+            {
+              "at_s": 10.08,
+              "change": 7.2,
+              "median": 0.5
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 8,
+      "kept_try": 1
+    },
+    {
+      "from_s": 25.32,
+      "to_s": 26.6,
+      "tries": [
+        {
+          "score": 6.43,
+          "jumps": [
+            {
+              "at_s": 26.0,
+              "change": 6.4,
+              "median": 0.4
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 20,
+      "kept_try": 1
+    },
+    {
+      "from_s": 30.44,
+      "to_s": 31.72,
+      "tries": [
+        {
+          "score": 15.08,
+          "jumps": [
+            {
+              "at_s": 30.52,
+              "change": 15.1,
+              "median": 4.5
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 24,
+      "kept_try": 1
+    },
+    {
+      "from_s": 57.32,
+      "to_s": 58.6,
+      "tries": [
+        {
+          "score": 6.29,
+          "jumps": [
+            {
+              "at_s": 57.84,
+              "change": 6.3,
+              "median": 0.5
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 45,
+      "kept_try": 1
+    },
+    {
+      "from_s": 76.52,
+      "to_s": 77.8,
+      "tries": [
+        {
+          "score": 12.41,
+          "jumps": [
+            {
+              "at_s": 77.24,
+              "change": 12.4,
+              "median": 0.7
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 60,
+      "kept_try": 1
+    },
+    {
+      "from_s": 82.92,
+      "to_s": 84.2,
+      "tries": [
+        {
+          "score": 6.55,
+          "jumps": [
+            {
+              "at_s": 83.4,
+              "change": 6.5,
+              "median": 0.4
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 65,
+      "kept_try": 1
+    },
+    {
+      "from_s": 189.16,
+      "to_s": 190.44,
+      "tries": [
+        {
+          "score": 18.3,
+          "jumps": [
+            {
+              "at_s": 189.4,
+              "change": 18.3,
+              "median": 0.5
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 148,
+      "kept_try": 1
+    },
+    {
+      "from_s": 210.92,
+      "to_s": 212.2,
+      "tries": [
+        {
+          "score": 6.26,
+          "jumps": [
+            {
+              "at_s": 211.44,
+              "change": 6.3,
+              "median": 0.6
+            }
+          ]
+        },
+        {
+          "score": 6.8,
+          "jumps": [
+            {
+              "at_s": 211.56,
+              "change": 6.8,
+              "median": 0.8
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 165,
+      "kept_try": 2
+    },
+    {
+      "from_s": 274.92,
+      "to_s": 276.2,
+      "tries": [
+        {
+          "score": 16.44,
+          "jumps": [
+            {
+              "at_s": 276.12,
+              "change": 13.2,
+              "median": 1.5
+            },
+            {
+              "at_s": 276.16,
+              "change": 16.4,
+              "median": 1.4
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 215,
+      "kept_try": 1
+    },
+    {
+      "from_s": 287.72,
+      "to_s": 289.0,
+      "tries": [
+        {
+          "score": 10.35,
+          "jumps": [
+            {
+              "at_s": 288.44,
+              "change": 10.3,
+              "median": 2.9
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 225,
+      "kept_try": 1
+    },
+    {
+      "from_s": 404.2,
+      "to_s": 405.48,
+      "tries": [
+        {
+          "score": 14.24,
+          "jumps": [
+            {
+              "at_s": 405.0,
+              "change": 14.2,
+              "median": 0.7
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 316,
+      "kept_try": 1
+    },
+    {
+      "from_s": 434.92,
+      "to_s": 436.2,
+      "tries": [
+        {
+          "score": 7.45,
+          "jumps": [
+            {
+              "at_s": 435.28,
+              "change": 6.7,
+              "median": 2.1
+            },
+            {
+              "at_s": 435.32,
+              "change": 7.4,
+              "median": 2.0
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 340,
+      "kept_try": 1
+    },
+    {
+      "from_s": 447.72,
+      "to_s": 449.0,
+      "tries": [
+        {
+          "score": 11.48,
+          "jumps": [
+            {
+              "at_s": 448.36,
+              "change": 11.5,
+              "median": 0.4
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 350,
+      "kept_try": 1
+    },
+    {
+      "from_s": 461.8,
+      "to_s": 463.08,
+      "tries": [
+        {
+          "score": 6.52,
+          "jumps": [
+            {
+              "at_s": 462.44,
+              "change": 6.5,
+              "median": 0.5
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 361,
+      "kept_try": 1
+    },
+    {
+      "from_s": 479.72,
+      "to_s": 481.0,
+      "tries": [
+        {
+          "score": 7.08,
+          "jumps": [
+            {
+              "at_s": 480.48,
+              "change": 7.1,
+              "median": 0.5
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 375,
+      "kept_try": 1
+    },
+    {
+      "from_s": 509.16,
+      "to_s": 510.44,
+      "tries": [
+        {
+          "score": 15.49,
+          "jumps": [
+            {
+              "at_s": 509.76,
+              "change": 15.5,
+              "median": 0.5
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 398,
+      "kept_try": 1
+    },
+    {
+      "from_s": 510.44,
+      "to_s": 511.72,
+      "tries": [
+        {
+          "score": 21.65,
+          "jumps": [
+            {
+              "at_s": 511.32,
+              "change": 21.7,
+              "median": 0.6
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 399,
+      "kept_try": 1
+    },
+    {
+      "from_s": 559.08,
+      "to_s": 560.36,
+      "tries": [
+        {
+          "score": 14.98,
+          "jumps": [
+            {
+              "at_s": 559.72,
+              "change": 15.0,
+              "median": 0.4
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 437,
+      "kept_try": 1
+    },
+    {
+      "from_s": 565.48,
+      "to_s": 566.76,
+      "tries": [
+        {
+          "score": 11.83,
+          "jumps": [
+            {
+              "at_s": 566.12,
+              "change": 11.8,
+              "median": 0.8
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 442,
+      "kept_try": 1
+    },
+    {
+      "from_s": 600.04,
+      "to_s": 601.32,
+      "tries": [
+        {
+          "score": 6.8,
+          "jumps": [
+            {
+              "at_s": 601.2,
+              "change": 6.8,
+              "median": 0.7
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 469,
+      "kept_try": 1
+    }
+  ]
+}

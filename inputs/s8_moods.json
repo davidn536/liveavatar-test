@@ -1,0 +1,23 @@
+[
+ {
+  "t": 0.0,
+  "label": "MOOD: reading chat (silent)",
+  "key": "mood_reading",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She reads her chat on the screen just below the camera, eyes moving across the text, now and then smiling. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ },
+ {
+  "t": 20.2,
+  "label": "MOOD: dreamy and relaxed (silent)",
+  "key": "mood_dreamy",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She is dreamy and relaxed, gazing softly past the camera with a faint smile and slow blinks. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ },
+ {
+  "t": 39.4,
+  "label": "MOOD: playful and a little fidgety (silent)",
+  "key": "mood_playful",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She is playful and a little fidgety: small shifts in her seat, a playful smile, glancing at the camera and away. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ }
+]

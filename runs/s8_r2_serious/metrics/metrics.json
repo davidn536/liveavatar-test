@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/s8_r2_serious/video.mp4",
+    "frames": 793,
+    "fps": 25.0,
+    "duration_s": 31.72,
+    "width": 448,
+    "height": 832
+  },
+  "identity": {
+    "samples": 67,
+    "first_5s_mean": 0.802,
+    "last_5s_mean": 0.587,
+    "min": 0.45,
+    "mean": 0.672,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.215
+  },
+  "background": {
+    "dE_last_1s": 2.16,
+    "dE_max": 19.59,
+    "flicker_mean": 0.089,
+    "flicker_p95": 0.168
+  },
+  "mouth": {
+    "reference_open": 0.0135,
+    "mean_open": 0.0671,
+    "p95_open": 0.1255,
+    "audio_present": true,
+    "corr_at_lag0": 0.479,
+    "best_lag_frames": 2,
+    "best_lag_ms": 80,
+    "best_corr": 0.528
+  }
+}

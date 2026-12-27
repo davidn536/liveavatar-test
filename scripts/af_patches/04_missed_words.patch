@@ -1,0 +1,380 @@
+diff --git a/inference.py b/inference.py
+index 0647a32..61405e5 100644
+--- a/inference.py
++++ b/inference.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import argparse
+ import json
+ import re
++import shlex
+ import logging
+ import time
+ from pathlib import Path
+@@ -88,6 +89,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
+         action="store_true",
+         help="When every try of a chunk has a skip, redo the chunk before it too (once), then the chunk again.",
+     )
++    # Local change (Live Avatar test, 2026-12-23): also redo chunks with a missed word (voice loud, mouth shut).
++    generation.add_argument(
++        "--redo-mouth-cmd",
++        default=None,
++        metavar="CMD",
++        help="Also redo chunks where her voice is loud but her mouth stays shut, judged by a helper started with this "
++        "command (split like a shell line; --audio, --fps and --audio-start are added), e.g. "
++        "'/workspace/mouthvenv/bin/python -I /workspace/scripts/mouth_check.py serve'. Needs --redo-skips 2 or more.",
++    )
+     generation.add_argument(
+         "--prompt-schedule",
+         type=Path,
+@@ -236,6 +246,8 @@ def load_prompt_schedule(path: Path | None) -> list[tuple[float, str]] | None:
+ 
+ def main() -> None:
+     args = build_arg_parser().parse_args()
++    if (args.redo_skips_backup or args.redo_mouth_cmd) and args.redo_skips < 2:
++        raise SystemExit("--redo-skips-backup and --redo-mouth-cmd need --redo-skips 2 or more.")
+     loras = build_loras(args.lora)
+     reference_downscale_factor = args.reference_downscale_factor
+     if args.reference_video is not None:
+@@ -319,6 +331,7 @@ def main() -> None:
+             redo_skips_min_change=args.redo_skips_min_change,
+             redo_skips_budget=args.redo_skips_budget,
+             redo_skips_backup=args.redo_skips_backup,
++            redo_mouth_cmd=shlex.split(args.redo_mouth_cmd) if args.redo_mouth_cmd else None,
+         )
+         if getattr(pipeline, "last_redo_skips", None) is not None:  # before the decode, so a late failure keeps it
+             (Path(output_path).parent / "redo_skips.json").write_text(json.dumps(pipeline.last_redo_skips, indent=2))
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+index 73ec60d..aa37bc9 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+@@ -1,6 +1,10 @@
+ from __future__ import annotations
+ 
++import json
+ import logging
++import os
++import select
++import subprocess
+ import time
+ from dataclasses import dataclass, field, replace
+ from collections.abc import Callable, Iterator
+@@ -147,6 +151,13 @@ class RedoSkips:
+     checked: int = 0
+     check_seconds: float = 0.0
+     log: list = field(default_factory=list)  # filled by the AR loop: kept tries and back-ups
++    # Local change (Live Avatar test, 2026-12-23): "missed words", see MouthHelper. The command that starts the
++    # helper (without --audio/--fps/--audio-start, which are added here), or None for no mouth check.
++    mouth_cmd: list[str] | None = None
++    mouth: "MouthHelper | None" = None
++    mouth_info: dict | None = None
++    mouth_seconds: float = 0.0
++    mouth_failed: str | None = None
+ 
+     def report(self) -> dict:
+         kept_by_loop = {e["chunk"]: e["kept_try"] for e in self.log if "kept_try" in e}  # the last pass wins
+@@ -157,10 +168,16 @@ class RedoSkips:
+             clean = [i for i, t in enumerate(tries) if t["score"] == 0]
+             return clean[0] if clean else min(range(len(tries)), key=lambda i: tries[i]["score"])
+ 
++        def missed(t):
++            return bool(t.get("missed"))
++
++        def skip(t):  # a try with a score but no missed word recorded is a skip (also how the tests record them)
++            return bool(t.get("jumps")) or (t["score"] > 0 and not missed(t))
++
+         with_skip = {k: v for k, v in self.chunks.items() if any(t["score"] > 0 for t in v["tries"])}
+         rows = [dict(v, chunk=k, kept_try=kept(k, v["tries"])) for k, v in sorted(with_skip.items())]
+         backups = [e for e in self.log if "backup_to" in e]
+-        return {
++        out = {
+             "max_tries": self.max_tries,
+             "budget": self.budget,
+             "backup": self.backup,
+@@ -170,11 +187,110 @@ class RedoSkips:
+             "chunks_checked": self.checked - sum(len(v["tries"]) - 1 for v in self.chunks.values()),
+             "checks": self.checked,
+             "check_seconds": round(self.check_seconds, 1),
+-            "chunks_with_a_skip_on_first_try": sum(1 for r in rows if r["tries"][0]["score"] > 0),
++            "chunks_with_a_skip_on_first_try": sum(1 for r in rows if skip(r["tries"][0])),
+             "redo_tries": self.checked - len(self.chunks),
+-            "chunks_still_with_a_skip": sum(1 for r in rows if r["tries"][r["kept_try"]]["score"] > 0),
++            "chunks_still_with_a_skip": sum(1 for r in rows if skip(r["tries"][r["kept_try"]])),
+             "chunks": rows,
+         }
++        if self.mouth_cmd is not None or self.mouth_info is not None or self.mouth_failed is not None:
++            out["mouth"] = {
++                "helper": self.mouth_info,
++                "failed": self.mouth_failed,
++                "seconds": round(self.mouth_seconds, 1),
++                "chunks_with_a_missed_word_on_first_try": sum(1 for r in rows if missed(r["tries"][0])),
++                "chunks_still_with_a_missed_word": sum(1 for r in rows if missed(r["tries"][r["kept_try"]])),
++            }
++        return out
++
++
++# Local change (Live Avatar test, 2026-12-23): "missed words". After a pause, the model sometimes keeps her mouth shut
++# through the next word (s9_stream10: "honestly" at 321.0 s). The check runs in its own process and Python environment
++# (the project's scripts/mouth_check.py serve): it uses insightface and onnxruntime, which need numpy 1.x. Each
++# chunk's frames go to it over a pipe and it answers with the missed words in the chunk (voice loud, mouth shut).
++class MouthHelper:
++    def __init__(self, cmd: list[str], timeout: float = 120.0, start_timeout: float = 600.0):
++        self.timeout = timeout
++        self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
++        self._fd = self.proc.stdout.fileno()
++        self._buf = b""
++        try:
++            self.info = self._read(start_timeout)
++            if not self.info.get("ready"):
++                raise RuntimeError(f"mouth helper did not start: {self.info}")
++        except BaseException:
++            self.close(kill=True)
++            raise
++
++    def _read(self, timeout: float | None = None) -> dict:
++        """One answer line. Reads the pipe's file descriptor into our own buffer (never through the BufferedReader,
++        which could hold a second line where select() can't see it)."""
++        deadline = time.monotonic() + (self.timeout if timeout is None else timeout)
++        while b"\n" not in self._buf:
++            left = deadline - time.monotonic()
++            ready, _, _ = select.select([self._fd], [], [], max(0.0, left))
++            if not ready:
++                raise TimeoutError("mouth helper did not answer in time")
++            data = os.read(self._fd, 1 << 16)
++            if not data:
++                raise RuntimeError(f"mouth helper exited (code {self.proc.poll()})")
++            self._buf += data
++        line, _, self._buf = self._buf.partition(b"\n")
++        return json.loads(line)
++
++    def check(self, frames: torch.Tensor, first: int, lo: int, hi: int) -> dict:
++        """frames: [N, H, W, 3] uint8 RGB, output frames first..first+N-1. Judges output frames [lo, hi)."""
++        n, h, w = int(frames.shape[0]), int(frames.shape[1]), int(frames.shape[2])
++        req = {"first": int(first), "lo": int(lo), "hi": int(hi), "n": n, "h": h, "w": w}
++        self.proc.stdin.write((json.dumps(req) + "\n").encode())
++        self.proc.stdin.flush()
++        ans = self._read()
++        if not ans["need"]:
++            return ans  # no loud frame in the chunk: the helper answered in one line
++        idx = torch.tensor([i - first for i in ans["need"]], device=frames.device)
++        data = frames.index_select(0, idx).to(torch.uint8).cpu().contiguous().numpy()
++        self.proc.stdin.write(data.tobytes())
++        self.proc.stdin.flush()
++        return self._read()
++
++    def close(self, kill: bool = False) -> None:
++        if kill and self.proc.poll() is None:
++            self.proc.kill()
++        try:
++            self.proc.stdin.close()
++        except OSError:
++            pass
++        try:
++            self.proc.wait(timeout=10)
++        except subprocess.TimeoutExpired:
++            self.proc.kill()
++            self.proc.wait()
++
++
++def missed_words(cfg: RedoSkips, frames: torch.Tensor, first: int, lo: int, hi: int) -> list[dict]:
++    """Missed words in output frames [lo, hi), from the helper (started on first use). A helper that fails is shut
++    down and the mouth check is off for the rest of the run; the skip check goes on."""
++    if cfg.mouth_cmd is None:
++        return []
++    t0 = time.perf_counter()
++    try:
++        if cfg.mouth is None:
++            cfg.mouth = MouthHelper(cfg.mouth_cmd)
++            cfg.mouth_info = cfg.mouth.info
++            logger.info("redo skips: mouth check ready: %s", json.dumps(cfg.mouth_info))
++        ans = cfg.mouth.check(frames, first, lo, hi)
++        return [
++            {"from_s": round(s / cfg.fps, 2), "to_s": round((e + 1) / cfg.fps, 2), "s": round(n / cfg.fps, 2)}
++            for s, e, n in ans["missed"]
++        ]
++    except Exception as exc:  # noqa: BLE001
++        cfg.mouth_failed = f"{type(exc).__name__}: {exc}"
++        logger.warning("redo skips: mouth check failed (%s); it is off for the rest of the run", cfg.mouth_failed)
++        if cfg.mouth is not None:
++            cfg.mouth.close()
++        cfg.mouth, cfg.mouth_cmd = None, None
++        return []
++    finally:
++        cfg.mouth_seconds += time.perf_counter() - t0
+ 
+ 
+ def skip_jumps(gray: torch.Tensor, first: int, min_change: float, ratio: float) -> list[tuple[int, float, float]]:
+@@ -216,8 +332,12 @@ def make_skip_check(cfg: RedoSkips, video_tools, prefix_token_count: int):
+         # Decoded frame w is output frame VAE_TEMPORAL_SCALE * first_latent + w; the chunk starts at frame `first`.
+         first = 1 + VAE_TEMPORAL_SCALE * (frame_start - first_latent - 1)
+         jumps = skip_jumps(frames_to_small_gray(frames), first, cfg.min_change, cfg.ratio)
+-        score = max((c for _, c, _ in jumps), default=0.0)
+         base = VAE_TEMPORAL_SCALE * first_latent
++        # The mouth check judges this chunk's own frames (output frames base+first .. base+F-1).
++        missed = missed_words(cfg, frames[first:], base + first, base + first, base + frames.shape[0])
++        # One score for the loop (0 = clean, the smallest is kept if no try is clean): the biggest jump's grey change
++        # plus 10 x the longest missed word in seconds (a 0.32 s miss counts like a jump of 3.2).
++        score = max((c for _, c, _ in jumps), default=0.0) + 10.0 * max((m["s"] for m in missed), default=0.0)
+         entry = cfg.chunks.setdefault(
+             chunk_idx,
+             {
+@@ -226,25 +346,28 @@ def make_skip_check(cfg: RedoSkips, video_tools, prefix_token_count: int):
+                 "tries": [],
+             },
+         )
+-        entry["tries"].append(
+-            {
+-                "score": round(score, 2),
+-                "jumps": [{"at_s": round((base + i) / cfg.fps, 2), "change": round(c, 1), "median": round(m, 1)} for i, c, m in jumps],
+-            }
+-        )
++        this_try = {
++            "score": round(score, 2),
++            "jumps": [{"at_s": round((base + i) / cfg.fps, 2), "change": round(c, 1), "median": round(m, 1)} for i, c, m in jumps],
++        }
++        if cfg.mouth_cmd is not None or missed:
++            this_try["missed"] = missed
++        entry["tries"].append(this_try)
+         if latent.is_cuda:
+             torch.cuda.synchronize()
+         cfg.check_seconds += time.perf_counter() - t0
+         cfg.checked += 1
+-        if jumps:
++        if jumps or missed:
++            found = [f"jump at {j['at_s']:.2f} s ({j['change']} vs {j['median']})" for j in this_try["jumps"]]
++            found += [f"missed word {m['from_s']:.2f}-{m['to_s']:.2f} s (mouth shut {m['s']:.2f} s)" for m in missed]
+             logger.info(
+-                "redo skips: chunk %d (%.2f-%.2f s), try %d (up to %d a pass): jump at %s",
++                "redo skips: chunk %d (%.2f-%.2f s), try %d (up to %d a pass): %s",
+                 chunk_idx,
+                 entry["from_s"],
+                 entry["to_s"],
+                 attempt + 1,
+                 cfg.max_tries,
+-                ", ".join(f"{j['at_s']:.2f} s ({j['change']} vs {j['median']})" for j in entry["tries"][-1]["jumps"]),
++                ", ".join(found),
+             )
+         elif attempt > 0:
+             logger.info("redo skips: chunk %d, try %d (up to %d a pass) is clean", chunk_idx, attempt + 1, cfg.max_tries)
+@@ -1144,6 +1267,7 @@ class A2VidDistilledPipeline:
+         redo_skips_min_change: float = 6.0,
+         redo_skips_budget: int | None = None,
+         redo_skips_backup: bool = False,
++        redo_mouth_cmd: list[str] | None = None,
+     ) -> tuple[Iterator[torch.Tensor], Audio]:
+         if inference_behavior not in ("default", "ar"):
+             raise ValueError(
+@@ -1407,37 +1531,48 @@ class A2VidDistilledPipeline:
+                     budget=redo_skips_budget,
+                     backup=redo_skips_backup,
+                     min_change=redo_skips_min_change,
++                    mouth_cmd=(
++                        [*redo_mouth_cmd, "--audio", str(audio_path), "--fps", str(frame_rate),
++                         "--audio-start", str(audio_start_time or 0.0)]
++                        if redo_mouth_cmd
++                        else None
++                    ),
+                 )
+ 
+-            video_state = self._denoise_video_only_ar(
+-                output_shape=output_shape,
+-                conditionings=conditionings,
+-                noiser=noiser,
+-                sigmas=stage_1_sigmas,
+-                stepper=stepper,
+-                denoise_fn_builder=make_denoising_func,
+-                total_video_latent_frames=total_video_latent_frames,
+-                ar_video_chunk_size=ar_video_chunk_size,
+-                ar_history_chunk_count=ar_history_chunk_count,
+-                ar_sink_first_chunk=ar_sink_first_chunk,
+-                ar_relative_positions=ar_relative_positions,
+-                ar_history_feature_cache=ar_history_feature_cache,
+-                ar_first_frame_prefix_condition=ar_first_frame_prefix_condition,
+-                ar_first_frame_condition_position=ar_first_frame_condition_position,
+-                ar_rope_max_temporal_index=ar_rope_max_temporal_index,
+-                dtype=dtype,
+-                initial_audio_latent=encoded_audio_latent,
+-                video_channel_condition=stage1_video_channel_condition,
+-                derive_channel_condition_from_first_chunk=ar_first_frame_channel_condition_from_first_chunk
+-                and first_frame_channel_condition_latent is None,
+-                channel_condition_current_chunk_only=ar_channel_condition_current_chunk_only,
+-                noise_scale=stage_1_sigmas[0],
+-                denoise_fn_builder_for_chunk=make_denoising_func_for_chunk,
+-                reference_latent=reference_latent,
+-                reference_downscale_factor=reference_downscale_factor,
+-                reference_attention_strength=reference_attention_strength,
+-                redo_skips=redo_cfg,
+-            )
++            try:
++                video_state = self._denoise_video_only_ar(
++                    output_shape=output_shape,
++                    conditionings=conditionings,
++                    noiser=noiser,
++                    sigmas=stage_1_sigmas,
++                    stepper=stepper,
++                    denoise_fn_builder=make_denoising_func,
++                    total_video_latent_frames=total_video_latent_frames,
++                    ar_video_chunk_size=ar_video_chunk_size,
++                    ar_history_chunk_count=ar_history_chunk_count,
++                    ar_sink_first_chunk=ar_sink_first_chunk,
++                    ar_relative_positions=ar_relative_positions,
++                    ar_history_feature_cache=ar_history_feature_cache,
++                    ar_first_frame_prefix_condition=ar_first_frame_prefix_condition,
++                    ar_first_frame_condition_position=ar_first_frame_condition_position,
++                    ar_rope_max_temporal_index=ar_rope_max_temporal_index,
++                    dtype=dtype,
++                    initial_audio_latent=encoded_audio_latent,
++                    video_channel_condition=stage1_video_channel_condition,
++                    derive_channel_condition_from_first_chunk=ar_first_frame_channel_condition_from_first_chunk
++                    and first_frame_channel_condition_latent is None,
++                    channel_condition_current_chunk_only=ar_channel_condition_current_chunk_only,
++                    noise_scale=stage_1_sigmas[0],
++                    denoise_fn_builder_for_chunk=make_denoising_func_for_chunk,
++                    reference_latent=reference_latent,
++                    reference_downscale_factor=reference_downscale_factor,
++                    reference_attention_strength=reference_attention_strength,
++                    redo_skips=redo_cfg,
++                )
++            finally:
++                if redo_cfg is not None and redo_cfg.mouth is not None:
++                    redo_cfg.mouth.close()
++                    redo_cfg.mouth = None
+             if redo_cfg is not None:
+                 redo_cfg.decoder = None
+                 self.last_redo_skips = redo_cfg.report()
+@@ -1451,6 +1586,16 @@ class A2VidDistilledPipeline:
+                     len(self.last_redo_skips["backups"]),
+                     self.last_redo_skips["chunks_still_with_a_skip"],
+                 )
++                if "mouth" in self.last_redo_skips:
++                    m = self.last_redo_skips["mouth"]
++                    logger.info(
++                        "redo skips: mouth check (%.1f s): %d chunks had a missed word on the first try, %d still have"
++                        " one%s",
++                        m["seconds"],
++                        m["chunks_with_a_missed_word_on_first_try"],
++                        m["chunks_still_with_a_missed_word"],
++                        f"; FAILED: {m['failed']}" if m["failed"] else "",
++                    )
+                 cleanup_memory()
+         else:
+             video_state = denoise_video_only(
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py b/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
+index 137e2b2..4a61e47 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py
+@@ -86,6 +86,7 @@ class ARA2VidDistilledPipeline(A2VidDistilledPipeline):
+         redo_skips_min_change: float = 6.0,
+         redo_skips_budget: int | None = None,
+         redo_skips_backup: bool = False,
++        redo_mouth_cmd: list[str] | None = None,  # local change (Live Avatar test, 2026-12-23): missed words
+     ) -> tuple[Iterator[torch.Tensor], Audio]:
+         return super().__call__(
+             prompt=prompt,
+@@ -132,6 +133,7 @@ class ARA2VidDistilledPipeline(A2VidDistilledPipeline):
+             redo_skips_min_change=redo_skips_min_change,
+             redo_skips_budget=redo_skips_budget,
+             redo_skips_backup=redo_skips_backup,
++            redo_mouth_cmd=redo_mouth_cmd,
+         )
+ 
+ 

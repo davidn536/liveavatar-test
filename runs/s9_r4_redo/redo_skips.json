@@ -1,0 +1,46 @@
+{
+  "max_tries": 3,
+  "budget": 80,
+  "min_change": 6.0,
+  "ratio": 3.0,
+  "chunks_checked": 112,
+  "checks": 114,
+  "check_seconds": 17.7,
+  "chunks_with_a_skip_on_first_try": 1,
+  "redo_tries": 2,
+  "chunks_still_with_a_skip": 0,
+  "chunks": [
+    {
+      "from_s": 26.6,
+      "to_s": 27.88,
+      "tries": [
+        {
+          "score": 16.65,
+          "jumps": [
+            {
+              "at_s": 27.12,
+              "change": 16.7,
+              "median": 0.7
+            }
+          ]
+        },
+        {
+          "score": 13.12,
+          "jumps": [
+            {
+              "at_s": 27.24,
+              "change": 13.1,
+              "median": 0.8
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 21,
+      "kept_try": 2
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+ "run": "af19_mob_low3_40s",
+ "duration_s": 40.04,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 48,
+  "hand_rise_px": 64,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 5,
+ "bursts_per_minute": 7.49,
+ "events": [
+  {
+   "start": 8.28,
+   "end": 8.28,
+   "reasons": {
+    "sudden": "picture change 8.7"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 17.96,
+   "end": 18.0,
+   "reasons": {
+    "sudden": "picture change 17.2",
+    "head_jump": "head moved 111 px in 0.2 s"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 25.68,
+   "end": 26.4,
+   "reasons": {
+    "sudden": "picture change 12.8",
+    "hand_up": "hand rose 168 px to above her shoulders"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 30.0,
+   "end": 30.0,
+   "reasons": {
+    "hand_up": "hand rose 587 px to above her shoulders"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 32.0,
+   "end": 32.4,
+   "reasons": {
+    "hand_up": "hand rose 67 px to above her shoulders",
+    "head_jump": "head moved 51 px in 0.2 s"
+   },
+   "prompt": null,
+   "asked_for": false
+  }
+ ]
+}

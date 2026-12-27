@@ -1,0 +1,117 @@
+{
+  "max_tries": 3,
+  "budget": 80,
+  "backup": true,
+  "backups": [],
+  "min_change": 6.0,
+  "ratio": 3.0,
+  "chunks_checked": 52,
+  "checks": 56,
+  "check_seconds": 45.8,
+  "chunks_with_a_skip_on_first_try": 3,
+  "redo_tries": 4,
+  "chunks_still_with_a_skip": 0,
+  "chunks": [
+    {
+      "from_s": 8.68,
+      "to_s": 9.96,
+      "tries": [
+        {
+          "score": 12.31,
+          "jumps": [
+            {
+              "at_s": 9.24,
+              "change": 12.3,
+              "median": 0.3
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 0.0,
+          "jumps": [],
+          "missed": []
+        }
+      ],
+      "chunk": 7,
+      "kept_try": 1
+    },
+    {
+      "from_s": 11.24,
+      "to_s": 12.52,
+      "tries": [
+        {
+          "score": 13.1,
+          "jumps": [
+            {
+              "at_s": 11.88,
+              "change": 13.1,
+              "median": 2.5
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 0.0,
+          "jumps": [],
+          "missed": []
+        }
+      ],
+      "chunk": 9,
+      "kept_try": 1
+    },
+    {
+      "from_s": 20.2,
+      "to_s": 21.48,
+      "tries": [
+        {
+          "score": 7.99,
+          "jumps": [
+            {
+              "at_s": 20.32,
+              "change": 8.0,
+              "median": 2.7
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 7.86,
+          "jumps": [
+            {
+              "at_s": 20.44,
+              "change": 7.9,
+              "median": 2.5
+            }
+          ],
+          "missed": []
+        },
+        {
+          "score": 0.0,
+          "jumps": [],
+          "missed": []
+        }
+      ],
+      "chunk": 16,
+      "kept_try": 2
+    }
+  ],
+  "mouth": {
+    "helper": {
+      "ready": true,
+      "frames": 1689,
+      "fps": 25.0,
+      "rule": {
+        "loud_db": -30.0,
+        "shut": 0.035,
+        "lag": 2,
+        "max_gap": 2,
+        "min_frames": 8
+      }
+    },
+    "failed": null,
+    "seconds": 32.6,
+    "chunks_with_a_missed_word_on_first_try": 0,
+    "chunks_still_with_a_missed_word": 0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/w1b_wan_832x448/video.mp4",
+    "frames": 141,
+    "fps": 16.0,
+    "duration_s": 8.81,
+    "width": 832,
+    "height": 448
+  },
+  "identity": {
+    "samples": 18,
+    "first_5s_mean": 0.646,
+    "last_5s_mean": 0.66,
+    "min": 0.502,
+    "mean": 0.672,
+    "frames_without_face": 0,
+    "drift_first_minus_last": -0.014
+  },
+  "background": {
+    "dE_last_1s": 0.94,
+    "dE_max": 1.19,
+    "flicker_mean": 0.114,
+    "flicker_p95": 0.22
+  },
+  "mouth": {
+    "reference_open": 0.0352,
+    "mean_open": 0.063,
+    "p95_open": 0.1254,
+    "audio_present": true,
+    "corr_at_lag0": 0.178,
+    "best_lag_frames": -5,
+    "best_lag_ms": -312,
+    "best_corr": 0.465
+  }
+}

@@ -1,0 +1,980 @@
+#!/usr/bin/env python3
+"""Live test bench, OptiPlex side: carries her video from the pod to David's browser, and his prompts back.
+
+  python3 -I scripts/live_relay.py --pod root@HOST --ssh-port PORT     a pod: opens the SSH tunnel itself
+  python3 -I scripts/live_relay.py --connect 127.0.0.1:9000            a local scripts/live_af.py --fake
+
+It listens on 127.0.0.1:8001 only; the gallery server (serve_site.py) forwards http://10.0.0.181:8000/live/ to it.
+It keeps a few seconds of video in hand and plays it at a steady rate: the rate the pod makes frames at (never above
+the max frame rate set on the page), a little faster or slower to keep the buffer near its target, so a slow GPU
+means slower, smooth playback instead of pauses. Record saves what plays to runs/live_<date>_<time>/: video.mp4 at
+the model's own 25 fps, and video_captioned.mp4 with the page's caption panel beside it (clock, what she is doing,
+waiting prompts, the text box as typed, prompts as sent, frame rates), then rebuilds the gallery.
+Rating buttons (good / acceptable / bad) beside each prompt she has just shown save David's verdicts to
+prompt_ratings.json through scripts/prompt_ratings.py, which also writes prompt_ratings.md and
+runs/prompt_ratings.html (in the gallery).
+Standard library only (plus ffmpeg for recordings). Test only: AI-generated video, non-explicit prompts.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import os
+import socket
+import signal
+import subprocess
+import sys
+import threading
+import time
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import live_proto as P  # noqa: E402
+import prompt_ratings as R  # noqa: E402
+from live_director import chunk_start_s  # noqa: E402
+
+FPS = 25
+FONT_DIR = "/usr/share/fonts/truetype/dejavu"
+
+
+def log(*a):
+    try:
+        print(time.strftime("%H:%M:%S"), *a, flush=True)
+    except (OSError, ValueError):
+        pass   # the terminal is gone (tmux killed): keep going, so a recording still gets saved
+
+
+def clock(seconds: float) -> str:
+    m, s = divmod(max(0.0, seconds), 60)
+    return f"{int(m)}:{s:04.1f}"
+
+
+# ---- the SSH tunnel and the link to the pod -------------------------------------------------------------------------
+class Tunnel(threading.Thread):
+    def __init__(self, a):
+        super().__init__(daemon=True, name="tunnel")
+        self.a, self.proc = a, None
+
+    def run(self):
+        while True:
+            cmd = ["ssh", "-N", "-L", f"127.0.0.1:{self.a.tunnel_port}:127.0.0.1:{self.a.pod_port}",
+                   "-i", str(Path(self.a.key).expanduser()), "-p", str(self.a.ssh_port),
+                   "-o", "StrictHostKeyChecking=accept-new", "-o", "ExitOnForwardFailure=yes",
+                   "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=3", "-o", "ConnectTimeout=15",
+                   self.a.pod]
+            log("tunnel: starting ssh to", self.a.pod, "port", self.a.ssh_port)
+            self.proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL)
+            self.proc.wait()
+            log("tunnel: ssh exited with", self.proc.returncode, "- again in 3 s")
+            time.sleep(3)
+
+
+class PodLink(threading.Thread):
+    def __init__(self, state, host: str, port: int):
+        super().__init__(daemon=True, name="podlink")
+        self.state, self.addr = state, (host, port)
+        self.sock = None
+        self.lock = threading.Lock()
+
+    @property
+    def connected(self) -> bool:
+        return self.sock is not None
+
+    def send(self, header: dict) -> bool:
+        with self.lock:
+            if self.sock is None:
+                return False
+            try:
+                P.send(self.sock, header)
+                return True
+            except OSError:
+                return False
+
+    def run(self):
+        threading.Thread(target=self._ticker, daemon=True, name="ticker").start()
+        while True:
+            try:
+                s = socket.create_connection(self.addr, timeout=5)
+                s.settimeout(30)
+                f = s.makefile("rb")
+                h, payload = P.recv(f)       # the pod says hello with a status first; a dead tunnel fails here
+            except (OSError, EOFError, ValueError):
+                time.sleep(1.0)
+                continue
+            with self.lock:
+                self.sock = s
+            log("pod link: connected")
+            self.state.pod_event("connected")
+            try:
+                while True:
+                    self.state.on_pod(h, payload)
+                    h, payload = P.recv(f)
+            except (OSError, EOFError, ValueError) as exc:
+                log("pod link: lost:", exc)
+            with self.lock:
+                self.sock = None
+            try:
+                s.close()
+            except OSError:
+                pass
+            self.state.pod_event("lost")
+            time.sleep(1.0)
+
+    def _ticker(self):
+        n = 0
+        while True:
+            time.sleep(0.5)
+            n += 1
+            self.send({"t": "buf", "seconds": self.state.buffer_seconds()})
+            if n % 10 == 0:
+                self.send({"t": "ping"})
+
+
+# ---- recording ------------------------------------------------------------------------------------------------------
+class Recorder:
+    def __init__(self, state, a):
+        self.state, self.a = state, a
+        self.on = False
+        self.saving: list[str] = []          # recordings still being finished
+        self.saved: list[str] = []
+        self.finishers: list[threading.Thread] = []
+        self.lock = threading.Lock()
+
+    def start(self) -> str:
+        with self.lock:
+            if self.on:
+                return self.name
+            base = "live_" + time.strftime("%Y-%m-%d_%H%M%S")
+            self.name, i = base, 1
+            while (Path(self.a.runs) / self.name).exists():
+                i += 1
+                self.name = f"{base}-{i}"
+            self.dir = Path(self.a.runs) / self.name
+            self.dir.mkdir(parents=True)
+            self.n = 0
+            self.stats = {"dropped": 0}
+            self.changes: list[tuple[int, tuple]] = []
+            self.last_panel = None
+            self.t0 = time.time()
+            self.sent: list[dict] = []
+            self.rated: list[dict] = []
+            self.sessions: set = set()
+            self.q: collections.deque = collections.deque()
+            self.cv = threading.Condition()
+            # a fragmented mp4: playable up to the last second written even if ffmpeg or the relay is killed
+            self.proc = subprocess.Popen(
+                [self.a.ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate",
+                 str(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                 "-pix_fmt", "yuv420p", "-movflags", "+frag_keyframe+empty_moov+default_base_moof",
+                 str(self.dir / "video.mp4")],
+                stdin=subprocess.PIPE)
+            # the writer gets this recording's own queue, lock, ffmpeg and counters (a new recording replaces
+            # self.q etc. while this one may still be draining)
+            self.writer = threading.Thread(target=self._write, args=(self.q, self.cv, self.proc, self.stats),
+                                           daemon=True, name="recwriter")
+            self.writer.start()
+            self.on = True
+            log("recording to", self.dir)
+            return self.name
+
+    @staticmethod
+    def _write(q, cv, proc, stats):
+        while True:
+            with cv:
+                while not q:
+                    cv.wait()
+                item = q.popleft()
+            if item is None:
+                break
+            try:
+                proc.stdin.write(item)
+            except OSError:
+                stats["dropped"] += 1
+
+    def frame(self, jpeg: bytes, panel: tuple, session) -> None:
+        if not self.on:
+            return
+        with self.cv:
+            if len(self.q) > 750:          # 30 s behind: ffmpeg cannot keep up; drop rather than grow
+                self.stats["dropped"] += 1
+                return
+            if panel != self.last_panel:
+                self.changes.append((self.n, panel))
+                self.last_panel = panel
+            self.sessions.add(session)
+            self.n += 1
+            self.q.append(jpeg)
+            self.cv.notify()
+
+    def note_sent(self, item: dict) -> None:
+        if self.on:
+            self.sent.append({**item, "at_s": round(self.n / FPS, 2)})
+
+    def note_rated(self, item: dict) -> None:
+        if self.on:
+            self.rated.append({**item, "at_s": round(self.n / FPS, 2)})
+
+    def stop(self) -> None:
+        with self.lock:
+            if not self.on:
+                return
+            self.on = False
+            with self.cv:
+                self.q.append(None)
+                self.cv.notify()
+            job = dict(name=self.name, dir=self.dir, n=self.n, changes=list(self.changes), t0=self.t0, t1=time.time(),
+                       sent=list(self.sent), rated=list(self.rated), sessions=sorted(self.sessions), stats=self.stats,
+                       writer=self.writer, proc=self.proc)
+            self.saving.append(self.name)
+            t = threading.Thread(target=self._finish, args=(job,), daemon=True, name="recfinish")
+            self.finishers.append(t)
+        t.start()
+
+    def wait_saved(self, timeout: float) -> None:
+        """On exit: let recordings finish saving (main joins these; they are daemon threads)."""
+        end = time.time() + timeout
+        for t in list(self.finishers):
+            t.join(max(0.0, end - time.time()))
+
+    def _finish(self, job):
+        try:
+            job["writer"].join()
+            job["proc"].stdin.close()
+            job["proc"].wait()
+            if job["n"] == 0:
+                log("recording", job["name"], "has no frames: not added to the gallery")
+                return
+            # recorded as a fragmented mp4 (safe if killed); now rewrite it as a normal one (no re-encode), so every
+            # player shows its length and seeks well. If that fails, the fragmented one stays.
+            src, tmp = job["dir"] / "video.mp4", job["dir"] / "video_remux.mp4"
+            r = subprocess.run([self.a.ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-c", "copy",
+                                "-movflags", "+faststart", str(tmp)], check=False)
+            if r.returncode == 0 and tmp.stat().st_size > 0:
+                tmp.replace(src)
+            pods = self.state.pod_status or {}
+            settings = {
+                "run": job["name"], "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+                "kind": "live bench recording", "recorded_from": job["t0"], "recorded_to": job["t1"],
+                "frames": job["n"], "fps": FPS, "dropped_frames": job["stats"]["dropped"],
+                "sessions": job["sessions"], "mode": pods.get("mode"), "prompts_sent": job["sent"],
+                "prompts_rated": job["rated"],
+                "note": (f"LIVE TEST BENCH recording, {job['n'] / FPS:.0f} s, {len(job['sent'])} prompt(s) typed live. "
+                         "Saved at the model's own 25 fps (live it played at the rate shown in the panel). "
+                         "The captioned copy shows the panel: what she was told, the text box, the frame rates."),
+            }
+            # settings first, so the plain video reaches the gallery even if the captioned copy fails
+            (job["dir"] / "settings.json").write_text(json.dumps(settings, indent=2))
+            self._captions(job)
+            if Path(self.a.runs).resolve() == (ROOT / "runs").resolve():
+                subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "make_gallery.py")], check=False,
+                               stdout=subprocess.DEVNULL)
+            self.saved.append(job["name"])
+            log("recording saved:", job["dir"])
+        except Exception as exc:  # noqa: BLE001 - report it on the page
+            log("recording failed:", exc)
+            self.state.add_log("error", f"recording {job['name']} failed: {exc}")
+        finally:
+            with self.lock:
+                if job["name"] in self.saving:
+                    self.saving.remove(job["name"])
+
+    def _captions(self, job):
+        n, changes = job["n"], job["changes"]
+        if n == 0:
+            return
+        duration = n / FPS
+        W, H, L = 896, 832, 468
+        styles = [
+            ("Small", 15, "&H00B0B0B0", 0, 7, 20), ("Clock", 40, "&H00FFFFFF", 1, 7, 46),
+            ("Head", 16, "&H0080D0FF", 1, 7, 110), ("Now", 21, "&H00FFFFFF", 0, 7, 134),
+            ("QHead", 16, "&H0080D0FF", 1, 7, 330), ("Queue", 16, "&H00D8D8D8", 0, 7, 354),
+            ("THead", 16, "&H00A0FFA0", 1, 7, 480), ("Draft", 19, "&H00FFFFFF", 0, 7, 504),
+            ("Sent", 18, "&H00FFC0FF", 1, 7, 630), ("Foot", 15, "&H00A0A0A0", 0, 1, 20),
+        ]
+        ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "",
+               "[V4+ Styles]",
+               "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, "
+               "Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+               "Alignment, MarginL, MarginR, MarginV, Encoding"]
+        for name, size, colour, bold, align, mv in styles:
+            ass.append(f"Style: {name},DejaVu Sans,{size},{colour},{colour},&H00000000,&H00000000,{bold},0,0,0,"
+                       f"100,100,0,0,1,0,0,{align},{L},20,{mv},1")
+        ass += ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+
+        def ts(t):
+            h, rem = divmod(t, 3600)
+            m, s = divmod(rem, 60)
+            return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+        def esc(text):
+            return text.replace("\\", "\\\\").replace("{", "(").replace("}", ")").replace("\n", "\\N")
+
+        def ev(t0, t1, style, text):
+            if text and t1 > t0:
+                ass.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},{style},,0,0,0,,{esc(text)}")
+
+        ev(0, duration, "Small", f"AI-GENERATED · LIVE TEST BENCH · {job['name']}")
+        for i in range(int(duration * 10) + 1):
+            t0, t1 = i / 10, min((i + 1) / 10, duration)
+            ev(t0, t1, "Clock", clock(t0))
+        fields = ["Head", "Now", "QHead", "Queue", "THead", "Draft", "Sent", "Foot"]
+        for idx, (start, panel) in enumerate(changes):
+            end = changes[idx + 1][0] if idx + 1 < len(changes) else n
+            for style, text in zip(fields, panel):
+                ev(start / FPS, end / FPS, style, text)
+        sub = job["dir"] / "captions.ass"
+        sub.write_text("\n".join(ass) + "\n")
+        vf = f"pad={W}:{H}:0:0:color=0x141414,subtitles=filename={sub}:fontsdir={FONT_DIR}"
+        subprocess.run([self.a.ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(job["dir"] / "video.mp4"),
+                        "-vf", vf, "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+                        "-movflags", "+faststart", str(job["dir"] / "video_captioned.mp4")], check=True)
+
+
+# ---- the state, and the player --------------------------------------------------------------------------------------
+class State:
+    def __init__(self, a):
+        self.a = a
+        self.lock = threading.Lock()
+        self.cv = threading.Condition(self.lock)
+        self.buffer: collections.deque = collections.deque()     # (jpeg, chunk header, index in chunk)
+        self.current = None
+        self.frame_id = 0
+        self.pod_status: dict | None = None
+        self.pod_mode = None
+        self.logs: collections.deque = collections.deque(maxlen=12)
+        self.acks: dict = {}
+        self.started = time.time()       # the page reconnects its video when this changes (a relay restart)
+        self.arrivals: collections.deque = collections.deque(maxlen=60)   # (time, frames)
+        self.played: collections.deque = collections.deque(maxlen=200)
+        self.max_fps = float(a.max_fps)
+        self.target_buffer = float(a.target_buffer)    # seconds of video in hand; the page's slider sets it
+        self.stalls = 0
+        self.draft = ""
+        self.last_sent: dict | None = None
+        self.bye: dict | None = None
+        self.stats_text = ""
+        self.recorder = Recorder(self, a)
+        self.link: PodLink | None = None
+        # the prompts she has just shown (newest last), for the rating buttons; aired_id = this relay run, session,
+        # and the block's first chunk, so every showing is rated on its own
+        self.aired: collections.deque = collections.deque(maxlen=16)
+        self.run_tag = uuid.uuid4().hex[:6]
+        self.seeds: dict = {}
+        self.last_rated: dict | None = None
+        self.ratings = R.Store(a.ratings)
+        try:
+            self.rating_counts = self.ratings.counts()
+        except (OSError, ValueError) as exc:     # keep the video going; rating will show the error
+            self.rating_counts = {}
+            self.add_log("error", f"the prompt ratings file can't be read: {exc}")
+
+    def add_log(self, level: str, text: str) -> None:
+        self.logs.append({"time": time.strftime("%H:%M:%S"), "level": level, "text": text})
+
+    def pod_event(self, what: str) -> None:
+        self.add_log("info" if what == "connected" else "warn",
+                     "connected to the GPU" if what == "connected" else "lost the link to the GPU")
+
+    def on_pod(self, h: dict, payload: bytes) -> None:
+        t = h.get("t")
+        if t == "chunk":
+            frames = P.split_jpegs(h, payload)
+            with self.cv:
+                for i, jpeg in enumerate(frames):
+                    self.buffer.append((jpeg, h, i))
+                self.arrivals.append((time.time(), len(frames)))
+                self.cv.notify_all()
+        elif t == "status":
+            self.pod_status = h
+            self.pod_mode = h.get("mode")
+            if h.get("seed") is not None:      # a relay that joins mid-session missed the session message
+                self.seeds.setdefault(h.get("session"), h.get("seed"))
+        elif t == "ack":
+            with self.cv:
+                self.acks[h.get("client_id")] = h
+                while len(self.acks) > 200:          # keep it small
+                    self.acks.pop(next(iter(self.acks)))
+                self.cv.notify_all()
+            if h.get("error"):
+                self.add_log("error", f"prompt refused: {h['error']}")
+        elif t == "log":
+            self.add_log(h.get("level", "info"), h.get("text", ""))
+        elif t == "session":
+            self.bye = None
+            self.seeds[h.get("session")] = h.get("seed")
+            self.add_log("info", f"session {h.get('session')} started (seed {h.get('seed')}, {h.get('mode')})")
+        elif t == "bye":
+            self.bye = h
+            self.add_log("warn", f"the GPU side stopped: {h.get('reason')}"
+                         + (" - the pod is switching itself off" if h.get("stop_pod") else ""))
+
+    def buffer_seconds(self) -> float:
+        return len(self.buffer) / FPS
+
+    def arrival_fps(self) -> float | None:
+        now = time.time()
+        recent = [(t, n) for t, n in self.arrivals if now - t < 20.0]
+        if len(recent) < 3:
+            return None
+        span = recent[-1][0] - recent[0][0]
+        return sum(n for _, n in recent[1:]) / span if span > 0 else None
+
+    def play_fps(self) -> float | None:
+        now = time.monotonic()
+        recent = [t for t in self.played if now - t < 5.0]
+        if len(recent) < 10:
+            return None
+        return (len(recent) - 1) / (recent[-1] - recent[0])
+
+    def rate(self) -> float:
+        arr = self.arrival_fps()
+        base = self.max_fps if arr is None else min(self.max_fps, arr)
+        target = self.target_buffer
+        adj = 1.0 + 0.3 * (self.buffer_seconds() - target) / target
+        return max(5.0, min(self.max_fps, base * max(0.85, min(1.15, adj))))
+
+    def player(self) -> None:
+        while True:
+            try:
+                self._play()
+            except Exception as exc:  # noqa: BLE001 - keep playing
+                log("player error (restarting it):", repr(exc))
+                time.sleep(0.5)
+
+    def _play(self) -> None:
+        playing = False
+        next_t = time.monotonic()
+        last_stats = 0.0
+        while True:
+            now = time.monotonic()
+            if now - last_stats > 1.0:
+                last_stats = now
+                gen, play = self.arrival_fps(), self.play_fps()
+                self.stats_text = (f"GPU making {gen:.1f} fps" if gen else "GPU making -") + " · " + \
+                                  (f"playing {play:.1f} fps" if play else "playing -") + \
+                                  f" · buffer {self.buffer_seconds():.1f} s · max {self.max_fps:g} fps"
+            with self.cv:
+                n = len(self.buffer)
+                if not playing:
+                    need = self.target_buffer if self.stalls == 0 else 1.3
+                    if n and (n / FPS >= need or self.bye):
+                        playing, next_t = True, now
+                    else:
+                        self.cv.wait(timeout=0.05)
+                        continue
+                if n == 0:
+                    playing = False
+                    if self.bye:
+                        if self.recorder.on:
+                            self.recorder.stop()
+                    else:
+                        self.stalls += 1
+                    continue
+                if now < next_t:
+                    wait = next_t - now
+                else:
+                    wait = 0.0
+                    jpeg, h, i = self.buffer.popleft()
+                    self.current = (jpeg, h, i)
+                    self.frame_id += 1
+                    if i == 0:
+                        self._note_aired(h)
+                    self.cv.notify_all()
+            if wait:
+                time.sleep(min(wait, 0.02))
+                continue
+            self.played.append(now)
+            self.recorder.frame(jpeg, self.panel_tuple(), h.get("session"))
+            next_t += 1.0 / self.rate()
+            if next_t < now - 0.2:
+                next_t = now
+
+    # what the caption panel shows (the page draws it from status(); recordings from panel_tuple())
+    def now_playing(self) -> dict | None:
+        cur = self.current
+        if cur is None:
+            return None
+        _, h, i = cur
+        e = h.get("entry", {})
+        return {"session": h.get("session"), "chunk": h.get("chunk"), "t_s": (h.get("frame0", 0) + i) / FPS,
+                "kind": e.get("kind"), "label": e.get("label"), "action": e.get("action"), "part": e.get("part"),
+                "user_id": e.get("user_id"), "redo": h.get("redo")}
+
+    # ---- rating her prompts -------------------------------------------------------------------------------------
+    def _note_aired(self, h: dict) -> None:
+        """Called (under the lock) at the first frame of each chunk that plays: a new block of chunks with its own
+        prompt joins the list of recent prompts. Each chunk reaches the relay once, after any redo or back-up."""
+        e = h.get("entry") or {}
+        part = e.get("part") or [1, 1]
+        first = int(h.get("chunk") or 0) - (int(part[0]) - 1)
+        aired_id = f"{self.run_tag}-{h.get('session')}-{first}"
+        if self.aired and self.aired[-1]["aired_id"] == aired_id:
+            return
+        kind = e.get("kind")
+        label = e.get("label") or ""
+        rec = self.recorder
+        self.aired.append({
+            "aired_id": aired_id, "kind": kind, "key": e.get("key"), "label": label,
+            "name": (e.get("action") or "") if kind == "user" else label.removeprefix("idle: "),
+            "text": e.get("action") or "", "full": bool(e.get("full")), "seconds": e.get("seconds"),
+            "user_id": e.get("user_id"), "chunks": int(part[1]), "session": h.get("session"), "chunk": first,
+            "at_s": round(chunk_start_s(first), 2), "aired_at": time.time(), "rating": None,
+            "recording": {"name": rec.name, "at_s": round(rec.n / FPS, 1)} if rec.on else None,
+        })
+
+    def aired_view(self, n: int = 8) -> list[dict]:
+        """The newest n, newest first, for the page: the first is the one on screen now."""
+        with self.cv:
+            items = [dict(a) for a in list(self.aired)[-n:]][::-1]
+        for i, a in enumerate(items):
+            a["on_screen"] = i == 0
+            a["counts"] = self.rating_counts.get(R.prompt_key(a["text"], a["full"]))
+        return items
+
+    def rate_prompt(self, aired_id: str, rating: str) -> dict:
+        """Save David's rating of one showing of a prompt ("none" clears it). Raises KeyError if it has scrolled
+        out of the list, ValueError for a bad rating, OSError if the file can't be written."""
+        if rating not in (*R.LEVELS, "none"):
+            raise ValueError(f"rating must be one of {', '.join(R.LEVELS)}")
+        with self.cv:
+            a = next((x for x in self.aired if x["aired_id"] == aired_id), None)
+            a = dict(a) if a else None
+        if a is None:
+            raise KeyError(aired_id)
+        rec = {k: a[k] for k in ("aired_id", "kind", "key", "name", "text", "full", "seconds", "user_id", "chunks",
+                                 "session", "chunk", "at_s", "recording")}
+        rec.update(rating=rating, rated_at=R.now_utc(), source="live bench", mode=self.pod_mode,
+                   seed=self.seeds.get(a["session"]))
+        counts = self.ratings.rate(rec)
+        with self.cv:
+            for x in self.aired:
+                if x["aired_id"] == aired_id:
+                    x["rating"] = None if rating == "none" else rating
+        self.rating_counts[R.prompt_key(a["text"], a["full"])] = counts
+        self.last_rated = {"name": a["name"], "rating": rating, "t": time.time()}
+        self.recorder.note_rated({"rating": rating, "name": a["name"], "aired_id": aired_id})
+        self.add_log("info", ("cleared the rating of " if rating == "none" else f"rated {rating}: ") + a["name"][:80])
+        return {"ok": True, "rating": rating, "counts": counts, "warning": self.ratings.render_error}
+
+    def etas(self) -> list[float]:
+        """Seconds until each waiting prompt shows on screen: its start in session time minus the frame on screen."""
+        ps, now = self.pod_status or {}, self.now_playing()
+        out = []
+        for it in ps.get("queue") or []:
+            if now and now.get("session") == ps.get("session") and "start_s" in it:
+                out.append(max(0.0, it["start_s"] - now["t_s"]))
+            else:
+                out.append(it["starts_in_chunks"] * 1.28 + self.buffer_seconds())
+        return out
+
+    def panel_tuple(self) -> tuple:
+        now = self.now_playing() or {}
+        kind = now.get("kind")
+        part = now.get("part") or [1, 1]
+        head = {"user": "NOW: YOUR PROMPT", "mannerism": "NOW: IDLE MANNERISM", "calm": "NOW: CALM"}.get(kind, "NOW")
+        head += f"  (piece {part[0]} of {part[1]})" if part[1] > 1 else ""
+        text = now.get("label") or ""
+        q = (self.pod_status or {}).get("queue") or []
+        queue = "\n".join(f'#{it["id"]} ({it["seconds"]} s): "{it["text"][:70]}" - in ~{eta:.0f} s'
+                          for it, eta in list(zip(q, self.etas()))[:3])
+        sent = ""
+        if self.last_sent and time.time() - self.last_sent["t"] < 5.0:
+            ls = self.last_sent
+            sent = f'SENT ({ls["seconds"]} s): "{ls["text"][:120]}"'
+        lr = self.last_rated
+        if lr and time.time() - lr["t"] < 5.0:
+            line = ("RATING CLEARED: " if lr["rating"] == "none" else f'RATED {lr["rating"].upper()}: ') + lr["name"][:90]
+            sent = f"{sent}\n{line}" if sent else line
+        return (head, text[:220], "WAITING PROMPTS" if queue else "", queue, "TEXT BOX",
+                (self.draft[:240] or "(empty)"), sent, self.stats_text)
+
+    def status(self) -> dict:
+        ps = self.pod_status or {}
+        rec = self.recorder
+        return {
+            "link": bool(self.link and self.link.connected), "pod": ps, "now": self.now_playing(), "etas": self.etas(),
+            "buffer_s": round(self.buffer_seconds(), 2), "gen_fps": self.arrival_fps(), "play_fps": self.play_fps(),
+            "max_fps": self.max_fps, "target_buffer": self.target_buffer, "stalls": self.stalls,
+            "logs": list(self.logs),
+            "recording": {"on": rec.on, "name": getattr(rec, "name", None) if rec.on else None,
+                          "seconds": round(rec.n / FPS, 1) if rec.on else 0, "saving": ", ".join(rec.saving),
+                          "saved": rec.saved[-5:]},
+            "bye": self.bye, "relay_started": self.started, "aired": self.aired_view(),
+        }
+
+    def wait_ack(self, cid: str, timeout: float) -> dict | None:
+        end = time.time() + timeout
+        with self.cv:
+            while cid not in self.acks and time.time() < end:
+                self.cv.wait(timeout=max(0.01, end - time.time()))
+            return self.acks.get(cid)
+
+
+# ---- HTTP -----------------------------------------------------------------------------------------------------------
+class Handler(BaseHTTPRequestHandler):
+    state: State = None
+
+    def log_message(self, fmt, *args):
+        pass
+
+    def _json(self, code: int, obj) -> None:
+        data = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        path = self.path.split("?")[0]
+        if path in ("/live", "/live/"):
+            data = PAGE.encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+        elif path == "/live/status":
+            self._json(200, self.state.status())
+        elif path == "/live/stream.mjpg":
+            self._stream()
+        else:
+            self._json(404, {"error": "not found"})
+
+    def _stream(self):
+        st = self.state
+        self.send_response(200)
+        self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        last = -1
+        try:
+            while True:
+                with st.cv:
+                    st.cv.wait_for(lambda: st.frame_id != last and st.current is not None, timeout=5.0)
+                    cur, fid = st.current, st.frame_id
+                if cur is None:
+                    continue
+                jpeg = cur[0]
+                self.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: "
+                                 + str(len(jpeg)).encode() + b"\r\n\r\n" + jpeg + b"\r\n")
+                last = fid
+        except (BrokenPipeError, ConnectionResetError, OSError):
+            pass
+
+    def do_POST(self):
+        st = self.state
+        if self.headers.get("X-Live-Page") != "1":
+            return self._json(403, {"error": "only from the live page"})
+        try:
+            n = int(self.headers.get("Content-Length", "0"))
+            body = json.loads(self.rfile.read(n) or b"{}") if 0 < n <= 65536 else {}
+        except ValueError:
+            return self._json(400, {"error": "bad request"})
+        if not isinstance(body, dict):
+            return self._json(400, {"error": "bad request"})
+        path = self.path.split("?")[0]
+        if path == "/live/prompt":
+            text = str(body.get("text", "")).strip()[:600]
+            try:
+                seconds = int(body.get("seconds", 3))
+            except (TypeError, ValueError):
+                seconds = 0
+            if not text or seconds not in (1, 3, 5, 10):
+                return self._json(400, {"error": "type a prompt and pick 1, 3, 5 or 10 s"})
+            cid = uuid.uuid4().hex[:12]
+            if not st.link.send({"t": "prompt", "text": text, "seconds": seconds, "full": bool(body.get("full")),
+                                 "client_id": cid}):
+                return self._json(503, {"error": "not connected to the GPU"})
+            ack = st.wait_ack(cid, 2.0)       # the GPU side answers at once; it may refuse (too many waiting)
+            if ack and ack.get("error"):
+                return self._json(400, {"error": ack["error"]})
+            st.last_sent = {"text": text, "seconds": seconds, "t": time.time()}
+            st.recorder.note_sent({"text": text, "seconds": seconds, "full": bool(body.get("full"))})
+            return self._json(200, {"ok": True, "client_id": cid, "id": ack.get("id") if ack else None})
+        if path == "/live/rate":
+            try:
+                return self._json(200, st.rate_prompt(str(body.get("aired_id", ""))[:64], str(body.get("rating", ""))))
+            except KeyError:
+                return self._json(404, {"error": "that prompt is too far back to rate here"})
+            except ValueError as exc:
+                return self._json(400, {"error": str(exc)})
+            except OSError as exc:
+                return self._json(500, {"error": f"the rating was not saved: {exc}"})
+        if path == "/live/alive":
+            return self._json(200 if st.link.send({"t": "alive"}) else 503, {"ok": True})
+        if path == "/live/draft":
+            st.draft = str(body.get("text", ""))[:600]
+            return self._json(200, {"ok": True})
+        if path == "/live/maxfps":
+            try:
+                st.max_fps = max(5.0, min(25.0, float(body.get("fps", 25))))
+            except (TypeError, ValueError):
+                return self._json(400, {"error": "bad fps"})
+            return self._json(200, {"ok": True, "max_fps": st.max_fps})
+        if path == "/live/buffer":
+            try:
+                st.target_buffer = max(2.0, min(15.0, float(body.get("seconds", 5))))
+            except (TypeError, ValueError):
+                return self._json(400, {"error": "bad seconds"})
+            st.add_log("info", f"video in hand set to {st.target_buffer:g} s")
+            return self._json(200, {"ok": True, "target_buffer": st.target_buffer})
+        if path == "/live/record":
+            if body.get("on"):
+                st.link.send({"t": "alive"})          # pressing Record counts as being here
+                return self._json(200, {"ok": True, "name": st.recorder.start()})
+            st.recorder.stop()
+            return self._json(200, {"ok": True})
+        if path == "/live/stop":
+            msg = {"t": "stop", "pod": bool(body.get("pod", True)), "restart": bool(body.get("restart")),
+                   "reason": "restart button" if body.get("restart") else "Stop button on the page"}
+            return self._json(200 if st.link.send(msg) else 503, {"ok": True})
+        return self._json(404, {"error": "not found"})
+
+
+PAGE = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Live test bench (AI-generated)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; background: #15131a; color: #eee; }
+header { padding: .6rem 1rem; background: #221f2a; } header b { color: #f9a; }
+header a { color: #9cf; margin-left: 1rem; }
+main { display: flex; gap: 1rem; padding: 1rem; align-items: flex-start; flex-wrap: wrap; }
+#vbox { position: relative; height: calc(100vh - 5rem); aspect-ratio: 448 / 832; background: #000; border-radius: 8px; }
+#v { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+#over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+        padding: 2rem; color: #ccc; font-size: 1.1rem; }
+#panel { flex: 1; min-width: 340px; max-width: 560px; }
+.box { background: #221f2a; border-radius: 8px; padding: .7rem .9rem; margin-bottom: .8rem; }
+.clock { font-size: 2rem; font-weight: bold; } .head { color: #8cf; font-weight: bold; font-size: .85rem; }
+.now { font-size: 1.15rem; margin-top: .2rem; } .kind-user { color: #fbf; } .kind-mannerism { color: #9df; }
+.kind-calm { color: #ccc; } .small { color: #aaa; font-size: .85rem; }
+textarea { width: 100%; box-sizing: border-box; height: 4.5rem; background: #110f15; color: #fff; border: 1px solid #444;
+           border-radius: 6px; padding: .5rem; font-size: 1rem; }
+button { background: #3a3550; color: #fff; border: 0; border-radius: 6px; padding: .5rem .9rem; font-size: .95rem;
+         cursor: pointer; margin: .2rem .2rem .2rem 0; } button:hover { background: #4a4468; }
+button.on { background: #b02040; } button.sel { background: #6a5acd; } button.danger { background: #702020; }
+#send { background: #2a7a4a; } #send:hover { background: #349a5c; }
+.warn { color: #fc6; } .err { color: #f77; } .rec { color: #f55; font-weight: bold; }
+ul { margin: .3rem 0 0 1.1rem; padding: 0; } li { margin: .15rem 0; }
+a { color: #9cf; }
+.rate { display: flex; align-items: center; gap: .4rem; padding: .3rem 0; border-top: 1px solid #332f3d; }
+.rate:first-child { border-top: 0; } .rname { flex: 1; font-size: .9rem; } .rmeta { color: #999; font-size: .78rem; }
+.rate.onscreen .rname::before { content: "ON SCREEN  "; color: #f9a; font-size: .72rem; font-weight: bold; }
+.rate.kind-user .rname { color: #fbf; } .rate.kind-mannerism .rname { color: #9df; } .rate.kind-calm .rname { color: #ccc; }
+.rb { padding: .3rem .55rem; font-size: .82rem; margin: 0; white-space: nowrap; }
+.rb.picked[data-r="good"] { background: #2a7a4a; } .rb.picked[data-r="acceptable"] { background: #a07a20; }
+.rb.picked[data-r="bad"] { background: #a03030; }
+</style></head><body>
+<header><b>Live test bench</b> · AI-generated test video · keep prompts non-explicit
+<a href="/">gallery</a> <a href="/prompt_ratings.html" target="_blank">prompt ratings</a></header>
+<main>
+<div id="vbox"><img id="v" alt="her live video"><div id="over">Connecting...</div></div>
+<div id="panel">
+  <div class="box"><div class="clock" id="clock">-</div>
+    <div class="head" id="nowhead">NOW</div><div class="now" id="now">-</div>
+    <div class="small" id="queue"></div></div>
+  <div class="box"><div class="head">RATE HER PROMPTS (newest first)</div>
+    <div id="rates"></div><div class="small" id="noaired">Her prompts show here as she plays them.</div>
+    <div class="small warn" id="ratepause" style="display:none">List paused while your mouse is over it.</div>
+    <div class="small" style="margin-top:.4rem">Good: the prompt works · Acceptable: doesn't always work, or doesn't
+      quite do what it should, but looks natural · Bad: doesn't work at all. Click again to clear.
+      <a href="/prompt_ratings.html" target="_blank">All ratings</a> <span id="ratemsg"></span></div></div>
+  <div class="box">
+    <textarea id="text" maxlength="600" placeholder="Type a prompt, e.g. She stretches her arms above her head, then relaxes."></textarea>
+    <div><span class="small">Duration:</span>
+      <button class="dur" data-s="1">1 s</button><button class="dur sel" data-s="3">3 s</button>
+      <button class="dur" data-s="5">5 s</button><button class="dur" data-s="10">10 s</button>
+      <button id="send">Send</button></div>
+    <label class="small"><input type="checkbox" id="full"> use my text as the whole prompt (otherwise it goes into
+      her usual scene description)</label>
+    <div class="small" id="sendmsg">Enter sends, Shift+Enter is a new line. Your prompt waits for her current mannerism to finish.</div>
+  </div>
+  <div class="box">
+    <button id="rec">● Record</button> <span id="recmsg" class="small"></span><br>
+    <button id="alive">I'm still here</button> <span id="idle" class="small"></span><br>
+    <button id="restart">Restart her</button>
+    <button id="stop" class="danger">Stop and switch off the GPU</button>
+  </div>
+  <div class="box small"><div id="fps">-</div>
+    Max frame rate: <input type="range" id="maxfps" min="10" max="25" step="1" value="25"> <span id="maxfpsv">25</span> fps<br>
+    Video in hand: <input type="range" id="buffer" min="2" max="15" step="1" value="5"> <span id="bufferv">5</span> s
+    (more: fewer pauses, slower reactions)
+    <div id="skips"></div><div id="vram"></div></div>
+  <div class="box small"><div class="head">GPU MESSAGES</div><div id="logs"></div></div>
+</div></main>
+<script>
+const $ = id => document.getElementById(id);
+let dur = 3, draftTimer = null, haveFrame = false, down = false, relayStarted = null;
+function post(path, body) {
+  return fetch('/live/' + path, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Live-Page': '1'},
+                                  body: JSON.stringify(body || {})}).then(r => r.json().then(j => [r.ok, j]));
+}
+function startStream() { $('v').src = '/live/stream.mjpg?' + Date.now(); }
+$('v').onload = () => { haveFrame = true; };
+$('v').onerror = () => { haveFrame = false; setTimeout(startStream, 3000); };
+startStream();
+document.querySelectorAll('.dur').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.dur').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); dur = +b.dataset.s; });
+function send() {
+  const text = $('text').value.trim(); if (!text) return;
+  post('prompt', {text, seconds: dur, full: $('full').checked}).then(([ok, j]) => {
+    $('sendmsg').innerHTML = ok ? 'Sent' + (j.id ? ' as #' + j.id : '') + '. It starts when she finishes what she is doing.'
+                                : '<span class="err">' + esc(j.error) + '</span>';
+    if (ok) { $('text').value = ''; post('draft', {text: ''}); }
+  }).catch(() => { $('sendmsg').innerHTML = '<span class="err">Not sent: the live bench is not answering.</span>'; });
+}
+$('send').onclick = send;
+$('text').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+$('text').addEventListener('input', () => { clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => post('draft', {text: $('text').value}), 200); });
+$('rec').onclick = () => post('record', {on: !$('rec').classList.contains('on')});
+$('alive').onclick = () => post('alive');
+$('restart').onclick = () => { if (confirm('Start her again from the first picture? (The GPU stays on.)')) post('stop', {restart: true}); };
+$('stop').onclick = () => { if (confirm('Stop her and switch the GPU off?')) post('stop', {pod: true}); };
+$('maxfps').oninput = () => { $('maxfpsv').textContent = $('maxfps').value; };
+$('maxfps').onchange = () => post('maxfps', {fps: +$('maxfps').value});
+$('buffer').oninput = () => { $('bufferv').textContent = $('buffer').value; };
+$('buffer').onchange = () => post('buffer', {seconds: +$('buffer').value});
+const LEVELS = [['good', 'Good'], ['acceptable', 'Acceptable'], ['bad', 'Bad']];
+function countText(c) { return c ? LEVELS.filter(([l]) => c[l]).map(([l]) => c[l] + ' ' + l).join(', ') : ''; }
+// rows are kept and updated in place (not rebuilt every poll), so a click never lands on a row being replaced; while
+// the mouse is over the list, no row is added, removed or moved, so a new prompt can't push the row being clicked
+let ratesHover = false;
+function renderRates(list) {
+  const box = $('rates'), want = new Set(list.map(a => a.aired_id));
+  if (!ratesHover) [...box.children].forEach(row => { if (!want.has(row.dataset.id)) row.remove(); });
+  $('ratepause').style.display = ratesHover ? 'inline' : 'none';
+  list.forEach((a, i) => {
+    let row = [...box.children].find(r => r.dataset.id === a.aired_id);
+    if (!row && ratesHover) return;
+    if (!row) {
+      row = document.createElement('div'); row.className = 'rate kind-' + a.kind; row.dataset.id = a.aired_id;
+      row.innerHTML = '<div class="rname"></div>' + LEVELS.map(([l, n]) => '<button class="rb" data-r="' + l + '">' + n + '</button>').join('');
+      row.querySelector('.rname').textContent = a.label;
+      row.querySelector('.rname').insertAdjacentHTML('beforeend', '<div class="rmeta"></div>');
+      box.insertBefore(row, box.children[i] || null);
+    } else if (!ratesHover && box.children[i] !== row) box.insertBefore(row, box.children[i] || null);
+    row.classList.toggle('onscreen', !!a.on_screen);
+    if (!row.dataset.pending && Date.now() > +(row.dataset.hold || 0)) row.querySelectorAll('.rb').forEach(b => b.classList.toggle('picked', b.dataset.r === a.rating));
+    const ct = countText(a.counts);
+    row.querySelector('.rmeta').textContent = 'at ' + Math.floor(a.at_s / 60) + ':' + (a.at_s % 60).toFixed(1).padStart(4, '0')
+      + ' of session ' + a.session + (ct ? ' · all ratings of this prompt: ' + ct : '');
+  });
+  $('noaired').style.display = box.children.length ? 'none' : 'block';
+}
+$('rates').onmouseenter = () => { ratesHover = true; };
+$('rates').onmouseleave = () => { ratesHover = false; };
+$('rates').onclick = e => {
+  const b = e.target.closest('.rb'); if (!b) return;
+  const row = b.closest('.rate'), rating = b.classList.contains('picked') ? 'none' : b.dataset.r;
+  row.querySelectorAll('.rb').forEach(x => x.classList.toggle('picked', x === b && rating !== 'none'));
+  row.dataset.pending = '1';
+  post('rate', {aired_id: row.dataset.id, rating}).then(([ok, j]) => {
+    $('ratemsg').innerHTML = ok ? (j.warning ? '<span class="warn">Saved, but ' + esc(j.warning) + '</span>' : 'Saved.')
+                                : '<span class="err">' + esc(j.error) + '</span>';
+  }).catch(() => { $('ratemsg').innerHTML = '<span class="err">Not saved: the live bench is not answering.</span>'; })
+    .finally(() => { delete row.dataset.pending; row.dataset.hold = Date.now() + 1000; });
+};
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
+function mmss(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+function tick() {
+  fetch('/live/status', {cache: 'no-store'}).then(r => r.json()).then(st => {
+    // a relay restart or an outage ends the video stream without telling the image: reconnect it
+    if (down || (relayStarted !== null && st.relay_started !== relayStarted)) startStream();
+    down = false; relayStarted = st.relay_started;
+    const p = st.pod || {}, now = st.now;
+    let over = '';
+    if (!st.link && !st.bye) over = 'Not connected to the GPU. It may still be starting, or it is switched off.';
+    else if (p.phase === 'loading') over = 'The GPU is loading the model (about 3 minutes)...';
+    else if (!now) over = 'Waiting for her first seconds of video...';
+    if (st.bye) over = 'Stopped: ' + esc(st.bye.reason) + (st.bye.stop_pod ? '. The GPU is switching itself off.' : '.');
+    $('over').textContent = over; $('over').style.display = over && (!haveFrame || st.bye || !st.link) ? 'flex' : 'none';
+    if (now) {
+      $('clock').textContent = Math.floor(now.t_s / 60) + ':' + (now.t_s % 60).toFixed(1).padStart(4, '0');
+      const part = now.part || [1, 1];
+      $('nowhead').textContent = ({user: 'NOW: YOUR PROMPT', mannerism: 'NOW: IDLE MANNERISM', calm: 'NOW: CALM'}[now.kind] || 'NOW')
+        + (part[1] > 1 ? '  (piece ' + part[0] + ' of ' + part[1] + ')' : '');
+      $('now').className = 'now kind-' + now.kind; $('now').textContent = now.label || '';
+    }
+    renderRates(st.aired || []);
+    const q = p.queue || [];
+    $('queue').innerHTML = q.length ? 'Waiting:<ul>' + q.map((it, i) => '<li>#' + it.id + ' (' + it.seconds + ' s) "' + esc(it.text)
+      + '" - on screen in about ' + Math.round((st.etas || [])[i] ?? it.starts_in_chunks * 1.28) + ' s (waits for ' + esc(it.waits_for) + ')</li>').join('') + '</ul>' : '';
+    const r = st.recording;
+    $('rec').classList.toggle('on', r.on); $('rec').textContent = r.on ? '■ Stop recording' : '● Record';
+    $('recmsg').innerHTML = r.on ? '<span class="rec">REC ' + mmss(r.seconds) + '</span>' :
+      (r.saving ? 'saving ' + esc(r.saving) + '...' : (r.saved.length ? 'saved: ' + r.saved.map(n => '<a href="/' + n + '/video_captioned.mp4">' + n + '</a>').join(', ') : ''));
+    $('idle').innerHTML = p.idle_left_s == null ? '' : '<span class="' + (p.idle_left_s < 60 ? 'warn' : '') + '">auto-stop in ' + mmss(p.idle_left_s) + ' unless you prompt</span>';
+    $('fps').textContent = 'GPU making ' + (st.gen_fps ? st.gen_fps.toFixed(1) : '-') + ' fps · playing ' +
+      (st.play_fps ? st.play_fps.toFixed(1) : '-') + ' fps · ' + st.buffer_s.toFixed(1) + ' s in hand · pauses ' + st.stalls;
+    if (document.activeElement !== $('maxfps')) { $('maxfps').value = st.max_fps; $('maxfpsv').textContent = st.max_fps; }
+    if (document.activeElement !== $('buffer')) { $('buffer').value = st.target_buffer; $('bufferv').textContent = st.target_buffer; }
+    const t = p.totals || {};
+    $('skips').textContent = t.chunks ? 'Skip fix: ' + t.chunks + ' pieces shown, ' + t.redo_tries + ' redo tries, ' + t.backups +
+      ' back-ups, ' + t.left_with_skip + ' still with a skip' : '';
+    $('vram').textContent = p.vram ? 'GPU memory ' + p.vram.now_gib + ' GiB (peak ' + p.vram.peak_gib + ')' : (p.mode === 'fake' ? 'FAKE MODEL: placeholder frames, no GPU' : '');
+    $('logs').innerHTML = (st.logs || []).slice(-6).reverse().map(l => '<div class="' + (l.level === 'error' ? 'err' : l.level === 'warn' ? 'warn' : '') + '">' + l.time + ' ' + esc(l.text) + '</div>').join('');
+  }).catch(() => { down = true; $('over').style.display = 'flex'; $('over').textContent = 'The live bench is not running.'; })
+    .finally(() => setTimeout(tick, 400));
+}
+tick();
+</script></body></html>
+"""
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--pod", help="user@host of the pod (opens an SSH tunnel)")
+    p.add_argument("--ssh-port", type=int, default=22)
+    p.add_argument("--key", default="~/.ssh/runpod_ed25519")
+    p.add_argument("--pod-port", type=int, default=9000)
+    p.add_argument("--tunnel-port", type=int, default=8002)
+    p.add_argument("--connect", help="host:port of live_af.py when there is no tunnel (a local fake)")
+    p.add_argument("--listen-port", type=int, default=8001)
+    p.add_argument("--target-buffer", type=float, default=5.0, help="seconds of video to keep in hand (covers a redo of 2-3 tries)")
+    p.add_argument("--max-fps", type=float, default=25.0)
+    p.add_argument("--ffmpeg", default=str(Path.home() / ".local/bin/ffmpeg"))
+    p.add_argument("--runs", default=str(ROOT / "runs"), help="where recordings go (the gallery is rebuilt only for runs/)")
+    p.add_argument("--ratings", default=str(R.JSON_PATH), help="the prompt ratings file (default: prompt_ratings.json)")
+    a = p.parse_args()
+    if bool(a.pod) == bool(a.connect):
+        p.error("give --pod or --connect")
+    state = State(a)
+    if a.pod:
+        Tunnel(a).start()
+        host, port = "127.0.0.1", a.tunnel_port
+    else:
+        host, _, port = a.connect.rpartition(":")
+        port = int(port)
+    state.link = PodLink(state, host, port)
+    state.link.start()
+    threading.Thread(target=state.player, daemon=True, name="player").start()
+    Handler.state = state
+    srv = ThreadingHTTPServer(("127.0.0.1", a.listen_port), Handler)
+    srv.daemon_threads = True
+    log(f"live relay on http://127.0.0.1:{a.listen_port}/live/ (via the gallery: http://10.0.0.181:8000/live/)")
+    def on_signal(signum, frame):
+        raise KeyboardInterrupt
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, on_signal)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    srv.server_close()     # free the port at once (a new relay can start while this one finishes saving)
+    state.recorder.stop()
+    if state.recorder.finishers:
+        log("finishing the recording before exiting ...")
+        state.recorder.wait_saved(600)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,16 @@
+{"_about": "Session 9 (2026-12-23): 10-minute stream, David's three replies four times each (unedited) in changing orders, 15-22 s idle gaps using only the mannerisms she responds to (LOOP). 8 s of idle first, so her first words are not lost in the first chunk. With --redo-skips.",
+ "lead_s": 8, "seed": 12,
+ "idle_keys": ["glance_chat_v2", "hair_tuck", "hair_touch", "hair_twirl", "look_aside_v2", "head_tilt"],
+ "items": [
+  {"audio": "inputs/s8_fish_funny.mp3",   "read_end": 5.79, "answer": "answer_funny",   "gap_after": 18},
+  {"audio": "inputs/s8_fish_serious.mp3", "read_end": 4.62, "answer": "answer_serious", "gap_after": 20},
+  {"audio": "inputs/s8_fish_weird.mp3",   "read_end": 7.85, "answer": "answer_weird",   "gap_after": 16},
+  {"audio": "inputs/s8_fish_weird.mp3",   "read_end": 7.85, "answer": "answer_weird",   "gap_after": 22},
+  {"audio": "inputs/s8_fish_funny.mp3",   "read_end": 5.79, "answer": "answer_funny",   "gap_after": 17},
+  {"audio": "inputs/s8_fish_serious.mp3", "read_end": 4.62, "answer": "answer_serious", "gap_after": 19},
+  {"audio": "inputs/s8_fish_serious.mp3", "read_end": 4.62, "answer": "answer_serious", "gap_after": 21},
+  {"audio": "inputs/s8_fish_weird.mp3",   "read_end": 7.85, "answer": "answer_weird",   "gap_after": 15},
+  {"audio": "inputs/s8_fish_funny.mp3",   "read_end": 5.79, "answer": "answer_funny",   "gap_after": 20},
+  {"audio": "inputs/s8_fish_funny.mp3",   "read_end": 5.79, "answer": "answer_funny",   "gap_after": 18},
+  {"audio": "inputs/s8_fish_weird.mp3",   "read_end": 7.85, "answer": "answer_weird",   "gap_after": 22},
+  {"audio": "inputs/s8_fish_serious.mp3", "read_end": 4.62, "answer": "answer_serious", "gap_after": 15}]}

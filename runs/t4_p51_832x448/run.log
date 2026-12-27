@@ -1,0 +1,79 @@
+[1797628167] COMPILE: False
+[1797628177] world_size: 1
+[1797628177] Using single GPU inference with offload mode: True
+[1797628177] [2026-12-18 21:09:37,405] INFO: Generation job args: Namespace(task='s2v-14B', size='832*480', frame_num=81, ckpt_dir='ckpt/Wan2.2-S2V-14B/', offload_model=True, ulysses_size=1, t5_fsdp=False, t5_cpu=False, dit_fsdp=False, save_file='/workspace/runs/t4_p51_832x448/video.mp4', save_dir=None, prompt='An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. She sits still and relaxed with her forearms resting on the desk, speaking softly to the camera with a gentle smile, small nods and slight head tilts. Her arms and hands stay still on the desk. Realistic photo style, steady camera, sharp focus, soft light on her face.', use_prompt_extend=False, prompt_extend_method='local_qwen', prompt_extend_model=None, prompt_extend_target_lang='zh', base_seed=420, image='/workspace/inputs/persona51_11x6.png', sample_solver='euler', sample_steps=4, sample_shift=3, sample_guide_scale=0.0, convert_model_dtype=True, num_clip=10000, audio='/workspace/inputs/fish_script10.mp3', enable_tts=False, tts_prompt_audio=None, tts_prompt_text=None, tts_text=None, pose_video=None, start_from_ref=False, infer_frames=48, load_lora=True, lora_path=None, lora_path_dmd='Quark-Vision/Live-Avatar', training_config='liveavatar/configs/s2v_causal_sft.yaml', use_dataset=False, dataset_sample_idx=0, drop_motion_noisy=False, single_gpu=True, using_merged_ckpt=False, num_gpus_dit=1, enable_vae_parallel=False, offload_kv_cache=False, enable_online_decode=False, fp8=True)
+[1797628177] [2026-12-18 21:09:37,405] INFO: Generation model config: {'__name__': 'Config: Wan S2V 14B', 't5_model': 'umt5_xxl', 't5_dtype': torch.bfloat16, 'text_len': 512, 'param_dtype': torch.bfloat16, 'num_train_timesteps': 1000, 'sample_fps': 25, 'sample_neg_prompt': '色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走', 'frame_num': 81, 't5_checkpoint': 'models_t5_umt5-xxl-enc-bf16.pth', 't5_tokenizer': 'google/umt5-xxl', 'vae_checkpoint': 'Wan2.1_VAE.pth', 'vae_stride': (4, 8, 8), 'wav2vec': 'wav2vec2-large-xlsr-53-english', 'num_heads': 40, 'transformer': {'__name__': 'Config: Transformer config for WanModel_S2V', 'patch_size': (1, 2, 2), 'dim': 5120, 'ffn_dim': 13824, 'freq_dim': 256, 'num_heads': 40, 'num_layers': 40, 'window_size': (-1, -1), 'qk_norm': True, 'cross_attn_norm': True, 'eps': 1e-06, 'enable_adain': True, 'adain_mode': 'attn_norm', 'audio_inject_layers': [0, 4, 8, 12, 16, 20, 24, 27, 30, 33, 36, 39], 'zero_init': True, 'zero_timestep': True, 'enable_motioner': False, 'add_last_motion': True, 'trainable_token': False, 'enable_tsm': False, 'enable_framepack': True, 'framepack_drop_mode': 'padd', 'audio_dim': 1024, 'motion_frames': 73, 'cond_dim': 16}, 'drop_first_motion': True, 'sample_shift': 3, 'sample_steps': 40, 'sample_guide_scale': 4.5, 'sample_solver': 'unipc', 'num_frames_per_block': 3, 'num_frames_latent': 12}
+[1797628177] [2026-12-18 21:09:37,983] INFO: Input prompt: An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. She sits still and relaxed with her forearms resting on the desk, speaking softly to the camera with a gentle smile, small nods and slight head tilts. Her arms and hands stay still on the desk. Realistic photo style, steady camera, sharp focus, soft light on her face.
+[1797628178] [2026-12-18 21:09:38,054] INFO: Input image: /workspace/inputs/persona51_11x6.png
+[1797628178] [2026-12-18 21:09:38,054] INFO: Creating WanS2V pipeline.
+[1797628234] [2026-12-18 21:10:34,150] INFO: loading ckpt/Wan2.2-S2V-14B/models_t5_umt5-xxl-enc-bf16.pth
+[1797628244] [2026-12-18 21:10:44,498] INFO: loading ckpt/Wan2.2-S2V-14B/Wan2.1_VAE.pth
+[1797628245] [2026-12-18 21:10:45,248] INFO: Creating WanModel from ckpt/Wan2.2-S2V-14B/
+[1797628260] Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:05<00:15,  5.23s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:09<00:09,  4.79s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:13<00:04,  4.45s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.13s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.71s/it]
+[1797628260] There are modules in CausalWanModel_S2V that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[1797628260] Use LoRA: lora path: Quark-Vision/Live-Avatar, lora rank: 128 , lora alpha:  64.0
+[1797628281] Downloading from HF Hub: Quark-Vision/Live-Avatar
+[1797628284] 896 parameters are loaded from Quark-Vision/Live-Avatar. 0 parameters are unexpected.
+[1797628284] Merging LoRA weights from Quark-Vision/Live-Avatar...
+[1797628285] LoRA merged successfully.
+[1797628311] [2026-12-18 21:11:51,952] INFO: Generating video ...
+[1797628352] complete prepare conditional inputs
+[1797628353] [rank0]: Traceback (most recent call last):
+[1797628353] [rank0]:   File "/workspace/LiveAvatar/minimal_inference/s2v_streaming_interact.py", line 600, in <module>
+[1797628353] [rank0]:     generate(args, training_settings)
+[1797628353] [rank0]:   File "/workspace/LiveAvatar/minimal_inference/s2v_streaming_interact.py", line 502, in generate
+[1797628353] [rank0]:     video,dataset_info = wan_s2v.generate(
+[1797628353] [rank0]:   File "/workspace/LiveAvatar/liveavatar/models/wan/causal_s2v_pipeline.py", line 1038, in generate
+[1797628353] [rank0]:     self.noise_model( #update clean kv cache
+[1797628353] [rank0]:   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+[1797628353] [rank0]:     return self._call_impl(*args, **kwargs)
+[1797628353] [rank0]:   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+[1797628353] [rank0]:     return forward_call(*args, **kwargs)
+[1797628353] [rank0]:   File "/workspace/LiveAvatar/liveavatar/models/wan/causal_model_s2v.py", line 1526, in forward
+[1797628353] [rank0]:     return self._forward_sink(*args, **kwargs)
+[1797628353] [rank0]:   File "/workspace/LiveAvatar/liveavatar/models/wan/causal_model_s2v.py", line 1039, in _forward_sink
+[1797628353] [rank0]:     x = block(x, **kwargs)
+[1797628353] [rank0]:   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+[1797628353] [rank0]:     return self._call_impl(*args, **kwargs)
+[1797628353] [rank0]:   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+[1797628353] [rank0]:     return forward_call(*args, **kwargs)
+[1797628353] [rank0]:   File "/workspace/LiveAvatar/liveavatar/models/wan/causal_model_s2v.py", line 415, in forward
+[1797628353] [rank0]:     y = self.self_attn(norm_x.type_as(bf_dtype_tensor), seq_lens, grid_sizes, freqs, block_mask, kv_cache, current_start, current_end, sp_size,seg_idx,freqs_cond) # [b,l,dim]
+[1797628353] [rank0]:   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+[1797628353] [rank0]:     return self._call_impl(*args, **kwargs)
+[1797628353] [rank0]:   File "/workspace/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+[1797628353] [rank0]:     return forward_call(*args, **kwargs)
+[1797628353] [rank0]:   File "/workspace/LiveAvatar/liveavatar/models/wan/causal_model_s2v.py", line 328, in forward
+[1797628353] [rank0]:     kv_cache["cond_k"][:, :int(kv_cache["cond_end"])] = k[:,seg_idx[1]:seg_idx[2]]
+[1797628353] [rank0]: RuntimeError: The expanded size of the tensor (2800) must match the existing size (3640) at non-singleton dimension 1.  Target sizes: [1, 2800, 40, 128].  Tensor sizes: [3640, 40, 128]
+[1797628356] [rank0]:[W1218 21:12:36.399357617 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[1797628358] E1218 21:12:38.508000 3757 torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 3824) of binary: /workspace/venv/bin/python
+[1797628358] Traceback (most recent call last):
+[1797628358]   File "/workspace/venv/bin/torchrun", line 10, in <module>
+[1797628358]     sys.exit(main())
+[1797628358]   File "/workspace/venv/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+[1797628358]     return f(*args, **kwargs)
+[1797628358]   File "/workspace/venv/lib/python3.10/site-packages/torch/distributed/run.py", line 901, in main
+[1797628358]     run(args)
+[1797628358]   File "/workspace/venv/lib/python3.10/site-packages/torch/distributed/run.py", line 892, in run
+[1797628358]     elastic_launch(
+[1797628358]   File "/workspace/venv/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 143, in __call__
+[1797628358]     return launch_agent(self._config, self._entrypoint, list(args))
+[1797628358]   File "/workspace/venv/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 277, in launch_agent
+[1797628358]     raise ChildFailedError(
+[1797628358] torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+[1797628358] ============================================================
+[1797628358] minimal_inference/s2v_streaming_interact.py FAILED
+[1797628358] ------------------------------------------------------------
+[1797628358] Failures:
+[1797628358]   <NO_OTHER_FAILURES>
+[1797628358] ------------------------------------------------------------
+[1797628358] Root Cause (first observed failure):
+[1797628358] [0]:
+[1797628358]   time      : 2026-12-18_21:12:38
+[1797628358]   host      : 711598c6c49f
+[1797628358]   rank      : 0 (local_rank: 0)
+[1797628358]   exitcode  : 1 (pid: 3824)
+[1797628358]   error_file: <N/A>
+[1797628358]   traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[1797628358] ============================================================

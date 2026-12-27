@@ -1,0 +1,32 @@
+s8_i1_calm: 0 burst(s) in 60.2 s (0.0/min); 0 asked-for hand move(s)
+s8_i1_calm done in 27s
+s8_i2_idleA: 0 burst(s) in 60.2 s (0.0/min); 1 asked-for hand move(s)
+s8_i2_idleA done in 26s
+s8_i3_idleB: 4 burst(s) in 60.2 s (3.99/min); 0 asked-for hand move(s)
+s8_i3_idleB done in 30s
+s8_i4_idleA_seed421 metrics rc=0
+wrote /home/davidn333/liveavatar-test/runs/s8_i4_idleA_seed421/video_captioned.mp4 (13 prompt segment(s), guide: none, add-on off)
+s8_i4_idleA_seed421: 2 burst(s) in 60.2 s (1.99/min); 1 asked-for hand move(s)
+s8_i4_idleA_seed421 done in 367s
+s8_i5_moods metrics rc=0
+wrote /home/davidn333/liveavatar-test/runs/s8_i5_moods/video_captioned.mp4 (3 prompt segment(s), guide: none, add-on off)
+s8_i5_moods: 0 burst(s) in 60.2 s (0.0/min); 0 asked-for hand move(s)
+s8_i5_moods done in 352s
+s8_r1_funny metrics rc=0
+wrote /home/davidn333/liveavatar-test/runs/s8_r1_funny/video_captioned.mp4 (2 prompt segment(s), guide: none, add-on off)
+s8_r1_funny: 3 burst(s) in 32.0 s (5.62/min); 0 asked-for hand move(s)
+s8_r1_funny done in 190s
+s8_r2_serious metrics rc=0
+wrote /home/davidn333/liveavatar-test/runs/s8_r2_serious/video_captioned.mp4 (2 prompt segment(s), guide: none, add-on off)
+s8_r2_serious: 1 burst(s) in 31.7 s (1.89/min); 0 asked-for hand move(s)
+s8_r2_serious done in 189s
+s8_r3_weird metrics rc=0
+wrote /home/davidn333/liveavatar-test/runs/s8_r3_weird/video_captioned.mp4 (2 prompt segment(s), guide: none, add-on off)
+s8_r3_weird: 3 burst(s) in 32.0 s (5.62/min); 0 asked-for hand move(s)
+s8_r3_weird done in 219s
+s8_r4_rehearsal metrics rc=0
+wrote /home/davidn333/liveavatar-test/runs/s8_r4_rehearsal/video_captioned.mp4 (22 prompt segment(s), guide: none, add-on off)
+s8_r4_rehearsal: 12 burst(s) in 143.7 s (5.01/min); 0 asked-for hand move(s)
+s8_r4_rehearsal done in 847s
+wrote /home/davidn333/liveavatar-test/runs/index.html with 55 runs
+METRICS DONE

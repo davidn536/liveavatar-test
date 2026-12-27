@@ -1,0 +1,22 @@
+[
+ {
+  "segment": "s10x_wave",
+  "start": 0.0,
+  "end": 9.96
+ },
+ {
+  "segment": "s10x_count_one_prompt",
+  "start": 9.96,
+  "end": 29.16
+ },
+ {
+  "segment": "s10x_face_in_hands",
+  "start": 29.16,
+  "end": 48.36
+ },
+ {
+  "segment": "s10x_point",
+  "start": 48.36,
+  "end": 67.56
+ }
+]

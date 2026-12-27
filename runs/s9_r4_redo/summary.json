@@ -1,0 +1,16 @@
+{
+  "run": "s9_r4_redo",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 143.72,
+  "frames": 3593,
+  "has_audio": true,
+  "total_s": 310,
+  "call_s": 264.28,
+  "denoise_s": 174,
+  "fps_denoise": 20.6,
+  "rtf_call": 1.84,
+  "rtf_total": 2.16,
+  "peak_vram_gib": 42.9
+}

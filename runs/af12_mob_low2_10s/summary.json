@@ -1,0 +1,16 @@
+{
+  "run": "af12_mob_low2_10s",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x800",
+  "video_s": 9.0,
+  "frames": 225,
+  "has_audio": true,
+  "total_s": 93,
+  "call_s": 46.99,
+  "denoise_s": 9,
+  "fps_denoise": 25.0,
+  "rtf_call": 5.22,
+  "rtf_total": 10.33,
+  "peak_vram_gib": 42.3
+}

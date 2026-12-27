@@ -1,0 +1,26 @@
+# Session 8 (prepared 2026-12-21): voice and prompts only, no pose add-on (David: "focus on prompts and voice",
+# the pose guide is a backup). Questions: does she look natural while idle, do the mannerisms show and look human,
+# does she match the mood of each chat reply, and how often do bursts happen (lurches, blurry hand flicks, jump cuts)?
+# Run with HEIGHT=832 WIDTH=448, seed 420 (i4: 421), no ForeverCache. Picture: low2 (448x832, test only).
+# Every run uses --prompt-schedule (prompts inline, each with a "label" for the captions); with a schedule the
+# 4th field's prompt file is not used by the model (it is only recorded in settings.json).
+# Schedules come from scripts/director.py and inputs/s8_prompts.json; switches land on chunk starts.
+#   i1 calm          60 s silence, calm prompt only: does she look alive, mouth closed?
+#   i2 idleA         60 s silence, mannerisms A: hair tuck, hair twirl, head tilt + smile, lip bite, glance at chat, nod
+#   i3 idleB         60 s silence, mannerisms B: shoulder roll, chin on hand, sigh, look aside, necklace, small laugh
+#   i4 idleA_seed421 i2's schedule with another seed: does the same mannerism look different the second time?
+#   i5 moods         60 s silence: reading chat, dreamy, playful (20 s each)
+#   r1-r3            David's Fish replies (funny, serious, weird): reading prompt, then the answer's mood at the pause
+#   r4 rehearsal     the three replies with idle stretches between them, about 2.5 min: the burst count
+s8_i1_calm          | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/silence_60s.wav | /workspace/inputs/s8_calm_silent.txt | --prompt-schedule /workspace/inputs/s8_i1_calm.json
+s8_i2_idleA         | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/silence_60s.wav | /workspace/inputs/s8_calm_silent.txt | --prompt-schedule /workspace/inputs/s8_idle_A.json
+s8_i3_idleB         | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/silence_60s.wav | /workspace/inputs/s8_calm_silent.txt | --prompt-schedule /workspace/inputs/s8_idle_B.json
+s8_i4_idleA_seed421 | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/silence_60s.wav | /workspace/inputs/s8_calm_silent.txt | --prompt-schedule /workspace/inputs/s8_idle_A.json --seed 421
+s8_i5_moods         | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/silence_60s.wav | /workspace/inputs/s8_calm_silent.txt | --prompt-schedule /workspace/inputs/s8_moods.json
+# David's three Fish replies (2026-12-21, voice "Lionlisa"; copied byte-for-byte from inputs/uploads/), each about 32 s.
+# Switch from reading to answering at the pause after the chat message (director.py pauses): 6.12 / 4.84 / 7.40 s.
+s8_r1_funny         | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s8_fish_funny.mp3   | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s8_reply_funny.json
+s8_r2_serious       | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s8_fish_serious.mp3 | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s8_reply_serious.json
+s8_r3_weird         | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s8_fish_weird.mp3   | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s8_reply_weird.json
+# Rehearsal, 143 s: idle 6 s, funny, idle 15 s, serious, idle 15 s, weird, idle 12 s (inputs/s8_rehearsal_spec.json).
+s8_r4_rehearsal     | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s8_rehearsal.wav    | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s8_rehearsal.json

@@ -1,0 +1,232 @@
+{
+  "max_tries": 3,
+  "budget": 80,
+  "min_change": 6.0,
+  "ratio": 3.0,
+  "chunks_checked": 246,
+  "checks": 257,
+  "check_seconds": 39.9,
+  "chunks_with_a_skip_on_first_try": 8,
+  "redo_tries": 11,
+  "chunks_still_with_a_skip": 2,
+  "chunks": [
+    {
+      "from_s": 7.4,
+      "to_s": 8.68,
+      "tries": [
+        {
+          "score": 10.4,
+          "jumps": [
+            {
+              "at_s": 7.96,
+              "change": 10.4,
+              "median": 2.2
+            }
+          ]
+        },
+        {
+          "score": 14.88,
+          "jumps": [
+            {
+              "at_s": 8.04,
+              "change": 14.9,
+              "median": 0.7
+            }
+          ]
+        },
+        {
+          "score": 15.27,
+          "jumps": [
+            {
+              "at_s": 8.04,
+              "change": 15.3,
+              "median": 3.8
+            }
+          ]
+        }
+      ],
+      "chunk": 6,
+      "kept_try": 0
+    },
+    {
+      "from_s": 30.44,
+      "to_s": 31.72,
+      "tries": [
+        {
+          "score": 14.72,
+          "jumps": [
+            {
+              "at_s": 30.52,
+              "change": 14.7,
+              "median": 4.3
+            }
+          ]
+        },
+        {
+          "score": 12.36,
+          "jumps": [
+            {
+              "at_s": 30.48,
+              "change": 12.4,
+              "median": 4.1
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 24,
+      "kept_try": 2
+    },
+    {
+      "from_s": 76.52,
+      "to_s": 77.8,
+      "tries": [
+        {
+          "score": 14.44,
+          "jumps": [
+            {
+              "at_s": 77.24,
+              "change": 14.4,
+              "median": 0.8
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 60,
+      "kept_try": 1
+    },
+    {
+      "from_s": 159.72,
+      "to_s": 161.0,
+      "tries": [
+        {
+          "score": 6.4,
+          "jumps": [
+            {
+              "at_s": 160.16,
+              "change": 6.4,
+              "median": 0.3
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 125,
+      "kept_try": 1
+    },
+    {
+      "from_s": 180.2,
+      "to_s": 181.48,
+      "tries": [
+        {
+          "score": 14.5,
+          "jumps": [
+            {
+              "at_s": 180.84,
+              "change": 14.5,
+              "median": 1.1
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 141,
+      "kept_try": 1
+    },
+    {
+      "from_s": 214.76,
+      "to_s": 216.04,
+      "tries": [
+        {
+          "score": 9.85,
+          "jumps": [
+            {
+              "at_s": 215.28,
+              "change": 9.9,
+              "median": 0.8
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 168,
+      "kept_try": 1
+    },
+    {
+      "from_s": 248.04,
+      "to_s": 249.32,
+      "tries": [
+        {
+          "score": 6.59,
+          "jumps": [
+            {
+              "at_s": 248.08,
+              "change": 6.6,
+              "median": 0.3
+            }
+          ]
+        },
+        {
+          "score": 0.0,
+          "jumps": []
+        }
+      ],
+      "chunk": 194,
+      "kept_try": 1
+    },
+    {
+      "from_s": 268.52,
+      "to_s": 269.8,
+      "tries": [
+        {
+          "score": 9.75,
+          "jumps": [
+            {
+              "at_s": 269.24,
+              "change": 9.8,
+              "median": 1.0
+            }
+          ]
+        },
+        {
+          "score": 11.65,
+          "jumps": [
+            {
+              "at_s": 269.16,
+              "change": 11.7,
+              "median": 0.5
+            }
+          ]
+        },
+        {
+          "score": 24.59,
+          "jumps": [
+            {
+              "at_s": 269.24,
+              "change": 24.6,
+              "median": 1.0
+            }
+          ]
+        }
+      ],
+      "chunk": 210,
+      "kept_try": 0
+    }
+  ]
+}

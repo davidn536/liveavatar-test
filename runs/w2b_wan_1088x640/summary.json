@@ -1,0 +1,14 @@
+{
+  "run": "w2b_wan_1088x640",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "1088x640",
+  "video_s": 8.933991,
+  "frames": 139,
+  "load_s": 148,
+  "gen_s": 1630,
+  "total_s": 1778,
+  "rtf_gen": 182.45,
+  "rtf_total": 199.02,
+  "peak_vram_gib": 59.5
+}

@@ -1,0 +1,123 @@
+{
+ "about": "David's ratings of prompts, one entry per rating (newest last). Written by scripts/prompt_ratings.py; read prompt_ratings.md or http://10.0.0.181:8000/prompt_ratings.html. AI-generated test video, non-explicit prompts only.",
+ "ratings": [
+  {
+   "aired_id": "earlier-calm",
+   "rating": "good",
+   "rated_at": "2026-12-23T00:00:00Z",
+   "source": "earlier verdict (David's words, Claude's reading)",
+   "kind": "calm",
+   "key": "calm",
+   "name": "calm: relaxed, watching her screen",
+   "text": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+   "full": false,
+   "seconds": null,
+   "mode": "real",
+   "note": "Session 8, i1 (calm only): \"quite natural\""
+  },
+  {
+   "aired_id": "earlier-glance_chat_v2",
+   "rating": "good",
+   "rated_at": "2026-12-23T00:00:00Z",
+   "source": "earlier verdict (David's words, Claude's reading)",
+   "kind": "mannerism",
+   "key": "glance_chat_v2",
+   "name": "eyes down to read chat, then back up",
+   "text": "She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.",
+   "full": false,
+   "seconds": null,
+   "mode": "real",
+   "note": "eyes down to chat: \"responds well\" (s9_idle_loop), the clearest one"
+  },
+  {
+   "aired_id": "earlier-hair_touch",
+   "rating": "good",
+   "rated_at": "2026-12-23T00:00:00Z",
+   "source": "earlier verdict (David's words, Claude's reading)",
+   "kind": "mannerism",
+   "key": "hair_touch",
+   "name": "touches her hair",
+   "text": "She lifts one hand and lightly runs her fingers through her hair, then lowers her hand.",
+   "full": false,
+   "seconds": null,
+   "mode": "real",
+   "note": "\"works great\" (s9_idle_loop)"
+  },
+  {
+   "aired_id": "earlier-hair_tuck",
+   "rating": "acceptable",
+   "rated_at": "2026-12-23T00:00:00Z",
+   "source": "earlier verdict (David's words, Claude's reading)",
+   "kind": "mannerism",
+   "key": "hair_tuck",
+   "name": "tucks her hair behind her ear",
+   "text": "She tucks a strand of hair behind her ear with one hand, then lowers her hand.",
+   "full": false,
+   "seconds": null,
+   "mode": "real",
+   "note": "\"OK, keep\" (s9_idle_loop); Claude read \"OK\" as acceptable"
+  },
+  {
+   "aired_id": "earlier-head_tilt",
+   "rating": "acceptable",
+   "rated_at": "2026-12-23T00:00:00Z",
+   "source": "earlier verdict (David's words, Claude's reading)",
+   "kind": "mannerism",
+   "key": "head_tilt",
+   "name": "tilts her head and smiles",
+   "text": "She tilts her head slightly to one side and smiles softly at something on her screen.",
+   "full": false,
+   "seconds": null,
+   "mode": "real",
+   "note": "works only some of the time, but looks good when it does (s9_idle_loop); the smile responds well"
+  },
+  {
+   "aired_id": "earlier-look_aside_v2",
+   "rating": "acceptable",
+   "rated_at": "2026-12-23T00:00:00Z",
+   "source": "earlier verdict (David's words, Claude's reading)",
+   "kind": "mannerism",
+   "key": "look_aside_v2",
+   "name": "turns her head away, thinking",
+   "text": "She turns her head to one side and looks away from the camera at something in the room, thinking, then turns back.",
+   "full": false,
+   "seconds": null,
+   "mode": "real",
+   "note": "works only some of the time, but looks good when it does (s9_idle_loop)"
+  },
+  {
+   "aired_id": "earlier-chin_on_hand",
+   "rating": "bad",
+   "rated_at": "2026-12-23T00:00:00Z",
+   "source": "earlier verdict (David's words, Claude's reading)",
+   "kind": "mannerism",
+   "key": "chin_on_hand",
+   "name": "rests her chin on her hand",
+   "text": "She rests her chin on one hand, looking at her screen.",
+   "full": false,
+   "seconds": null,
+   "mode": "real",
+   "note": "didn't work in i3 (Session 8); off limits anyway: no face touching"
+  },
+  {
+   "aired_id": "earlier-necklace",
+   "rating": "bad",
+   "rated_at": "2026-12-23T00:00:00Z",
+   "source": "earlier verdict (David's words, Claude's reading)",
+   "kind": "mannerism",
+   "key": "necklace",
+   "name": "touches her necklace",
+   "text": "She touches her necklace lightly with her fingertips, then lowers her hand.",
+   "full": false,
+   "seconds": null,
+   "mode": "real",
+   "note": "failed in the 5-minute idle (Session 8)"
+  }
+ ],
+ "earlier_notes": [
+  "Lip bite, slow nod, twisting a strand of hair: dropped by David after Session 8 (2026-12-23). The lip bite and the small laugh never showed: her mouth follows the audio, so they need a sound in the track.",
+  "Hair twirl: came out as a hair brush (kept after Session 8), then taken out of the loop after s9_idle_loop (2026-12-23; its start was too quick, a fast hand move); hair touch replaced it.",
+  "Sigh, touching her body: doubtful (David, Session 8).",
+  "Chin on hand and any other face touching: off limits for now (David, 2026-12-23)."
+ ]
+}

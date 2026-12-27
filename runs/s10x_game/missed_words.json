@@ -1,0 +1,12 @@
+{
+ "run": "s10x_game",
+ "source": "measured here (137 frames in 8 s, every 2, det 320)",
+ "rule": {
+  "loud_db": -30.0,
+  "shut": 0.035,
+  "lag": 2,
+  "max_gap": 2,
+  "min_frames": 8
+ },
+ "missed_words": []
+}

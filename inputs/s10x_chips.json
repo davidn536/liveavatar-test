@@ -1,0 +1,44 @@
+[
+ {
+  "t": 0.0,
+  "label": "calm (silent)",
+  "key": "calm",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ },
+ {
+  "t": 2.28,
+  "label": "CHIPS: brings up the bag (silent)",
+  "key": "chips_up",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She reaches down below the desk and brings up an open bag of potato chips, holding it in one hand in front of her. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking and breathing. She moves naturally, at a realistic human speed, and finishes each movement smoothly.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 4.84,
+  "label": "CHIPS: takes one, eats it (silent)",
+  "key": "chips_eat",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She holds the open bag of potato chips in one hand, takes a chip out with the other hand and puts it in her mouth. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking and breathing. She moves naturally, at a realistic human speed, and finishes each movement smoothly.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 7.4,
+  "label": "CHIPS: chews (silent)",
+  "key": "chips_chew",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She chews the potato chip, holding the open bag of chips in one hand. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking and breathing. She moves naturally, at a realistic human speed, and finishes each movement smoothly.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 11.24,
+  "label": "CHIPS: puts the bag down (silent)",
+  "key": "chips_away",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She puts the bag of potato chips down below the desk, out of view, and looks back up at the camera. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking and breathing. She moves naturally, at a realistic human speed, and finishes each movement smoothly.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 13.8,
+  "label": "calm (silent)",
+  "key": "calm",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ }
+]

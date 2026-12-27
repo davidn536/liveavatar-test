@@ -1,0 +1,18 @@
+# Session 2: 10 s A/B tests, run back to back by scripts/run_batch.sh. All seed 420. Rebuilt 2026-12-17 around persona51.
+# Voice: fish_script10.mp3 = David's voice (Fish Audio, a voice he designed, script 10), used exactly as uploaded: 8.93 s, not trimmed or edited.
+# Image: persona51.png (David, 2026-12-17: "you can use this one"), cropped to 11:6 (1452x792) and tight (1210x660, face ~20% bigger).
+# The persona51 prompt matches her new outfit (beige tank top, no hoodie). David's focus is video quality.
+# NAME | IMAGE | AUDIO | PROMPT | ENV | EXTRA ARGS
+# Compare with p10 (old image, old prompt, old voice): persona3 with the calm prompt and the new voice.
+t1_p3_calm      | /workspace/inputs/persona3_11x6.png  | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/la_prompt_calm.txt
+# The new baseline, and the tight crop.
+t2_p51          | /workspace/inputs/persona51_11x6.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/la_prompt_calm_p51.txt
+t3_p51_tight    | /workspace/inputs/persona51_tight.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/la_prompt_calm_p51.txt
+# Higher resolution (David approved 2026-12-17), from the full crop so the image is only ever shrunk.
+# Live Avatar was trained near 720x400, so these may look worse, run out of memory or crash. Compare with t2_p51.
+t4_p51_832x448  | /workspace/inputs/persona51_11x6.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/la_prompt_calm_p51.txt | SIZE=832*480
+t5_p51_1280x704 | /workspace/inputs/persona51_11x6.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/la_prompt_calm_p51.txt | SIZE=1280*720 | --offload_kv_cache
+# Calmer motion (the maintainer's fix for big, fast gestures) and full precision. Compare with t2_p51.
+t6_p51_fps16    | /workspace/inputs/persona51_11x6.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/la_prompt_calm_p51.txt | SAMPLE_FPS=16
+t7_p51_bf16     | /workspace/inputs/persona51_11x6.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/la_prompt_calm_p51.txt | FP8=0
+# If t7 runs out of memory, add a line: t7b_p51_bf16 | (same) | FP8=0 | --offload_kv_cache

@@ -1,0 +1,16 @@
+{
+  "run": "af5_p41_40s",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "768x512",
+  "video_s": 40.04,
+  "frames": 1001,
+  "has_audio": true,
+  "total_s": 155,
+  "call_s": 96.8,
+  "denoise_s": 44,
+  "fps_denoise": 22.8,
+  "rtf_call": 2.42,
+  "rtf_total": 3.87,
+  "peak_vram_gib": 42.4
+}

@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/af22_mob_med3_40s/video.mp4",
+    "frames": 1001,
+    "fps": 25.0,
+    "duration_s": 40.04,
+    "width": 448,
+    "height": 800
+  },
+  "identity": {
+    "samples": 84,
+    "first_5s_mean": 0.722,
+    "last_5s_mean": 0.499,
+    "min": 0.379,
+    "mean": 0.617,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.223
+  },
+  "background": {
+    "dE_last_1s": 4.74,
+    "dE_max": 13.39,
+    "flicker_mean": 0.548,
+    "flicker_p95": 1.596
+  },
+  "mouth": {
+    "reference_open": 0.0388,
+    "mean_open": 0.0662,
+    "p95_open": 0.1394,
+    "audio_present": true,
+    "corr_at_lag0": 0.572,
+    "best_lag_frames": 0,
+    "best_lag_ms": 0,
+    "best_corr": 0.572
+  }
+}

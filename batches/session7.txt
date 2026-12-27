@@ -1,0 +1,19 @@
+# Session 7 (prepared 2026-12-21): motion-control research on AvatarForever, with our patches
+# 01 (--prompt-schedule: a prompt per chunk) and 02 (--lora + --reference-video: LTX-2.3 Union Control IC-LoRA,
+# fed an OpenPose-style pose guide every chunk). Run with HEIGHT=832 WIDTH=448 (the guide is half size, so both
+# sides must be multiples of 64), seed 420, no ForeverCache. Picture: low2 (as af12, recropped to 448x832).
+# Guides were made on the OptiPlex with scripts/pose_guide.py from the picture's own pose (no face points).
+#   base       no control: the comparison for everything below (af12 lifted her hand at 2.2 s)
+#   hold       pose guide: her pose from the picture, with small breathing and head sway
+#   move       pose guide: hand drops to the bottom of the frame and head tilts at 3-4 s, both back at 6-7 s
+#   schedule   prompts: calm, then "bursts out laughing ... leans away" from 3.5 s, calm again from 6.5 s
+#   move_half  as move, guide attention at 0.5: does the strength dial work?
+#   lora_only  Union Control fused with no guide: does the add-on alone change AvatarForever?
+#   hold_40s   pose guide over 40 s: does control last, and does it stop drift?
+s7a_base      | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_low2.txt
+s7b_hold      | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_low2.txt | --lora /workspace/loras/ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors --reference-video /workspace/inputs/low2_hold_10s.mp4
+s7c_move      | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_low2_nohand.txt | --lora /workspace/loras/ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors --reference-video /workspace/inputs/low2_move_10s.mp4
+s7d_schedule  | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_low2.txt | --prompt-schedule /workspace/inputs/sched_low2_laugh.json
+s7e_move_half | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_low2_nohand.txt | --lora /workspace/loras/ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors --reference-video /workspace/inputs/low2_move_10s.mp4 --reference-attention-strength 0.5
+s7f_lora_only | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_mobile_low2.txt | --lora /workspace/loras/ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors
+s7g_hold_40s  | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_mobile_low2.txt | --lora /workspace/loras/ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors --reference-video /workspace/inputs/low2_hold_40s.mp4

@@ -1,0 +1,13 @@
+# AvatarForever's external dependencies, copied from packages/ltx-core and packages/ltx-pipelines pyproject.toml
+# (commit de4deb6). The two workspace packages themselves are installed from the clone with --no-deps.
+torch~=2.11.0   # the code asks for ~=2.7; 2.11 matches torchaudio 2.11.0, the newest torchaudio before the cutoff
+torchaudio==2.11.0
+einops
+numpy
+transformers>=4.52,<5   # the code uses the 4.x Gemma3 layout (vision_tower.vision_model); 5.x breaks it
+safetensors
+accelerate
+scipy>=1.14
+av
+tqdm
+pillow

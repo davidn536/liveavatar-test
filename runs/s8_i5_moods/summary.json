@@ -1,0 +1,16 @@
+{
+  "run": "s8_i5_moods",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 60.2,
+  "frames": 1505,
+  "has_audio": true,
+  "total_s": 166,
+  "call_s": 118.92,
+  "denoise_s": 64,
+  "fps_denoise": 23.5,
+  "rtf_call": 1.98,
+  "rtf_total": 2.76,
+  "peak_vram_gib": 42.4
+}

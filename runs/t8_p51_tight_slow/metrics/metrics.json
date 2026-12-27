@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/t8_p51_tight_slow/video.mp4",
+    "frames": 221,
+    "fps": 25.0,
+    "duration_s": 8.84,
+    "width": 704,
+    "height": 384
+  },
+  "identity": {
+    "samples": 19,
+    "first_5s_mean": 0.639,
+    "last_5s_mean": 0.509,
+    "min": 0.428,
+    "mean": 0.58,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.13
+  },
+  "background": {
+    "dE_last_1s": 0.97,
+    "dE_max": 1.24,
+    "flicker_mean": 0.13,
+    "flicker_p95": 0.211
+  },
+  "mouth": {
+    "reference_open": 0.0352,
+    "mean_open": 0.0604,
+    "p95_open": 0.1182,
+    "audio_present": true,
+    "corr_at_lag0": 0.288,
+    "best_lag_frames": -5,
+    "best_lag_ms": -200,
+    "best_corr": 0.567
+  }
+}

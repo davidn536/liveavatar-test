@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/af3_p41/video.mp4",
+    "frames": 225,
+    "fps": 25.0,
+    "duration_s": 9.0,
+    "width": 768,
+    "height": 512
+  },
+  "identity": {
+    "samples": 19,
+    "first_5s_mean": 0.546,
+    "last_5s_mean": 0.718,
+    "min": 0.222,
+    "mean": 0.623,
+    "frames_without_face": 0,
+    "drift_first_minus_last": -0.172
+  },
+  "background": {
+    "dE_last_1s": 0.38,
+    "dE_max": 0.44,
+    "flicker_mean": 0.047,
+    "flicker_p95": 0.081
+  },
+  "mouth": {
+    "reference_open": 0.0309,
+    "mean_open": 0.0843,
+    "p95_open": 0.1558,
+    "audio_present": true,
+    "corr_at_lag0": 0.317,
+    "best_lag_frames": -3,
+    "best_lag_ms": -120,
+    "best_corr": 0.354
+  }
+}

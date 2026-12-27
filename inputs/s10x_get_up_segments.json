@@ -1,0 +1,27 @@
+[
+ {
+  "segment": "seg_camera_start",
+  "start": 0.0,
+  "end": 9.96
+ },
+ {
+  "segment": "s10x_stand_up",
+  "start": 9.96,
+  "end": 31.72
+ },
+ {
+  "segment": "seg_jumping_jacks",
+  "start": 31.72,
+  "end": 49.64
+ },
+ {
+  "segment": "seg_tiktok",
+  "start": 49.64,
+  "end": 68.84
+ },
+ {
+  "segment": "s10x_dance",
+  "start": 68.84,
+  "end": 85.48
+ }
+]

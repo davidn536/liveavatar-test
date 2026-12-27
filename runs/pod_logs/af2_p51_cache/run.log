@@ -1,0 +1,7 @@
+[1797641535] Traceback (most recent call last):
+[1797641535]   File "/workspace/avatarforever/inference.py", line 206, in <module>
+[1797641535]     main()
+[1797641535]   File "/workspace/avatarforever/inference.py", line 133, in main
+[1797641535]     pipeline = ARA2VidDistilledPipeline(
+[1797641535]                ^^^^^^^^^^^^^^^^^^^^^^^^^
+[1797641535] TypeError: A2VidDistilledPipeline.__init__() missing 1 required positional argument: 'loras'

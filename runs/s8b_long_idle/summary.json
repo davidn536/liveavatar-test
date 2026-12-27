@@ -1,0 +1,16 @@
+{
+  "run": "s8b_long_idle",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 300.2,
+  "frames": 7505,
+  "has_audio": true,
+  "total_s": 592,
+  "call_s": 521.55,
+  "denoise_s": 318,
+  "fps_denoise": 23.6,
+  "rtf_call": 1.74,
+  "rtf_total": 1.97,
+  "peak_vram_gib": 48.5
+}

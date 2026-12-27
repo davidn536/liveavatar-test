@@ -1,0 +1,14 @@
+{
+  "run": "w1_wan_832x448",
+  "status": "PROBLEM",
+  "rc": 1,
+  "output_size": "",
+  "video_s": null,
+  "frames": null,
+  "load_s": 137,
+  "gen_s": 34,
+  "total_s": 171,
+  "rtf_gen": null,
+  "rtf_total": null,
+  "peak_vram_gib": 42.8
+}

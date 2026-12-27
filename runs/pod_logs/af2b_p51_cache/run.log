@@ -1,0 +1,33 @@
+[1797641727] Traceback (most recent call last):
+[1797641727]   File "/workspace/avatarforever/inference.py", line 207, in <module>
+[1797641727]     main()
+[1797641727]   File "/workspace/avatarforever/inference.py", line 161, in main
+[1797641727]     video, audio = pipeline(
+[1797641727]                    ^^^^^^^^^
+[1797641727]   File "/workspace/avatarforever/packages/ltx-pipelines/src/ltx_pipelines/ar_a2vid_distilled_pipeline.py", line 82, in __call__
+[1797641727]     return super().__call__(
+[1797641727]            ^^^^^^^^^^^^^^^^^
+[1797641727]   File "/workspace/avatarforever/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py", line 1002, in __call__
+[1797641727]     v_context_p, a_context_p, v_context_n, a_context_n = self._encode_guidance_contexts(
+[1797641727]                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1797641727]   File "/workspace/avatarforever/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py", line 361, in _encode_guidance_contexts
+[1797641727]     ctx = encode_prompts(
+[1797641727]           ^^^^^^^^^^^^^^^
+[1797641727]   File "/workspace/avatarforever/packages/ltx-pipelines/src/ltx_pipelines/utils/helpers.py", line 76, in encode_prompts
+[1797641727]     text_encoder = model_ledger.text_encoder()
+[1797641727]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1797641727]   File "/workspace/avatarforever/packages/ltx-pipelines/src/ltx_pipelines/utils/model_ledger.py", line 266, in text_encoder
+[1797641727]     return self.text_encoder_builder.build(device=self._target_device(), dtype=self.dtype).to(self.device).eval()
+[1797641727]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1797641727]   File "/workspace/avatarforever/packages/ltx-core/src/ltx_core/loader/single_gpu_model_builder.py", line 139, in build
+[1797641727]     meta_model = self.meta_model(config, self.module_ops)
+[1797641727]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1797641727]   File "/workspace/avatarforever/packages/ltx-core/src/ltx_core/loader/single_gpu_model_builder.py", line 66, in meta_model
+[1797641727]     model = module_op.mutator(model)
+[1797641727]             ^^^^^^^^^^^^^^^^^^^^^^^^
+[1797641727]   File "/workspace/avatarforever/packages/ltx-core/src/ltx_core/text_encoders/gemma/encoders/encoder_configurator.py", line 157, in create_and_populate
+[1797641727]     v_model = model.model.vision_tower.vision_model
+[1797641727]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1797641727]   File "/workspace/avatarforever/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1968, in __getattr__
+[1797641727]     raise AttributeError(
+[1797641727] AttributeError: 'SiglipVisionModel' object has no attribute 'vision_model'

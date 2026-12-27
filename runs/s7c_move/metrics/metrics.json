@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/s7c_move/video.mp4",
+    "frames": 225,
+    "fps": 25.0,
+    "duration_s": 9.0,
+    "width": 448,
+    "height": 832
+  },
+  "identity": {
+    "samples": 19,
+    "first_5s_mean": 0.815,
+    "last_5s_mean": 0.745,
+    "min": 0.638,
+    "mean": 0.792,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.07
+  },
+  "background": {
+    "dE_last_1s": 1.66,
+    "dE_max": 2.31,
+    "flicker_mean": 0.083,
+    "flicker_p95": 0.158
+  },
+  "mouth": {
+    "reference_open": 0.0135,
+    "mean_open": 0.0641,
+    "p95_open": 0.1355,
+    "audio_present": true,
+    "corr_at_lag0": 0.444,
+    "best_lag_frames": -1,
+    "best_lag_ms": -40,
+    "best_corr": 0.445
+  }
+}

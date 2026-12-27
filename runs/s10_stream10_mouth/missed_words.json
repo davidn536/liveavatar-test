@@ -1,0 +1,37 @@
+{
+ "run": "s10_stream10_mouth",
+ "source": "measured here (3250 frames in 175 s, every 2, det 320)",
+ "rule": {
+  "loud_db": -30.0,
+  "shut": 0.035,
+  "lag": 2,
+  "max_gap": 2,
+  "min_frames": 8
+ },
+ "missed_words": [
+  {
+   "chunk": 49,
+   "from_s": 63.12,
+   "to_s": 63.44,
+   "seconds": 0.32
+  },
+  {
+   "chunk": 99,
+   "from_s": 126.44,
+   "to_s": 126.84,
+   "seconds": 0.32
+  },
+  {
+   "chunk": 136,
+   "from_s": 174.32,
+   "to_s": 174.76,
+   "seconds": 0.36
+  },
+  {
+   "chunk": 446,
+   "from_s": 571.32,
+   "to_s": 571.64,
+   "seconds": 0.32
+  }
+ ]
+}

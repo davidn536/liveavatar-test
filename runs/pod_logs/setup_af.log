@@ -1,0 +1,14 @@
+== 00:39:34 tools from setup_gpu.sh
+== 00:39:34 AvatarForever code at de4deb6a55c9567a17dad58d67390fe089993630
+== 00:39:38 packages: pinned dependencies with checksums, then AvatarForever's own two packages
+/workspace/avatarforever/.venv/lib/python3.11/site-packages/torchaudio/functional/functional.py:581: UserWarning: At least one mel filterbank has all zero values. The value for `n_mels` (128) may be set too high. Or, the value for `n_freqs` (201) may be set too low.
+  warnings.warn(
+torch 2.11.0+cu130 | torchaudio 2.11.0+cu130 | CUDA 13.0 | NVIDIA H100 80GB HBM3
+inference.py imports OK
+== 00:48:29 AvatarForever checkpoint (46.2 GB, public)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[32m✓ Downloaded[0m
+  path: /workspace/avatarforever/checkpoints/avatarforever-ltx-2.3-22b.safetensors
+== 00:49:58 disk
+mfs#ap-jp-1.runpod.net:9421  559T  263T  297T  47% /workspace
+AF SETUP DONE 2026-12-19T00:49:58Z

@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/s8b_idle_v2/video.mp4",
+    "frames": 1505,
+    "fps": 25.0,
+    "duration_s": 60.2,
+    "width": 448,
+    "height": 832
+  },
+  "identity": {
+    "samples": 126,
+    "first_5s_mean": 0.834,
+    "last_5s_mean": 0.769,
+    "min": 0.642,
+    "mean": 0.786,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.065
+  },
+  "background": {
+    "dE_last_1s": 3.58,
+    "dE_max": 3.97,
+    "flicker_mean": 0.064,
+    "flicker_p95": 0.105
+  },
+  "mouth": {
+    "reference_open": 0.0135,
+    "mean_open": 0.0205,
+    "p95_open": 0.0291,
+    "audio_present": false,
+    "corr_at_lag0": null,
+    "best_lag_frames": null,
+    "best_lag_ms": null,
+    "best_corr": null
+  }
+}

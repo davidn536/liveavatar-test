@@ -1,0 +1,12 @@
+{
+ "run": "s9_long_idle_redo",
+ "source": "metrics/per_frame.csv (every frame)",
+ "rule": {
+  "loud_db": -30.0,
+  "shut": 0.035,
+  "lag": 2,
+  "max_gap": 2,
+  "min_frames": 8
+ },
+ "missed_words": []
+}

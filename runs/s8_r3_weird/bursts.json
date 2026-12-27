@@ -1,0 +1,42 @@
+{
+ "run": "s8_r3_weird",
+ "duration_s": 32.04,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 3,
+ "bursts_per_minute": 5.62,
+ "events": [
+  {
+   "start": 14.6,
+   "end": 14.6,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 25.2,
+   "end": 25.2,
+   "reasons": {
+    "head_jump": "head moved 51 px in 0.2 s"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  },
+  {
+   "start": 26.92,
+   "end": 26.92,
+   "reasons": {
+    "sudden": "picture change 8.5"
+   },
+   "prompt": "ANSWER (weird): puzzled, then amused",
+   "asked_for": false
+  }
+ ]
+}

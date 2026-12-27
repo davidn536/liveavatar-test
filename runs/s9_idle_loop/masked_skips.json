@@ -1,0 +1,9 @@
+{
+  "run": "s9_idle_loop",
+  "min_change": 6.0,
+  "pre_frames": 3,
+  "post_frames": 9,
+  "freezes": [],
+  "frozen_s": 0.0,
+  "duration_s": 300.2
+}

@@ -1,0 +1,14 @@
+{
+  "run": "w1b_wan_832x448",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "832x448",
+  "video_s": 8.933991,
+  "frames": 141,
+  "load_s": 136,
+  "gen_s": 739,
+  "total_s": 875,
+  "rtf_gen": 82.72,
+  "rtf_total": 97.94,
+  "peak_vram_gib": 46.7
+}

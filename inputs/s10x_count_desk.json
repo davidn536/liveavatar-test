@@ -1,0 +1,65 @@
+[
+ {
+  "t": 0.0,
+  "label": "calm (silent)",
+  "key": "desk_calm",
+  "speaking": false,
+  "prompt": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. She sits relaxed with her forearms on the desk, looking at the camera with a soft, content expression. Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ },
+ {
+  "t": 1.0,
+  "label": "COUNT: gets ready",
+  "key": "count_ready",
+  "speaking": true,
+  "prompt": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. She smiles at the camera and lifts one hand beside her face, palm toward the camera, ready to count on her fingers. Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes.\n\nNatural audio-driven speaking motion with accurate lip synchronization, smooth and continuous facial animation, subtle head movement, natural blinking, gentle breathing, and relaxed upper-body motion. Her facial expressions respond naturally to the rhythm, tone, and emotion of the speech while remaining restrained and realistic.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 4.84,
+  "label": "COUNT: one finger",
+  "key": "count_1",
+  "speaking": true,
+  "prompt": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. She holds one hand up beside her face, palm toward the camera, with only her index finger raised: one. Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes.\n\nNatural audio-driven speaking motion with accurate lip synchronization, smooth and continuous facial animation, subtle head movement, natural blinking, gentle breathing, and relaxed upper-body motion. Her facial expressions respond naturally to the rhythm, tone, and emotion of the speech while remaining restrained and realistic.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 6.12,
+  "label": "COUNT: two fingers",
+  "key": "count_2",
+  "speaking": true,
+  "prompt": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. She holds one hand up beside her face, palm toward the camera, with her index and middle fingers raised: two. Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes.\n\nNatural audio-driven speaking motion with accurate lip synchronization, smooth and continuous facial animation, subtle head movement, natural blinking, gentle breathing, and relaxed upper-body motion. Her facial expressions respond naturally to the rhythm, tone, and emotion of the speech while remaining restrained and realistic.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 8.68,
+  "label": "COUNT: three fingers",
+  "key": "count_3",
+  "speaking": true,
+  "prompt": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. She holds one hand up beside her face, palm toward the camera, with three fingers raised: three. Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes.\n\nNatural audio-driven speaking motion with accurate lip synchronization, smooth and continuous facial animation, subtle head movement, natural blinking, gentle breathing, and relaxed upper-body motion. Her facial expressions respond naturally to the rhythm, tone, and emotion of the speech while remaining restrained and realistic.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 9.96,
+  "label": "COUNT: four fingers",
+  "key": "count_4",
+  "speaking": true,
+  "prompt": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. She holds one hand up beside her face, palm toward the camera, with four fingers raised and her thumb folded in: four. Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes.\n\nNatural audio-driven speaking motion with accurate lip synchronization, smooth and continuous facial animation, subtle head movement, natural blinking, gentle breathing, and relaxed upper-body motion. Her facial expressions respond naturally to the rhythm, tone, and emotion of the speech while remaining restrained and realistic.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 12.52,
+  "label": "COUNT: five fingers",
+  "key": "count_5",
+  "speaking": true,
+  "prompt": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. She holds one hand up beside her face, palm toward the camera, with all five fingers spread wide: five. Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes.\n\nNatural audio-driven speaking motion with accurate lip synchronization, smooth and continuous facial animation, subtle head movement, natural blinking, gentle breathing, and relaxed upper-body motion. Her facial expressions respond naturally to the rhythm, tone, and emotion of the speech while remaining restrained and realistic.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 13.8,
+  "label": "lowers her hand (silent)",
+  "key": "hand_down",
+  "speaking": false,
+  "prompt": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. She lowers her hand out of view and smiles at the camera. Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking and breathing. She moves naturally, at a realistic human speed, and finishes each movement smoothly.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 16.36,
+  "label": "calm (silent)",
+  "key": "desk_calm",
+  "speaking": false,
+  "prompt": "A single continuous shot from a fixed webcam. An adult woman of about thirty, with long pastel-pink hair worn loose, pink cat-ear headphones and a light beige sleeveless ribbed top, sits at a wooden desk in a cozy loft room with a sofa, shelves and soft purple and pink LED light, livestreaming to her viewers. Medium shot from the chest up, her forearms resting on the desk, a microphone on an arm at the left edge of the frame. She sits relaxed with her forearms on the desk, looking at the camera with a soft, content expression. Realistic photo style, sharp focus, soft light on her face. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ }
+]

@@ -1,0 +1,16 @@
+{
+  "run": "s10x_get_up_s421",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 85.48,
+  "frames": 2137,
+  "has_audio": true,
+  "total_s": 313,
+  "call_s": 228.72,
+  "denoise_s": 142,
+  "fps_denoise": 15.0,
+  "rtf_call": 2.68,
+  "rtf_total": 3.66,
+  "peak_vram_gib": 43.0
+}

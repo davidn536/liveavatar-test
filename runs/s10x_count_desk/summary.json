@@ -1,0 +1,16 @@
+{
+  "run": "s10x_count_desk",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "768x512",
+  "video_s": 19.24,
+  "frames": 481,
+  "has_audio": true,
+  "total_s": 184,
+  "call_s": 100.91,
+  "denoise_s": 50,
+  "fps_denoise": 9.6,
+  "rtf_call": 5.24,
+  "rtf_total": 9.56,
+  "peak_vram_gib": 42.7
+}

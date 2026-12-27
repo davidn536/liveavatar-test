@@ -1,0 +1,44 @@
+{
+ "run": "af14_mob_med1_10s",
+ "duration_s": 9.0,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 48,
+  "hand_rise_px": 64,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 3,
+ "bursts_per_minute": 20.0,
+ "events": [
+  {
+   "start": 0.8,
+   "end": 1.0,
+   "reasons": {
+    "head_jump": "head moved 64 px in 0.2 s",
+    "face_lost": "0.72 s without a face",
+    "sudden": "picture change 9.9"
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 1.64,
+   "end": 1.64,
+   "reasons": {
+    "face_lost": ""
+   },
+   "prompt": null,
+   "asked_for": false
+  },
+  {
+   "start": 2.96,
+   "end": 3.0,
+   "reasons": {
+    "sudden": "picture change 24.8"
+   },
+   "prompt": null,
+   "asked_for": false
+  }
+ ]
+}

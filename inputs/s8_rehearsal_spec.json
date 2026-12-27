@@ -1,0 +1,6 @@
+{"_about": "Session 8 stream rehearsal: idle, funny reply, idle, serious reply, idle, weird reply, idle. read_end = middle of the pause after the chat message (director.py pauses).",
+ "lead_s": 6, "seed": 8,
+ "items": [
+  {"audio": "inputs/s8_fish_funny.mp3",   "read_end": 5.79, "answer": "answer_funny",   "gap_after": 15},
+  {"audio": "inputs/s8_fish_serious.mp3", "read_end": 4.62, "answer": "answer_serious", "gap_after": 15},
+  {"audio": "inputs/s8_fish_weird.mp3",   "read_end": 7.85, "answer": "answer_weird",   "gap_after": 12}]}

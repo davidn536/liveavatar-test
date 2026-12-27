@@ -1,0 +1,16 @@
+{
+  "run": "s9_r5_backup",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 315.88,
+  "frames": 7897,
+  "has_audio": true,
+  "total_s": 582,
+  "call_s": 541.5,
+  "denoise_s": 403,
+  "fps_denoise": 19.6,
+  "rtf_call": 1.71,
+  "rtf_total": 1.84,
+  "peak_vram_gib": 44.3
+}

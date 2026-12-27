@@ -1,0 +1,11 @@
+# Session 5 (prepared 2026-12-18): AvatarForever, defaults (no ForeverCache), seed 420.
+# The off-angle persona at 10 s (compare af1c), the hand-lift prompt test, then David's 40 s Fish clip on six pictures.
+# NAME | IMAGE | AUDIO | PROMPT | EXTRA ARGS
+af3_p41 | /workspace/inputs/persona41_3x2.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_p41.txt
+af4_p41_nogesture | /workspace/inputs/persona41_3x2.png | /workspace/inputs/fish_script10.mp3 | /workspace/inputs/af_prompt_p41_nogesture.txt
+af5_p41_40s | /workspace/inputs/persona41_3x2.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_p41.txt
+af6_avA_front_40s | /workspace/inputs/avatarA_front_3x2.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_avatarA_front.txt
+af7_avA_side_40s | /workspace/inputs/avatarA_side_3x2.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_avatarA_side.txt
+af8_avB_front_40s | /workspace/inputs/avatarB_front_3x2.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_avatarB_front.txt
+af9_avB_side_40s | /workspace/inputs/avatarB_side_3x2.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_avatarB_side.txt
+af10_avC_side_40s | /workspace/inputs/avatarC_side_3x2.png | /workspace/inputs/fish_script30.mp3 | /workspace/inputs/af_prompt_avatarC_side.txt

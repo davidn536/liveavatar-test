@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/t1_p3_calm/video.mp4",
+    "frames": 221,
+    "fps": 25.0,
+    "duration_s": 8.84,
+    "width": 704,
+    "height": 384
+  },
+  "identity": {
+    "samples": 19,
+    "first_5s_mean": 0.521,
+    "last_5s_mean": 0.403,
+    "min": 0.293,
+    "mean": 0.472,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.118
+  },
+  "background": {
+    "dE_last_1s": 0.68,
+    "dE_max": 1.01,
+    "flicker_mean": 0.086,
+    "flicker_p95": 0.147
+  },
+  "mouth": {
+    "reference_open": 0.0302,
+    "mean_open": 0.059,
+    "p95_open": 0.1202,
+    "audio_present": true,
+    "corr_at_lag0": 0.268,
+    "best_lag_frames": -5,
+    "best_lag_ms": -200,
+    "best_corr": 0.512
+  }
+}

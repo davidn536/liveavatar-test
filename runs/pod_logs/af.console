@@ -1,0 +1,20 @@
+run af1_p51: AvatarForever 768x512 25 fps, 225 frames for 8.933813s of audio, seed=420, extra: 
+[1797641488] Traceback (most recent call last):
+[1797641488]   File "/workspace/avatarforever/inference.py", line 206, in <module>
+[1797641488]     main()
+[1797641488]   File "/workspace/avatarforever/inference.py", line 133, in main
+[1797641488]     pipeline = ARA2VidDistilledPipeline(
+[1797641488]                ^^^^^^^^^^^^^^^^^^^^^^^^^
+[1797641488] TypeError: A2VidDistilledPipeline.__init__() missing 1 required positional argument: 'loras'
+{"run": "af1_p51", "status": "PROBLEM", "rc": 1, "output_size": "", "video_s": null, "frames": null, "has_audio": false, "total_s": 53, "call_s": null, "denoise_s": null, "fps_denoise": null, "rtf_call": null, "rtf_total": null, "peak_vram_gib": 0.0}
+==== af1_p51: PROBLEM (exit code 1)
+run af2_p51_cache: AvatarForever 768x512 25 fps, 225 frames for 8.933813s of audio, seed=420, extra: --ar-history-feature-cache
+[1797641535] Traceback (most recent call last):
+[1797641535]   File "/workspace/avatarforever/inference.py", line 206, in <module>
+[1797641535]     main()
+[1797641535]   File "/workspace/avatarforever/inference.py", line 133, in main
+[1797641535]     pipeline = ARA2VidDistilledPipeline(
+[1797641535]                ^^^^^^^^^^^^^^^^^^^^^^^^^
+[1797641535] TypeError: A2VidDistilledPipeline.__init__() missing 1 required positional argument: 'loras'
+{"run": "af2_p51_cache", "status": "PROBLEM", "rc": 1, "output_size": "", "video_s": null, "frames": null, "has_audio": false, "total_s": 45, "call_s": null, "denoise_s": null, "fps_denoise": null, "rtf_call": null, "rtf_total": null, "peak_vram_gib": 0.0}
+==== af2_p51_cache: PROBLEM (exit code 1)

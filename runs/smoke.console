@@ -1,0 +1,45 @@
+run smoke: fp8=1 compile=false size=704*384 seed=420 num_clip=2
+[1797552388] COMPILE: False
+[1797552421] world_size: 1
+[1797552422] Using single GPU inference with offload mode: True
+[1797552422] [2026-12-18 00:07:02,180] INFO: Generation job args: Namespace(task='s2v-14B', size='704*384', frame_num=81, ckpt_dir='ckpt/Wan2.2-S2V-14B/', offload_model=True, ulysses_size=1, t5_fsdp=False, t5_cpu=False, dit_fsdp=False, save_file='/workspace/runs/smoke/video.mp4', save_dir=None, prompt="A stout, cheerful dwarf with a magnificent braided beard adorned with metal rings, wearing a heavy leather apron. He's standing in his fiery, cluttered forge, laughing heartily as he explains the mastery of his craft, holding up a glowing hammer. Style of Blizzard Entertainment cinematics (like World of Warcraft), warm, dynamic lighting from the forge.", use_prompt_extend=False, prompt_extend_method='local_qwen', prompt_extend_model=None, prompt_extend_target_lang='zh', base_seed=420, image='/workspace/LiveAvatar/examples/dwarven_blacksmith.jpg', sample_solver='euler', sample_steps=4, sample_shift=3, sample_guide_scale=0.0, convert_model_dtype=True, num_clip=2, audio='/workspace/LiveAvatar/examples/dwarven_blacksmith.wav', enable_tts=False, tts_prompt_audio=None, tts_prompt_text=None, tts_text=None, pose_video=None, start_from_ref=False, infer_frames=48, load_lora=True, lora_path=None, lora_path_dmd='Quark-Vision/Live-Avatar', training_config='liveavatar/configs/s2v_causal_sft.yaml', use_dataset=False, dataset_sample_idx=0, drop_motion_noisy=False, single_gpu=True, using_merged_ckpt=False, num_gpus_dit=1, enable_vae_parallel=False, offload_kv_cache=False, enable_online_decode=False, fp8=True)
+[1797552422] [2026-12-18 00:07:02,180] INFO: Generation model config: {'__name__': 'Config: Wan S2V 14B', 't5_model': 'umt5_xxl', 't5_dtype': torch.bfloat16, 'text_len': 512, 'param_dtype': torch.bfloat16, 'num_train_timesteps': 1000, 'sample_fps': 25, 'sample_neg_prompt': '色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走', 'frame_num': 81, 't5_checkpoint': 'models_t5_umt5-xxl-enc-bf16.pth', 't5_tokenizer': 'google/umt5-xxl', 'vae_checkpoint': 'Wan2.1_VAE.pth', 'vae_stride': (4, 8, 8), 'wav2vec': 'wav2vec2-large-xlsr-53-english', 'num_heads': 40, 'transformer': {'__name__': 'Config: Transformer config for WanModel_S2V', 'patch_size': (1, 2, 2), 'dim': 5120, 'ffn_dim': 13824, 'freq_dim': 256, 'num_heads': 40, 'num_layers': 40, 'window_size': (-1, -1), 'qk_norm': True, 'cross_attn_norm': True, 'eps': 1e-06, 'enable_adain': True, 'adain_mode': 'attn_norm', 'audio_inject_layers': [0, 4, 8, 12, 16, 20, 24, 27, 30, 33, 36, 39], 'zero_init': True, 'zero_timestep': True, 'enable_motioner': False, 'add_last_motion': True, 'trainable_token': False, 'enable_tsm': False, 'enable_framepack': True, 'framepack_drop_mode': 'padd', 'audio_dim': 1024, 'motion_frames': 73, 'cond_dim': 16}, 'drop_first_motion': True, 'sample_shift': 3, 'sample_steps': 40, 'sample_guide_scale': 4.5, 'sample_solver': 'unipc', 'num_frames_per_block': 3, 'num_frames_latent': 12}
+[1797552422] [2026-12-18 00:07:02,868] INFO: Input prompt: A stout, cheerful dwarf with a magnificent braided beard adorned with metal rings, wearing a heavy leather apron. He's standing in his fiery, cluttered forge, laughing heartily as he explains the mastery of his craft, holding up a glowing hammer. Style of Blizzard Entertainment cinematics (like World of Warcraft), warm, dynamic lighting from the forge.
+[1797552422] [2026-12-18 00:07:02,942] INFO: Input image: /workspace/LiveAvatar/examples/dwarven_blacksmith.jpg
+[1797552422] [2026-12-18 00:07:02,942] INFO: Creating WanS2V pipeline.
+[1797552473] [2026-12-18 00:07:53,714] INFO: loading ckpt/Wan2.2-S2V-14B/models_t5_umt5-xxl-enc-bf16.pth
+[1797552484] [2026-12-18 00:08:04,777] INFO: loading ckpt/Wan2.2-S2V-14B/Wan2.1_VAE.pth
+[1797552485] [2026-12-18 00:08:05,407] INFO: Creating WanModel from ckpt/Wan2.2-S2V-14B/
+[1797552499] Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:04<00:13,  4.55s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:08<00:08,  4.27s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:12<00:04,  4.21s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.00s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.48s/it]
+[1797552499] There are modules in CausalWanModel_S2V that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[1797552499] Use LoRA: lora path: Quark-Vision/Live-Avatar, lora rank: 128 , lora alpha:  64.0
+[1797552520] Downloading from HF Hub: Quark-Vision/Live-Avatar
+[1797552524] 896 parameters are loaded from Quark-Vision/Live-Avatar. 0 parameters are unexpected.
+[1797552524] Merging LoRA weights from Quark-Vision/Live-Avatar...
+[1797552525] LoRA merged successfully.
+[1797552561] [2026-12-18 00:09:21,145] INFO: Generating video ...
+[1797552614] complete prepare conditional inputs
+[1797552647]   0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:19<00:59, 19.71s/it] 50%|█████     | 2/4 [00:20<00:17,  8.54s/it] 75%|███████▌  | 3/4 [00:21<00:04,  4.97s/it]100%|██████████| 4/4 [00:21<00:00,  3.29s/it]100%|██████████| 4/4 [00:21<00:00,  5.47s/it]
+[1797552651]   0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:01<00:03,  1.13s/it] 50%|█████     | 2/4 [00:01<00:01,  1.11it/s] 75%|███████▌  | 3/4 [00:02<00:00,  1.21it/s]100%|██████████| 4/4 [00:03<00:00,  1.26it/s]100%|██████████| 4/4 [00:03<00:00,  1.19it/s]
+[1797552654]   0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:01<00:03,  1.16s/it] 50%|█████     | 2/4 [00:01<00:01,  1.08it/s] 75%|███████▌  | 3/4 [00:02<00:00,  1.18it/s]100%|██████████| 4/4 [00:03<00:00,  1.23it/s]100%|██████████| 4/4 [00:03<00:00,  1.17it/s]
+[1797552658]   0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:01<00:03,  1.16s/it] 50%|█████     | 2/4 [00:01<00:01,  1.07it/s] 75%|███████▌  | 3/4 [00:02<00:00,  1.16it/s]100%|██████████| 4/4 [00:03<00:00,  1.21it/s]100%|██████████| 4/4 [00:03<00:00,  1.15it/s]
+[1797552661]   0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:00<00:02,  1.26it/s] 50%|█████     | 2/4 [00:01<00:01,  1.27it/s] 75%|███████▌  | 3/4 [00:02<00:00,  1.28it/s]100%|██████████| 4/4 [00:03<00:00,  1.29it/s]100%|██████████| 4/4 [00:03<00:00,  1.28it/s]
+[1797552664]   0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:00<00:02,  1.30it/s] 50%|█████     | 2/4 [00:01<00:01,  1.30it/s] 75%|███████▌  | 3/4 [00:02<00:00,  1.30it/s]100%|██████████| 4/4 [00:03<00:00,  1.30it/s]100%|██████████| 4/4 [00:03<00:00,  1.30it/s]
+[1797552667]   0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:00<00:02,  1.30it/s] 50%|█████     | 2/4 [00:01<00:01,  1.30it/s] 75%|███████▌  | 3/4 [00:02<00:00,  1.30it/s]100%|██████████| 4/4 [00:03<00:00,  1.30it/s]100%|██████████| 4/4 [00:03<00:00,  1.30it/s]
+[1797552670]   0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:00<00:02,  1.30it/s] 50%|█████     | 2/4 [00:01<00:01,  1.30it/s] 75%|███████▌  | 3/4 [00:02<00:00,  1.30it/s]100%|██████████| 4/4 [00:03<00:00,  1.30it/s]100%|██████████| 4/4 [00:03<00:00,  1.30it/s]
+[1797552670] complete full-sequence generation
+[1797552670] loading VAE to cuda for final decode of remaining clips
+[1797552696] denoising video done
+[1797552696] rank: 0
+[1797552696] [2026-12-18 00:11:36,799] INFO: Saving generated video to /workspace/runs/smoke/video.mp4
+[1797552698] [2026-12-18 00:11:38,879] INFO: Start merging video and audio...
+[1797552699] [2026-12-18 00:11:39,118] INFO: Merge completed, saved to /workspace/runs/smoke/video.mp4
+[1797552699] rank 0 done, waiting for other ranks to finish...
+[1797552699] rank 0 start destroying process group...
+[1797552699] [2026-12-18 00:11:39,210] INFO: Finished.
+
+==== smoke: OK (exit code 0)
+LoRA: 896 params loaded, 0 unexpected   COMPILE: False
+video: video.mp4  3.72 s  704x384  fps 25/1  audio yes
+generated: 2 clips = 3.72 s of video at 25 fps for 17.72 s of audio
+time: total 419 s, load 241 s, gen 178 s   RTF gen 47.85, total 112.63   peak VRAM 60.4 GiB

@@ -1,0 +1,75 @@
+
+== 00:37:09 GPU, driver and disk
+NVIDIA H100 80GB HBM3, 81559 MiB, 595.112.13
+| NVIDIA-SMI 595.112.13             Driver Version: 595.112.13     CUDA Version: 13.2     |
+mfs#ap-jp-1.runpod.net:9421  559T  263T  297T  47% /workspace
+
+== 00:37:09 system packages (ffmpeg, compilers: the FP8 kernel is always torch.compiled, which needs gcc)
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+
+== 00:37:09 uv (Python installer)
+uv 0.9.0
+
+== 00:37:09 LiveAvatar code
+commit c3c47d031d8bf3247428333c1fe610579c71a551  2026-08-24T23:10:10+08:00  Update README.md
+README mentions ENABLE_FP8 times: 1
+5:export ENABLE_COMPILE=true
+9:     --size "704*384" \
+19:     --lora_path_dmd "Quark-Vision/Live-Avatar" \
+27:     --fp8
+
+== 00:37:10 model weights: start download in the background (about 50 GB)
+weights already downloaded
+
+== 00:37:10 Live Avatar Python 3.10 environment with torch pinned to 2.8.0
+Using Python 3.10.18 environment at: /workspace/venv
+Audited 3 packages in 974ms
+
+== 00:37:11 FlashAttention 3 (Hopper wheel from the README's source)
+Using Python 3.10.18 environment at: /workspace/venv
+Audited 1 package in 745ms
+
+== 00:37:12 Live Avatar requirements (torch stays pinned, also inside build environments)
+Using Python 3.10.18 environment at: /workspace/venv
+Audited 7 packages in 664ms
+Using Python 3.10.18 environment at: /workspace/venv
+Resolved 195 packages in 2.75s
+Uninstalled 1 package in 246ms
+Installed 1 package in 1.10s
+ ~ decord==0.6.0
+
+== 00:37:20 sanity check of the Live Avatar environment (runs the GPU pieces the renders need; fails setup if broken)
+torch 2.8.0+cu128 | cuda 12.8 | NVIDIA H100 80GB HBM3
+  import flash_attn_interface: ok
+  import flash_attn: NOT importable (ModuleNotFoundError: No module named 'flash_attn')
+  import insightface: ok
+  import whisper: ok
+  import librosa: ok
+  import cv2: ok
+  import decord: ok
+  torch.compile on GPU (Triton + gcc): ok 7.274379730224609
+  FlashAttention 3 varlen call, as Live Avatar makes it: ok (2, 32, 8, 128)
+  FP8 matmul (torch._scaled_mm): ok (32, 32)
+  Live Avatar's compiled FP8 quantizer (also warms the compile cache): ok ('torch.float8_e4m3fn', 0.008859)
+Using Python 3.10.18 environment at: /workspace/venv
+diffusers==0.39.0
+flash-attn-3==3.0.1+20261207.cu128torch280cxx11abitrue.cee706
+insightface==2.2
+numpy==1.26.4
+onnxruntime==1.23.2
+peft==0.17.1
+torch==2.8.0+cu128
+torchaudio==2.8.0+cu128
+torchvision==0.23.0+cu128
+transformers==4.51.3
+
+== 00:39:18 waiting for the weight download
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[32m✓ Downloaded[0m
+  path: /workspace/LiveAvatar/ckpt/LiveAvatar/models--Quark-Vision--Live-Avatar/snapshots/92cdccd12a91e8a63767a7c821b7c75e51d5a172/liveavatar.safetensors
+46G	ckpt/Wan2.2-S2V-14B
+1.3G	ckpt/LiveAvatar
+LoRA revision: 92cdccd12a91e8a63767a7c821b7c75e51d5a172
+
+SETUP DONE 2026-12-19T00:39:18Z

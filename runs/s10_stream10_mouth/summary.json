@@ -1,0 +1,16 @@
+{
+  "run": "s10_stream10_mouth",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 612.84,
+  "frames": 15321,
+  "has_audio": true,
+  "total_s": 1652,
+  "call_s": 1570.12,
+  "denoise_s": 1194,
+  "fps_denoise": 12.8,
+  "rtf_call": 2.56,
+  "rtf_total": 2.7,
+  "peak_vram_gib": 57.2
+}

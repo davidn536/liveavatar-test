@@ -1,0 +1,59 @@
+{
+  "run": "s8b_long_idle",
+  "min_change": 6.0,
+  "pre_frames": 3,
+  "post_frames": 9,
+  "freezes": [
+    {
+      "from_s": 14.68,
+      "to_s": 15.16,
+      "skips_at_s": [
+        14.8
+      ],
+      "biggest_change": 6.5
+    },
+    {
+      "from_s": 67.68,
+      "to_s": 68.16,
+      "skips_at_s": [
+        67.8
+      ],
+      "biggest_change": 16.9
+    },
+    {
+      "from_s": 131.48,
+      "to_s": 132.6,
+      "skips_at_s": [
+        131.6,
+        132.24
+      ],
+      "biggest_change": 18.8
+    },
+    {
+      "from_s": 192.32,
+      "to_s": 192.8,
+      "skips_at_s": [
+        192.44
+      ],
+      "biggest_change": 6.1
+    },
+    {
+      "from_s": 206.76,
+      "to_s": 207.24,
+      "skips_at_s": [
+        206.88
+      ],
+      "biggest_change": 9.1
+    },
+    {
+      "from_s": 261.04,
+      "to_s": 261.52,
+      "skips_at_s": [
+        261.16
+      ],
+      "biggest_change": 6.9
+    }
+  ],
+  "frozen_s": 3.52,
+  "duration_s": 300.2
+}

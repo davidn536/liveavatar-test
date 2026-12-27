@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/af9_avB_side_40s/video.mp4",
+    "frames": 1001,
+    "fps": 25.0,
+    "duration_s": 40.04,
+    "width": 768,
+    "height": 512
+  },
+  "identity": {
+    "samples": 84,
+    "first_5s_mean": 0.619,
+    "last_5s_mean": 0.625,
+    "min": 0.249,
+    "mean": 0.607,
+    "frames_without_face": 0,
+    "drift_first_minus_last": -0.006
+  },
+  "background": {
+    "dE_last_1s": 0.89,
+    "dE_max": 0.97,
+    "flicker_mean": 0.057,
+    "flicker_p95": 0.107
+  },
+  "mouth": {
+    "reference_open": 0.0447,
+    "mean_open": 0.0912,
+    "p95_open": 0.1437,
+    "audio_present": true,
+    "corr_at_lag0": 0.494,
+    "best_lag_frames": -1,
+    "best_lag_ms": -40,
+    "best_corr": 0.498
+  }
+}

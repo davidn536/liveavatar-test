@@ -1,0 +1,16 @@
+{
+  "run": "af3_p41",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "768x512",
+  "video_s": 9.0,
+  "frames": 225,
+  "has_audio": true,
+  "total_s": 186,
+  "call_s": 139.98,
+  "denoise_s": 11,
+  "fps_denoise": 20.5,
+  "rtf_call": 15.55,
+  "rtf_total": 20.67,
+  "peak_vram_gib": 42.4
+}

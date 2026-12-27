@@ -1,0 +1,16 @@
+{
+  "run": "s7b_hold",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 9.0,
+  "frames": 225,
+  "has_audio": true,
+  "total_s": 100,
+  "call_s": 53.39,
+  "denoise_s": 12,
+  "fps_denoise": 18.8,
+  "rtf_call": 5.93,
+  "rtf_total": 11.11,
+  "peak_vram_gib": 42.7
+}

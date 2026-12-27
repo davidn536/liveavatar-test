@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference": "voice_ref.wav",
+  "clips": {
+    "voice_10s": {
+      "target_s": 10.0,
+      "speech_ends_s": 7.73,
+      "tail_silence_s": 2.27,
+      "note": "fits without cutting",
+      "pieces": [
+        "clip10"
+      ],
+      "script_text_before_cut": "Hey, hey! Welcome back, everybody. Pull up a chair, grab a snack, and tell me in chat how your week has been. Mine? Pretty busy."
+    },
+    "voice_30s": {
+      "target_s": 30.0,
+      "speech_ends_s": 28.87,
+      "tail_silence_s": 1.13,
+      "note": "cut after a sentence (Whisper word timings) at 28.87 s",
+      "pieces": [
+        "clip30_a",
+        "clip30_b",
+        "clip30_c"
+      ],
+      "script_text_before_cut": "Okay, quick reminder before we start. I'm an AI streamer, so everything you see and hear from me is computer generated. Oh, Ben in chat wants to know my favorite breakfast. Honestly? Blueberry pancakes with maple syrup. Maybe some bacon on the side. Big plans for today: we're playing the puzzle game you all voted for. And I promise, probably, not to get stuck on level one again. Fingers crossed, people! Also, a big hello to everyone who just joined. Grab a seat, say hi in chat, and make yourself comfortable. We're just getting started."
+    },
+    "voice_60s": {
+      "target_s": 60.0,
+      "speech_ends_s": 58.69,
+      "tail_silence_s": 1.31,
+      "note": "fits without cutting",
+      "pieces": [
+        "clip60_a",
+        "clip60_b",
+        "clip60_c",
+        "clip60_d"
+      ],
+      "script_text_before_cut": "Alright, chat is moving fast tonight, and I love it! Let me catch up. Maple Bear says hi from Toronto. Hi, Maple Bear! Pablo wants to know if I ever get tired. Not really. I'm an AI, so my battery is basically always at one hundred percent. Lucky me, right? Somebody asked about my plans for the weekend. Big question. Probably a movie marathon, a big bowl of popcorn, and maybe a long walk, if the weather behaves. Oh, and before I forget: thank you, Bubbles, for the follow! That means a lot. Welcome to the family. Okay, so. The puzzle. Last time, I spent twenty minutes on one block puzzle, and the answer was just: move the blue piece. Embarrassing. Today, we beat it in five minutes. Bold prediction. Mark my words. Let's go! Seriously, let's go, before I lose my nerve. Oh, wait, one more thing. If I missed your message, I'm sorry, chat is moving really fast tonight. Pop it in again and I promise I'll get to it. Okay. Puzzle time. Deep breath. Here we go!"
+    },
+    "silence_30s": {
+      "target_s": 30.0,
+      "text": ""
+    }
+  },
+  "sample_rate": 24000
+}

@@ -1,0 +1,35 @@
+# What stays out of git, and why (README.md, "Not in this repo", says how to get each back).
+
+# Rebuildable: local environments, upstream clones and model caches (31 GB)
+/localcheck/
+# Our working copy of AvatarForever = upstream de4deb6 + scripts/af_patches (its own git repo)
+/dev/avatarforever/
+__pycache__/
+*.pyc
+
+# Run videos (about 2.6 GB) stay on the OptiPlex; each run's settings, logs, metrics and stills are kept
+/runs/**/*.mp4
+/runs/**/*.mkv
+/runs/**/*.webm
+# generated pages, the link to the KashKick project, and local backup copies
+/runs/index.html
+/runs/prompt_ratings.html
+/runs/kashkick
+/runs/backup/
+
+# Uploaded originals: the real streamer screenshots (IMG_1803/1806) must never leave the OptiPlex; copies of what
+# was used are elsewhere in inputs/. David's Fish Audio clips are kept.
+/inputs/uploads/*
+!/inputs/uploads/*.mp3
+
+# Local Claude Code settings, editor and backup files (git history replaces the .bak copies)
+/.claude/settings.local.json
+*.bak
+*.bak-*
+*.swp
+.DS_Store
+
+# Secrets never belong here (they live in ~/.hf_token, ~/.ssh and Claude Code's sign-in)
+.env
+*.token
+*_token

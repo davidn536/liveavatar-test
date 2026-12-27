@@ -1,0 +1,33 @@
+{
+  "run": "t6_p51_fps16",
+  "rc": 0,
+  "lora_merged_line": true,
+  "lora_params_loaded": 896,
+  "lora_params_unexpected": 0,
+  "lora_loaded": true,
+  "compile_line": "COMPILE: False",
+  "audio_s": 8.93,
+  "fps": 16.0,
+  "clips": 3,
+  "generated_s": 8.81,
+  "total_s": 356,
+  "load_s": 198,
+  "gen_s": 158,
+  "rtf_gen": 17.93,
+  "rtf_total": 40.41,
+  "peak_vram_gib": 60.3,
+  "video": {
+    "file": "video.mp4",
+    "duration_s": 8.81,
+    "width": 704,
+    "height": 384,
+    "fps": "16/1",
+    "frames": "141",
+    "has_audio": true,
+    "all_mp4s": [
+      "video_synced.mp4",
+      "video.mp4"
+    ]
+  },
+  "problem_lines": []
+}

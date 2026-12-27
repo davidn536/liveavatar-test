@@ -1,0 +1,16 @@
+{
+  "run": "af16_mob_med3_10s",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x800",
+  "video_s": 9.0,
+  "frames": 225,
+  "has_audio": true,
+  "total_s": 107,
+  "call_s": 51.42,
+  "denoise_s": 9,
+  "fps_denoise": 25.0,
+  "rtf_call": 5.71,
+  "rtf_total": 11.89,
+  "peak_vram_gib": 42.3
+}

@@ -1,0 +1,16 @@
+{
+  "run": "s7d_schedule",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 9.0,
+  "frames": 225,
+  "has_audio": true,
+  "total_s": 94,
+  "call_s": 51.73,
+  "denoise_s": 10,
+  "fps_denoise": 22.5,
+  "rtf_call": 5.75,
+  "rtf_total": 10.44,
+  "peak_vram_gib": 42.4
+}

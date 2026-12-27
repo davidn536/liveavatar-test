@@ -1,0 +1,35 @@
+{
+  "video": {
+    "path": "runs/t3_p51_tight/video.mp4",
+    "frames": 223,
+    "fps": 25.0,
+    "duration_s": 8.92,
+    "width": 704,
+    "height": 384
+  },
+  "identity": {
+    "samples": 19,
+    "first_5s_mean": 0.632,
+    "last_5s_mean": 0.533,
+    "min": 0.409,
+    "mean": 0.59,
+    "frames_without_face": 0,
+    "drift_first_minus_last": 0.099
+  },
+  "background": {
+    "dE_last_1s": 0.94,
+    "dE_max": 1.2,
+    "flicker_mean": 0.131,
+    "flicker_p95": 0.213
+  },
+  "mouth": {
+    "reference_open": 0.0352,
+    "mean_open": 0.0618,
+    "p95_open": 0.1207,
+    "audio_present": true,
+    "corr_at_lag0": 0.291,
+    "best_lag_frames": -5,
+    "best_lag_ms": -200,
+    "best_corr": 0.541
+  }
+}

@@ -1,0 +1,4 @@
+# Session 9c (2026-12-23, overnight): the 10-minute stream. David's three replies four times each with 15-22 s idle gaps
+# (only the mannerisms she responds to), 8 s of idle first, --redo-skips 3. Original reading timing: 9b showed that
+# moving the reading prompt a chunk earlier does not remove the skips at the funny reply's first words.
+s9_stream10       | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s9_stream10.wav  | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s9_stream10.json --redo-skips 3

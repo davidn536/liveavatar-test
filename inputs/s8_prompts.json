@@ -1,0 +1,145 @@
+{
+ "_about": "Session 8 prompt library (2026-12-21). scripts/director.py builds each full prompt as: scene (with {ACTION} filled in) + the speaking or silent paragraph + the steady paragraph. Picture: mobile_low2_448x832.png (test only). No pose add-on in Session 8.",
+ "scene": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. {ACTION} Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.",
+ "speaking": "Natural audio-driven speaking motion with accurate lip synchronization, smooth and continuous facial animation, subtle head movement, natural blinking, gentle breathing, and relaxed upper-body motion. Her facial expressions respond naturally to the rhythm, tone, and emotion of the speech while remaining restrained and realistic.",
+ "silent": "She isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.",
+ "steady": "Maintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm.",
+ "actions": {
+  "calm": {
+   "label": "calm: relaxed, watching her screen",
+   "text": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression."
+  },
+  "hair_tuck": {
+   "label": "tucks her hair behind her ear",
+   "text": "She tucks a strand of hair behind her ear with one hand, then lowers her hand."
+  },
+  "hair_twirl": {
+   "label": "twirls a strand of hair",
+   "text": "She absent-mindedly twirls a strand of her hair around one finger."
+  },
+  "head_tilt": {
+   "label": "tilts her head and smiles",
+   "text": "She tilts her head slightly to one side and smiles softly at something on her screen."
+  },
+  "lip_bite": {
+   "label": "lightly bites her lower lip",
+   "text": "She lightly bites her lower lip for a moment while reading her screen, then relaxes."
+  },
+  "glance_chat": {
+   "label": "glances down at chat, then back up",
+   "text": "She glances down at her screen just below the camera, reads for a moment, then looks back up."
+  },
+  "slow_nod": {
+   "label": "a slow nod",
+   "text": "She nods slowly a couple of times, as if agreeing with something in chat."
+  },
+  "shoulder_roll": {
+   "label": "rolls her shoulders, stretches her neck",
+   "text": "She rolls her shoulders and gently stretches her neck to one side, then settles."
+  },
+  "chin_on_hand": {
+   "label": "rests her chin on her hand",
+   "text": "She rests her chin on one hand, looking at her screen."
+  },
+  "sigh_settle": {
+   "label": "a soft sigh, then settles back",
+   "text": "She takes a slow breath, lets out a soft sigh, and her shoulders relax as she settles back."
+  },
+  "look_aside": {
+   "label": "looks off to the side, thinking",
+   "text": "She looks off to the side for a moment, thinking, then back to the camera."
+  },
+  "necklace": {
+   "label": "touches her necklace",
+   "text": "She touches her necklace lightly with her fingertips, then lowers her hand."
+  },
+  "small_laugh": {
+   "label": "a small laugh to herself",
+   "text": "She smiles to herself and gives a small, quiet laugh at something on her screen."
+  },
+  "mood_reading": {
+   "label": "MOOD: reading chat",
+   "text": "She reads her chat on the screen just below the camera, eyes moving across the text, now and then smiling."
+  },
+  "mood_dreamy": {
+   "label": "MOOD: dreamy and relaxed",
+   "text": "She is dreamy and relaxed, gazing softly past the camera with a faint smile and slow blinks."
+  },
+  "mood_playful": {
+   "label": "MOOD: playful and a little fidgety",
+   "text": "She is playful and a little fidgety: small shifts in her seat, a playful smile, glancing at the camera and away."
+  },
+  "reading": {
+   "label": "READING a chat message aloud",
+   "text": "She looks down at her screen just below the camera, reading a chat message aloud."
+  },
+  "answer_funny": {
+   "label": "ANSWER (funny): amused, laughing softly",
+   "text": "She looks back up at the camera, amused, smiling and laughing softly as she tells the story."
+  },
+  "answer_serious": {
+   "label": "ANSWER (serious): calm and sincere",
+   "text": "She looks back up at the camera, calm and sincere, with soft eyes and small nods."
+  },
+  "answer_weird": {
+   "label": "ANSWER (weird): puzzled, then amused",
+   "text": "She looks up, puzzled, tilts her head, then breaks into an amused smile."
+  },
+  "lip_bite_v2": {
+   "label": "v2: a small shy lip bite",
+   "text": "She pulls her lower lip between her teeth in a small, shy lip bite, holds it for a moment, then lets it go."
+  },
+  "glance_chat_v2": {
+   "label": "v2: eyes down to read chat, then back up",
+   "text": "She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera."
+  },
+  "look_aside_v2": {
+   "label": "v2: turns her head away, thinking",
+   "text": "She turns her head to one side and looks away from the camera at something in the room, thinking, then turns back."
+  },
+  "chin_on_hand_v2": {
+   "label": "v2: props her chin on her hand",
+   "text": "She props her chin on her hand, her fingers curled under her chin, and stays like that, looking at her screen."
+  },
+  "hair_twirl_v2": {
+   "label": "v2: twirls a lock of hair by her face",
+   "text": "She lifts one hand to a lock of hair beside her face and slowly twirls it around her finger."
+  },
+  "hair_touch": {
+   "label": "touches her hair",
+   "text": "She lifts one hand and lightly runs her fingers through her hair, then lowers her hand."
+  }
+ },
+ "idle_sets": {
+  "A": [
+   "hair_tuck",
+   "hair_twirl",
+   "head_tilt",
+   "lip_bite",
+   "glance_chat",
+   "slow_nod"
+  ],
+  "B": [
+   "shoulder_roll",
+   "chin_on_hand",
+   "sigh_settle",
+   "look_aside",
+   "necklace",
+   "small_laugh"
+  ],
+  "V2": [
+   "lip_bite_v2",
+   "glance_chat_v2",
+   "look_aside_v2",
+   "chin_on_hand_v2",
+   "hair_twirl_v2"
+  ],
+  "LOOP": [
+   "glance_chat_v2",
+   "hair_tuck",
+   "hair_touch",
+   "look_aside_v2",
+   "head_tilt"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "run": "s8_r2_serious",
+  "status": "OK",
+  "rc": 0,
+  "output_size": "448x832",
+  "video_s": 31.72,
+  "frames": 793,
+  "has_audio": true,
+  "total_s": 126,
+  "call_s": 80.04,
+  "denoise_s": 33,
+  "fps_denoise": 24.0,
+  "rtf_call": 2.52,
+  "rtf_total": 3.97,
+  "peak_vram_gib": 42.4
+}

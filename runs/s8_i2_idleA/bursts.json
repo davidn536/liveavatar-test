@@ -1,0 +1,24 @@
+{
+ "run": "s8_i2_idleA",
+ "duration_s": 60.2,
+ "every_s": 0.2,
+ "thresholds": {
+  "head_jump_px": 50,
+  "hand_rise_px": 67,
+  "face_min": 0.4,
+  "motion": 8.0
+ },
+ "bursts": 0,
+ "bursts_per_minute": 0.0,
+ "events": [
+  {
+   "start": 29.8,
+   "end": 29.8,
+   "reasons": {
+    "hand_up": "hand came up into view to above her shoulders"
+   },
+   "prompt": "tucks her hair behind her ear (silent)",
+   "asked_for": true
+  }
+ ]
+}

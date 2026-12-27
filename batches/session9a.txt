@@ -1,0 +1,7 @@
+# Session 9a (2026-12-23, overnight, David's go: "redo the piece" as the fix for skips, the freeze as the backup).
+# Same pod, picture, settings and inputs as the clips they repeat (448x832, seed 420), plus patch 03: --redo-skips 3
+# checks each 1.28 s chunk for a one-frame jump and makes it again from fresh noise, up to 3 tries.
+#   r5_redo   = s8b_rehearsal5 (10 skips found by mask_skips.py) with the redo on
+#   r4_redo   = s8_r4_rehearsal (5 skips) with the redo on
+s9_r5_redo   | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s8b_rehearsal5.wav | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s8b_rehearsal5.json --redo-skips 3
+s9_r4_redo   | /workspace/inputs/mobile_low2_448x832.png | /workspace/inputs/s8_rehearsal.wav    | /workspace/inputs/s8_reading_speaking.txt | --prompt-schedule /workspace/inputs/s8_rehearsal.json --redo-skips 3

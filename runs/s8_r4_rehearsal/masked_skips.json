@@ -1,0 +1,50 @@
+{
+  "run": "s8_r4_rehearsal",
+  "min_change": 6.0,
+  "pre_frames": 3,
+  "post_frames": 9,
+  "freezes": [
+    {
+      "from_s": 27.0,
+      "to_s": 27.48,
+      "skips_at_s": [
+        27.12
+      ],
+      "biggest_change": 16.5
+    },
+    {
+      "from_s": 52.76,
+      "to_s": 53.24,
+      "skips_at_s": [
+        52.88
+      ],
+      "biggest_change": 7.6
+    },
+    {
+      "from_s": 123.68,
+      "to_s": 124.16,
+      "skips_at_s": [
+        123.8
+      ],
+      "biggest_change": 10.9
+    },
+    {
+      "from_s": 137.36,
+      "to_s": 137.84,
+      "skips_at_s": [
+        137.48
+      ],
+      "biggest_change": 11.5
+    },
+    {
+      "from_s": 141.08,
+      "to_s": 141.56,
+      "skips_at_s": [
+        141.2
+      ],
+      "biggest_change": 8.7
+    }
+  ],
+  "frozen_s": 2.4,
+  "duration_s": 143.72
+}

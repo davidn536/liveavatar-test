@@ -1,0 +1,37 @@
+[
+ {
+  "t": 0.0,
+  "label": "calm (silent)",
+  "key": "calm",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ },
+ {
+  "t": 2.28,
+  "label": "MUG: picks it up (silent)",
+  "key": "mug_up",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She reaches to one side and picks up a white coffee mug by its handle, bringing it in front of her. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking and breathing. She moves naturally, at a realistic human speed, and finishes each movement smoothly.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 4.84,
+  "label": "MUG: takes a sip (silent)",
+  "key": "mug_sip",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She lifts the white coffee mug to her lips and takes a slow sip. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking and breathing. She moves naturally, at a realistic human speed, and finishes each movement smoothly.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 7.4,
+  "label": "MUG: sets it down (silent)",
+  "key": "mug_down",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She lowers the white coffee mug and sets it down on the desk to one side, out of view, and looks back at the camera with empty hands. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking and breathing. She moves naturally, at a realistic human speed, and finishes each movement smoothly.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Her hands look natural, with five fingers each, and anything she holds keeps the same shape, size and colour from frame to frame. Avoid flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation."
+ },
+ {
+  "t": 9.96,
+  "label": "calm (silent)",
+  "key": "calm",
+  "speaking": false,
+  "prompt": "A single continuous shot from a phone propped up on a desk below her face and tilted up at her: a vertical livestream at night. An adult woman of about thirty, with long dark hair with soft bangs, worn loose, wearing a black t-shirt and a thin necklace. The room is almost dark: a magenta LED strip along the edge of the ceiling washes the ceiling and walls in deep pink and purple, and the dim pink glow softly lights her face. Close shot of her head and shoulders, the ceiling filling the top of the frame. She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression. Realistic phone-camera look, soft low light. No cuts, transitions, angle changes or viewpoint changes.\n\nShe isn't talking right now. Natural blinking, gentle breathing, subtle head movement and relaxed upper-body motion. Her movements are small, slow and unhurried, like someone relaxing at her desk.\n\nMaintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm."
+ }
+]
