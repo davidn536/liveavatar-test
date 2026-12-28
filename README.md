@@ -81,8 +81,8 @@ isn't talking she must look natural, and different each time. This phase is rese
   2026-12-28 evening, 11.0 GPU hours in all. Separately, chat replies: an OpenRouter key with a $10 limit (about $0.10
   used on 2026-12-28) and Fish Audio's free s2.1-pro model (Fish's paid models need API credit, which is separate
   from David's fish.audio subscription).
-  Two pods are stopped now (old `cgg3uzdxkyrqsn` in US-NE-1, new `yfwl4xlmdj7wty` in EUR-IS-5), 150 GB each,
-  about $1.00 a day each; delete one, with David's go. Keep at least $3; at $0 Runpod deletes the pod and its disk.
+  One pod, `yfwl4xlmdj7wty` (Secure H200, EUR-IS-5), stopped: its 150 GB volume costs about $1.00 a day. The old
+  pod `cgg3uzdxkyrqsn` (US-NE-1) was deleted on David's go, 2026-12-28. Keep at least $3; at $0 Runpod deletes the pod and its disk.
   The full tally is in `results.md`, "GPU time and cost tally".
 
 ## 3. Models tried, and what happened
@@ -189,8 +189,9 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 
 ### Restarting the existing pod
 
-The pod is `cgg3uzdxkyrqsn` ("liveavatar-af-sxm", Secure H100 SXM, US-NE-1), stopped, with AvatarForever, its
-checkpoint and Gemma already on its 150 GB `/workspace` volume.
+The pod is `yfwl4xlmdj7wty` ("liveavatar-af-h200", Secure H200, EUR-IS-5, $5.29/h; since 2026-12-28), stopped,
+with AvatarForever, its checkpoint, Gemma and the package files already on its 150 GB `/workspace` volume (network
+storage: a refresh reinstalls the venv on the container disk, see "A new AvatarForever pod from scratch").
 
 1. Check in with David, read the balance and the stock, post the price, and wait for his go.
 2. Start it with the stop time in the same call: `pod-action` with `{"action": "start", "stopAt": "<now + 3 h, UTC,
@@ -417,7 +418,7 @@ Tests, from the project folder:
 | `localcheck/` (31 GB) | OptiPlex | Local environments, read-only clones (LiveAvatar c3c47d0, Wan2.2 1ea34ff, AvatarForever de4deb6), model caches (Whisper small.en, insightface buffalo_l, DWPose onnx, HF cache, GFPGAN/Real-ESRGAN weights, Ming TTS). How to rebuild the parts the tests need: `docs/local_envs/README.md` |
 | `dev/avatarforever/` | OptiPlex | A clone of AvatarForever at de4deb6, with `setup_af.sh`'s `loras=[]` fix and patches 01-05 applied. The `afcpu` environment installs its two packages editable |
 | ffmpeg with libass | `~/.local/bin/ffmpeg` | FFmpeg n8.1 static build (`ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz`) from BtbN/FFmpeg-Builds' GitHub releases, checked against that release's `checksums.sha256` |
-| The pod's `/workspace` (150 GB) | Runpod pod `cgg3uzdxkyrqsn` (Secure H100 SXM, US-NE-1) | The pod setup scripts above |
+| The pod's `/workspace` (150 GB) | Runpod pod `yfwl4xlmdj7wty` (Secure H200, EUR-IS-5) | The pod setup scripts above |
 | Uploaded originals | `inputs/uploads/` | The real streamer screenshots stay out on purpose. Copies of what was used are elsewhere in `inputs/`; David's Fish mp3s are included |
 | Secrets | `~/.hf_token`, `~/.ssh/`, Claude Code's Runpod sign-in | David's to re-create; never in git |
 | Claude's own notes | `~/.claude/projects/-home-davidn333-liveavatar-test/` | Its two memory notes are in section 9 above. The full chat transcripts stay on the OptiPlex |
