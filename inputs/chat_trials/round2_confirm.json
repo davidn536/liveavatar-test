@@ -1,0 +1,17 @@
+{
+  "name": "confirm",
+  "title": "Round 2E: David's picks together, on the 30 test chats",
+  "note": "The live settings as they stand after David's picks: Mistral 5 Nano (round 2A), the 'own words, varied actions' rules (round 2B), the six hardened rules (round 2D) and Lionlisa on s2.1-pro-free (round 2C). Mistral Small with the same settings for comparison.",
+  "columns": [
+    {
+      "id": "nano_live",
+      "label": "Mistral 5 Nano, live settings (David's picks)",
+      "model": "mistralai/mistral-5-nano"
+    },
+    {
+      "id": "small_live",
+      "label": "Mistral Small, same live settings",
+      "model": "mistralai/mistral-small-2603"
+    }
+  ]
+}

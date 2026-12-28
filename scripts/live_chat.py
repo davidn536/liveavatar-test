@@ -305,7 +305,7 @@ def clean_say(text: str, max_chars: int, tags=TAGS, max_tags: int = 2) -> str:
 def fold(text: str) -> str:
     """For the checks only: plain lowercase letters, look-alikes folded, spaced-out words joined ("n a k e d")."""
     t = unicodedata.normalize("NFKC", str(text)).lower().translate(FOLD)
-    return re.sub(r"\b(?:[a-z][\s.\-_*+]+){2,}[a-z]\b", lambda m: re.sub(r"[^a-z]", "", m.group(0)), t)
+    return re.sub(r"\b(?:[a-z][\s.,\-_*+/|]+){2,}[a-z]\b", lambda m: re.sub(r"[^a-z]", "", m.group(0)), t)
 
 
 def blocked(text: str, words: list[str]) -> str | None:

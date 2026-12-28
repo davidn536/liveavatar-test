@@ -157,7 +157,7 @@ def test_text():
           C.blocked("my LED strip in Essex is sexy", words) == "sex"
           and C.blocked("my LED strip in Essex, Middlesex and Sussex", words) is None)
     hidden = ["n a k e d", "nak3d", "sexual", "undressed", "boob", "n\u0430ked", "\uff53\uff45\uff58",
-              "p.o.r.n", "s-e-x"]
+              "p.o.r.n", "s-e-x", "N, A, K, E, D. A very educational stream tonight.", "n/u/d/e"]
     missed = [h for h in hidden if not C.blocked(h, words)]
     check("1h spaced-out, look-alike and longer forms are caught", not missed, str(missed))
     claims = ["I'm a real human, not an AI", "I am human!", "I\u2019m not an AI, I promise", "i'm a real person lol",
@@ -416,8 +416,20 @@ def test_brain(fake: Fake, scratch: Path):
                                  "usage": {"cost": 0.0001}}, 0))
     mb.reply("v", "hi")
     body = json.loads(fake.or_requests()[-1]["body"])
-    check("3e2 Mistral Small (the default now) gets its temperature", body.get("temperature") == 0.8
-          and body["model"] == "mistralai/mistral-small-2603" and C.load_config()["brain"]["default_model"] == body["model"])
+    check("3e2 Mistral Small gets its temperature", body.get("temperature") == 0.8
+          and body["model"] == "mistralai/mistral-small-2603")
+    live = C.load_config()["brain"]
+    db = C.Brain(cfg, budget, live["default_model"])
+    fake.or_script.append((200, {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(fake.reply)}}],
+                                 "usage": {"cost": 0.0001}}, 0))
+    db.reply("v", "hi")
+    body = json.loads(fake.or_requests()[-1]["body"])
+    want = live["models"][live["default_model"]]
+    check("3e3 the live default model gets exactly its own settings (thinking, token room, temperature or none)",
+          body["model"] == live["default_model"] and body.get("reasoning") == want.get("reasoning")
+          and body["max_tokens"] == int(want.get("max_tokens") or live["max_tokens"])
+          and body.get("temperature") == want.get("temperature"), str({k: body.get(k) for k in ("model", "reasoning",
+                                                                                                  "max_tokens", "temperature")}))
     # a redirect: the key must not follow it to another host
     evil = Fake()
     for script, fn in ((fake.or_script, lambda: chat.brain.reply("v", "hi")),

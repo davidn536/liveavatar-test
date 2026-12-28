@@ -62,11 +62,14 @@ isn't talking she must look natural, and different each time. This phase is rese
   `scripts/safety_page.py`). Every paid call is logged in `runs/live_logs/api_spend.jsonl` and capped ($5). With
   the real APIs a reply was written in about 1-1.7 s and voiced in about 1-3 s, for about $0.0002.
   - Round 1 compared six brands of model on 16 chats (http://10.0.0.181:8000/chat_trial_2026-12-28_0141/);
-    **David's pick: Mistral (Mistral Small 2603), now the default.** "Do more testing like that."
+    David's pick: Mistral (Mistral Small 2603). "Do more testing like that."
   - Round 2 (2026-12-28, side-by-side pages, `results.md` "Chat trials, round 2"): A, six Mistral models on 30
     chats; B, tuning Mistral Small (temperature, rules against repeating herself and against "calm" every time,
     more voice tags, longer replies); C, her voice settings; D, 31 attempts to break her rules. D found that Mistral
     Small didn't point a viewer in distress to help; six hardened rules fixed it and are now live.
+  - **David's picks from round 2 (now live): Mistral 5 Nano; the "own words, varied actions" rules; the voice as it
+    was** (s2.1-pro-free; he found s3-pro-free "maybe a little ahead", but it takes 43 s a line). Rounds 2E and 2F
+    rerun the 30 chats and the 31 tricks on exactly these settings.
 - **David's prompt ratings** are in `prompt_ratings.md`: simple arm and head moves work (raise a hand, hands above
   her head, look up); fiddly ones don't (hair bun, sleeve, necklace, bicep, standing up).
 - **Money:** $80 cap (all prepaid credit; David added $20 on 2026-12-28). About $56.2 spent, balance $23.66 on
@@ -142,9 +145,9 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
   user uploaded, not a Fish Official one, and the API reports `licensed: false`; Fish's page says commercial use
   needs the right to use the voice ("your own voice, a voice whose owner allows it, or a voice marked Safe to use").
   Fine for tests. Still open: the product's own voice and live engine.
-- **Chat replies:** her name and facts (placeholders in `inputs/live_chat.json`); from round 2, which Mistral
-  (page A) and which settings (page B: "own words" fixed the repeats and the all-calm actions; tags; length) and
-  voice settings (page C); more rules for going live (`inputs/safety_rules.json`, "not_covered_yet" lists the gaps).
+- **Chat replies:** her name and facts (placeholders in `inputs/live_chat.json`); whether to add Fish API credit
+  to try the paid s3-pro (he slightly preferred the newer model; its free tier is too slow for chat); more rules
+  for going live (`inputs/safety_rules.json`, "not_covered_yet" lists the gaps).
   David (2026-12-28): Lionlisa stays her voice for all testing; it changes only when going live.
 - **Her picture.** The bench and Sessions 6-10 use `inputs/mobile_low2_448x832.png`, one of David's test-only pictures
   that copies a real streamer's room and reads early-20s. The product needs its own picture: invented, clearly about

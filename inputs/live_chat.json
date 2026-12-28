@@ -55,7 +55,7 @@
     "seconds": 3
   },
   "brain": {
-    "default_model": "mistralai/mistral-small-2603",
+    "default_model": "mistralai/mistral-5-nano",
     "max_tokens": 220,
     "timeout_s": 25,
     "provider": {
@@ -161,7 +161,7 @@
         }
       }
     },
-    "default_model_note": "David's pick from the 2026-12-28 trial (was Claude Haiku 5.5).",
+    "default_model_note": "David's pick from round 2A (2026-12-28; before that Mistral Small 2603, his round 1 pick, and Claude Haiku 5.5). It must think before answering: reasoning low, room for 1,500 tokens.",
     "models_note": "Prices in $ per million tokens, read from OpenRouter's /api/v1/models on 2026-12-28. 'temperature' and 'reasoning' are sent only where the model takes them (OpenRouter's supported_parameters): with require_parameters, a setting a model doesn't take gets HTTP 404."
   },
   "voice": {
@@ -169,7 +169,7 @@
     "reference_id": "e1e8b542ce25430083c99b331abdcde3",
     "voice_note": "Lionlisa: a community voice on fish.audio (not a Fish Official one; the API says licensed: false). Fine for tests; the product needs a 'Safe to use', Fish Official or designed voice.",
     "model": "s2.1-pro-free",
-    "model_note": "s3-pro (Fish's newest, $15 per million UTF-8 bytes) needs Fish API credit, which is separate from the fish.audio subscription (HTTP 402 on 2026-12-28). s2.1-pro-free answered in about 2 s; s3-pro-free took 40 s.",
+    "model_note": "s3-pro (Fish's newest, $15 per million UTF-8 bytes) needs Fish API credit, which is separate from the fish.audio subscription (HTTP 402 on 2026-12-28). s2.1-pro-free answered in about 2 s; s3-pro-free took 40 s. Round 2C (2026-12-28): David found s2.1-pro-free and s3-pro-free about tied, s3 maybe a little ahead; s3-pro-free took 43 s a line, too slow for live chat, so s2.1-pro-free stays.",
     "usd_per_million_bytes": {
       "s3-pro": 15.0,
       "s2.1-pro": 15.0,
