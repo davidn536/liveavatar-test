@@ -9,12 +9,18 @@ the model is never switched mid-motion. It then runs for the chunks his chosen d
 
 The director is only asked for chunk k when the generator reaches chunk k, and its answer for a chunk never changes
 (a redo or a back-up asks again for a chunk it has already planned). Standard library only.
+
+Live voice (2026-12-28): a line she speaks (a voice clip, add_speech) waits its turn like a typed prompt. Its block
+starts one audio token into its first chunk (so no audio of a chunk already made changes) and runs until the chunk
+whose audio reaches the line's end plus SAY_TAIL_S; those chunks use the "speaking" line instead of "silent". The
+bench writes the voice into the session's audio when the block starts (scripts/live_voice.py).
 """
 from __future__ import annotations
 
 import collections
 import itertools
 import json
+import math
 import random
 import re
 import time
@@ -29,6 +35,9 @@ CHUNK_S = 1.28        # every later chunk: 32 frames at 25 fps
 # 15 and 20 s added 2026-12-28 (David).
 DURATION_CHUNKS = {1: 1, 3: 3, 5: 4, 10: 8, 15: 12, 20: 16}
 MAX_TEXT = 600
+MAX_SAY_S = 60.0      # longest line she speaks at once
+SAY_TAIL_S = 0.5      # her speaking prompt runs this long past the last word
+AUDIO_TOKENS_PER_S = 25
 
 
 def chunk_start_s(k: int) -> float:
@@ -48,7 +57,7 @@ def clean_text(text: str) -> str:
 class Entry:
     """What one chunk was asked to do."""
     chunk: int
-    kind: str            # "calm", "mannerism" or "user"
+    kind: str            # "calm", "mannerism", "user" (a typed prompt) or "say" (a line she speaks)
     key: str             # mannerism key, "calm", or "user-<id>"
     label: str           # short caption
     action: str          # the sentence put into the scene (for a full prompt: the whole text)
@@ -57,11 +66,15 @@ class Entry:
     part: tuple[int, int] = (1, 1)   # (chunk n of m) within its block
     seconds: int | None = None       # a typed prompt: the duration David chose
     full: bool = False               # a typed prompt used as the whole prompt
+    speech: dict | None = None       # a line she speaks: {"id", "start_token", "tokens", "seconds"}
 
     def as_dict(self) -> dict:
-        return {"chunk": self.chunk, "kind": self.kind, "key": self.key, "label": self.label, "action": self.action,
-                "user_id": self.user_id, "part": list(self.part), "start_s": round(chunk_start_s(self.chunk), 2),
-                "seconds": self.seconds, "full": self.full}
+        d = {"chunk": self.chunk, "kind": self.kind, "key": self.key, "label": self.label, "action": self.action,
+             "user_id": self.user_id, "part": list(self.part), "start_s": round(chunk_start_s(self.chunk), 2),
+             "seconds": self.seconds, "full": self.full}
+        if self.speech is not None:
+            d["speech"] = dict(self.speech)
+        return d
 
 
 @dataclass
@@ -72,9 +85,21 @@ class UserPrompt:
     chunks: int
     full: bool
     t_sent: float = field(default_factory=time.time)
+    say_s: float | None = None    # a line she speaks: its length (text is then its caption)
+    action: str = ""              # a line she speaks: what she does meanwhile ("" = calm)
+    start_token: int | None = None
+    client_id: str | None = None  # a line she speaks: the OptiPlex's id for it (its audio is keyed by it there)
+
+    @property
+    def kind(self) -> str:
+        return "user" if self.say_s is None else "say"
 
     def as_dict(self) -> dict:
-        return {"id": self.id, "text": self.text, "seconds": self.seconds, "chunks": self.chunks, "full": self.full}
+        d = {"id": self.id, "text": self.text, "seconds": self.seconds, "chunks": self.chunks, "full": self.full,
+             "kind": self.kind}
+        if self.say_s is not None:
+            d.update(say_s=round(self.say_s, 2), action=self.action, client_id=self.client_id)
+        return d
 
 
 @dataclass
@@ -104,11 +129,13 @@ class Director:
         self._cycle: list[str] = []
         self._last_key: str | None = None
         self._ids = itertools.count(1)
+        self.audio_ranges: list[tuple[int, int]] | None = None   # each chunk's audio tokens; the bench sets it
         self.done_user: list[dict] = []   # prompts that have started: {"id", "chunk"}
 
     # ---- prompts -------------------------------------------------------------------------------------------------
-    def prompt_for_action(self, action: str) -> str:
-        return "\n\n".join([self.lib["scene"].replace("{ACTION}", action), self.lib["silent"], self.lib["steady"]])
+    def prompt_for_action(self, action: str, speaking: bool = False) -> str:
+        return "\n\n".join([self.lib["scene"].replace("{ACTION}", action),
+                              self.lib["speaking" if speaking else "silent"], self.lib["steady"]])
 
     def idle_prompts(self) -> list[str]:
         """Every prompt the idle rotation can use (to encode them up front)."""
@@ -123,6 +150,20 @@ class Director:
         if len(self.queue) >= MAX_QUEUE:
             raise ValueError(f"{MAX_QUEUE} prompts are already waiting; send more once some have started")
         item = UserPrompt(next(self._ids), text, seconds, DURATION_CHUNKS[seconds], bool(full))
+        self.queue.append(item)
+        return item
+
+    def add_speech(self, caption: str, seconds: float, action: str = "", client_id: str | None = None) -> UserPrompt:
+        """A line she speaks: a voice clip seconds long (the bench holds its audio), shown as caption."""
+        caption = clean_text(caption) or "(voice clip)."
+        seconds = float(seconds)
+        if not 0.2 <= seconds <= MAX_SAY_S:
+            raise ValueError(f"a line must be 0.2 to {MAX_SAY_S:g} s long")
+        if len(self.queue) >= MAX_QUEUE:
+            raise ValueError(f"{MAX_QUEUE} prompts are already waiting; send more once some have started")
+        tokens = 1 + math.ceil(seconds * AUDIO_TOKENS_PER_S) + round(SAY_TAIL_S * AUDIO_TOKENS_PER_S)
+        item = UserPrompt(next(self._ids), caption, max(1, round(seconds)), math.ceil(tokens / 32) + 1, False,
+                          say_s=seconds, action=clean_text(action) if action else "", client_id=client_id)
         self.queue.append(item)
         return item
 
@@ -143,12 +184,38 @@ class Director:
         if prev.kind == "calm":
             key = self._next_mannerism()
             return Block("mannerism", planned=self.rng.choice(self.lengths), key=key)
-        min_calm = self.calm_after_user if prev.kind == "user" else self.calm_after_mannerism
+        min_calm = self.calm_after_user if prev.kind in ("user", "say") else self.calm_after_mannerism
         return Block("calm", planned=max(min_calm, self.rng.choice(self.gaps)), min_calm=min_calm)
 
-    def _user_block(self) -> Block:
+    def _say_span(self, item: UserPrompt, k: int) -> tuple[int, int]:
+        """A line started at chunk k: (its start token, its last chunk)."""
+        ranges = self.audio_ranges
+        if ranges is None:
+            raise RuntimeError("the bench must set audio_ranges before a line can be spoken")
+        start = ranges[k][0] + 1
+        end = start + math.ceil(item.say_s * AUDIO_TOKENS_PER_S) + round(SAY_TAIL_S * AUDIO_TOKENS_PER_S)
+        j = k
+        while j < len(ranges) - 1 and ranges[j][1] < end:
+            j += 1
+        if ranges[j][1] < end:
+            j = len(ranges)          # it runs past the session's end
+        return start, j
+
+    def _can_start(self, k: int) -> bool:
+        """Can the first waiting item start at chunk k? A line must end by the session's last chunk but one (the
+        bench never airs the last chunk), or it would be cut off: it waits for the next session instead."""
+        if not self.queue or self.queue[0].say_s is None:
+            return bool(self.queue)
+        _, j = self._say_span(self.queue[0], k)
+        return j <= len(self.audio_ranges) - 2
+
+    def _user_block(self, k: int) -> Block:
         item = self.queue.popleft()
-        return Block("user", planned=item.chunks, key=f"user-{item.id}", user=item)
+        if item.say_s is None:
+            return Block("user", planned=item.chunks, key=f"user-{item.id}", user=item)
+        start, j = self._say_span(item, k)
+        item.chunks, item.start_token = j - k + 1, start
+        return Block("say", planned=item.chunks, key=f"say-{item.id}", user=item)
 
     def assign(self, k: int) -> Entry:
         """The plan for chunk k. Chunks are planned in order; asking again for a planned chunk gives the same answer."""
@@ -157,12 +224,12 @@ class Director:
         if k != len(self.plan):
             raise ValueError(f"chunk {k} asked for before chunk {len(self.plan)}")
         cur = self.cur
-        if cur is not None and cur.kind == "calm" and self.queue and cur.done >= cur.min_calm:
-            cur = self._user_block()
+        if cur is not None and cur.kind == "calm" and self._can_start(k) and cur.done >= cur.min_calm:
+            cur = self._user_block(k)
         elif cur is None or cur.done >= cur.planned:
             cur = self._after(cur)
-            if cur.kind == "calm" and self.queue and cur.min_calm == 0:
-                cur = self._user_block()
+            if cur.kind == "calm" and cur.min_calm == 0 and self._can_start(k):
+                cur = self._user_block(k)
         self.cur = cur
         cur.done += 1
         if cur.kind == "user":
@@ -173,6 +240,16 @@ class Director:
             if cur.done == 1:
                 self.done_user.append({"id": u.id, "chunk": k})
             entry = Entry(k, "user", cur.key, label, action, prompt, u.id, (cur.done, cur.planned), u.seconds, u.full)
+        elif cur.kind == "say":
+            u = cur.user
+            action = u.action or self.lib["actions"]["calm"]["text"]
+            label = f'YOUR LINE #{u.id} ({u.say_s:.1f} s): "{u.text}"'
+            if cur.done == 1:
+                self.done_user.append({"id": u.id, "chunk": k})
+            speech = {"id": u.id, "client_id": u.client_id, "start_token": u.start_token,
+                      "tokens": math.ceil(u.say_s * AUDIO_TOKENS_PER_S), "seconds": round(u.say_s, 3)}
+            entry = Entry(k, "say", cur.key, label, action, self.prompt_for_action(action, speaking=True), u.id,
+                          (cur.done, cur.planned), u.seconds, False, speech)
         else:
             key = cur.key if cur.kind == "mannerism" else "calm"
             a = self.lib["actions"][key]
@@ -193,9 +270,9 @@ class Director:
         elif cur.kind == "mannerism":
             ahead = (cur.planned - cur.done) + self.calm_after_mannerism
             why = f"{self.lib['actions'][cur.key]['label'].removeprefix('v2: ')} to finish, then calm"
-        elif cur.kind == "user":
+        elif cur.kind in ("user", "say"):
             ahead = (cur.planned - cur.done) + self.calm_after_user
-            why = f"your prompt #{cur.user.id} to finish, then calm"
+            why = f"your {'line' if cur.kind == 'say' else 'prompt'} #{cur.user.id} to finish, then calm"
         else:
             ahead = max(0, cur.min_calm - cur.done)
             why = "a calm moment" if ahead else "the next chunk"
@@ -203,7 +280,7 @@ class Director:
             out.append({**item.as_dict(), "starts_in_chunks": ahead, "waits_for": why,
                         "start_s": round(chunk_start_s(len(self.plan) + ahead), 2)})
             ahead += item.chunks + self.calm_after_user
-            why = f"your prompt #{item.id} to finish, then calm"
+            why = f"your {'line' if item.say_s is not None else 'prompt'} #{item.id} to finish, then calm"
         return out
 
 

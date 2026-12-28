@@ -16,6 +16,10 @@ again with more context instead, slower but exact.
 Auto-stop: with no prompt (or "I'm still here") for --idle-stop-s, or no link to the OptiPlex for --link-stop-s, or
 the Stop button, the session ends and the pod stops itself (runpodctl). If the GPU side hangs after a stop, a
 watchdog stops the pod anyway. The pod's server-side stopAt stays as the last backstop.
+Live voice (2026-12-28, needs patch 06_live_voice): the OptiPlex can send a line for her to speak (16 kHz mono PCM);
+it waits its turn like a typed prompt, and when its first chunk comes up the bench writes it into the session's audio
+and re-encodes that stretch (scripts/live_voice.py), so the coming chunks are made with her voice. The stand-in
+draws a bar that follows the voice's loudness, so the OptiPlex side's sync can be checked without a GPU.
 Local change for the Live Avatar test project (2026-12-25). Test only: non-explicit prompts, AI-generated output.
 """
 from __future__ import annotations
@@ -42,6 +46,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import live_director as D  # noqa: E402
 import live_proto as P  # noqa: E402
+import live_voice as LV  # noqa: E402
 
 log = logging.getLogger("live")
 FPS = 25
@@ -61,6 +66,20 @@ def frame0(k: int) -> int:
 
 def session_chunks(minutes: float) -> int:
     return 1 + max(1, int(round((minutes * 60 * FPS - 25) / 32)))
+
+
+def session_frames(chunks: int) -> int:
+    return frame0(chunks - 1) + 32
+
+
+def speech_from(h: dict, payload: bytes) -> tuple[str, float, str]:
+    """Check a line sent by the OptiPlex (16 kHz mono signed 16-bit PCM). Returns (caption, seconds, action)."""
+    if h.get("rate") != LV.SAMPLE_RATE or h.get("format") != "s16le":
+        raise ValueError(f"a line must be {LV.SAMPLE_RATE} Hz mono s16le")
+    if len(payload) % 2:
+        raise ValueError("odd number of bytes")
+    seconds = len(payload) / 2 / LV.SAMPLE_RATE
+    return str(h.get("text", ""))[:200], seconds, str(h.get("action", ""))[:600]
 
 
 class FakeStop(Exception):
@@ -126,12 +145,12 @@ class Link:
         f = c.makefile("rb")
         try:
             while True:
-                h, _ = P.recv(f)
+                h, payload = P.recv(f)
                 self.last_seen = time.time()
                 if h.get("t") == "buf":
                     self.buffer_s, self.buffer_at = float(h.get("seconds", 0.0)), time.time()
                 else:
-                    self.on_message(h)
+                    self.on_message(h, payload)
         except Exception as exc:  # noqa: BLE001 - EOF, timeout, a bad message: drop this connection either way
             log.info("relay reader ended: %r", exc)
         finally:
@@ -237,14 +256,29 @@ class Bench:
         self.sent_chunks = 0
         self.totals = {"chunks": 0, "redo_tries": 0, "backups": 0, "left_with_skip": 0}
         self.timeline = None
+        self.speech: dict[int, bytes] = {}     # lines waiting to be placed: id -> 16 kHz mono s16le
         self.link = Link(a.host, a.port, self.on_message)
         threading.Thread(target=self._encoder, daemon=True, name="jpeg").start()
         threading.Thread(target=self._watchdog, daemon=True, name="watchdog").start()
 
     # messages from the OptiPlex
-    def on_message(self, h: dict) -> None:
+    def on_message(self, h: dict, payload: bytes = b"") -> None:
         t = h.get("t")
         if t == "_connected":
+            self.send_status()
+        elif t == "speech":
+            try:
+                caption, seconds, action = speech_from(h, payload)
+                with self.lock:
+                    item = self.director.add_speech(caption, seconds, action, str(h.get("client_id") or "")[:40])
+                    self.speech[item.id] = payload
+                    self.last_prompt = time.time()
+                self.link.send({"t": "ack", "client_id": h.get("client_id"), "id": item.id, "kind": "say",
+                                "text": item.text, "seconds": round(seconds, 3), "chunks": item.chunks},
+                               droppable=True)
+                log.info("line #%d (%.1f s): %s", item.id, seconds, item.text)
+            except (ValueError, TypeError) as exc:
+                self.link.send({"t": "ack", "client_id": h.get("client_id"), "error": str(exc)}, droppable=True)
             self.send_status()
         elif t == "prompt":
             try:
@@ -320,6 +354,8 @@ class Bench:
                 self.director._ids = old_ids      # prompt numbers keep counting across sessions
             for item in waiting:
                 self.director.queue.append(item)
+            keep = {item.id for item in waiting if item.say_s is not None}
+            self.speech = {i: pcm for i, pcm in self.speech.items() if i in keep}   # lines still to come only
             self.emitter.reset()
             self.t_prev, self.waited = None, 0.0
             if not self.stop_pod_wanted:      # a pending pod stop survives (main checks it before every session)
@@ -333,15 +369,28 @@ class Bench:
 
     def assign(self, k: int) -> D.Entry:
         with self.lock:
+            new = k >= len(self.director.plan)
             e = self.director.assign(k)
-        if e.kind == "user" and e.part[0] == 1:      # sent outside the lock
-            self.link.send({"t": "log", "level": "info", "text": f"prompt #{e.user_id} starts at chunk {k}"},
+        if new and e.kind in ("user", "say") and e.part[0] == 1:      # sent outside the lock
+            what = "line" if e.kind == "say" else "prompt"
+            self.link.send({"t": "log", "level": "info", "text": f"{what} #{e.user_id} starts at chunk {k}"},
                            droppable=True)
         return e
 
+    def take_speech(self, line_id: int) -> bytes | None:
+        with self.lock:
+            return self.speech.pop(line_id, None)
+
+    def set_session_audio(self, num_frames: int) -> None:
+        with self.lock:
+            self.director.audio_ranges = LV.chunk_audio_ranges(num_frames)
+
     def queued_prompts(self) -> list[str]:
         with self.lock:
-            return [it.text if it.full else self.director.prompt_for_action(it.text) for it in self.director.queue]
+            d = self.director
+            calm = d.lib["actions"]["calm"]["text"]
+            return [d.prompt_for_action(it.action or calm, speaking=True) if it.say_s is not None
+                    else it.text if it.full else d.prompt_for_action(it.text) for it in d.queue]
 
     def _redo(self):
         return self.redo if self.redo is not None else getattr(self.redo_source, "redo", None)
@@ -557,12 +606,24 @@ class FakeGen:
             self.font = self.small = ImageFont.load_default()
         self.bench.vram = lambda: None
 
+    def voice_level(self, n: int) -> float:
+        """Loudness (RMS, 0-1) of the session's audio during frame n (the audio placed so far)."""
+        w = getattr(self, "wave", None)
+        if w is None:
+            return 0.0
+        seg = w[n * LV.SAMPLES_PER_TOKEN:(n + 1) * LV.SAMPLES_PER_TOKEN]
+        return float(self.np.sqrt((seg * seg).mean())) if seg.size else 0.0
+
     def draw(self, n: int, k: int, attempt: int):
         im = self.Image.fromarray(self.base.copy())
         d = self.ImageDraw.Draw(im)
         w, h = im.size
         x = int((n % 50) / 50 * (w - 40))
         d.rectangle([x, h - 60, x + 40, h - 40], fill=(255, 200, 0))   # moves every frame: shows smooth play
+        # the "mouth": a white bar as tall as the voice is loud in this frame (lets a test check sync without a GPU)
+        bar = int(min(1.0, self.voice_level(n) * 4.0) * 200)
+        if bar:
+            d.rectangle([w - 60, h - 80 - bar, w - 20, h - 80], fill=(255, 255, 255))
         e = self.bench.director.plan[k] if k < len(self.bench.director.plan) else None
         d.text((16, 16), "FAKE MODEL (no GPU)", font=self.font, fill=(255, 255, 255))
         d.text((16, 48), f"session {self.bench.session}  chunk {k}  frame {n}", font=self.small, fill=(255, 255, 255))
@@ -596,11 +657,25 @@ class FakeGen:
         def k_of_frame(n):
             return 0 if n < 25 else 1 + (n - 25) // 32
 
+        num_frames = session_frames(self.a.chunks)
+        b.set_session_audio(num_frames)
+        self.wave = self.np.zeros(num_frames * LV.SAMPLES_PER_TOKEN, dtype=self.np.float32)
+        placed: set[int] = set()
         k = 0
         try:
             while True:
                 fs, fe = chunk_range(k)
-                b.assign(k)
+                e = b.assign(k)
+                if e.speech is not None and e.speech["id"] not in placed:
+                    placed.add(e.speech["id"])
+                    pcm = b.take_speech(e.speech["id"])
+                    if pcm:
+                        v = self.np.frombuffer(pcm, dtype=self.np.int16).astype(self.np.float32) / 32768.0
+                        at = e.speech["start_token"] * LV.SAMPLES_PER_TOKEN
+                        v = v[:max(0, self.wave.size - at)]
+                        self.wave[at:at + v.size] = v
+                        log.info("fake: line #%d placed at token %d (%.1f s)", e.speech["id"],
+                                 e.speech["start_token"], v.size / LV.SAMPLE_RATE)
                 n_try = 1
                 if k > 0 and rng.random() < self.a.fake_skip_rate:
                     n_try = 2 if rng.random() < 0.7 else 3
@@ -712,13 +787,59 @@ class RealGen:
     def context(self, k: int):
         return self.encode(self.bench.assign(k).prompt)
 
+    # live voice (patch 06): the loop's audio ranges once, then each chunk's new audio tokens as it starts
+    def audio_ranges(self, ranges: list[tuple[int, int]]) -> None:
+        ours = LV.chunk_audio_ranges(self.num_frames)
+        if [tuple(r) for r in ranges] != ours:
+            log.warning("the loop's audio ranges differ from live_voice's: using the loop's")
+        self.ranges = [tuple(r) for r in ranges]
+        with self.bench.lock:
+            self.bench.director.audio_ranges = self.ranges
+
+    def audio_for_chunk(self, k: int, start: int, end: int):
+        if self.ranges is None or tuple(self.ranges[k]) != (start, end):
+            log.error("chunk %d: audio range %s doesn't match the loop's list; no voice for it", k, (start, end))
+            return None
+        e = self.bench.assign(k)                      # already planned by context(k)
+        if e.speech is not None and e.speech["id"] not in self.placed:
+            self.placed.add(e.speech["id"])
+            pcm = self.bench.take_speech(e.speech["id"])
+            try:
+                if not pcm:
+                    raise ValueError("its audio is missing")
+                samples = self.torch.frombuffer(bytearray(pcm), dtype=self.torch.int16).float() / 32768.0
+                self.voice.place(samples, e.speech["start_token"])
+                log.info("line #%d placed at token %d (chunk %d)", e.speech["id"], e.speech["start_token"], k)
+            except ValueError as exc:
+                log.error("line #%d not placed: %s", e.speech["id"], exc)
+                self.bench.link.send({"t": "log", "level": "error",
+                                      "text": f"line #{e.speech['id']} has no voice: {exc}"}, droppable=True)
+        t0 = time.time()
+        try:
+            tokens = self.voice.tokens_for_chunk(self.pipe.model_ledger.audio_encoder(), k, self.ranges)
+            if tokens is not None and tuple(tokens.shape[-2:]) != (end - start, LV.TOKEN_WIDTH):
+                raise ValueError(f"tokens {tuple(tokens.shape)} don't fit chunk {k}'s range [{start}, {end})")
+        except Exception as exc:  # noqa: BLE001 - a voice that fails must not end a paid session: she stays quiet
+            log.exception("chunk %d: encoding her voice failed; this chunk keeps its audio", k)
+            self.bench.link.send({"t": "log", "level": "error", "text": f"her voice failed at chunk {k}: {exc}"},
+                                 droppable=True)
+            return None
+        if tokens is not None:
+            log.info("chunk %d: new audio tokens (%.0f ms)", k, (time.time() - t0) * 1000)
+        return tokens
+
     def run_session(self, session: int, seed: int) -> str:
         torch, args, b = self.torch, self.args, self.bench
         b.stop_exc = self.LiveStop
         with torch.inference_mode():
             for p in b.director.idle_prompts():
                 self.encode(p, pin=True)
-        hooks = self.LiveHooks(context_for_chunk=self.context, chunk_done=b.chunk_done, frames_fn=b.emitter.frames_fn)
+        b.set_session_audio(self.num_frames)
+        self.voice = LV.Timeline(self.num_frames / FPS)
+        self.ranges = None
+        self.placed: set[int] = set()
+        hooks = self.LiveHooks(context_for_chunk=self.context, chunk_done=b.chunk_done, frames_fn=b.emitter.frames_fn,
+                               audio_ranges=self.audio_ranges, audio_for_chunk=self.audio_for_chunk)
         b.redo, b.redo_source = None, hooks
         reason = "ended"
         try:

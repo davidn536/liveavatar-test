@@ -13,7 +13,13 @@ waiting prompts, the text box as typed, prompts as sent, frame rates), then rebu
 Rating buttons (good / acceptable / bad) beside each prompt she has just shown save David's verdicts to
 prompt_ratings.json through scripts/prompt_ratings.py, which also writes prompt_ratings.md and
 runs/prompt_ratings.html (in the gallery).
-Standard library only (plus ffmpeg for recordings). Test only: AI-generated video, non-explicit prompts.
+Live voice (2026-12-28): David picks one of his Fish Audio clips (Say it) and she speaks it. The relay decodes the
+clip (no trimming: 16 kHz mono for the model, 48 kHz mono for playback), sends it to the pod, and plays each frame's
+40 ms of her voice in lockstep with the frame: to the page (GET /live/audio.pcm, raw 48 kHz s16le, which the page
+plays after Sound on) and into recordings (muxed into video.mp4). While she talks, video plays at exactly 25 fps;
+before a line starts, the relay builds a lead (slower idle, and if that isn't enough, a short hold), so the GPU's
+slower rate doesn't make her pause mid-sentence.
+Standard library only (plus ffmpeg for recordings and clips). Test only: AI-generated video, non-explicit prompts.
 """
 from __future__ import annotations
 
@@ -21,6 +27,8 @@ import argparse
 import collections
 import json
 import os
+import queue
+import re
 import socket
 import signal
 import subprocess
@@ -28,6 +36,7 @@ import sys
 import threading
 import time
 import uuid
+import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -39,6 +48,17 @@ from live_director import DURATION_CHUNKS, chunk_start_s  # noqa: E402
 
 FPS = 25
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
+# her voice: the clips David can pick (his Fish Audio stock-voice mp3s), and how they play
+VOICE_GLOBS = ("inputs/s8_fish_*.mp3", "inputs/fish_script*.mp3", "inputs/uploads/Lionlisa-*.mp3",
+               "inputs/voice_lines/*.mp3", "inputs/voice_lines/*.wav")
+MODEL_RATE = 16000                      # what the pod's audio encoder takes
+PLAY_RATE = 48000                       # what the page and recordings play
+PLAY_BYTES = PLAY_RATE // FPS * 2       # one frame's audio, mono s16le (40 ms)
+SILENCE = bytes(PLAY_BYTES)
+MAX_LINE_S = 60.0
+MAX_HOLD_S = 20.0                       # never hold the picture longer than this before a line, whatever happens
+LINE_GRACE_S = 30.0                     # a line the pod no longer lists counts as coming this long (its first chunk)
+MAX_LINES = 20                          # lines whose playback audio the relay keeps
 
 
 def log(*a):
@@ -84,12 +104,12 @@ class PodLink(threading.Thread):
     def connected(self) -> bool:
         return self.sock is not None
 
-    def send(self, header: dict) -> bool:
+    def send(self, header: dict, payload: bytes = b"") -> bool:
         with self.lock:
             if self.sock is None:
                 return False
             try:
-                P.send(self.sock, header)
+                P.send(self.sock, header, payload)
                 return True
             except OSError:
                 return False
@@ -134,6 +154,88 @@ class PodLink(threading.Thread):
                 self.send({"t": "ping"})
 
 
+# ---- her voice: the clips ------------------------------------------------------------------------------------------
+def clip_label(path: Path) -> str:
+    """A readable name from a clip's file name (Fish Audio names files with dashes for spaces)."""
+    stem = path.stem
+    m = re.match(r"Lionlisa-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-(.*)", stem)
+    if m:
+        stem = m.group(1)
+    text = re.sub(r"\s+", " ", stem.replace("-", " ").replace("_", " ")).strip()
+    return text[:120] or path.name
+
+
+class Voices:
+    """The clips on the OptiPlex David can have her speak (60 s at most). Lengths come from ffprobe; a clip is decoded
+    with ffmpeg (resampled to mono, never trimmed or otherwise edited) only when it is said, and the last few are kept."""
+
+    KEEP = 12
+
+    def __init__(self, ffmpeg: str):
+        self.ffmpeg = ffmpeg
+        self.ffprobe = str(Path(ffmpeg).with_name("ffprobe"))
+        self.lock = threading.Lock()
+        self.cache: collections.OrderedDict = collections.OrderedDict()   # (rel, rate) -> pcm
+        self.lengths: dict[tuple, float | None] = {}                        # (rel, mtime, size) -> seconds
+
+    def files(self) -> dict[str, Path]:
+        out = {}
+        for g in VOICE_GLOBS:
+            for f in sorted(ROOT.glob(g)):
+                if f.is_file():
+                    out[str(f.relative_to(ROOT))] = f
+        return out
+
+    def seconds(self, rel: str, f: Path) -> float | None:
+        st = f.stat()
+        key = (rel, st.st_mtime_ns, st.st_size)
+        if key not in self.lengths:
+            r = subprocess.run([self.ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(f)], capture_output=True, text=True, timeout=30, check=False)
+            try:
+                self.lengths[key] = float(r.stdout.strip())
+            except ValueError:
+                self.lengths[key] = None
+        return self.lengths[key]
+
+    def pcm(self, rel: str, rate: int) -> bytes:
+        f = self.files().get(rel)
+        if f is None:
+            raise KeyError(rel)
+        secs = self.seconds(rel, f)
+        if secs is None or secs > MAX_LINE_S + 0.5:
+            raise ValueError(f"{f.name} is not a clip of {MAX_LINE_S:g} s or less")
+        key = (rel, rate)
+        with self.lock:
+            if key in self.cache:
+                self.cache.move_to_end(key)
+                return self.cache[key]
+        r = subprocess.run([self.ffmpeg, "-hide_banner", "-loglevel", "error", "-i", str(f), "-vn", "-ac", "1",
+                            "-ar", str(rate), "-f", "s16le", "-"], capture_output=True, timeout=60, check=False)
+        if r.returncode != 0 or not r.stdout:
+            raise ValueError(f"ffmpeg could not read {f.name}: {r.stderr.decode(errors='replace')[-200:]}")
+        data = r.stdout[:len(r.stdout) // 2 * 2]
+        if len(data) / 2 / rate > MAX_LINE_S + 0.5:
+            raise ValueError(f"{f.name} is longer than {MAX_LINE_S:g} s")
+        with self.lock:
+            self.cache[key] = data
+            while len(self.cache) > self.KEEP:
+                self.cache.popitem(last=False)
+        return data
+
+    def catalog(self) -> list[dict]:
+        out = []
+        for rel, f in self.files().items():
+            try:
+                secs = self.seconds(rel, f)
+            except (OSError, subprocess.SubprocessError) as exc:
+                log("voice clip skipped:", rel, exc)
+                continue
+            if secs is not None and secs <= MAX_LINE_S:
+                out.append({"id": rel, "label": clip_label(f), "seconds": round(secs, 1)})
+        return out
+
+
 # ---- recording ------------------------------------------------------------------------------------------------------
 class Recorder:
     def __init__(self, state, a):
@@ -156,7 +258,7 @@ class Recorder:
             self.dir = Path(self.a.runs) / self.name
             self.dir.mkdir(parents=True)
             self.n = 0
-            self.stats = {"dropped": 0}
+            self.stats = {"dropped": 0, "voiced": False}
             self.changes: list[tuple[int, tuple]] = []
             self.last_panel = None
             self.t0 = time.time()
@@ -172,9 +274,15 @@ class Recorder:
                  "-pix_fmt", "yuv420p", "-movflags", "+frag_keyframe+empty_moov+default_base_moof",
                  str(self.dir / "video.mp4")],
                 stdin=subprocess.PIPE)
+            # her voice, one frame's 40 ms per frame, so it stays in step with the video whatever the live rate
+            self.wav = wave.open(str(self.dir / "audio.wav"), "wb")
+            self.wav.setnchannels(1)
+            self.wav.setsampwidth(2)
+            self.wav.setframerate(PLAY_RATE)
+            self.lines: list[dict] = []
             # the writer gets this recording's own queue, lock, ffmpeg and counters (a new recording replaces
             # self.q etc. while this one may still be draining)
-            self.writer = threading.Thread(target=self._write, args=(self.q, self.cv, self.proc, self.stats),
+            self.writer = threading.Thread(target=self._write, args=(self.q, self.cv, self.proc, self.stats, self.wav),
                                            daemon=True, name="recwriter")
             self.writer.start()
             self.on = True
@@ -182,20 +290,28 @@ class Recorder:
             return self.name
 
     @staticmethod
-    def _write(q, cv, proc, stats):
-        while True:
-            with cv:
-                while not q:
-                    cv.wait()
-                item = q.popleft()
-            if item is None:
-                break
-            try:
-                proc.stdin.write(item)
-            except OSError:
-                stats["dropped"] += 1
+    def _write(q, cv, proc, stats, wav):
+        try:
+            while True:
+                with cv:
+                    while not q:
+                        cv.wait()
+                    item = q.popleft()
+                if item is None:
+                    break
+                jpeg, audio = item
+                try:
+                    proc.stdin.write(jpeg)
+                except OSError:
+                    stats["dropped"] += 1
+                    continue
+                wav.writeframes(audio)
+                if audio is not SILENCE:
+                    stats["voiced"] = True
+        finally:
+            wav.close()
 
-    def frame(self, jpeg: bytes, panel: tuple, session) -> None:
+    def frame(self, jpeg: bytes, panel: tuple, session, audio: bytes = SILENCE) -> None:
         if not self.on:
             return
         with self.cv:
@@ -207,12 +323,16 @@ class Recorder:
                 self.last_panel = panel
             self.sessions.add(session)
             self.n += 1
-            self.q.append(jpeg)
+            self.q.append((jpeg, audio))
             self.cv.notify()
 
     def note_sent(self, item: dict) -> None:
         if self.on:
             self.sent.append({**item, "at_s": round(self.n / FPS, 2)})
+
+    def note_line(self, item: dict) -> None:
+        if self.on:
+            self.lines.append({**item, "at_s": round(self.n / FPS, 2)})
 
     def note_rated(self, item: dict) -> None:
         if self.on:
@@ -228,6 +348,7 @@ class Recorder:
                 self.cv.notify()
             job = dict(name=self.name, dir=self.dir, n=self.n, changes=list(self.changes), t0=self.t0, t1=time.time(),
                        sent=list(self.sent), rated=list(self.rated), sessions=sorted(self.sessions), stats=self.stats,
+                       lines=list(self.lines),
                        writer=self.writer, proc=self.proc)
             self.saving.append(self.name)
             t = threading.Thread(target=self._finish, args=(job,), daemon=True, name="recfinish")
@@ -255,14 +376,30 @@ class Recorder:
                                 "-movflags", "+faststart", str(tmp)], check=False)
             if r.returncode == 0 and tmp.stat().st_size > 0:
                 tmp.replace(src)
+            # her voice into the video (AAC); without it the video stays silent and audio.wav stays beside it
+            wav, av = job["dir"] / "audio.wav", job["dir"] / "video_av.mp4"
+            has_voice = False
+            if wav.exists() and job["stats"].get("voiced"):
+                r = subprocess.run([self.a.ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-i",
+                                    str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                                    "-movflags", "+faststart", str(av)], check=False)
+                if r.returncode == 0 and av.stat().st_size > 0:
+                    av.replace(src)
+                    wav.unlink()
+                    has_voice = True
+            elif wav.exists():
+                wav.unlink()               # she never spoke: the video stays silent, as before
             pods = self.state.pod_status or {}
             settings = {
                 "run": job["name"], "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
                 "kind": "live bench recording", "recorded_from": job["t0"], "recorded_to": job["t1"],
                 "frames": job["n"], "fps": FPS, "dropped_frames": job["stats"]["dropped"],
                 "sessions": job["sessions"], "mode": pods.get("mode"), "prompts_sent": job["sent"],
-                "prompts_rated": job["rated"],
-                "note": (f"LIVE TEST BENCH recording, {job['n'] / FPS:.0f} s, {len(job['sent'])} prompt(s) typed live. "
+                "prompts_rated": job["rated"], "lines_spoken": job["lines"],
+                "audio": ("her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames"
+                          if has_voice else "none"),
+                "note": (f"LIVE TEST BENCH recording, {job['n'] / FPS:.0f} s, {len(job['sent'])} prompt(s) typed live, "
+                         f"{len(job['lines'])} line(s) spoken. "
                          "Saved at the model's own 25 fps (live it played at the rate shown in the panel). "
                          "The captioned copy shows the panel: what she was told, the text box, the frame rates."),
             }
@@ -325,7 +462,7 @@ class Recorder:
         fields = ["Head", "Now", "QHead", "Queue", "THead", "Draft", "Sent", "Foot"]
         for idx, (start, panel) in enumerate(changes):
             end = changes[idx + 1][0] if idx + 1 < len(changes) else n
-            mine = str(panel[0]).startswith("NOW: YOUR PROMPT")
+            mine = str(panel[0]).startswith("NOW: YOUR")
             for style, text in zip(fields, panel):
                 if style == "Now" and mine:
                     style = "NowUser"      # David's prompts: bold red
@@ -337,7 +474,7 @@ class Recorder:
         vf = f"pad={W}:{H}:0:0:color=0x141414,subtitles=filename={sub}:fontsdir={FONT_DIR}"
         subprocess.run([self.a.ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(job["dir"] / "video.mp4"),
                         "-vf", vf, "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
-                        "-movflags", "+faststart", str(job["dir"] / "video_captioned.mp4")], check=True)
+                        "-c:a", "copy", "-movflags", "+faststart", str(job["dir"] / "video_captioned.mp4")], check=True)
 
 
 # ---- the state, and the player --------------------------------------------------------------------------------------
@@ -363,6 +500,12 @@ class State:
         self.last_sent: dict | None = None
         self.bye: dict | None = None
         self.stats_text = ""
+        self.voices = Voices(a.ffmpeg)
+        self.lines: dict[str, dict] = {}       # lines sent from here, by client_id: playback audio, label, length
+        self.listeners: list[queue.Queue] = []  # pages playing her voice (GET /live/audio.pcm)
+        self.holding: str | None = None        # a line waiting for its lead (shown on the page)
+        self.hold_since: float | None = None
+        self.max_lead_s = float(getattr(a, "max_lead_s", 18.0))
         self.recorder = Recorder(self, a)
         self.link: PodLink | None = None
         # the prompts she has just shown (newest last), for the rating buttons; aired_id = this relay run, session,
@@ -397,6 +540,11 @@ class State:
         elif t == "status":
             self.pod_status = h
             self.pod_mode = h.get("mode")
+            with self.cv:
+                for it in h.get("queue") or []:
+                    line = self.lines.get(it.get("client_id"))
+                    if line is not None:
+                        line["seen"] = time.time()      # still waiting on the pod: still coming
             if h.get("seed") is not None:      # a relay that joins mid-session missed the session message
                 self.seeds.setdefault(h.get("session"), h.get("seed"))
         elif t == "ack":
@@ -404,6 +552,8 @@ class State:
                 self.acks[h.get("client_id")] = h
                 while len(self.acks) > 200:          # keep it small
                     self.acks.pop(next(iter(self.acks)))
+                if h.get("error"):
+                    self.lines.pop(h.get("client_id"), None)    # a refused line (even if the answer came late)
                 self.cv.notify_all()
             if h.get("error"):
                 self.add_log("error", f"prompt refused: {h['error']}")
@@ -437,11 +587,99 @@ class State:
         return (len(recent) - 1) / (recent[-1] - recent[0])
 
     def rate(self) -> float:
+        cur = self.current
+        if cur is not None and (cur[1].get("entry") or {}).get("kind") == "say":
+            return float(FPS)          # she is talking: real speed, or her lips leave the voice behind
         arr = self.arrival_fps()
         base = self.max_fps if arr is None else min(self.max_fps, arr)
         target = self.target_buffer
         adj = 1.0 + 0.3 * (self.buffer_seconds() - target) / target
-        return max(5.0, min(self.max_fps, base * max(0.85, min(1.15, adj))))
+        lo = 0.85
+        with self.cv:
+            at = self._next_line_start()
+            g = self.gen_rate()
+            if (at is not None and not self._lead_ok(at)) or (at is None and self._pending_short(g)):
+                lo = adj = 0.65        # a line is coming and the lead is short: slow the idle down to build it
+        return max(5.0, min(self.max_fps, base * max(lo, min(1.15, adj))))
+
+    # ---- her voice: lockstep audio and the lead before a line ------------------------------------------------------
+    def frame_audio(self, h: dict, i: int) -> bytes:
+        """The 40 ms of her voice that go with frame i of this chunk (silence when she isn't speaking a line)."""
+        sp = (h.get("entry") or {}).get("speech")
+        line = self.lines.get(sp.get("client_id")) if sp else None
+        if line is None:
+            return SILENCE
+        line["started"] = True
+        off = (h.get("frame0", 0) + i - int(sp["start_token"])) * PLAY_BYTES
+        pcm = line["pcm"]
+        if off < 0 or off >= len(pcm):
+            return SILENCE
+        part = pcm[off:off + PLAY_BYTES]
+        return part + SILENCE[len(part):]
+
+    def lead_needed(self, frames: int, g: float | None) -> float:
+        """Frames to hold before a line of this many frames starts, so it plays through at 25 fps while the GPU makes
+        the rest at 85% of its recent rate, with half a second to spare (at most --max-lead-s)."""
+        need = frames * max(0.0, 1.0 - 0.85 * (g or 0.0) / FPS) + FPS / 2
+        return min(need, self.max_lead_s * FPS)
+
+    def _pending_short(self, g: float | None) -> bool:
+        """(Under the lock.) A line was sent and hasn't started, and the video in hand is short of its lead: start
+        building it now, while the line waits its turn, rather than freezing her just before she speaks."""
+        now = time.time()
+        for line in list(self.lines.values()):
+            if not line.get("started") and now - line.get("seen", 0) < LINE_GRACE_S:
+                return len(self.buffer) < self.lead_needed(line["frames_est"], g)
+        return False
+
+    def gen_rate(self) -> float | None:
+        """The GPU's recent rate, or the last one measured (it reads None while the pod pauses at its buffer cap)."""
+        g = self.arrival_fps()
+        if g is not None:
+            self.last_gen = g
+        return g if g is not None else getattr(self, "last_gen", None)
+
+    def trim_lines(self) -> None:
+        """(Under the lock.) Keep at most MAX_LINES lines' audio: drop those that have played or are no longer
+        coming first, oldest first; never one still on its way."""
+        now = time.time()
+        for cid in list(self.lines):
+            if len(self.lines) <= MAX_LINES:
+                break
+            line = self.lines[cid]
+            if line.get("started") or now - line.get("seen", 0) > 600:
+                self.lines.pop(cid)
+
+    def _next_line_start(self) -> int | None:
+        """(Under the lock.) Where in the buffer the next line's first frame is, if one is waiting there."""
+        for n, (_, h, i) in enumerate(self.buffer):
+            e = h.get("entry") or {}
+            if e.get("kind") == "say":
+                if (e.get("part") or [1])[0] == 1 and i == 0:
+                    return n
+                return None            # mid-line: it has already started
+        return None
+
+    def _lead_ok(self, at: int) -> bool:
+        """(Under the lock.) Can the line whose first frame is buffer[at] play through at 25 fps without running out?
+        It can if all its frames are here, or if those here plus those the GPU makes meanwhile (at 85% of its recent
+        rate) cover it with half a second to spare."""
+        if self.bye:
+            return True
+        if self.hold_since is not None and time.time() - self.hold_since > MAX_HOLD_S:
+            return True                # never freeze her longer than this, whatever went wrong
+        h0 = self.buffer[at][1]
+        e0 = h0.get("entry") or {}
+        total = 32 * int((e0.get("part") or [1, 1])[1])
+        have, followed = 0, False
+        for _, h, _i in list(self.buffer)[at:]:
+            if (h.get("entry") or {}).get("key") != e0.get("key") or h.get("session") != h0.get("session"):
+                followed = True        # something else comes after it: no more of this line is on its way
+                break
+            have += 1
+        if have >= total or followed:
+            return True
+        return have >= self.lead_needed(total, self.gen_rate())   # (capped: the GPU side stops at its buffer cap)
 
     def player(self) -> None:
         while True:
@@ -482,8 +720,18 @@ class State:
                     continue
                 if now < next_t:
                     wait = next_t - now
+                elif self._next_line_start() == 0 and not self._lead_ok(0):
+                    # a line starts with the next frame and its lead is still short: hold this frame (she stays
+                    # still for a moment) rather than run dry mid-sentence
+                    e = self.buffer[0][1].get("entry") or {}
+                    if self.holding != e.get("key"):
+                        self.holding, self.hold_since = e.get("key"), time.time()
+                        self.add_log("info", f"building a lead for line #{e.get('user_id')} before she speaks")
+                    self.cv.wait(timeout=0.05)
+                    continue
                 else:
                     wait = 0.0
+                    self.holding = self.hold_since = None
                     jpeg, h, i = self.buffer.popleft()
                     self.current = (jpeg, h, i)
                     self.frame_id += 1
@@ -494,10 +742,21 @@ class State:
                 time.sleep(min(wait, 0.02))
                 continue
             self.played.append(now)
-            self.recorder.frame(jpeg, self.panel_tuple(), h.get("session"))
-            next_t += 1.0 / self.rate()
+            audio = self.frame_audio(h, i)
+            for q in list(self.listeners):
+                try:
+                    q.put_nowait(audio)
+                except queue.Full:      # a page that isn't reading: drop its oldest piece
+                    try:
+                        q.get_nowait()
+                        q.put_nowait(audio)
+                    except (queue.Empty, queue.Full):
+                        pass
+            self.recorder.frame(jpeg, self.panel_tuple(), h.get("session"), audio)
+            step = 1.0 / self.rate()
+            next_t += step
             if next_t < now - 0.2:
-                next_t = now
+                next_t = now + step    # after a stall or a hold: carry on at the normal pace, no catch-up burst
 
     # what the caption panel shows (the page draws it from status(); recordings from panel_tuple())
     def now_playing(self) -> dict | None:
@@ -515,6 +774,8 @@ class State:
         """Called (under the lock) at the first frame of each chunk that plays: a new block of chunks with its own
         prompt joins the list of recent prompts. Each chunk reaches the relay once, after any redo or back-up."""
         e = h.get("entry") or {}
+        if e.get("kind") == "say":
+            return                     # a spoken line: not in the rating list (ratings are about prompts)
         part = e.get("part") or [1, 1]
         first = int(h.get("chunk") or 0) - (int(part[0]) - 1)
         aired_id = f"{self.run_tag}-{h.get('session')}-{first}"
@@ -581,7 +842,8 @@ class State:
         now = self.now_playing() or {}
         kind = now.get("kind")
         part = now.get("part") or [1, 1]
-        head = {"user": "NOW: YOUR PROMPT", "mannerism": "NOW: IDLE MANNERISM", "calm": "NOW: CALM"}.get(kind, "NOW")
+        head = {"user": "NOW: YOUR PROMPT", "say": "NOW: YOUR LINE (she is talking)", "mannerism": "NOW: IDLE MANNERISM",
+                "calm": "NOW: CALM"}.get(kind, "NOW")
         head += f"  (piece {part[0]} of {part[1]})" if part[1] > 1 else ""
         text = now.get("label") or ""
         q = (self.pod_status or {}).get("queue") or []
@@ -610,6 +872,7 @@ class State:
                           "seconds": round(rec.n / FPS, 1) if rec.on else 0, "saving": ", ".join(rec.saving),
                           "saved": rec.saved[-5:]},
             "bye": self.bye, "relay_started": self.started, "aired": self.aired_view(),
+            "holding": self.holding, "listeners": len(self.listeners),
         }
 
     def wait_ack(self, cid: str, timeout: float) -> dict | None:
@@ -650,8 +913,70 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, self.state.status())
         elif path == "/live/stream.mjpg":
             self._stream()
+        elif path == "/live/clips":
+            self._json(200, {"clips": self.state.voices.catalog()})
+        elif path == "/live/audio.pcm":
+            self._audio()
         else:
             self._json(404, {"error": "not found"})
+
+    def _audio(self):
+        """Her voice as it plays: 48 kHz mono s16le, 40 ms per frame shown, sent the moment the frame is."""
+        st = self.state
+        q: queue.Queue = queue.Queue(maxsize=50)
+        self.send_response(200)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        st.listeners.append(q)
+        try:
+            while True:
+                try:
+                    self.wfile.write(q.get(timeout=10.0))
+                except queue.Empty:
+                    self.wfile.write(SILENCE)      # keep the connection alive while nothing plays
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, OSError):
+            pass
+        finally:
+            if q in st.listeners:
+                st.listeners.remove(q)
+
+    def _say(self, body: dict):
+        """Send one of David's clips for her to speak (whole, as it is; resampled only)."""
+        st = self.state
+        clip = str(body.get("clip", ""))
+        action = str(body.get("action", "")).strip()[:600]
+        try:
+            cat = {c["id"]: c for c in st.voices.catalog()}
+            if clip not in cat:
+                return self._json(400, {"error": "pick one of the listed clips"})
+            pcm16, pcm48 = st.voices.pcm(clip, MODEL_RATE), st.voices.pcm(clip, PLAY_RATE)
+        except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
+            return self._json(500, {"error": f"the clip can't be read: {exc}"})
+        cid = uuid.uuid4().hex[:12]
+        label = cat[clip]["label"]
+        seconds = round(len(pcm16) / 2 / MODEL_RATE, 2)
+        frames_est = int((seconds + 0.5) * FPS) + 32    # her speaking block, roughly (whole chunks)
+        with st.cv:
+            st.lines[cid] = {"pcm": pcm48, "label": label, "seconds": seconds, "clip": clip,
+                             "frames_est": frames_est, "t": time.time(), "seen": time.time(), "started": False}
+            st.trim_lines()
+        if not st.link.send({"t": "speech", "text": label, "action": action, "rate": MODEL_RATE, "format": "s16le",
+                             "client_id": cid}, pcm16):
+            with st.cv:
+                st.lines.pop(cid, None)
+            return self._json(503, {"error": "not connected to the GPU"})
+        ack = st.wait_ack(cid, 3.0)
+        if ack and ack.get("error"):
+            with st.cv:
+                st.lines.pop(cid, None)
+            return self._json(400, {"error": ack["error"]})
+        item = {"text": label, "seconds": seconds, "clip": clip, "action": action, "line": True}
+        st.last_sent = {"text": "SAY: " + label, "seconds": round(seconds), "t": time.time()}
+        st.recorder.note_line(item)
+        return self._json(200, {"ok": True, "client_id": cid, "id": ack.get("id") if ack else None,
+                                "seconds": seconds})
 
     def _stream(self):
         st = self.state
@@ -706,6 +1031,8 @@ class Handler(BaseHTTPRequestHandler):
             st.last_sent = {"text": text, "seconds": seconds, "t": time.time()}
             st.recorder.note_sent({"text": text, "seconds": seconds, "full": bool(body.get("full"))})
             return self._json(200, {"ok": True, "client_id": cid, "id": ack.get("id") if ack else None})
+        if path == "/live/say":
+            return self._say(body)
         if path == "/live/rate":
             try:
                 return self._json(200, st.rate_prompt(str(body.get("aired_id", ""))[:64], str(body.get("rating", ""))))
@@ -761,7 +1088,10 @@ main { display: flex; gap: 1rem; padding: 1rem; align-items: flex-start; flex-wr
 #panel { flex: 1; min-width: 340px; max-width: 560px; }
 .box { background: #221f2a; border-radius: 8px; padding: .7rem .9rem; margin-bottom: .8rem; }
 .clock { font-size: 2rem; font-weight: bold; } .head { color: #8cf; font-weight: bold; font-size: .85rem; }
-.now { font-size: 1.15rem; margin-top: .2rem; } .kind-user { color: #ff4d4d; font-weight: bold; } .kind-mannerism { color: #9df; }
+.now { font-size: 1.15rem; margin-top: .2rem; } .kind-user, .kind-say { color: #ff4d4d; font-weight: bold; } .kind-mannerism { color: #9df; }
+select, input[type=text] { background: #110f15; color: #fff; border: 1px solid #444; border-radius: 6px; padding: .4rem;
+         font-size: .95rem; max-width: 100%; } #sayaction { width: 100%; box-sizing: border-box; margin-top: .3rem; }
+#sound.on { background: #2a7a4a; }
 .kind-calm { color: #ccc; } .small { color: #aaa; font-size: .85rem; }
 textarea { width: 100%; box-sizing: border-box; height: 4.5rem; background: #110f15; color: #fff; border: 1px solid #444;
            border-radius: 6px; padding: .5rem; font-size: 1rem; }
@@ -800,6 +1130,13 @@ a { color: #9cf; }
       her usual scene description)</label>
     <div class="small" id="sendmsg">Enter sends, Shift+Enter is a new line. Your prompt waits for her current mannerism to finish.</div>
   </div>
+  <div class="box"><div class="head">HER VOICE</div>
+    <button id="sound">Sound off: click to hear her</button>
+    <div><select id="clip"><option value="">loading your clips...</option></select> <button id="say">Say it</button></div>
+    <input type="text" id="sayaction" maxlength="300"
+      placeholder="(optional) what she does while talking, e.g. She smiles and leans toward the camera.">
+    <div class="small" id="saymsg">Your Fish Audio clips, played whole. A line waits for a calm moment like a prompt.
+      She plays at full speed while talking, so she may slow down or pause briefly first to get ahead.</div></div>
   <div class="box"><div class="head">RATE HER PROMPTS (newest first)</div>
     <div id="rates"></div><div class="small" id="noaired">Her prompts show here as she plays them.</div>
     <div class="small warn" id="ratepause" style="display:none">List paused while your mouse is over it.</div>
@@ -909,14 +1246,16 @@ function tick() {
     if (now) {
       $('clock').textContent = Math.floor(now.t_s / 60) + ':' + (now.t_s % 60).toFixed(1).padStart(4, '0');
       const part = now.part || [1, 1];
-      $('nowhead').textContent = ({user: 'NOW: YOUR PROMPT', mannerism: 'NOW: IDLE MANNERISM', calm: 'NOW: CALM'}[now.kind] || 'NOW')
+      $('nowhead').textContent = ({user: 'NOW: YOUR PROMPT', say: 'NOW: YOUR LINE (she is talking)',
+                                   mannerism: 'NOW: IDLE MANNERISM', calm: 'NOW: CALM'}[now.kind] || 'NOW')
         + (part[1] > 1 ? '  (piece ' + part[0] + ' of ' + part[1] + ')' : '');
       $('now').className = 'now kind-' + now.kind; $('now').textContent = now.label || '';
     }
     renderRates(st.aired || []);
     const q = p.queue || [];
-    $('queue').innerHTML = q.length ? 'Waiting:<ul>' + q.map((it, i) => '<li>#' + it.id + ' (' + it.seconds + ' s) "' + esc(it.text)
-      + '" - on screen in about ' + Math.round((st.etas || [])[i] ?? it.starts_in_chunks * 1.28) + ' s (waits for ' + esc(it.waits_for) + ')</li>').join('') + '</ul>' : '';
+    $('queue').innerHTML = (st.holding ? '<div class="warn">Getting ahead before she speaks...</div>' : '') +
+      (q.length ? 'Waiting:<ul>' + q.map((it, i) => '<li>' + (it.kind === 'say' ? 'line ' : '') + '#' + it.id + ' (' + it.seconds + ' s) "' + esc(it.text)
+      + '" - on screen in about ' + Math.round((st.etas || [])[i] ?? it.starts_in_chunks * 1.28) + ' s (waits for ' + esc(it.waits_for) + ')</li>').join('') + '</ul>' : '');
     const r = st.recording;
     $('rec').classList.toggle('on', r.on); $('rec').textContent = r.on ? '■ Stop recording' : '● Record';
     $('recmsg').innerHTML = r.on ? '<span class="rec">REC ' + mmss(r.seconds) + '</span>' :
@@ -935,6 +1274,61 @@ function tick() {
     .finally(() => setTimeout(tick, 400));
 }
 tick();
+// ---- her voice -------------------------------------------------------------------------------------------------
+fetch('/live/clips').then(r => r.json()).then(j => {
+  const c = j.clips || [];
+  $('clip').innerHTML = c.length ? c.map(x => '<option value="' + esc(x.id) + '">' + esc(x.label) + ' (' + x.seconds
+    + ' s)</option>').join('') : '<option value="">no clips found</option>';
+}).catch(() => { $('clip').innerHTML = '<option value="">clips unavailable</option>'; });
+$('say').onclick = () => {
+  const clip = $('clip').value; if (!clip) return;
+  post('say', {clip, action: $('sayaction').value.trim()}).then(([ok, j]) => {
+    $('saymsg').innerHTML = ok ? 'Sent as line #' + j.id + ' (' + j.seconds + ' s). It starts at the next calm moment.'
+                               : '<span class="err">' + esc(j.error) + '</span>';
+    if (ok) $('sayaction').value = '';
+  });
+};
+let actx = null, nextT = 0, soundOn = false, soundGen = 0;
+async function soundLoop(my) {      // my = this loop's number: turning sound off and on again ends the old loop
+  const live = () => soundOn && my === soundGen;
+  while (live()) {
+    try {
+      const r = await fetch('/live/audio.pcm?' + Date.now(), {cache: 'no-store'});
+      const rd = r.body.getReader();
+      let carry = null;
+      while (live()) {
+        const {value, done} = await rd.read();
+        if (done) break;
+        let b = value;
+        if (carry) { const m = new Uint8Array(carry.length + value.length); m.set(carry); m.set(value, carry.length); b = m; carry = null; }
+        const even = b.length & ~1;
+        if (even < b.length) carry = b.slice(even);
+        const n = even >> 1;
+        if (!n) continue;
+        const dv = new DataView(b.buffer, b.byteOffset, even), f = new Float32Array(n);
+        for (let k = 0; k < n; k++) f[k] = dv.getInt16(2 * k, true) / 32768;
+        const buf = actx.createBuffer(1, n, 48000);
+        buf.copyToChannel(f, 0);
+        const src = actx.createBufferSource();
+        src.buffer = buf; src.connect(actx.destination);
+        const t = actx.currentTime;
+        if (nextT > t + 0.4) continue;           // far ahead after a burst: drop this piece rather than overlap
+        if (nextT < t + 0.03) nextT = t + 0.06;  // ran dry: start again with about 60 ms in hand
+        src.start(nextT); nextT += n / 48000;
+      }
+      rd.cancel().catch(() => {});
+    } catch (e) { /* the relay restarted or the link dropped: try again */ }
+    if (live()) await new Promise(res => setTimeout(res, 2000));
+  }
+}
+$('sound').onclick = async () => {
+  if (!actx) actx = new AudioContext({sampleRate: 48000});
+  soundOn = !soundOn;
+  soundGen += 1;
+  if (soundOn) { await actx.resume(); soundLoop(soundGen); }
+  $('sound').textContent = soundOn ? 'Sound on' : 'Sound off: click to hear her';
+  $('sound').classList.toggle('on', soundOn);
+};
 </script></body></html>
 """
 
@@ -950,6 +1344,8 @@ def main() -> int:
     p.add_argument("--listen-port", type=int, default=8001)
     p.add_argument("--target-buffer", type=float, default=5.0, help="seconds of video to keep in hand (covers a redo of 2-3 tries)")
     p.add_argument("--max-fps", type=float, default=25.0)
+    p.add_argument("--max-lead-s", type=float, default=18.0,
+                   help="most video to hold back before a line (keep it below live_af.py's --max-buffer-s, 20)")
     p.add_argument("--ffmpeg", default=str(Path.home() / ".local/bin/ffmpeg"))
     p.add_argument("--runs", default=str(ROOT / "runs"), help="where recordings go (the gallery is rebuilt only for runs/)")
     p.add_argument("--ratings", default=str(R.JSON_PATH), help="the prompt ratings file (default: prompt_ratings.json)")

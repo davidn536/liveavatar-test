@@ -1,0 +1,97 @@
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+index 62fbf09..157baf6 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/a2vid_distilled.py
+@@ -397,6 +397,11 @@ class LiveHooks:
+     context_for_chunk: Callable[[int], tuple[torch.Tensor, torch.Tensor]]
+     chunk_done: Callable[[int, int, int, Callable[[int, int], torch.Tensor]], None]
+     frames_fn: Callable[[int, int, torch.Tensor], None] | None = None  # see RedoSkips.frames_fn
++    # Local change (Live Avatar test, 2026-12-28): live voice. audio_ranges gets every chunk's audio token range once;
++    # audio_for_chunk(chunk_idx, start, end) may return new audio tokens for a chunk about to start (see
++    # autoregressive_euler_denoising_loop's audio_ranges_fn and audio_chunk_fn).
++    audio_ranges: Callable[[list[tuple[int, int]]], None] | None = None
++    audio_for_chunk: Callable[[int, int, int], torch.Tensor | None] | None = None
+     # Filled in by the pipeline:
+     redo: RedoSkips | None = None
+     decoder_factory: Callable[[], VideoDecoder] | None = None
+@@ -1033,6 +1038,8 @@ class A2VidDistilledPipeline:
+                 if live is not None
+                 else None
+             ),
++            audio_ranges_fn=live.audio_ranges if live is not None else None,  # local change (2026-12-28)
++            audio_chunk_fn=live.audio_for_chunk if live is not None else None,
+         )
+         video_state = video_tools.clear_conditioning(video_state)
+         return video_tools.unpatchify(video_state)
+diff --git a/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py b/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py
+index b8d9af4..4258b2a 100644
+--- a/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py
++++ b/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py
+@@ -391,6 +391,24 @@ def _first_latent_frame_prefix(
+     return latent, positions
+ 
+ 
++def _with_audio_tokens(state: LatentState, start: int, end: int, tokens: torch.Tensor) -> LatentState:
++    """Local change (Live Avatar test, 2026-12-28), live voice: the state with audio tokens [start, end) replaced
++    (latent and clean latent alike; audio is clean conditioning, its denoise mask is 0)."""
++    batch, width = state.latent.shape[0], state.latent.shape[2]
++    if tokens.ndim == 2:
++        tokens = tokens.unsqueeze(0)
++    if tokens.shape[1] != end - start or tokens.shape[2] != width:
++        raise ValueError(f"audio tokens for [{start}, {end}) must be [{end - start}, {width}], got {tuple(tokens.shape)}")
++    tokens = tokens.to(device=state.latent.device, dtype=state.latent.dtype).expand(batch, -1, -1)
++    latent = state.latent.clone()
++    latent[:, start:end] = tokens
++    clean = state.clean_latent
++    if clean is not None:
++        clean = clean.clone()
++        clean[:, start:end] = tokens.to(clean.dtype)
++    return replace(state, latent=latent, clean_latent=clean)
++
++
+ def _first_frame_audio_token_count(*, total_video_latent_frames: int, total_audio_steps: int) -> int:
+     if total_audio_steps <= 0:
+         return 0
+@@ -482,6 +500,8 @@ def autoregressive_euler_denoising_loop(
+     redo_backup: bool = False,
+     redo_log: list[dict] | None = None,
+     chunk_done_fn: Callable[[LatentState, int, int, int], None] | None = None,
++    audio_ranges_fn: Callable[[list[tuple[int, int]]], None] | None = None,
++    audio_chunk_fn: Callable[[int, int, int], torch.Tensor | None] | None = None,
+ ) -> tuple[LatentState, LatentState]:
+     """Run chunk-wise prefix-growing denoising for joint video-audio generation.
+ 
+@@ -505,6 +525,13 @@ def autoregressive_euler_denoising_loop(
+     frame_end), if given, is called each time a chunk is finished, before the loop moves on to the next one. A chunk
+     is called again if a back-up redoes it, so chunk k is final only once chunk k + 1 is done. An exception raised
+     in it ends the loop (that is how a live session stops). Without it the loop is unchanged.
++
++    Local change (Live Avatar test, 2026-12-28), live voice: audio_ranges_fn(ranges), if given, is called once with
++    every chunk's audio token range [start, end). audio_chunk_fn(chunk_idx, start, end), if given, is asked at the
++    start of each pass of a chunk (after its denoise function is built, before anything is saved for a redo) and
++    may return new clean audio tokens for that range ([end - start, C] or [B, end - start, C]); they replace the
++    chunk's audio tokens (latent and clean latent) from then on. A chunk sees only its own and earlier chunks'
++    audio, so new speech must be handed to a chunk before it starts. Without them the loop is unchanged.
+     """
+     if reference_tokens is not None:
+         if reference_positions is None or reference_tokens_per_frame <= 0:
+@@ -572,6 +599,8 @@ def autoregressive_euler_denoising_loop(
+         total_audio_steps=audio_steps_for_generation,
+     )
+     num_chunks = len(video_chunk_ranges)
++    if audio_ranges_fn is not None:  # local change (2026-12-28): live voice
++        audio_ranges_fn([(int(a), int(b)) for a, b in audio_chunk_ranges])
+     if start_chunk_idx < 0 or start_chunk_idx >= num_chunks:
+         raise ValueError(f"start_chunk_idx must be in [0, {num_chunks}), got {start_chunk_idx}.")
+     if end_chunk_idx is None:
+@@ -655,6 +684,10 @@ def autoregressive_euler_denoising_loop(
+                 if denoise_fn_builder_for_chunk is not None
+                 else denoise_fn_builder()
+             )
++            if audio_chunk_fn is not None:  # local change (2026-12-28): live voice (see the docstring)
++                new_audio = audio_chunk_fn(chunk_idx, audio_start, audio_end)
++                if new_audio is not None:
++                    audio_state = _with_audio_tokens(audio_state, audio_start, audio_end, new_audio)
+             chunk_feature_cache = ARFeatureCache() if history_feature_cache else None
+             chunk_ref_latent = chunk_ref_positions = None
+             if reference_tokens is not None:

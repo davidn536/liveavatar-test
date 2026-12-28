@@ -26,12 +26,13 @@ isn't talking she must look natural, and different each time. This phase is rese
 - **The model is AvatarForever** (LTX-2.3 22B, audio-driven, streaming; github.com/leeruibin/avatarforever, commit
   de4deb6). David: "much, much better" than everything else tried. It runs at about 20-25 fps of denoising on one
   H100 at 448x832 (phone portrait), about real time.
-- **Our patches** (`scripts/af_patches/01-05`, applied by `scripts/setup_af.sh` to a clean clone):
+- **Our patches** (`scripts/af_patches/01-06`, applied by `scripts/setup_af.sh` to a clean clone):
   - 01 changes prompts mid-video.
   - 02 adds a pose guide (backup only).
   - 03 redoes pieces with a skip; this works.
   - 04 redoes missed words; this does not work.
   - 05 is the live hook.
+  - 06 is live voice: it hands each chunk new audio tokens as it starts.
 - **Current work: the live test bench**, built 2026-12-25, **first run on the GPU 2026-12-28: it works** (18.5 fps,
   69 GiB peak, about 12 s from Send to screen, the pod switches itself off on Stop; `results.md`, "Live bench on
   the GPU").
@@ -41,6 +42,13 @@ isn't talking she must look natural, and different each time. This phase is rese
     prompt, saved to `prompt_ratings.json`).
   - It has many money-safety auto-stops.
   - Design: `live_bench_plan.md`; details: `results.md`, "Live test bench".
+- **Live voice, built 2026-12-28 on the OptiPlex, not yet tried on the GPU.** On the live page David picks one of
+  his Fish Audio clips and presses Say it; she speaks it when a calm moment comes up. Sound on plays her voice in the
+  browser, and recordings now have sound. On the stand-in model, her voice played whole and unedited, at real speed,
+  with no gap mid-line, in sync with the frames to the frame. A 32 s line made her freeze about 2.5 s first, while
+  the relay got ahead of the slower GPU; lines up to about 10 s needed no freeze. The skip check stays on for every
+  chunk. An independent review found one serious bug (a line cut off at a session's end could freeze playback while
+  the pod billed) and seven smaller ones; all are fixed and tested. Details: `results.md`, "Live voice".
 - **David's prompt ratings** are in `prompt_ratings.md`: simple arm and head moves work (raise a hand, hands above
   her head, look up); fiddly ones don't (hair bun, sleeve, necklace, bicep, standing up).
 - **Money:** $80 cap (all prepaid credit; David added $20 on 2026-12-28). About $54.6 spent, balance $25.40 on
@@ -120,7 +128,10 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 
 1. More live prompt tests (section 8), now with 15 s and 20 s lengths. Check in with David first: show the price and
    stock, and wait until he says he's at his computer and ready.
-2. Live voice (David, 2026-12-28: Fish Audio for testing): stream TTS audio in instead of silence. This is the next big step after the bench works.
+2. Live voice (David, 2026-12-28: Fish Audio for testing). Step 1, his pre-made Fish clips spoken live, is built and
+   tested on the stand-in model. Next: a short GPU test (about 35 min, about $2.60) with his clips, then making the
+   speech live: the Fish Audio API (David puts his key in a chmod-600 file), then a "brain" script (a cheap model that
+   answers chat within guardrails), then Go live / End buttons.
 3. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,
    and a model whose license allows commercial use (the LTX AUP bans explicit content and training on outputs).
 
@@ -198,6 +209,16 @@ Good / Acceptable / Bad buttons.
    `bash scripts/live_session.sh start IP PORT --gemma-offload`.
 8. End: `bash scripts/live_session.sh logs IP PORT`, then press Stop on the page (without "keep the pod on") and
    read `get-pod` until it shows EXITED. That checks the self-stop. Then follow "End of every sitting".
+
+**Her voice (since 2026-12-28).** On the page, press **Sound on** (browsers need a click before they play sound),
+pick a clip under HER VOICE and press **Say it**; an action is optional (what she does while talking). The line waits
+for a calm moment like a prompt, then she speaks the whole clip. While she talks the video plays at exactly 25 fps; before a
+long line the relay gets ahead first by playing the idle slower, and if that isn't enough, by holding the picture
+briefly (the page says "Getting ahead before she speaks"). Raising "video in hand" (for example to 10 s) shortens
+that hold. The clips are David's mp3s in `inputs/` (`s8_fish_*.mp3`, `fish_script*.mp3`), `inputs/uploads/Lionlisa-*.mp3`
+and any mp3 or wav put in `inputs/voice_lines/`, 60 s at most. Recordings carry the sound.
+For the GPU test, also check: lip sync (watch `video.mp4` with sound), whether she keeps her mouth shut between lines,
+and how long the encoder takes per chunk ("new audio tokens (N ms)" in `live_af.log`).
 
 Proposed pass marks (David can change them): gen fps 20 or more, held; no stalls after the first minute; every
 prompt on screen within 15 s; peak GPU memory under 80 GiB with Gemma loaded (estimate 66-71); no chunks left with a
@@ -302,8 +323,8 @@ Key scripts:
 - **Checking:** `seam_check.py` (skips), `mouth_check.py` (missed words), `burst_finder.py`, `metrics.py`,
   `mannerism_sheet.py`, `caption_prompts.py`, `mask_skips.py`.
 - **Live bench:** `live_af.py` and `live_run.sh` (pod), `live_relay.py` (OptiPlex), `live_director.py`,
-  `live_proto.py`, `live_session.sh` (sets up and runs a session), `live_probe.py` (types prompts and measures from
-  the terminal), `prompt_ratings.py`.
+  `live_proto.py`, `live_voice.py` (her voice into the model's audio tokens, chunk by chunk), `live_session.sh` (sets
+  up and runs a session), `live_probe.py` (types prompts and measures from the terminal), `prompt_ratings.py`.
 - **Gallery:** `serve_site.py`, `make_gallery.py`.
 
 Tests, from the project folder:
@@ -312,6 +333,10 @@ Tests, from the project folder:
   `runs/s8_r4_rehearsal` video and is skipped without it) and `test_prompt_schedule.py`. `test_lora_match.py` and
   `test_guide_encode.py` also need `localcheck/vae_enc/af_vae_encoder_only.safetensors` (see
   `docs/local_envs/README.md`).
+- Live voice: `localcheck/afcpu/bin/python -I -W ignore dev/tests/test_live_voice.py [--long]` (the stand-in model
+  plus the real relay: whole clip, real speed, no gaps, lip sync, recording with sound; `--long` adds a 32 s line),
+  `test_patch06.py` (patch 06 in the real chunk loop, with redos and back-ups) and `test_voice_window.py` (re-encoding
+  a stretch of audio matches encoding the whole file). Run them under the `systemd-run ... MemoryMax=2500M` scope.
 - `python3 -I -W ignore dev/tests/test_ratings.py SCRATCH_DIR` (standard library only).
 - `localcheck/venv/bin/python -I -W ignore dev/tests/test_mouth_check.py SCRATCH_DIR`.
 - Stand-in model for rehearsing the live bench without a GPU: `live_af.py --fake` (see `results.md`).

@@ -16,6 +16,10 @@ __pycache__/
 /runs/prompt_ratings.html
 /runs/kashkick
 /runs/backup
+# the live bench's runtime files (copied back with its logs)
+/runs/live_logs/heartbeat
+/runs/live_logs/*.pid
+/runs/live_logs/*.lock
 
 # Uploaded originals: the real streamer screenshots (IMG_1803/1806) must never leave the OptiPlex; copies of what
 # was used are elsewhere in inputs/. David's Fish Audio clips are kept.

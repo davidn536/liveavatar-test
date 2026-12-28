@@ -26,7 +26,7 @@ only the system Python (standard library).
    git -C dev/avatarforever checkout de4deb6
    ```
    then apply the same `loras=[]` fix and patches as the pod does: the `sed` line and the `git apply` loop in
-   `scripts/setup_af.sh` (with `$AF` = `dev/avatarforever` and `$W` = this project folder). Patches 01-05 in order.
+   `scripts/setup_af.sh` (with `$AF` = `dev/avatarforever` and `$W` = this project folder). Patches 01-06 in order.
 3. Each environment, for example `afcpu`:
    ```
    uv venv -p 3.11 localcheck/afcpu

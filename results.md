@@ -883,6 +883,74 @@ The first real run of the live bench (`live_session.sh refresh`, then `start`, d
   Tested on the stand-in model (`test_live.py` ALL PASS; a 20 s and a 15 s prompt ran 16 and 12 chunks; a 4 s
   prompt is refused).
 
+### Live voice (built 2026-12-28 on the OptiPlex; not yet run on the GPU)
+
+David (2026-12-28): "start on feeding her voice into the live model", "lets not remove the skip check, its important".
+Step 1 is his pre-made Fish Audio clips spoken live; the Fish API and a chat "brain" come later.
+
+How it works:
+- **Page:** Sound on, a clip list (his mp3s in `inputs/`, `inputs/uploads/Lionlisa-*.mp3`, `inputs/voice_lines/`; 60 s
+  at most), an optional action, Say it. Her lines show in bold red like his prompts ("NOW: YOUR LINE"); lines aren't in
+  the rating list.
+- **Relay** (`live_relay.py`): decodes the clip with ffmpeg, resampled to mono only (16 kHz for the model, 48 kHz for
+  playback), never trimmed. It sends the 16 kHz copy to the pod. Each frame that plays carries its own 40 ms of voice,
+  to the page (`/live/audio.pcm`, raw 48 kHz s16le) and into the recording (`audio.wav`, muxed into `video.mp4` as AAC
+  when saved; the captioned copy keeps it). Because the sound rides with the frames, a stall is a gap in both, never a
+  drift. While she talks, video plays at exactly 25 fps. From Say it on, the relay builds a lead: the idle plays at
+  0.65x until the video in hand covers the line at the GPU's measured rate (85% of it, plus 0.5 s; at most 18 s, below
+  the pod's 20 s cap). If the lead is still short when her line comes up, it holds the picture until it's there.
+- **Director** (`live_director.py`, `add_speech`): a line waits its turn like a typed prompt (never mid-mannerism, after
+  a calm chunk), starts one audio token into its first chunk, so no audio of a chunk already made changes, and runs
+  until the chunk whose audio covers the line plus 0.5 s. Those chunks use the "speaking" line instead of "silent".
+  Two calm chunks follow.
+- **Bench** (`live_af.py`, `live_voice.py`, patch 06): the session keeps a 16 kHz audio timeline (silence to start).
+  When a line's first chunk comes up, the voice is written in at its start token. The changed stretch is re-encoded
+  with the model's own audio encoder, from 2 s before it to 2 s after (the encoder looks back 0.88 s, and the tokens
+  settle back to silence 0.80 s after speech). Each chunk gets its new tokens once, at the start of its first pass,
+  through patch 06. A chunk only ever sees its own and earlier audio, so new speech never touches a chunk already
+  made. Redos and back-ups keep the voice tokens. If the encoder fails, that chunk keeps its old audio and the session
+  goes on. The skip check and back-ups run on every chunk, talking or not.
+
+Tests (OptiPlex, 2026-12-28, all pass):
+- `test_voice_window.py`: re-encoding a stretch with 2 s of context matches encoding the whole file (relative
+  difference 3e-6; with no context the edges are off by 120%).
+- `test_patch06.py`: in AvatarForever's real chunk loop (tiny latent, fake denoiser), the chunk handed the voice sees
+  it on every step of every try, the next chunk sees it as history, earlier chunks and the sink never do; redo and
+  back-up passes keep it; unused hooks change nothing; wrong-size tokens are refused.
+- `test_live_voice.py --long` (64 checks after the review fixes): the director's line blocks (start token, length, prompts, waiting);
+  the real generator's voice code with a CPU copy of the audio encoder (the checkpoint's config, random weights);
+  and end to end, the stand-in model at 20 fps (with simulated redos) plus the real relay:
+  - fish_script10 (8.9 s) and s8_fish_funny (31.8 s) reached the page's audio stream whole and byte-identical, at
+    real speed (8.92 s and 31.80 s), with no gap over 42 ms (one frame is 40 ms).
+  - Lip sync: the stand-in draws a bar as tall as the voice it got (the pod's 16 kHz copy). In the recording, bar
+    and sound line up at lag 0 frames (correlation 0.99).
+  - Lead: the 8.9 s line needed no hold. The 31.8 s line held the picture 1.8-2.5 s (6.8 s before the lead started
+    at Say it), and idle slowed to about 10 fps while it built.
+  - Say it to her line on screen: 19-28 s on the stand-in (the line waits for calm, then the lead).
+  - The recording has video and sound of the same length; settings.json lists the lines.
+- Older suites still pass: `test_live.py`, `test_redo_skips.py`, `test_ratings.py`.
+
+Independent review (a second Claude agent, 2026-12-28): it found nothing that gets around the money-safety stops.
+It found one serious bug and seven smaller ones, all fixed and each tested in `test_live_voice.py` section 5:
+1. **Serious:** a line cut off by the session's end, a restart or a lost chunk could freeze playback for good while
+   the pod kept billing (the hold waited for frames that would never come). Now a line starts only if it can finish
+   before the session's last aired chunk (otherwise it waits for the next session). The hold also ends when other
+   frames follow the line, after 20 s at most, and it uses the last measured GPU rate while the pod pauses.
+2. A queued line was pre-encoded with the wrong prompt (wasted text encodes on the GPU thread); now with its speaking
+   prompt.
+3. A line that never aired slowed the idle for 10 minutes; now for 30 s after the pod stops listing it. A late
+   refusal drops it.
+4. The lines list was changed without the lock (it could crash the player mid-line); now under the lock.
+5. A wrong-sized token block would have ended the session; now that chunk keeps its audio.
+6. The page could overlap her voice after a network burst; now it drops a piece more than 0.4 s ahead.
+7. Memory: clip lengths now come from ffprobe; a clip is decoded only when said, the last 12 are kept, at most 20
+   lines' audio are held, and a line still on its way is never dropped.
+8. Recordings with no line now stay silent, with no audio track, and settings.json says so.
+
+Not known until the GPU test: whether the real model lip-syncs to voice that arrives mid-session (it was trained on
+whole files, but the tokens are the same as a whole-file encode); how long the encoder takes per line on the H100;
+whether her mouth stays shut between lines (it did on silence in Session 8).
+
 ### License and path to market
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.

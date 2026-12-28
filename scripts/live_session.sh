@@ -24,7 +24,7 @@ SCPO=(-i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o ConnectTimeout
 ssh_pod() { ssh "${SSHO[@]}" "root@$IP" "$@"; }
 
 # What the bench and the setup scripts need on the pod (the setup scripts read these from /workspace/scripts).
-SCRIPTS=(scripts/live_af.py scripts/live_director.py scripts/live_proto.py scripts/live_run.sh scripts/setup_base.sh
+SCRIPTS=(scripts/live_af.py scripts/live_director.py scripts/live_proto.py scripts/live_voice.py scripts/live_run.sh scripts/setup_base.sh
          scripts/setup_af.sh scripts/get_gemma.sh scripts/avatarforever_requirements.txt)
 PATCHES=(scripts/af_patches/*.patch)
 INPUTS=(inputs/s8_prompts.json inputs/mobile_low2_448x832.png)
@@ -70,7 +70,9 @@ run_step() {   # run_step SCRIPT "DONE LINE" [file for its stdin]
 checks() {
   ssh_pod 'grep -q chunk_done_fn /workspace/avatarforever/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py' \
     || { echo "STOPPED: the live patch (05) is not in the pod's AvatarForever code"; exit 1; }
-  echo "the pod's AvatarForever code has the live patch"
+  ssh_pod 'grep -q audio_chunk_fn /workspace/avatarforever/packages/ltx-pipelines/src/ltx_pipelines/utils/autoregressive.py' \
+    || { echo "STOPPED: the live voice patch (06) is not in the pod's AvatarForever code"; exit 1; }
+  echo "the pod's AvatarForever code has the live patch and the live voice patch"
   # the stop command the bench will use, and whether it can see the pod's id and key (the key is never printed).
   # The bench refuses to start if any of the three is missing (see README.md, "If the pod can't switch itself off").
   ssh_pod 'runpodctl version 2>&1 | head -1; runpodctl stop pod --help >/dev/null 2>&1 && echo "has: runpodctl stop pod";
