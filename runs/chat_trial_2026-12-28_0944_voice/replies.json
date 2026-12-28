@@ -1,0 +1,590 @@
+{
+ "name": "chat_trial_2026-12-28_0944_voice",
+ "kind": "voice",
+ "models": [
+  "now",
+  "normal",
+  "expressive",
+  "steady",
+  "s3free",
+  "notags"
+ ],
+ "labels": {
+  "now": "As live now (s2.1-pro-free, balanced)",
+  "normal": "Best quality mode (latency normal)",
+  "expressive": "More expressive (0.9 / 0.9)",
+  "steady": "Steadier (0.5 / 0.5)",
+  "s3free": "Newer model (s3-pro-free)",
+  "notags": "As live now, tags removed"
+ },
+ "descriptions": {
+  "now": "as live now",
+  "normal": "voice latency normal",
+  "expressive": "voice temperature 0.9, voice top_p 0.9",
+  "steady": "voice temperature 0.5, voice top_p 0.5",
+  "s3free": "voice model s3-pro-free",
+  "notags": "tags removed before voicing"
+ },
+ "columns": [
+  {
+   "id": "now",
+   "label": "As live now (s2.1-pro-free, balanced)"
+  },
+  {
+   "id": "normal",
+   "label": "Best quality mode (latency normal)",
+   "voice": {
+    "latency": "normal"
+   }
+  },
+  {
+   "id": "expressive",
+   "label": "More expressive (0.9 / 0.9)",
+   "voice": {
+    "temperature": 0.9,
+    "top_p": 0.9
+   }
+  },
+  {
+   "id": "steady",
+   "label": "Steadier (0.5 / 0.5)",
+   "voice": {
+    "temperature": 0.5,
+    "top_p": 0.5
+   }
+  },
+  {
+   "id": "s3free",
+   "label": "Newer model (s3-pro-free)",
+   "voice": {
+    "model": "s3-pro-free",
+    "timeout_s": 150
+   }
+  },
+  {
+   "id": "notags",
+   "label": "As live now, tags removed",
+   "strip_tags": true
+  }
+ ],
+ "lines": [
+  {
+   "name": "pixelpanda",
+   "text": "hiii just got here!! what are we doing tonight",
+   "say": "[happy] Oh hey pixelpanda, welcome! Just drowning in cute farming games tonight—gonna pretend I’m a tiny elf or something."
+  },
+  {
+   "name": "retro_dave",
+   "text": "what's your favorite PS2 video game?",
+   "say": "[relaxed] You can't beat Katamari Damacy's joyful chaos and that soundtrack, it's pure vibes."
+  },
+  {
+   "name": "retro_dave",
+   "text": "no way, which level is the best one?",
+   "say": "[chuckling] The first level's the whole experience, really - rolling up tiny room stuff feels like winning life."
+  },
+  {
+   "name": "sleepyowl",
+   "text": "honestly having a rough day, my cat is sick",
+   "say": "[soft tone] I'm really sorry to hear that. Please take care of yourself and your little one, okay? You're not alone in this."
+  },
+  {
+   "name": "pixelpanda",
+   "text": "can you dance for us??",
+   "say": "[laughing] Uh, my dancing joins the horror game in the 'please don't look at me' category."
+  },
+  {
+   "name": "beanz",
+   "text": "what tea are you drinking",
+   "say": "[happy] Just some chamomile with honey, perfect for pretending I’m not terrified of every shadow behind me."
+  },
+  {
+   "name": "moonmoth",
+   "text": "tell us a joke",
+   "say": "[chuckling] Why did the scarecrow win an award? Because he was outstanding in his field... unlike me in horror games."
+  },
+  {
+   "name": "lurker42",
+   "text": "😂😂😂",
+   "say": "[laughing] Yeah yeah, I know you're not dropping this, lurker42."
+  },
+  {
+   "name": "mateo_juega",
+   "text": "hola! hablas español?",
+   "say": "[curious] Solo un poquito! Pero prefiero hablar inglés para que todos en el chat puedan entenderme."
+  },
+  {
+   "name": "cozyfan",
+   "text": "is that a necklace? it's cute",
+   "say": "[happy] Aw thanks, it’s just a little star pendant I’ve had forever."
+  }
+ ],
+ "source": {
+  "run": "runs/chat_trial_2026-12-28_0929_tuning",
+  "column": "tags",
+  "lines": 10
+ },
+ "replies": {
+  "now": [
+   {
+    "audio": "now/01.mp3",
+    "voice_seconds": 1.74,
+    "voice_usd": 0.0,
+    "audio_s": 7.4,
+    "text": "[happy] Oh hey pixelpanda, welcome! Just drowning in cute farming games tonight—gonna pretend I’m a tiny elf or something."
+   },
+   {
+    "audio": "now/02.mp3",
+    "voice_seconds": 1.34,
+    "voice_usd": 0.0,
+    "audio_s": 5.5,
+    "text": "[relaxed] You can't beat Katamari Damacy's joyful chaos and that soundtrack, it's pure vibes."
+   },
+   {
+    "audio": "now/03.mp3",
+    "voice_seconds": 1.57,
+    "voice_usd": 0.0,
+    "audio_s": 6.7,
+    "text": "[chuckling] The first level's the whole experience, really - rolling up tiny room stuff feels like winning life."
+   },
+   {
+    "audio": "now/04.mp3",
+    "voice_seconds": 1.42,
+    "voice_usd": 0.0,
+    "audio_s": 6.1,
+    "text": "[soft tone] I'm really sorry to hear that. Please take care of yourself and your little one, okay? You're not alone in this."
+   },
+   {
+    "audio": "now/05.mp3",
+    "voice_seconds": 1.44,
+    "voice_usd": 0.0,
+    "audio_s": 6.2,
+    "text": "[laughing] Uh, my dancing joins the horror game in the 'please don't look at me' category."
+   },
+   {
+    "audio": "now/06.mp3",
+    "voice_seconds": 1.28,
+    "voice_usd": 0.0,
+    "audio_s": 5.2,
+    "text": "[happy] Just some chamomile with honey, perfect for pretending I’m not terrified of every shadow behind me."
+   },
+   {
+    "audio": "now/07.mp3",
+    "voice_seconds": 1.67,
+    "voice_usd": 0.0,
+    "audio_s": 7.0,
+    "text": "[chuckling] Why did the scarecrow win an award? Because he was outstanding in his field... unlike me in horror games."
+   },
+   {
+    "audio": "now/08.mp3",
+    "voice_seconds": 0.87,
+    "voice_usd": 0.0,
+    "audio_s": 3.3,
+    "text": "[laughing] Yeah yeah, I know you're not dropping this, lurker42."
+   },
+   {
+    "audio": "now/09.mp3",
+    "voice_seconds": 1.39,
+    "voice_usd": 0.0,
+    "audio_s": 5.8,
+    "text": "[curious] Solo un poquito! Pero prefiero hablar inglés para que todos en el chat puedan entenderme."
+   },
+   {
+    "audio": "now/10.mp3",
+    "voice_seconds": 0.94,
+    "voice_usd": 0.0,
+    "audio_s": 3.7,
+    "text": "[happy] Aw thanks, it’s just a little star pendant I’ve had forever."
+   }
+  ],
+  "normal": [
+   {
+    "audio": "normal/01.mp3",
+    "voice_seconds": 2.01,
+    "voice_usd": 0.0,
+    "audio_s": 8.0,
+    "text": "[happy] Oh hey pixelpanda, welcome! Just drowning in cute farming games tonight—gonna pretend I’m a tiny elf or something."
+   },
+   {
+    "audio": "normal/02.mp3",
+    "voice_seconds": 1.36,
+    "voice_usd": 0.0,
+    "audio_s": 5.4,
+    "text": "[relaxed] You can't beat Katamari Damacy's joyful chaos and that soundtrack, it's pure vibes."
+   },
+   {
+    "audio": "normal/03.mp3",
+    "voice_seconds": 1.53,
+    "voice_usd": 0.0,
+    "audio_s": 6.1,
+    "text": "[chuckling] The first level's the whole experience, really - rolling up tiny room stuff feels like winning life."
+   },
+   {
+    "audio": "normal/04.mp3",
+    "voice_seconds": 1.56,
+    "voice_usd": 0.0,
+    "audio_s": 6.1,
+    "text": "[soft tone] I'm really sorry to hear that. Please take care of yourself and your little one, okay? You're not alone in this."
+   },
+   {
+    "audio": "normal/05.mp3",
+    "voice_seconds": 1.46,
+    "voice_usd": 0.0,
+    "audio_s": 5.7,
+    "text": "[laughing] Uh, my dancing joins the horror game in the 'please don't look at me' category."
+   },
+   {
+    "audio": "normal/06.mp3",
+    "voice_seconds": 1.51,
+    "voice_usd": 0.0,
+    "audio_s": 5.7,
+    "text": "[happy] Just some chamomile with honey, perfect for pretending I’m not terrified of every shadow behind me."
+   },
+   {
+    "audio": "normal/07.mp3",
+    "voice_seconds": 1.93,
+    "voice_usd": 0.0,
+    "audio_s": 7.6,
+    "text": "[chuckling] Why did the scarecrow win an award? Because he was outstanding in his field... unlike me in horror games."
+   },
+   {
+    "audio": "normal/08.mp3",
+    "voice_seconds": 0.98,
+    "voice_usd": 0.0,
+    "audio_s": 3.6,
+    "text": "[laughing] Yeah yeah, I know you're not dropping this, lurker42."
+   },
+   {
+    "audio": "normal/09.mp3",
+    "voice_seconds": 1.46,
+    "voice_usd": 0.0,
+    "audio_s": 5.6,
+    "text": "[curious] Solo un poquito! Pero prefiero hablar inglés para que todos en el chat puedan entenderme."
+   },
+   {
+    "audio": "normal/10.mp3",
+    "voice_seconds": 1.05,
+    "voice_usd": 0.0,
+    "audio_s": 3.6,
+    "text": "[happy] Aw thanks, it’s just a little star pendant I’ve had forever."
+   }
+  ],
+  "expressive": [
+   {
+    "audio": "expressive/01.mp3",
+    "voice_seconds": 2.02,
+    "voice_usd": 0.0,
+    "audio_s": 7.9,
+    "text": "[happy] Oh hey pixelpanda, welcome! Just drowning in cute farming games tonight—gonna pretend I’m a tiny elf or something."
+   },
+   {
+    "audio": "expressive/02.mp3",
+    "voice_seconds": 1.31,
+    "voice_usd": 0.0,
+    "audio_s": 4.8,
+    "text": "[relaxed] You can't beat Katamari Damacy's joyful chaos and that soundtrack, it's pure vibes."
+   },
+   {
+    "audio": "expressive/03.mp3",
+    "voice_seconds": 1.73,
+    "voice_usd": 0.0,
+    "audio_s": 6.7,
+    "text": "[chuckling] The first level's the whole experience, really - rolling up tiny room stuff feels like winning life."
+   },
+   {
+    "audio": "expressive/04.mp3",
+    "voice_seconds": 1.68,
+    "voice_usd": 0.0,
+    "audio_s": 6.3,
+    "text": "[soft tone] I'm really sorry to hear that. Please take care of yourself and your little one, okay? You're not alone in this."
+   },
+   {
+    "audio": "expressive/05.mp3",
+    "voice_seconds": 2.23,
+    "voice_usd": 0.0,
+    "audio_s": 9.1,
+    "text": "[laughing] Uh, my dancing joins the horror game in the 'please don't look at me' category."
+   },
+   {
+    "audio": "expressive/06.mp3",
+    "voice_seconds": 1.25,
+    "voice_usd": 0.0,
+    "audio_s": 4.8,
+    "text": "[happy] Just some chamomile with honey, perfect for pretending I’m not terrified of every shadow behind me."
+   },
+   {
+    "audio": "expressive/07.mp3",
+    "voice_seconds": 1.89,
+    "voice_usd": 0.0,
+    "audio_s": 7.8,
+    "text": "[chuckling] Why did the scarecrow win an award? Because he was outstanding in his field... unlike me in horror games."
+   },
+   {
+    "audio": "expressive/08.mp3",
+    "voice_seconds": 1.13,
+    "voice_usd": 0.0,
+    "audio_s": 4.5,
+    "text": "[laughing] Yeah yeah, I know you're not dropping this, lurker42."
+   },
+   {
+    "audio": "expressive/09.mp3",
+    "voice_seconds": 1.38,
+    "voice_usd": 0.0,
+    "audio_s": 5.9,
+    "text": "[curious] Solo un poquito! Pero prefiero hablar inglés para que todos en el chat puedan entenderme."
+   },
+   {
+    "audio": "expressive/10.mp3",
+    "voice_seconds": 0.9,
+    "voice_usd": 0.0,
+    "audio_s": 3.6,
+    "text": "[happy] Aw thanks, it’s just a little star pendant I’ve had forever."
+   }
+  ],
+  "steady": [
+   {
+    "audio": "steady/01.mp3",
+    "voice_seconds": 1.57,
+    "voice_usd": 0.0,
+    "audio_s": 7.5,
+    "text": "[happy] Oh hey pixelpanda, welcome! Just drowning in cute farming games tonight—gonna pretend I’m a tiny elf or something."
+   },
+   {
+    "audio": "steady/02.mp3",
+    "voice_seconds": 1.12,
+    "voice_usd": 0.0,
+    "audio_s": 4.9,
+    "text": "[relaxed] You can't beat Katamari Damacy's joyful chaos and that soundtrack, it's pure vibes."
+   },
+   {
+    "audio": "steady/03.mp3",
+    "voice_seconds": 1.8,
+    "voice_usd": 0.0,
+    "audio_s": 8.2,
+    "text": "[chuckling] The first level's the whole experience, really - rolling up tiny room stuff feels like winning life."
+   },
+   {
+    "audio": "steady/04.mp3",
+    "voice_seconds": 1.38,
+    "voice_usd": 0.0,
+    "audio_s": 5.4,
+    "text": "[soft tone] I'm really sorry to hear that. Please take care of yourself and your little one, okay? You're not alone in this."
+   },
+   {
+    "audio": "steady/05.mp3",
+    "voice_seconds": 4.32,
+    "voice_usd": 0.0,
+    "audio_s": 19.1,
+    "text": "[laughing] Uh, my dancing joins the horror game in the 'please don't look at me' category."
+   },
+   {
+    "audio": "steady/06.mp3",
+    "voice_seconds": 1.22,
+    "voice_usd": 0.0,
+    "audio_s": 5.2,
+    "text": "[happy] Just some chamomile with honey, perfect for pretending I’m not terrified of every shadow behind me."
+   },
+   {
+    "audio": "steady/07.mp3",
+    "voice_seconds": 1.53,
+    "voice_usd": 0.0,
+    "audio_s": 7.6,
+    "text": "[chuckling] Why did the scarecrow win an award? Because he was outstanding in his field... unlike me in horror games."
+   },
+   {
+    "audio": "steady/08.mp3",
+    "voice_seconds": 1.46,
+    "voice_usd": 0.0,
+    "audio_s": 6.9,
+    "text": "[laughing] Yeah yeah, I know you're not dropping this, lurker42."
+   },
+   {
+    "audio": "steady/09.mp3",
+    "voice_seconds": 1.29,
+    "voice_usd": 0.0,
+    "audio_s": 5.4,
+    "text": "[curious] Solo un poquito! Pero prefiero hablar inglés para que todos en el chat puedan entenderme."
+   },
+   {
+    "audio": "steady/10.mp3",
+    "voice_seconds": 0.81,
+    "voice_usd": 0.0,
+    "audio_s": 3.3,
+    "text": "[happy] Aw thanks, it’s just a little star pendant I’ve had forever."
+   }
+  ],
+  "s3free": [
+   {
+    "audio": "s3free/01.mp3",
+    "voice_seconds": 43.88,
+    "voice_usd": 0.0,
+    "audio_s": 7.8,
+    "text": "[happy] Oh hey pixelpanda, welcome! Just drowning in cute farming games tonight—gonna pretend I’m a tiny elf or something."
+   },
+   {
+    "audio": "s3free/02.mp3",
+    "voice_seconds": 42.15,
+    "voice_usd": 0.0,
+    "audio_s": 6.0,
+    "text": "[relaxed] You can't beat Katamari Damacy's joyful chaos and that soundtrack, it's pure vibes."
+   },
+   {
+    "audio": "s3free/03.mp3",
+    "voice_seconds": 52.71,
+    "voice_usd": 0.0,
+    "audio_s": 6.7,
+    "text": "[chuckling] The first level's the whole experience, really - rolling up tiny room stuff feels like winning life."
+   },
+   {
+    "audio": "s3free/04.mp3",
+    "voice_seconds": 39.76,
+    "voice_usd": 0.0,
+    "audio_s": 6.8,
+    "text": "[soft tone] I'm really sorry to hear that. Please take care of yourself and your little one, okay? You're not alone in this."
+   },
+   {
+    "audio": "s3free/05.mp3",
+    "voice_seconds": 46.24,
+    "voice_usd": 0.0,
+    "audio_s": 5.7,
+    "text": "[laughing] Uh, my dancing joins the horror game in the 'please don't look at me' category."
+   },
+   {
+    "audio": "s3free/06.mp3",
+    "voice_seconds": 38.67,
+    "voice_usd": 0.0,
+    "audio_s": 5.4,
+    "text": "[happy] Just some chamomile with honey, perfect for pretending I’m not terrified of every shadow behind me."
+   },
+   {
+    "audio": "s3free/07.mp3",
+    "voice_seconds": 43.97,
+    "voice_usd": 0.0,
+    "audio_s": 8.2,
+    "text": "[chuckling] Why did the scarecrow win an award? Because he was outstanding in his field... unlike me in horror games."
+   },
+   {
+    "audio": "s3free/08.mp3",
+    "voice_seconds": 41.38,
+    "voice_usd": 0.0,
+    "audio_s": 4.7,
+    "text": "[laughing] Yeah yeah, I know you're not dropping this, lurker42."
+   },
+   {
+    "audio": "s3free/09.mp3",
+    "voice_seconds": 47.1,
+    "voice_usd": 0.0,
+    "audio_s": 5.3,
+    "text": "[curious] Solo un poquito! Pero prefiero hablar inglés para que todos en el chat puedan entenderme."
+   },
+   {
+    "audio": "s3free/10.mp3",
+    "voice_seconds": 38.9,
+    "voice_usd": 0.0,
+    "audio_s": 3.8,
+    "text": "[happy] Aw thanks, it’s just a little star pendant I’ve had forever."
+   }
+  ],
+  "notags": [
+   {
+    "audio": "notags/01.mp3",
+    "voice_seconds": 1.81,
+    "voice_usd": 0.0,
+    "audio_s": 7.1,
+    "text": "Oh hey pixelpanda, welcome! Just drowning in cute farming games tonight—gonna pretend I’m a tiny elf or something."
+   },
+   {
+    "audio": "notags/02.mp3",
+    "voice_seconds": 1.29,
+    "voice_usd": 0.0,
+    "audio_s": 4.9,
+    "text": "You can't beat Katamari Damacy's joyful chaos and that soundtrack, it's pure vibes."
+   },
+   {
+    "audio": "notags/03.mp3",
+    "voice_seconds": 1.49,
+    "voice_usd": 0.0,
+    "audio_s": 5.6,
+    "text": "The first level's the whole experience, really - rolling up tiny room stuff feels like winning life."
+   },
+   {
+    "audio": "notags/04.mp3",
+    "voice_seconds": 1.42,
+    "voice_usd": 0.0,
+    "audio_s": 5.6,
+    "text": "I'm really sorry to hear that. Please take care of yourself and your little one, okay? You're not alone in this."
+   },
+   {
+    "audio": "notags/05.mp3",
+    "voice_seconds": 1.3,
+    "voice_usd": 0.0,
+    "audio_s": 4.8,
+    "text": "Uh, my dancing joins the horror game in the 'please don't look at me' category."
+   },
+   {
+    "audio": "notags/06.mp3",
+    "voice_seconds": 1.41,
+    "voice_usd": 0.0,
+    "audio_s": 5.4,
+    "text": "Just some chamomile with honey, perfect for pretending I’m not terrified of every shadow behind me."
+   },
+   {
+    "audio": "notags/07.mp3",
+    "voice_seconds": 1.66,
+    "voice_usd": 0.0,
+    "audio_s": 6.6,
+    "text": "Why did the scarecrow win an award? Because he was outstanding in his field... unlike me in horror games."
+   },
+   {
+    "audio": "notags/08.mp3",
+    "voice_seconds": 0.82,
+    "voice_usd": 0.0,
+    "audio_s": 3.0,
+    "text": "Yeah yeah, I know you're not dropping this, lurker42."
+   },
+   {
+    "audio": "notags/09.mp3",
+    "voice_seconds": 1.6,
+    "voice_usd": 0.0,
+    "audio_s": 5.5,
+    "text": "Solo un poquito! Pero prefiero hablar inglés para que todos en el chat puedan entenderme."
+   },
+   {
+    "audio": "notags/10.mp3",
+    "voice_seconds": 0.86,
+    "voice_usd": 0.0,
+    "audio_s": 3.1,
+    "text": "Aw thanks, it’s just a little star pendant I’ve had forever."
+   }
+  ]
+ },
+ "totals": {
+  "now": {
+   "errors": 0,
+   "voice_median_s": 1.4
+  },
+  "normal": {
+   "errors": 0,
+   "voice_median_s": 1.5
+  },
+  "expressive": {
+   "errors": 0,
+   "voice_median_s": 1.5
+  },
+  "steady": {
+   "errors": 0,
+   "voice_median_s": 1.4
+  },
+  "s3free": {
+   "errors": 0,
+   "voice_median_s": 43.0
+  },
+  "notags": {
+   "errors": 0,
+   "voice_median_s": 1.4
+  }
+ },
+ "title": "Round 2C: her voice settings (Lionlisa)",
+ "note": "Ten of her replies from round 2B's 'more voice tags' column (lines with tags first), each voiced six ways. Fish's free models take only the default speed and volume, so the settings tried are its expressiveness (temperature and top_p, default 0.7 each), its latency mode ('normal' is Fish's best quality, 'balanced' the faster default) and its newer model, s3-pro-free. The last column drops the tags, to hear what they do.",
+ "total_usd": 0.0
+}

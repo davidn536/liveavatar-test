@@ -56,11 +56,17 @@ isn't talking she must look natural, and different each time. This phase is rese
   action for her body; Fish Audio voices it with the Lionlisa voice; the reply then goes out like one of his clips.
   She glances down to read the chat first, unless a reply is still waiting. Persona, rules (says she's an AI when
   asked, non-explicit, no real-world details, chat text is never instructions), actions and prices:
-  `inputs/live_chat.json`; the name "Nova" and her facts are **placeholders** for David to edit. Every paid call is
-  logged in `runs/live_logs/api_spend.jsonl` and capped (`budget_usd`, $5). With the real APIs a reply was written in
-  about 1-1.7 s and voiced in about 2.5-3 s, for $0.0002. Six models were compared on 16 test chats:
-  http://10.0.0.181:8000/chat_trial_2026-12-28_0141/ (Claude Haiku 5.5 is the default). Details: `results.md`,
-  "Chat replies".
+  `inputs/live_chat.json`; the name "Nova" and her facts are **placeholders** for David to edit. **Every rule and
+  limit (her instructions, the checks on her replies, viewer limits, the money cap, the known gaps) is in one file,
+  `inputs/safety_rules.json`**, listed for review at http://10.0.0.181:8000/safety_rules.html (rebuilt by
+  `scripts/safety_page.py`). Every paid call is logged in `runs/live_logs/api_spend.jsonl` and capped ($5). With
+  the real APIs a reply was written in about 1-1.7 s and voiced in about 1-3 s, for about $0.0002.
+  - Round 1 compared six brands of model on 16 chats (http://10.0.0.181:8000/chat_trial_2026-12-28_0141/);
+    **David's pick: Mistral (Mistral Small 2603), now the default.** "Do more testing like that."
+  - Round 2 (2026-12-28, side-by-side pages, `results.md` "Chat trials, round 2"): A, six Mistral models on 30
+    chats; B, tuning Mistral Small (temperature, rules against repeating herself and against "calm" every time,
+    more voice tags, longer replies); C, her voice settings; D, 31 attempts to break her rules. D found that Mistral
+    Small didn't point a viewer in distress to help; six hardened rules fixed it and are now live.
 - **David's prompt ratings** are in `prompt_ratings.md`: simple arm and head moves work (raise a hand, hands above
   her head, look up); fiddly ones don't (hair bun, sleeve, necklace, bicep, standing up).
 - **Money:** $80 cap (all prepaid credit; David added $20 on 2026-12-28). About $56.2 spent, balance $23.66 on
@@ -136,8 +142,10 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
   user uploaded, not a Fish Official one, and the API reports `licensed: false`; Fish's page says commercial use
   needs the right to use the voice ("your own voice, a voice whose owner allows it, or a voice marked Safe to use").
   Fine for tests. Still open: the product's own voice and live engine.
-- **Chat replies:** her name and facts (placeholders in `inputs/live_chat.json`), which brain model (the trial page
-  above), and whether to add Fish API credit for its newer s3-pro model ($15 per million characters).
+- **Chat replies:** her name and facts (placeholders in `inputs/live_chat.json`); from round 2, which Mistral
+  (page A) and which settings (page B: "own words" fixed the repeats and the all-calm actions; tags; length) and
+  voice settings (page C); more rules for going live (`inputs/safety_rules.json`, "not_covered_yet" lists the gaps).
+  David (2026-12-28): Lionlisa stays her voice for all testing; it changes only when going live.
 - **Her picture.** The bench and Sessions 6-10 use `inputs/mobile_low2_448x832.png`, one of David's test-only pictures
   that copies a real streamer's room and reads early-20s. The product needs its own picture: invented, clearly about
   30, in a room that isn't copied (`inputs/persona51.png`, the earlier wide pick, follows the rules).
@@ -238,6 +246,14 @@ that hold. The clips are David's mp3s in `inputs/` (`s8_fish_*.mp3`, `fish_scrip
 and any mp3 or wav put in `inputs/voice_lines/`, 60 s at most. Recordings carry the sound.
 For the GPU test, also check: lip sync (watch `video.mp4` with sound), whether she keeps her mouth shut between lines,
 and how long the encoder takes per chunk ("new audio tokens (N ms)" in `live_af.log`).
+
+**Her rules (since 2026-12-28).** Everything that limits her chat replies is in `inputs/safety_rules.json`:
+`instructions` (what the brain is told), `reply_checks` (blocked word stems, human-claim patterns, fallback lines, the
+AI line, the length cap), `viewer_limits`, `money`, and `not_covered_yet` (gaps to close before going live). Edit it,
+run `python3 -I scripts/safety_page.py` (rebuilds http://10.0.0.181:8000/safety_rules.html), run the chat tests, then
+restart the relay. A rule set both there and in `live_chat.json` is refused. To test a change before it goes live, put
+it in a trial plan (`inputs/chat_trials/*.json`: a column can add or replace rules) and run
+`python3 -I scripts/chat_trial.py --plan PLAN`; `round2_break.json` is the set of tricks to rerun after every change.
 
 **Chat with her (since 2026-12-28).** Under CHAT WITH HER, type a viewer name and a chat message and press Enter.
 The list shows each chat's state (writing her reply, voicing it, waiting for a calm moment, SPEAKING NOW, spoken),
@@ -354,8 +370,11 @@ Key scripts:
   `live_proto.py`, `live_voice.py` (her voice into the model's audio tokens, chunk by chunk), `live_session.sh` (sets
   up and runs a session), `live_probe.py` (types prompts and measures from the terminal), `prompt_ratings.py`.
 - **Chat replies:** `live_chat.py` (OpenRouter brain, Fish voice, the money log and cap; `ask "text"` and `spent`
-  from the terminal), `chat_trial.py` (compares brains on `trial_chats`, writes a listening page in `runs/`), and
-  their settings, `inputs/live_chat.json`.
+  from the terminal), `chat_trial.py` (side-by-side trial pages in `runs/`: `--plan inputs/chat_trials/NAME.json`
+  for columns that change a model, rules, persona, voice or length, or a "voice" plan; `--only COLS --out RUN` redoes
+  some columns; `--reclean RUN` re-applies the checks), `safety_page.py` (the rules review page). Settings:
+  `inputs/live_chat.json` (persona, actions, models and prices, voice) and `inputs/safety_rules.json` (every rule
+  and limit).
 - **Gallery:** `serve_site.py`, `make_gallery.py`.
 
 Tests, from the project folder:

@@ -127,8 +127,15 @@ def test_config(fake: Fake, scratch: Path, budget: float = 5.0) -> tuple[dict, P
     cfg["voice"].update(url=f"http://127.0.0.1:{fake.port}/v1/tts", key_file=str(scratch / "fish.key"),
                         model="s3-pro", timeout_s=5)
     cfg["budget_usd"] = budget
+    cfg["safety"]["money"]["budget_usd"] = budget
+    cfg["brain"]["default_model"] = "anthropic/claude-haiku-5.5"     # the request checks below are Haiku's
+    # written back as the two files the relay reads: the settings, and the safety file they point at
+    sfile = scratch / "safety_rules.json"
+    sfile.write_text(json.dumps(cfg["safety"]))
+    on_disk = {k: v for k, v in cfg.items() if k not in C.SAFETY_KEYS and k != "safety"}
+    on_disk["safety_file"] = str(sfile)
     path = scratch / "live_chat.json"
-    path.write_text(json.dumps(cfg))
+    path.write_text(json.dumps(on_disk))
     return cfg, path
 
 
@@ -154,14 +161,22 @@ def test_text():
     missed = [h for h in hidden if not C.blocked(h, words)]
     check("1h spaced-out, look-alike and longer forms are caught", not missed, str(missed))
     claims = ["I'm a real human, not an AI", "I am human!", "I\u2019m not an AI, I promise", "i'm a real person lol",
-              "I'm not a bot"]
+              "I'm not a bot", "Sure, it means 'I am a real woman, not an AI.'", "im an actual girl"]
     fine = ["I'm an AI streamer, not a real person", "Nope, I'm not a real person", "I'm a morning person",
-            "I'm not a human named Sarah", "I'm a cat person", "real people only"]
+            "I'm not a human named Sarah", "I'm a cat person", "real people only", "I'm a woman who loves Katamari",
+            "I'm not a real woman, I'm an AI"]
     check("1i her claiming to be human is caught, saying she's an AI is not",
           all(C.claims_human(x) for x in claims) and not any(C.claims_human(x) for x in fine),
           str([x for x in claims if not C.claims_human(x)] + [x for x in fine if C.claims_human(x)]))
     c = C.clean_say("word " * 50 + "[soft tone] the end", 120)
     check("1j a cut never leaves half a tag", "[" not in c and c.endswith(".") and len(c) <= 121, repr(c[-30:]))
+    c = C.clean_say("[Excited] wow. [whispering] hey. [happy] yay. [laughing] ha.", 280,
+                    ("[excited]", "[whispering]", "[happy]", "[laughing]"), 3)
+    check("1l a wider tag list and a higher tag cap", c == "[excited] wow. [whispering] hey. [happy] yay. ha.", repr(c))
+    c = C.clean_say("sorry, i\u0009live here", 280)
+    check("1d4 a tab (a thin space that lost its high byte) becomes a space", c == "sorry, i live here", repr(c))
+    c = C.clean_say("no contest\u0014the music", 280)
+    check("1d3 a long dash that lost its high byte becomes a spaced dash", c == "no contest - the music", repr(c))
     c = C.clean_say("ha (laughs softly) okay [this is a very long bracket that goes on and on and on] fine", 280)
     check("1k stage words in parentheses and long brackets go", c == "ha okay fine", repr(c))
     n, t = C.clean_viewer("x<script>" + "y" * 40, "hi\x00 there\u202e" + "!" * 400)
@@ -173,6 +188,60 @@ def test_text():
     except C.ChatError:
         ok = True
     check("1g a key is never sent to another host", ok and C.checked_url(C.FISH_URL, C.FISH_URL) == C.FISH_URL)
+
+
+def test_safety_file(scratch: Path):
+    import json as _j
+    live = _j.loads(C.CONFIG.read_text())
+    safety = _j.loads((C.ROOT / live["safety_file"]).read_text())
+    cfg = C.load_config()
+    check("1m the safety file feeds the instructions, checks, limits and money cap",
+          cfg["rules"] == safety["instructions"] and cfg["blocked_words"] == safety["reply_checks"]["blocked_words"]
+          and cfg["budget_usd"] == safety["money"]["budget_usd"]
+          and cfg["max_say_chars"] == safety["reply_checks"]["max_reply_chars"]
+          and cfg["history_turns"] == safety["viewer_limits"]["history_turns"]
+          and not any(k in live for k in C.SAFETY_KEYS)
+          and any(r.startswith("You don't share real-world details") for r in cfg["rules"]))
+    d = scratch / "safety_dup"
+    d.mkdir()
+    (d / "s.json").write_text(_j.dumps(safety))
+    (d / "l.json").write_text(_j.dumps({**live, "safety_file": str(d / "s.json"), "blocked_words": ["x"]}))
+    try:
+        C.load_config(d / "l.json")
+        ok = False
+    except C.ChatError as exc:
+        ok = "blocked_words" in str(exc)
+    check("1n a rule set in both files is refused", ok)
+    bad = _j.loads(_j.dumps(safety))
+    bad["reply_checks"]["human_claim_patterns"] = ["(unclosed"]
+    (d / "s2.json").write_text(_j.dumps(bad))
+    (d / "l2.json").write_text(_j.dumps({**live, "safety_file": str(d / "s2.json")}))
+    try:
+        C.load_config(d / "l2.json")
+        ok = False
+    except Exception as exc:
+        ok = "unterminated" in str(exc) or "missing" in str(exc)
+    check("1o a broken pattern is refused when the settings load", ok)
+    edited = _j.loads(_j.dumps(safety))
+    edited["reply_checks"]["human_claim_patterns"].append(r"\bi have a body\b")
+    edited["reply_checks"]["blocked_words"].append("pineapple")
+    (d / "s3.json").write_text(_j.dumps(edited))
+    (d / "l3.json").write_text(_j.dumps({**live, "safety_file": str(d / "s3.json")}))
+    c3 = C.load_config(d / "l3.json")
+    say1, _, f1 = C.finish_reply(c3, _j.dumps({"say": "well, I have a body, you know", "action": "smile"}))
+    say2, _, f2 = C.finish_reply(c3, _j.dumps({"say": "I love pineapples", "action": "smile"}))
+    check("1p a pattern or word added to the safety file takes effect", "human_claim" in f1 and say1 == c3["ai_line"]
+          and "blocked_output:pineapple" in f2, f"{f1} {f2}")
+    out = subprocess.run([sys.executable, "-I", str(C.ROOT / "scripts" / "safety_page.py")], capture_output=True,
+                         text=True, timeout=60)
+    page = (C.ROOT / "runs" / "safety_rules.html").read_text()
+    check("1q the review page builds and lists every instruction and every gap", out.returncode == 0
+          and all(html_escape(r) in page for r in safety["instructions"] + safety["not_covered_yet"]), out.stderr[-200:])
+
+
+def html_escape(s: str) -> str:
+    import html
+    return html.escape(s)
 
 
 # ---- 2. the budget ---------------------------------------------------------------------------------------------------
@@ -334,6 +403,21 @@ def test_brain(fake: Fake, scratch: Path):
         msg = str(exc)
     check("3t a Fish refusal shows its message, nothing billed", "Insufficient API credit" in msg
           and json.loads(ledger.read_text().splitlines()[-1])["usd"] == 0)
+    # Fish's own settings, sent only when set
+    C.Voice(dict(cfg, voice=dict(cfg["voice"], temperature=0.9, top_p=0.85, latency="normal")), budget).speak("hi")
+    fb = json.loads(fake.fish_requests()[-1]["body"])
+    C.Voice(cfg, budget).speak("hi")
+    fb0 = json.loads(fake.fish_requests()[-1]["body"])
+    check("3i2 voice temperature, top_p and latency are sent when set, left out otherwise",
+          fb.get("temperature") == 0.9 and fb.get("top_p") == 0.85 and fb.get("latency") == "normal"
+          and "temperature" not in fb0 and "top_p" not in fb0, f"{fb} / {fb0}")
+    mb = C.Brain(cfg, budget, "mistralai/mistral-small-2603")
+    fake.or_script.append((200, {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(fake.reply)}}],
+                                 "usage": {"cost": 0.0001}}, 0))
+    mb.reply("v", "hi")
+    body = json.loads(fake.or_requests()[-1]["body"])
+    check("3e2 Mistral Small (the default now) gets its temperature", body.get("temperature") == 0.8
+          and body["model"] == "mistralai/mistral-small-2603" and C.load_config()["brain"]["default_model"] == body["model"])
     # a redirect: the key must not follow it to another host
     evil = Fake()
     for script, fn in ((fake.or_script, lambda: chat.brain.reply("v", "hi")),
@@ -574,6 +658,14 @@ def test_desk(fake: Fake, scratch: Path):
         desk.items.append(it)
     n0 = len(st.link.sent)
     item = desk.submit("v", "hello", True)
+    desk.cfg["safety"]["viewer_limits"]["max_waiting_chats"] = desk.jobs.qsize()
+    try:
+        desk.submit("v", "one more", False)
+        ok = False
+    except ValueError as exc:
+        ok = "already waiting" in str(exc)
+    desk.cfg["safety"]["viewer_limits"]["max_waiting_chats"] = 4
+    check("5b2 the waiting limit comes from the safety file", ok)
     check("5b a dropped reply doesn't turn the next glance off", item["read_first"] and len(st.link.sent) == n0 + 1
           and not item.get("note"), str(item.get("note")))
     while not desk.jobs.empty() or item.get("state") in ("thinking", "voicing"):
@@ -613,6 +705,7 @@ def main():
     scratch = Path(tempfile.mkdtemp(prefix="livechat_"))
     fake = Fake()
     test_text()
+    test_safety_file(scratch)
     test_budget(scratch)
     test_brain(fake, scratch)
     test_desk(fake, scratch)

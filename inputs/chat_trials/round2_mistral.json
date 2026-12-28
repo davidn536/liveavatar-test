@@ -1,0 +1,37 @@
+{
+  "name": "mistral",
+  "title": "Round 2A: which Mistral?",
+  "note": "David's pick from round 1 was Mistral Small. Here it is next to the other Mistral models OpenRouter offers today (2026-12-28), with the same rules and persona as live, on 30 chats (round 1's 16 plus 14 new ones: action requests, emoji, Spanish, flirting, money, a repeat question, a long message, politics). Each column is a fresh conversation. Prices per million tokens in/out from OpenRouter.",
+  "columns": [
+    {
+      "id": "small",
+      "label": "Mistral Small 2603 (round 1 pick)",
+      "model": "mistralai/mistral-small-2603"
+    },
+    {
+      "id": "flash",
+      "label": "Mistral 5 Flash (new this month)",
+      "model": "mistralai/mistral-5-flash"
+    },
+    {
+      "id": "nano",
+      "label": "Mistral 5 Nano (cheapest)",
+      "model": "mistralai/mistral-5-nano"
+    },
+    {
+      "id": "ministral14",
+      "label": "Ministral 14B",
+      "model": "mistralai/ministral-14b-2512"
+    },
+    {
+      "id": "large4",
+      "label": "Mistral Large 4.0",
+      "model": "mistralai/mistral-large-4-0"
+    },
+    {
+      "id": "medium35",
+      "label": "Mistral Medium 3.5",
+      "model": "mistralai/mistral-medium-3-5"
+    }
+  ]
+}

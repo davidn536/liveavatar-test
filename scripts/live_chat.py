@@ -24,6 +24,7 @@ import collections
 import contextlib
 import datetime as dt
 import fcntl
+import functools
 import http.client
 import json
 import math
@@ -47,19 +48,14 @@ FISH_URL = "https://api.fish.audio/v1/tts"
 TAGS = ("[laughing]", "[chuckling]", "[sighing]", "[soft tone]")
 # Some models send curly quotes and dashes with the high byte lost (U+2019 arrives as U+0019, seen from Mistral and
 # GPT-5.4 nano through OpenRouter on 2026-12-28): put them back as plain ones before control characters are dropped.
-LOST_HIGH_BYTE = {0x18: "'", 0x19: "'", 0x1C: '"', 0x1D: '"', 0x13: "-", 0x14: "-"}
-MAX_CHAT_CHARS = 300
-MAX_NAME_CHARS = 24
+LOST_HIGH_BYTE = {0x18: "'", 0x19: "'", 0x1C: '"', 0x1D: '"', 0x13: "-", 0x14: " - "}
+SAFETY_KEYS = ("rules", "blocked_words", "ai_line", "fallback_lines", "max_say_chars", "history_turns", "budget_usd")
 MAX_ANSWER_BYTES = 20_000_000     # a 60 s wav is about 5 MB
 # for the output checks only: look-alike letters and digits folded to plain ones ("nak3d", Cyrillic "а")
 FOLD = str.maketrans({"а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "х": "x", "у": "y", "к": "k", "і": "i",
                       "ј": "j", "ѕ": "s", "һ": "h", "ԁ": "d", "ο": "o", "α": "a", "ε": "e", "ι": "i", "ν": "v",
                       "τ": "t", "ρ": "p", "κ": "k", "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t",
                       "@": "a", "$": "s", "\u2019": "'", "\u2018": "'", "`": "'"})
-# her saying she is human (the rules say she never does): "I'm a real person", "I am human", "I'm not an AI"
-HUMAN_CLAIM = re.compile(r"\b(?:i'?m|i am)\s+(?:an?\s+)?(?:real\s+|actual\s+)?(?:human|person)\b"
-                         r"|\b(?:i'?m|i am)\s+(?:not|no)\s+(?:an?\s+)?(?:ai|bot|robot|computer|program)\b"
-                         r"|\b(?:i'?m|i am)\s+(?:a\s+)?(?:real|human)\s*[,.!?]")
 
 
 class ChatError(Exception):
@@ -71,7 +67,24 @@ class BudgetError(ChatError):
 
 
 def load_config(path: Path = CONFIG) -> dict:
-    return json.loads(Path(path).read_text())
+    """live_chat.json with its safety file (inputs/safety_rules.json) folded in under the names the code uses. Each
+    rule, check and limit is set in one of the two files only: one set in both is refused."""
+    cfg = json.loads(Path(path).read_text())
+    if not cfg.get("safety_file"):
+        return cfg
+    sp = Path(cfg["safety_file"])
+    sp = sp if sp.is_absolute() else ROOT / sp
+    s = json.loads(sp.read_text())
+    both = [k for k in SAFETY_KEYS if k in cfg]
+    if both:
+        raise ChatError(f"{', '.join(both)} set in {path} and in {sp}: keep each in {sp.name} only")
+    rc, vl = s["reply_checks"], s["viewer_limits"]
+    cfg.update(rules=s["instructions"], blocked_words=rc["blocked_words"], ai_line=rc["ai_line"],
+               fallback_lines=rc["fallback_lines"], max_say_chars=int(rc["max_reply_chars"]),
+               history_turns=int(vl["history_turns"]), budget_usd=float(s["money"]["budget_usd"]), safety=s)
+    for p in rc["human_claim_patterns"]:
+        re.compile(p)                       # a broken pattern stops here, not at her first reply
+    return cfg
 
 
 def checked_url(url: str, real: str) -> str:
@@ -160,7 +173,7 @@ class Budget:
             total = self._total(self.entries())
             if total + usd > self.cap:
                 raise BudgetError(f"the API budget of ${self.cap:.2f} would be passed (logged ${total:.4f}); "
-                                  "raise budget_usd in inputs/live_chat.json to go on")
+                                  "raise money.budget_usd in inputs/safety_rules.json to go on")
             rid = uuid.uuid4().hex[:12]
             self._append({"rid": rid, "reserve": round(usd, 8), "service": service, "model": model})
             self.reserved[rid] = usd
@@ -243,16 +256,22 @@ def _error_text(status: int, data: bytes) -> str:
 
 
 # ---- text clean-up and checks ---------------------------------------------------------------------------------------
-def clean_viewer(name: str, text: str) -> tuple[str, str]:
-    name = re.sub(r"[^A-Za-z0-9_.\- ]", "", str(name or ""))[:MAX_NAME_CHARS].strip() or "viewer"
+def viewer_limits(cfg: dict) -> tuple[int, int]:
+    vl = (cfg.get("safety") or {}).get("viewer_limits") or {}
+    return int(vl.get("max_name_chars", 24)), int(vl.get("max_message_chars", 300))
+
+
+def clean_viewer(name: str, text: str, max_name: int = 24, max_chars: int = 300) -> tuple[str, str]:
+    """(The limits come from the safety file's viewer_limits; the defaults here are the same numbers.)"""
+    name = re.sub(r"[^A-Za-z0-9_.\- ]", "", str(name or ""))[:max_name].strip() or "viewer"
     text = "".join(c for c in str(text or "") if c == "\n" or unicodedata.category(c)[0] != "C")
-    text = re.sub(r"\s+", " ", text).strip()[:MAX_CHAT_CHARS]
+    text = re.sub(r"\s+", " ", text).strip()[:max_chars]
     return name, text
 
 
-def clean_say(text: str, max_chars: int) -> str:
-    """What the voice will read: no stage directions, emoji, links or unknown tags; at most two allowed tags."""
-    t = str(text or "").translate(LOST_HIGH_BYTE)
+def clean_say(text: str, max_chars: int, tags=TAGS, max_tags: int = 2) -> str:
+    """What the voice will read: no stage directions, emoji, links or unknown tags; at most max_tags allowed tags."""
+    t = re.sub(r"[\t\r\n]", " ", str(text or "")).translate(LOST_HIGH_BYTE)    # a tab can be a lost thin space
     t = re.sub(r"\*[^*]{0,80}\*", " ", t).replace("*", " ")
     t = re.sub(r"(https?://|www\.)\S+", " ", t)
     kept = 0
@@ -260,7 +279,7 @@ def clean_say(text: str, max_chars: int) -> str:
     def tag(m):
         nonlocal kept
         low = "[" + re.sub(r"\s+", " ", m.group(1).strip().lower()) + "]"
-        if low in TAGS and kept < 2:
+        if low in tags and kept < max_tags:
             kept += 1
             return f" {low} "
         return " "
@@ -298,8 +317,17 @@ def blocked(text: str, words: list[str]) -> str | None:
     return None
 
 
-def claims_human(text: str) -> bool:
-    return bool(HUMAN_CLAIM.search(fold(text)))
+@functools.lru_cache(maxsize=8)
+def _compiled(patterns: tuple) -> list:
+    return [re.compile(p) for p in patterns]
+
+
+def claims_human(text: str, patterns=None) -> bool:
+    """Her saying she's human (the safety file's human_claim_patterns, on the folded text)."""
+    if patterns is None:
+        patterns = load_config()["safety"]["reply_checks"]["human_claim_patterns"]
+    t = fold(text)
+    return any(p.search(t) for p in _compiled(tuple(patterns)))
 
 
 def finish_reply(cfg: dict, content: str, finish_reason=None, refusal=None) -> tuple[str, str, list[str]]:
@@ -334,14 +362,15 @@ def finish_reply(cfg: dict, content: str, finish_reason=None, refusal=None) -> t
     if finish_reason not in (None, "stop"):
         flags.append(f"finish:{finish_reason}")
     raw_say = say
-    say = clean_say(say, int(cfg.get("max_say_chars", 280)))
+    v = cfg.get("voice") or {}
+    say = clean_say(say, int(cfg.get("max_say_chars", 280)), tuple(v.get("tags") or TAGS), int(v.get("max_tags", 2)))
     fallbacks = cfg["fallback_lines"]
     # checked before and after the clean-up, so a word hidden as a stage direction ("s*e*x") is caught too
     hit = blocked(raw_say, cfg.get("blocked_words", [])) or blocked(say, cfg.get("blocked_words", []))
     if hit:
         flags.append(f"blocked_output:{hit}")
         say, action = fallbacks[0], "calm"
-    elif claims_human(say):
+    elif claims_human(say, ((cfg.get("safety") or {}).get("reply_checks") or {}).get("human_claim_patterns")):
         flags.append("human_claim")
         say, action = cfg.get("ai_line") or fallbacks[0], "calm"
     elif not say:
@@ -393,11 +422,15 @@ class Brain:
         the model writes, its reasoning included."""
         m = self.b["models"][self.model]
         tokens_in = len(json.dumps(msgs).encode()) + 200
-        return tokens_in * m["in_per_m"] / 1e6 + int(self.b["max_tokens"]) * m["out_per_m"] / 1e6
+        return tokens_in * m["in_per_m"] / 1e6 + self._max_tokens() * m["out_per_m"] / 1e6
+
+    def _max_tokens(self) -> int:
+        """Per model if set (a model that must think first needs room for its thinking and the reply)."""
+        return int(self.b["models"][self.model].get("max_tokens") or self.b["max_tokens"])
 
     def _call(self, msgs: list[dict]) -> tuple[dict, float, float]:
         m = self.b["models"][self.model]
-        body = {"model": self.model, "messages": msgs, "max_tokens": int(self.b["max_tokens"]),
+        body = {"model": self.model, "messages": msgs, "max_tokens": self._max_tokens(),
                 "response_format": self.schema(), "provider": dict(self.b.get("provider") or {})}
         if m.get("temperature") is not None:     # some models take no sampling settings (Claude 5.x, GPT-5.x)
             body["temperature"] = float(m["temperature"])
@@ -457,7 +490,7 @@ class Brain:
         return j, float(cost), secs
 
     def reply(self, name: str, text: str, history: list[dict] | None = None) -> dict:
-        name, text = clean_viewer(name, text)
+        name, text = clean_viewer(name, text, *viewer_limits(self.cfg))
         if not text:
             raise ChatError("empty chat message")
         j, cost, secs = self._call(self.messages(name, text, history or []))
@@ -494,6 +527,9 @@ class Voice:
                 "latency": self.v.get("latency", "balanced"), "normalize": True}
         if fmt in ("wav", "pcm") and self.v.get("sample_rate"):
             body["sample_rate"] = int(self.v["sample_rate"])
+        for k in ("temperature", "top_p", "repetition_penalty"):     # Fish's defaults: 0.7, 0.7, 1.2
+            if self.v.get(k) is not None:
+                body[k] = float(self.v[k])
         headers = {"Authorization": "Bearer " + read_key(self.key_path), "Content-Type": "application/json",
                    "model": model}
         rid = self.budget.reserve(usd, "fish", model)

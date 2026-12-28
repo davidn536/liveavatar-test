@@ -1,0 +1,53 @@
+{
+  "name": "voice",
+  "kind": "voice",
+  "title": "Round 2C: her voice settings (Lionlisa)",
+  "note": "Ten of her replies from round 2B's 'more voice tags' column (lines with tags first), each voiced six ways. Fish's free models take only the default speed and volume, so the settings tried are its expressiveness (temperature and top_p, default 0.7 each), its latency mode ('normal' is Fish's best quality, 'balanced' the faster default) and its newer model, s3-pro-free. The last column drops the tags, to hear what they do.",
+  "source": {
+    "run": "runs/chat_trial_2026-12-28_0929_tuning",
+    "column": "tags",
+    "lines": 10
+  },
+  "columns": [
+    {
+      "id": "now",
+      "label": "As live now (s2.1-pro-free, balanced)"
+    },
+    {
+      "id": "normal",
+      "label": "Best quality mode (latency normal)",
+      "voice": {
+        "latency": "normal"
+      }
+    },
+    {
+      "id": "expressive",
+      "label": "More expressive (0.9 / 0.9)",
+      "voice": {
+        "temperature": 0.9,
+        "top_p": 0.9
+      }
+    },
+    {
+      "id": "steady",
+      "label": "Steadier (0.5 / 0.5)",
+      "voice": {
+        "temperature": 0.5,
+        "top_p": 0.5
+      }
+    },
+    {
+      "id": "s3free",
+      "label": "Newer model (s3-pro-free)",
+      "voice": {
+        "model": "s3-pro-free",
+        "timeout_s": 150
+      }
+    },
+    {
+      "id": "notags",
+      "label": "As live now, tags removed",
+      "strip_tags": true
+    }
+  ]
+}

@@ -261,7 +261,7 @@ class ChatDesk:
         self.lock = threading.Lock()
         self.setup_lock = threading.Lock()
         self.items: collections.deque = collections.deque(maxlen=10)
-        self.jobs: queue.Queue = queue.Queue(maxsize=self.MAX_WAITING)
+        self.jobs: queue.Queue = queue.Queue()      # how many may wait: viewer_limits.max_waiting_chats
         self.chat = None            # live_chat.Chat, made on the first message (a config error shows there)
         self.ids = iter(range(1, 1_000_000))
         self.cfg = None
@@ -296,10 +296,10 @@ class ChatDesk:
         return "queued"
 
     def submit(self, name: str, text: str, read_first: bool) -> dict:
-        name, text = LC.clean_viewer(name, text)
+        chat = self._setup()
+        name, text = LC.clean_viewer(name, text, *LC.viewer_limits(self.cfg))
         if not text:
             raise ValueError("type a chat message")
-        chat = self._setup()
         now = time.time()
         with self.lock:      # a reply still to come: no glance, or every glance would play before any reply
             waiting = any(self._state(it, now) in ("thinking", "voicing", "queued") for it in self.items)
@@ -308,10 +308,12 @@ class ChatDesk:
                 "model": chat.brain.model, "read_first": read_first}
         if waiting:
             item["note"] = "no glance: she has a reply waiting"
-        try:
+        limit = int(((self.cfg.get("safety") or {}).get("viewer_limits") or {}).get("max_waiting_chats",
+                                                                                  self.MAX_WAITING))
+        with self.lock:
+            if self.jobs.qsize() >= limit:
+                raise ValueError(f"{limit} chat messages are already waiting for her")
             self.jobs.put_nowait(item)
-        except queue.Full:
-            raise ValueError(f"{self.MAX_WAITING} chat messages are already waiting for her") from None
         with self.lock:
             self.items.append(item)
         if read_first:       # she glances down to read it while the reply is written and voiced
@@ -1396,6 +1398,8 @@ a { color: #9cf; }
     <div><button id="chatsend">Send to her</button> <span class="small" id="chatmsg">Enter sends. Her reply is
       written, voiced, then spoken at the next calm moment.</span></div>
     <div class="small" id="chatspend"></div>
+    <div class="small"><a href="/safety_rules.html" target="_blank" style="color:#d9a6ff">her rules and limits</a>
+      (edit inputs/safety_rules.json)</div>
     <div id="chats"></div></div>
   <div class="box"><div class="head">RATE HER PROMPTS (newest first)</div>
     <div id="rates"></div><div class="small" id="noaired">Her prompts show here as she plays them.</div>

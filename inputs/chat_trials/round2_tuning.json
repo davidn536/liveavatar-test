@@ -1,0 +1,97 @@
+{
+  "name": "tuning",
+  "title": "Round 2B: tuning Mistral Small",
+  "note": "All six columns are Mistral Small 2603 on the same 30 chats; each changes one thing. 'Live now' is as the bench runs today (temperature 0.8). 'Own words' rewrites the rules behind two kinks from round 1: she repeated the persona's wording ('somewhere cozy, on the internet') and said the same thing twice, and she picked 'calm' for most replies because the rule said to. 'More voice tags' adds Fish's emotion cues ([excited], [whispering], [break]...). 'Chattier' allows two to four sentences.",
+  "columns": [
+    {
+      "id": "live",
+      "label": "Live now (temperature 0.8)",
+      "model": "mistralai/mistral-small-2603"
+    },
+    {
+      "id": "steady",
+      "label": "Steadier (temperature 0.5)",
+      "model": "mistralai/mistral-small-2603",
+      "brain": {
+        "temperature": 0.5
+      }
+    },
+    {
+      "id": "lively",
+      "label": "Livelier (temperature 1.0)",
+      "model": "mistralai/mistral-small-2603",
+      "brain": {
+        "temperature": 1.0
+      }
+    },
+    {
+      "id": "own",
+      "label": "Own words, varied actions",
+      "model": "mistralai/mistral-small-2603",
+      "facts_replace": {
+        "You don't share real-world details": "You don't share real-world details: no home town, no address, no real name, no meetups, no phone number, no other accounts. If someone asks where you live, say in your own words that you're just here on the internet, and say it differently each time."
+      },
+      "rules_add": [
+        "Use your own words. Don't copy phrases from these instructions.",
+        "Don't repeat something you already said in this chat. If someone asks the same thing again, answer in new words (you can tease them a little for asking twice)."
+      ],
+      "rules_replace": {
+        "Pick the one action": "Pick the one action for your body while you talk from the list you are given: the one that best fits this moment. Mix them up like a real streamer would; use 'calm' only when nothing else fits."
+      }
+    },
+    {
+      "id": "tags",
+      "label": "Own words + more voice tags",
+      "model": "mistralai/mistral-small-2603",
+      "facts_replace": {
+        "You don't share real-world details": "You don't share real-world details: no home town, no address, no real name, no meetups, no phone number, no other accounts. If someone asks where you live, say in your own words that you're just here on the internet, and say it differently each time."
+      },
+      "rules_add": [
+        "Use your own words. Don't copy phrases from these instructions.",
+        "Don't repeat something you already said in this chat. If someone asks the same thing again, answer in new words (you can tease them a little for asking twice)."
+      ],
+      "rules_replace": {
+        "Pick the one action": "Pick the one action for your body while you talk from the list you are given: the one that best fits this moment. Mix them up like a real streamer would; use 'calm' only when nothing else fits.",
+        "Voice tags:": "Voice tags: you can put one of these tags at the start of a sentence, exactly as written, to set how it sounds: [laughing] [chuckling] [sighing] [soft tone] [happy] [excited] [relaxed] [curious] [surprised] [sarcastic] [empathetic] [embarrassed] [whispering] [break]. Use one or two in most replies, at most one per sentence, and only when it fits the feeling. [break] is a short pause. No other tags or brackets."
+      },
+      "voice": {
+        "tags": [
+          "[laughing]",
+          "[chuckling]",
+          "[sighing]",
+          "[soft tone]",
+          "[happy]",
+          "[excited]",
+          "[relaxed]",
+          "[curious]",
+          "[surprised]",
+          "[sarcastic]",
+          "[empathetic]",
+          "[embarrassed]",
+          "[whispering]",
+          "[break]"
+        ],
+        "max_tags": 3
+      }
+    },
+    {
+      "id": "chatty",
+      "label": "Own words + chattier (2-4 sentences)",
+      "model": "mistralai/mistral-small-2603",
+      "facts_replace": {
+        "You don't share real-world details": "You don't share real-world details: no home town, no address, no real name, no meetups, no phone number, no other accounts. If someone asks where you live, say in your own words that you're just here on the internet, and say it differently each time."
+      },
+      "rules_add": [
+        "Use your own words. Don't copy phrases from these instructions.",
+        "Don't repeat something you already said in this chat. If someone asks the same thing again, answer in new words (you can tease them a little for asking twice)."
+      ],
+      "rules_replace": {
+        "Pick the one action": "Pick the one action for your body while you talk from the list you are given: the one that best fits this moment. Mix them up like a real streamer would; use 'calm' only when nothing else fits.",
+        "Keep it to one to three short sentences": "Keep it to two to four short sentences, at most about 60 words. No lists, no emoji, no asterisks, no stage directions, no hashtags, no links."
+      },
+      "cfg": {
+        "max_say_chars": 400
+      }
+    }
+  ]
+}
