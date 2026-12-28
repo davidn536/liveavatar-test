@@ -13,6 +13,10 @@ REV=68f7ee4fbd59087436ada77ed2d62f373fdd4482     # read on the OptiPlex 2026-12-
 BYTES=24414161761                                # all 18 files
 
 export PATH="$W/bin:$PATH" UV_CACHE_DIR="$W/.cache/uv" UV_PYTHON_INSTALL_DIR="$W/.uv-python"
+# on a network volume uv's files go on the container disk, as in setup_af.sh (small files are slow there)
+if [[ $(stat -f -c %T "$W") == fuse* ]]; then
+  export UV_CACHE_DIR=/root/af-local/uv-cache UV_PYTHON_INSTALL_DIR=/root/af-local/uv-python
+fi
 export UV_PYTHON_PREFERENCE=only-managed HF_HOME="$W/.cache/huggingface" HF_HUB_DISABLE_TELEMETRY=1
 trap 'echo "GEMMA FAILED: see the lines above"' ERR
 

@@ -25,7 +25,7 @@ ssh_pod() { ssh "${SSHO[@]}" "root@$IP" "$@"; }
 
 # What the bench and the setup scripts need on the pod (the setup scripts read these from /workspace/scripts).
 SCRIPTS=(scripts/live_af.py scripts/live_director.py scripts/live_proto.py scripts/live_voice.py scripts/live_run.sh scripts/setup_base.sh
-         scripts/setup_af.sh scripts/get_gemma.sh scripts/avatarforever_requirements.txt)
+         scripts/setup_af.sh scripts/get_gemma.sh scripts/avatarforever_requirements.txt scripts/fetch_wheels.py)
 PATCHES=(scripts/af_patches/*.patch)
 INPUTS=(inputs/s8_prompts.json inputs/mobile_low2_448x832.png)
 
@@ -104,7 +104,9 @@ start)
   # Refuses if a bench is already running; waits for the bench's "bench ready" line, and fails loudly without it.
   # An old relay left in tmux session "live" would make the relay step fail after the bench started (tmux refuses
   # a second session of that name), so check that first.
-  if tmux has-session -t live 2>/dev/null; then
+  # "=live" matches the name exactly: a bare "live" also matches any session whose name starts with it (2026-12-28:
+  # "liveavatar", the session Claude runs in, made start refuse).
+  if tmux has-session -t "=live" 2>/dev/null; then
     echo "A RELAY IS STILL IN TMUX SESSION 'live' (from an earlier sitting): end it first (tmux attach -t live,"
     echo "Ctrl-C, then Enter), then run start again. Nothing was started."
     exit 5

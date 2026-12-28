@@ -70,13 +70,19 @@ isn't talking she must look natural, and different each time. This phase is rese
   - **David's picks from round 2 (now live): Mistral 5 Nano; the "own words, varied actions" rules; the voice as it
     was** (s2.1-pro-free; he found s3-pro-free "maybe a little ahead", but it takes 43 s a line). Rounds 2E and 2F
     rerun the 30 chats and the 31 tricks on exactly these settings.
+  - **First GPU test with chat (2026-12-28 evening, new Secure H200 pod `yfwl4xlmdj7wty` in EUR-IS-5): it works.**
+    17 chats, 6 min 45 s recorded (`runs/live_2026-12-28_124043/`): 21 fps, 0 stalls, 0 skips left, 0 missed words,
+    about 15-20 s from Enter to her voice; a few playback dips to 13-16 fps between lines, mostly after skip redos.
+    She politely turns down "pat your head" or "hands in the air", since she has only 8 actions to pick from.
+    David's verdict pending. Details: `results.md`, "Chat on the GPU".
 - **David's prompt ratings** are in `prompt_ratings.md`: simple arm and head moves work (raise a hand, hands above
   her head, look up); fiddly ones don't (hair bun, sleeve, necklace, bicep, standing up).
-- **Money:** $80 cap (all prepaid credit; David added $20 on 2026-12-28). About $56.2 spent, balance $23.66 on
-  2026-12-28, 9.87 GPU hours in all. Separately, chat replies: an OpenRouter key with a $10 limit (about $0.10
+- **Money:** $80 cap (all prepaid credit; David added $20 on 2026-12-28). About $62.2 spent, balance $17.18 on
+  2026-12-28 evening, 11.0 GPU hours in all. Separately, chat replies: an OpenRouter key with a $10 limit (about $0.10
   used on 2026-12-28) and Fish Audio's free s2.1-pro model (Fish's paid models need API credit, which is separate
   from David's fish.audio subscription).
-  The stopped pod's 150 GB volume costs $1.00 a day. Keep at least $3; at $0 Runpod deletes the pod and its disk.
+  Two pods are stopped now (old `cgg3uzdxkyrqsn` in US-NE-1, new `yfwl4xlmdj7wty` in EUR-IS-5), 150 GB each,
+  about $1.00 a day each; delete one, with David's go. Keep at least $3; at $0 Runpod deletes the pod and its disk.
   The full tally is in `results.md`, "GPU time and cost tally".
 
 ## 3. Models tried, and what happened
@@ -160,8 +166,9 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 2. Live voice and chat replies (David, 2026-12-28: Fish Audio for testing). His clips spoken live worked on the GPU
    (rough edges: a couple of skips, slowdowns, lip sync off a couple of times). Chat replies (OpenRouter brain plus
    the Fish API) are built and tested on the stand-in model. Next: a GPU test with chat replies, recorded, so the
-   skips, slowdowns and lip-sync misses can be found by time (`seam_check.py`, `mouth_check.py scan`); then Go live /
-   End buttons.
+   skips, slowdowns and lip-sync misses can be found by time (`seam_check.py`, `mouth_check.py scan`). Done
+   2026-12-28 evening (`results.md`, "Chat on the GPU"); next: David's verdict, more actions she can do when chat
+   asks, the playback dips after skip redos, then Go live / End buttons.
 3. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,
    and a model whose license allows commercial use (the LTX AUP bans explicit content and training on outputs).
 
@@ -198,6 +205,11 @@ checkpoint and Gemma already on its 150 GB `/workspace` volume.
    code has the live patch", a runpodctl version, RUNPOD_POD_ID and RUNPOD_API_KEY found (not "MISSING"), and the GPU.
 
 ### A new AvatarForever pod from scratch
+
+Some data centres (EUR-IS-5, 2026-12-28) give `/workspace` as network storage (`stat -f -c %T /workspace` says
+fuseblk). `setup_af.sh` then keeps the venv on the container disk and fetches the packages with
+`scripts/fetch_wheels.py` (some routes to PyPI were very slow there); a refresh after each restart reinstalls from
+`/workspace/wheels` in under a minute. Big files (checkpoint, Gemma) stay on `/workspace` and load fast.
 
 Only with David's go, after showing the price. About 18 minutes of setup (about $1.30) before any test.
 

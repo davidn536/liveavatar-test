@@ -1,0 +1,12 @@
+{
+ "run": "live_2026-12-28_124043",
+ "source": "measured here (627 frames in 38 s, every 2, det 320)",
+ "rule": {
+  "loud_db": -30.0,
+  "shut": 0.035,
+  "lag": 2,
+  "max_gap": 2,
+  "min_frames": 8
+ },
+ "missed_words": []
+}

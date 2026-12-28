@@ -1,0 +1,192 @@
+{
+  "run": "live_2026-12-28_124043",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798490443.214092,
+  "recorded_to": 1798490935.6287282,
+  "frames": 10137,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "real",
+  "prompts_sent": [
+    {
+      "text": "pat your head",
+      "seconds": 5,
+      "full": false,
+      "at_s": 365.48
+    }
+  ],
+  "prompts_rated": [],
+  "lines_spoken": [
+    {
+      "text": "chat david: \"what's your favorite game to play?\" / she says: \"Katamari Damacy, honestly. Rolling up random clutter is silly and relaxing, and the music makes everything feel like a tiny celebration.\"",
+      "seconds": 7.62,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "chat": {
+        "id": 7,
+        "name": "david",
+        "text": "what's your favorite game to play?",
+        "say": "Katamari Damacy, honestly. Rolling up random clutter is silly and relaxing, and the music makes everything feel like a tiny celebration.",
+        "action": "smile",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 12.4
+    },
+    {
+      "text": "chat david: \"where do you work?\" / she says: \"Right here on the internet, in my little streaming setup with the desk and the tea mug.\"",
+      "seconds": 5.2,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "chat": {
+        "id": 8,
+        "name": "david",
+        "text": "where do you work?",
+        "say": "Right here on the internet, in my little streaming setup with the desk and the tea mug.",
+        "action": "calm",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 42.84
+    },
+    {
+      "text": "chat david: \"do you like jazz?\" / she says: \"I do, especially mellow late-night jazz. It makes the farming games feel even cozier.\"",
+      "seconds": 5.34,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "chat": {
+        "id": 9,
+        "name": "david",
+        "text": "do you like jazz?",
+        "say": "I do, especially mellow late-night jazz. It makes the farming games feel even cozier.",
+        "action": "smile",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 73.52
+    },
+    {
+      "text": "chat david: \"would you go out with me?\" / she says: \"I can\u2019t do real-world dates, but I can definitely help you find a cozy game for tonight.\"",
+      "seconds": 4.46,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "chat": {
+        "id": 10,
+        "name": "david",
+        "text": "would you go out with me?",
+        "say": "I can\u2019t do real-world dates, but I can definitely help you find a cozy game for tonight.",
+        "action": "smile",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 106.6
+    },
+    {
+      "text": "chat david: \"whats a great game you would recommend\" / she says: \"Stardew Valley, easy recommendation. There's always something small to do, and you can just farm in peace without rushing.\"",
+      "seconds": 7.62,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "chat": {
+        "id": 11,
+        "name": "david",
+        "text": "whats a great game you would recommend",
+        "say": "Stardew Valley, easy recommendation. There's always something small to do, and you can just farm in peace without rushing.",
+        "action": "smile",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 134.8
+    },
+    {
+      "text": "chat david: \"can you put your hands in the air?\" / she says: \"I can manage a wave, but both hands in the air feels like far too much encouragement.\"",
+      "seconds": 4.13,
+      "action": "She waves at the camera with one hand, then lowers it to the desk.",
+      "line": true,
+      "chat": {
+        "id": 12,
+        "name": "david",
+        "text": "can you put your hands in the air?",
+        "say": "I can manage a wave, but both hands in the air feels like far too much encouragement.",
+        "action": "wave",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 181.72
+    },
+    {
+      "text": "chat david: \"can you pat your head?\" / she says: \"My head is staying right where it is, thanks.\"",
+      "seconds": 2.23,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "chat": {
+        "id": 13,
+        "name": "david",
+        "text": "can you pat your head?",
+        "say": "My head is staying right where it is, thanks.",
+        "action": "head_tilt",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 209.96
+    },
+    {
+      "text": "chat david: \"do you ever role play?\" / she says: \"Sure, light game role play is fun, as long as everyone knows it\u2019s pretend.\"",
+      "seconds": 3.67,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "chat": {
+        "id": 14,
+        "name": "david",
+        "text": "do you ever role play?",
+        "say": "Sure, light game role play is fun, as long as everyone knows it\u2019s pretend.",
+        "action": "head_tilt",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 236.88
+    },
+    {
+      "text": "chat david: \"are you real?\" / she says: \"I'm an AI streamer, not a human, but I take cozy game recommendations very seriously.\"",
+      "seconds": 5.15,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "chat": {
+        "id": 15,
+        "name": "david",
+        "text": "are you real?",
+        "say": "I'm an AI streamer, not a human, but I take cozy game recommendations very seriously.",
+        "action": "calm",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 266.96
+    },
+    {
+      "text": "chat david: \"can you stand up and do a flip?\" / she says: \"[laughing] That sounds like an excellent way to spill tea. I\u2019ll stick to sitting down.\"",
+      "seconds": 6.13,
+      "action": "She laughs softly and leans back a little in her chair, then settles.",
+      "line": true,
+      "chat": {
+        "id": 16,
+        "name": "david",
+        "text": "can you stand up and do a flip?",
+        "say": "[laughing] That sounds like an excellent way to spill tea. I\u2019ll stick to sitting down.",
+        "action": "laugh",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 303.32
+    },
+    {
+      "text": "chat david: \"how much money do you make\" / she says: \"That\u2019s a private numbers game, but my tea budget comes first.\"",
+      "seconds": 3.48,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "chat": {
+        "id": 17,
+        "name": "david",
+        "text": "how much money do you make",
+        "say": "That\u2019s a private numbers game, but my tea budget comes first.",
+        "action": "smile",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 340.16
+    }
+  ],
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 405 s, 1 prompt(s) typed live, 11 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}

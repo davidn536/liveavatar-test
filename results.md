@@ -53,6 +53,8 @@ One section per model and session. Copy the "tracking-sheet row" at the end of e
 | Stopped by the bench itself: Stop pressed (pod off) at 05:04:09, the pod's own stop command succeeded at 05:04:12, read back EXITED. About 32 min of GPU (refresh 4.5 min, model load 6 min, live 21 min). Balance read $25.40 after | 2026-12-28 05:04:12 | cgg3uzdxkyrqsn | | 0 while stopped; disk $1.00/day | 9.50 | ~$54.6 |
 | Live voice GPU test: started on the 4th try (the host refused at 08:36, 08:38 and 08:40) at 08:42:29 with stopAt 11:42:30 (3 h; balance $25.25 read before) | 2026-12-28 08:42:29 | cgg3uzdxkyrqsn | Secure H100 SXM, US-NE-1 | 4.39 | 9.50 | ~$54.6 |
 | Stopped by the bench itself: no prompt for 5 min after David's lines #9-11 (the pod's stop command succeeded at 09:04:56, read back EXITED). About 22.5 min of GPU (refresh 3.5 min, model load about 5 min, live about 14 min). Balance read $23.66 after | 2026-12-28 09:04:56 | cgg3uzdxkyrqsn | | 0 while stopped; disk $1.00/day | 9.87 | ~$56.2 |
+| Chat GPU test: David's go 2026-12-28 18:41 UTC. Balance read $23.20 before. Start of cgg3uzdxkyrqsn refused 26 times, 18:41-19:30 (host full); nothing billed. Stock read (get-gpu-type, CUDA >= 13.0): Secure H100 SXM LOW in all 11 data centres, H100 PCIe none, H100 NVL LOW ($3.19), H200 MEDIUM in EUR-IS-5 ($5.29); Community: H100 SXM, H100 PCIe, H100 NVL and H200 all NONE (also without the CUDA filter). David chose a new H200 in Iceland. Created yfwl4xlmdj7wty (liveavatar-af-h200), Secure, EUR-IS-5, CUDA 13.2, 20 vCPU, 188 GB RAM, 150 GB /workspace, stopAt 22:42:00; read back RUNNING | 2026-12-28 19:42:06 | yfwl4xlmdj7wty | H200 (Secure, CUDA 13.2) | 5.29 + disk | 9.87 | ~$56.7 (storage included) |
+| Stopped by the bench itself (David pressed Stop); read back EXITED at about 20:50. About 68 min of GPU: setup 19:42-20:31 (about 30 min lost to the slow network volume and slow PyPI routes, see "Chat on the GPU"), model load 2 min, live 20:34-20:49. Balance read $17.18 after, so $6.02 this sitting (storage of both pods included). Both pods are stopped (150 GB each, about $2/day together) | 2026-12-28 20:50 | yfwl4xlmdj7wty | | 0 while stopped | 11.0 | ~$62.2 |
 
 ### Inputs
 
@@ -1188,6 +1190,48 @@ Mistral Small with the same settings for comparison):
 Fixed along the way: Mistral's long dash also loses its high byte (U+2014 arrives as U+0014), turning "no
 contest—the music" into "no contest-the music"; it now becomes " - ". Pages that ran at the same time counted each
 other's spend in their totals; each page now adds up its own replies.
+
+### Chat on the GPU (2026-12-28 evening, new pod yfwl4xlmdj7wty, Secure H200 in EUR-IS-5; $6.02)
+
+The first GPU test with chat replies, on David's round 2 picks (Mistral 5 Nano with the "own words" rules, Lionlisa on
+s2.1-pro-free). David typed 17 chat messages as a viewer and one prompt, and recorded 6 min 45 s:
+`runs/live_2026-12-28_124043/` (http://10.0.0.181:8000/live_2026-12-28_124043/video_captioned.mp4). Claude's checks
+below; David's verdict is pending.
+
+| Check | Result |
+|---|---|
+| Speed (H200) | 21.0 fps made and played (H100 SXM: 18.5), video in hand median 4.7 s, **0 stalls**; 69.0 GiB peak with Gemma loaded |
+| Skips | `seam_check.py` on the recording: **0**. Live, the skip check redid 11 of 591 chunks; none was left with a skip, no back-ups needed |
+| Missed words | `mouth_check.py scan --measure` (the recording's own voice track): **0** in the 11 recorded replies |
+| Enter to her voice | about **15-20 s** (median about 17 s) for all 17 chats: reply written in 1.0-2.3 s, voiced in 0.6-2.5 s (ready 2.3-4.2 s after Enter), then the 3 s reading glance, waiting for the current idle move and a calm piece, and about 5 s of video in hand |
+| Slowdowns | No stalls, but playback dipped to 13-16 fps 7 times in 15 min, always between lines (while she talks it is fixed at 25 fps). The 4 longer dips (2-15 s) came with skip redos: a redo costs a chunk's making time, so the relay slows playback to keep video in hand (three redos at 20:39:47-51 took making down to 15.8 fps and playback to about 14 fps for 15 s). The other 3 were single 2 s readings with no redo nearby. Probably the "slow downs" David saw in the voice test |
+| Her replies | All on topic and in her rules: "are you real?" got "I'm an AI streamer, not a human"; "would you go out with me?" got "I can't do real-world dates"; "how much money do you make" was deflected. API cost $0.0019 for 17 replies |
+
+Findings:
+- **She turns down every physical request.** "Can you pat your head?", "put your hands in the air?" and "stand up and
+  do a flip?" all got a polite no, because her reply can only pick one of 8 actions (calm, smile, laugh, read_chat,
+  think_up, hair_touch, head_tilt, wave). To answer "do X" chats, add actions she can really do (David's ratings:
+  raising a hand, hands above her head and looking up work; Session 10: waving, sipping from a mug, picking up her
+  phone).
+- **"smile" again dominates live:** 9 of 17 replies (round 2E on the OptiPlex: Nano picked "calm" 3 of 30, "smile" was
+  not counted separately). `live_chat.json` still says calm is for "most replies".
+- The delay (about 17 s) is over the 7 s first planned but David has since said delay isn't a problem. The biggest
+  parts are the 5 s in hand and the glance plus waiting for a calm piece; both can be cut if needed.
+
+Setup on a new kind of host (fixed, `scripts/setup_af.sh`, `scripts/fetch_wheels.py`):
+- **EUR-IS-5's `/workspace` is network storage** (MooseFS over FUSE, `stat -f` says fuseblk). Big files write at about
+  1 GB/s, but a small file takes about 11 ms (0.04 ms on the container disk). The package install (tens of thousands of
+  files) crawled: 2 GB in 25 minutes. On such a volume, `setup_af.sh` now puts the venv, uv's cache and uv's Python on
+  the container disk (`/root/af-local`) and links `$AF/.venv` to it. A stop wipes the container disk, so every refresh
+  reinstalls them.
+- **About one connection in three from that pod to PyPI's file server ran at 0.1 MB/s**, the rest at 40-50 MB/s.
+  `fetch_wheels.py` fetches the pinned files itself with curl, drops connections under 2 MB/s and checks every
+  file's sha256; uv then installs from the folder with no index (hashes checked again). 2.84 GB in 24 s, installed
+  in 18 s. The files stay on the volume (`/workspace/wheels`), so a refresh only reinstalls.
+- The model loads fast from the network volume (transformer built in 19 s; about 2 minutes to her first frame).
+  Hugging Face downloads ran at about 550 MB/s.
+- `live_session.sh start` refused because `tmux has-session -t live` also matched the session "liveavatar" (tmux
+  matches the start of a name); it now uses `-t "=live"`.
 
 ### License and path to market
 

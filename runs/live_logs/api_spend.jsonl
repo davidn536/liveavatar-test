@@ -2560,3 +2560,71 @@
 {"t": "2026-12-28T18:19:43Z", "purpose": "trial", "rid": "89e99bc6b41a", "service": "openrouter", "model": "mistralai/mistral-small-2603", "usd": 0.0002538, "estimated": false, "ok": true, "tokens_in": 1616, "tokens_out": 19, "tokens_reasoning": 0, "provider": "Mistral", "seconds": 1.77}
 {"t": "2026-12-28T18:19:43Z", "purpose": "trial", "rid": "b4908b30d3a8", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
 {"t": "2026-12-28T18:19:44Z", "purpose": "trial", "rid": "b4908b30d3a8", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 29, "status": 200, "seconds": 0.67, "audio_bytes": 39841}
+{"t": "2026-12-28T20:36:02Z", "purpose": "live", "rid": "aa563a02e61b", "reserve": 0.0003976, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:36:03Z", "purpose": "live", "rid": "aa563a02e61b", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 9.766e-05, "estimated": false, "ok": true, "tokens_in": 1263, "tokens_out": 209, "tokens_reasoning": 184, "provider": "Mistral", "seconds": 1.62}
+{"t": "2026-12-28T20:36:03Z", "purpose": "live", "rid": "de979603074a", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:36:05Z", "purpose": "live", "rid": "de979603074a", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 57, "status": 200, "seconds": 1.28, "audio_bytes": 385170}
+{"t": "2026-12-28T20:36:42Z", "purpose": "live", "rid": "1c5138d0f16e", "reserve": 0.00040924, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:36:43Z", "purpose": "live", "rid": "1c5138d0f16e", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 9.949e-05, "estimated": false, "ok": true, "tokens_in": 1318, "tokens_out": 202, "tokens_reasoning": 170, "provider": "Mistral", "seconds": 1.3}
+{"t": "2026-12-28T20:36:43Z", "purpose": "live", "rid": "b2d36718ec60", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:36:44Z", "purpose": "live", "rid": "b2d36718ec60", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 82, "status": 200, "seconds": 1.42, "audio_bytes": 487570}
+{"t": "2026-12-28T20:37:17Z", "purpose": "live", "rid": "e109c44a0a42", "reserve": 0.00042247, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:37:18Z", "purpose": "live", "rid": "e109c44a0a42", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00010231, "estimated": false, "ok": true, "tokens_in": 1383, "tokens_out": 198, "tokens_reasoning": 159, "provider": "Mistral", "seconds": 1.33}
+{"t": "2026-12-28T20:37:18Z", "purpose": "live", "rid": "ce434c7f0a93", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:37:20Z", "purpose": "live", "rid": "ce434c7f0a93", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 111, "status": 200, "seconds": 1.64, "audio_bytes": 618642}
+{"t": "2026-12-28T20:38:09Z", "purpose": "live", "rid": "453a2779346e", "reserve": 0.00043645, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:38:11Z", "purpose": "live", "rid": "453a2779346e", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00011943, "estimated": false, "ok": true, "tokens_in": 1452, "tokens_out": 288, "tokens_reasoning": 240, "provider": "Mistral", "seconds": 1.66}
+{"t": "2026-12-28T20:38:11Z", "purpose": "live", "rid": "781db602f103", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:38:13Z", "purpose": "live", "rid": "781db602f103", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 142, "status": 200, "seconds": 2.5, "audio_bytes": 913554}
+{"t": "2026-12-28T20:39:20Z", "purpose": "live", "rid": "f3096a0c5754", "reserve": 0.00045128, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:39:21Z", "purpose": "live", "rid": "f3096a0c5754", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 9.912e-05, "estimated": false, "ok": true, "tokens_in": 1528, "tokens_out": 126, "tokens_reasoning": 106, "provider": "Mistral", "seconds": 1.17}
+{"t": "2026-12-28T20:39:21Z", "purpose": "live", "rid": "4b85bc48bd51", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:39:21Z", "purpose": "live", "rid": "4b85bc48bd51", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 29, "status": 200, "seconds": 0.61, "audio_bytes": 176274}
+{"t": "2026-12-28T20:40:11Z", "purpose": "live", "rid": "c162a28f83c9", "reserve": 0.00046237, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:40:13Z", "purpose": "live", "rid": "c162a28f83c9", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.0001157, "estimated": false, "ok": true, "tokens_in": 1581, "tokens_out": 218, "tokens_reasoning": 171, "provider": "Mistral", "seconds": 1.54}
+{"t": "2026-12-28T20:40:13Z", "purpose": "live", "rid": "d15c4a543978", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:40:15Z", "purpose": "live", "rid": "d15c4a543978", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 175, "status": 200, "seconds": 2.07, "audio_bytes": 893074}
+{"t": "2026-12-28T20:40:55Z", "purpose": "live", "rid": "9b5e5465f49b", "reserve": 0.00047954, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:40:57Z", "purpose": "live", "rid": "9b5e5465f49b", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.0001176, "estimated": false, "ok": true, "tokens_in": 1660, "tokens_out": 203, "tokens_reasoning": 164, "provider": "Mistral", "seconds": 1.46}
+{"t": "2026-12-28T20:40:57Z", "purpose": "live", "rid": "3299ad9122a2", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:40:58Z", "purpose": "live", "rid": "3299ad9122a2", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 136, "status": 200, "seconds": 1.4, "audio_bytes": 671890}
+{"t": "2026-12-28T20:41:32Z", "purpose": "live", "rid": "e801f9cb2814", "reserve": 0.00048278, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:41:33Z", "purpose": "live", "rid": "e801f9cb2814", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00011849, "estimated": false, "ok": true, "tokens_in": 1674, "tokens_out": 204, "tokens_reasoning": 171, "provider": "Mistral", "seconds": 1.35}
+{"t": "2026-12-28T20:41:33Z", "purpose": "live", "rid": "89c54f58ee09", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:41:34Z", "purpose": "live", "rid": "89c54f58ee09", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 87, "status": 200, "seconds": 1.31, "audio_bytes": 458898}
+{"t": "2026-12-28T20:42:08Z", "purpose": "live", "rid": "1994ebe10947", "reserve": 0.00048282, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:42:10Z", "purpose": "live", "rid": "1994ebe10947", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00010748, "estimated": false, "ok": true, "tokens_in": 1673, "tokens_out": 131, "tokens_reasoning": 100, "provider": "Mistral", "seconds": 1.49}
+{"t": "2026-12-28T20:42:10Z", "purpose": "live", "rid": "fa9cd3eb0591", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:42:11Z", "purpose": "live", "rid": "fa9cd3eb0591", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 85, "status": 200, "seconds": 1.37, "audio_bytes": 471186}
+{"t": "2026-12-28T20:42:48Z", "purpose": "live", "rid": "e07b7aefd087", "reserve": 0.00048139, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:42:49Z", "purpose": "live", "rid": "e07b7aefd087", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00012406, "estimated": false, "ok": true, "tokens_in": 1663, "tokens_out": 245, "tokens_reasoning": 213, "provider": "Mistral", "seconds": 1.58}
+{"t": "2026-12-28T20:42:49Z", "purpose": "live", "rid": "21ea02930ee6", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:42:50Z", "purpose": "live", "rid": "21ea02930ee6", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 90, "status": 200, "seconds": 1.13, "audio_bytes": 393362}
+{"t": "2026-12-28T20:43:22Z", "purpose": "live", "rid": "73e22bc753c7", "reserve": 0.00048005, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:43:23Z", "purpose": "live", "rid": "73e22bc753c7", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00010388, "estimated": false, "ok": true, "tokens_in": 1653, "tokens_out": 114, "tokens_reasoning": 77, "provider": "Mistral", "seconds": 1.02}
+{"t": "2026-12-28T20:43:23Z", "purpose": "live", "rid": "6422474a1400", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:43:24Z", "purpose": "live", "rid": "6422474a1400", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 122, "status": 200, "seconds": 1.38, "audio_bytes": 671890}
+{"t": "2026-12-28T20:44:19Z", "purpose": "live", "rid": "217b50942813", "reserve": 0.00048492, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:44:20Z", "purpose": "live", "rid": "217b50942813", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00012159, "estimated": false, "ok": true, "tokens_in": 1676, "tokens_out": 224, "tokens_reasoning": 195, "provider": "Mistral", "seconds": 1.62}
+{"t": "2026-12-28T20:44:20Z", "purpose": "live", "rid": "27a0461122d3", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:44:21Z", "purpose": "live", "rid": "27a0461122d3", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 85, "status": 200, "seconds": 1.12, "audio_bytes": 364690}
+{"t": "2026-12-28T20:44:54Z", "purpose": "live", "rid": "192ad9fb7190", "reserve": 0.00048055, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:44:55Z", "purpose": "live", "rid": "192ad9fb7190", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00010994, "estimated": false, "ok": true, "tokens_in": 1657, "tokens_out": 153, "tokens_reasoning": 130, "provider": "Mistral", "seconds": 1.04}
+{"t": "2026-12-28T20:44:55Z", "purpose": "live", "rid": "af6d30a46f41", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:44:55Z", "purpose": "live", "rid": "af6d30a46f41", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 45, "status": 200, "seconds": 0.57, "audio_bytes": 196754}
+{"t": "2026-12-28T20:45:26Z", "purpose": "live", "rid": "ba080108cfe8", "reserve": 0.00047639, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:45:28Z", "purpose": "live", "rid": "ba080108cfe8", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.0001192, "estimated": false, "ok": true, "tokens_in": 1639, "tokens_out": 221, "tokens_reasoning": 191, "provider": "Mistral", "seconds": 2.3}
+{"t": "2026-12-28T20:45:28Z", "purpose": "live", "rid": "0b1634d8c0d6", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:45:29Z", "purpose": "live", "rid": "0b1634d8c0d6", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 76, "status": 200, "seconds": 0.98, "audio_bytes": 323730}
+{"t": "2026-12-28T20:46:02Z", "purpose": "live", "rid": "b3a42fb3f449", "reserve": 0.0004761, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:46:04Z", "purpose": "live", "rid": "b3a42fb3f449", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00011285, "estimated": false, "ok": true, "tokens_in": 1641, "tokens_out": 178, "tokens_reasoning": 147, "provider": "Mistral", "seconds": 1.11}
+{"t": "2026-12-28T20:46:04Z", "purpose": "live", "rid": "57175e3d2e39", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:46:05Z", "purpose": "live", "rid": "57175e3d2e39", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 85, "status": 200, "seconds": 1.38, "audio_bytes": 454802}
+{"t": "2026-12-28T20:46:46Z", "purpose": "live", "rid": "a049da284f00", "reserve": 0.00047665, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:46:47Z", "purpose": "live", "rid": "a049da284f00", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00011861, "estimated": false, "ok": true, "tokens_in": 1645, "tokens_out": 215, "tokens_reasoning": 182, "provider": "Mistral", "seconds": 1.32}
+{"t": "2026-12-28T20:46:47Z", "purpose": "live", "rid": "002a9c5580de", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:46:49Z", "purpose": "live", "rid": "002a9c5580de", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 88, "status": 200, "seconds": 1.48, "audio_bytes": 540818}
+{"t": "2026-12-28T20:47:32Z", "purpose": "live", "rid": "07000d754ed6", "reserve": 0.0004766, "service": "openrouter", "model": "mistralai/mistral-5-nano"}
+{"t": "2026-12-28T20:47:33Z", "purpose": "live", "rid": "07000d754ed6", "service": "openrouter", "model": "mistralai/mistral-5-nano", "usd": 0.00011061, "estimated": false, "ok": true, "tokens_in": 1644, "tokens_out": 162, "tokens_reasoning": 137, "provider": "Mistral", "seconds": 1.13}
+{"t": "2026-12-28T20:47:33Z", "purpose": "live", "rid": "cf4f260833cd", "reserve": 0.0, "service": "fish", "model": "s2.1-pro-free"}
+{"t": "2026-12-28T20:47:34Z", "purpose": "live", "rid": "cf4f260833cd", "service": "fish", "model": "s2.1-pro-free", "usd": 0.0, "ok": true, "bytes": 63, "status": 200, "seconds": 0.8, "audio_bytes": 307346}

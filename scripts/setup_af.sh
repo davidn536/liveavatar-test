@@ -23,6 +23,18 @@ REQ_SHA=ac908b220d2f70158ff152f9224a1ece0bde2ec5e527754573608b9fa2ccd0ce
 export PATH="$W/bin:$PATH"
 export UV_CACHE_DIR="$W/.cache/uv" UV_PYTHON_INSTALL_DIR="$W/.uv-python" UV_LINK_MODE=copy
 export UV_PYTHON_PREFERENCE=only-managed HF_HOME="$W/.cache/huggingface" HF_HUB_DISABLE_TELEMETRY=1
+# A network volume writes small files slowly (2026-12-28: EUR-IS-5's /workspace is MooseFS over FUSE; a small file took
+# about 11 ms there against 0.04 ms on the container disk, and the package install crawled, 2 GB in 25 minutes). On
+# such a volume the venv, uv's cache and uv's Python go on the container disk, and $AF/.venv is a link to the venv.
+# A stop wipes the container disk, so refresh reinstalls them after every start. Big files (the checkpoint, Gemma)
+# stay on the volume: they write at about 1 GB/s there.
+LOCAL=/root/af-local
+NETVOL=0
+if [[ $(stat -f -c %T "$W") == fuse* ]]; then
+  NETVOL=1
+  export UV_CACHE_DIR=$LOCAL/uv-cache UV_PYTHON_INSTALL_DIR=$LOCAL/uv-python
+  echo "network volume ($(stat -f -c %T "$W")): the venv and uv's files go on the container disk, $LOCAL"
+fi
 
 STEP=start
 trap 'echo "AF SETUP FAILED at: $STEP"' ERR
@@ -55,6 +67,17 @@ done
 step "packages: pinned dependencies with checksums, then AvatarForever's own two packages"
 echo "$REQ_SHA  $REQ" | sha256sum -c --quiet
 PY=$AF/.venv/bin/python
+if (( NETVOL )); then
+  [[ -L $AF/.venv ]] || rm -rf -- "${AF:?}/.venv"
+  [[ -x $LOCAL/venv/bin/python ]] || uv venv -q --python 3.11 "$LOCAL/venv"
+  ln -sfn "$LOCAL/venv" "$AF/.venv"
+  # The same pod reached PyPI's file server over a slow route about one connection in three (0.1 MB/s against
+  # 40-50 MB/s), so fetch_wheels.py fetches the pinned files itself, dropping slow connections, and checks each
+  # file's sha256. The files stay on the volume (a few big files are fine there), so after a restart only the
+  # 18-second install from them runs again.
+  python3 -I "$W/scripts/fetch_wheels.py" "$REQ" "$W/wheels"
+  uv pip install -q --python "$PY" --require-hashes --no-index --find-links "$W/wheels" -r "$REQ"
+fi
 [[ -x $PY ]] || uv venv -q --python 3.11 "$AF/.venv"
 uv pip install -q --python "$PY" --require-hashes -r "$REQ"
 uv pip install -q --python "$PY" --no-deps -e "$AF/packages/ltx-core" -e "$AF/packages/ltx-pipelines"
