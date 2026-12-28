@@ -7,7 +7,7 @@ No model weights: AvatarForever's real chunk loop runs on a tiny 64x64 latent wi
   2. Live with redo skips and back-ups (scripted check scores): the Emitter sends every chunk exactly once, in order,
      each with its kept try's frames, and a chunk redone by a back-up is sent with its new frames, never the old.
   3. The director: a prompt waits for the mannerism to end plus one calm chunk (two after a prompt of David's);
-     durations 1/3/5/10 s run 1/3/4/8 chunks; prompts keep their order; answers never change; the idle rotation
+     durations 1/3/5/10/15/20 s run 1/3/4/8/12/16 chunks; prompts keep their order; answers never change; the idle rotation
      uses only the kept mannerisms, never the same one twice in a row; the predicted start time is right.
   4. The message format: round trip, frame splitting, and refusing bad sizes.
 Run: localcheck/afcpu/bin/python -I -W ignore dev/tests/test_live.py
@@ -213,7 +213,8 @@ def test_director():
             gaps.append(run_len)
             run_len = 0
     check("3k calm gaps of 3-5 chunks between mannerisms", set(gaps) <= {3, 4, 5}, str(sorted(set(gaps))))
-    check("3l durations: 1/3/5/10 s -> 1/3/4/8 chunks", D.DURATION_CHUNKS == {1: 1, 3: 3, 5: 4, 10: 8})
+    check("3l durations: 1/3/5/10/15/20 s -> 1/3/4/8/12/16 chunks",
+          D.DURATION_CHUNKS == {1: 1, 3: 3, 5: 4, 10: 8, 15: 12, 20: 16})
     t = D.clean_text("  hi\x00 there\n\n" + "x" * 900)
     check("3m prompt text: one line, no control characters, capped, ends in a full stop",
           "\x00" not in t and "\n" not in t and len(t) <= 601 and t.endswith(".") and t.startswith("hi there"))

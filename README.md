@@ -21,7 +21,7 @@ relaxed streamer. Delay isn't a problem (about 7 s was the first target; streame
 comments), about 20 fps is fine, and a low-light phone look is fine. When she
 isn't talking she must look natural, and different each time. This phase is research and testing, not going live.
 
-## 2. Where we are now (2026-12-27)
+## 2. Where we are now (2026-12-28)
 
 - **The model is AvatarForever** (LTX-2.3 22B, audio-driven, streaming; github.com/leeruibin/avatarforever, commit
   de4deb6). David: "much, much better" than everything else tried. It runs at about 20-25 fps of denoising on one
@@ -32,16 +32,19 @@ isn't talking she must look natural, and different each time. This phase is rese
   - 03 redoes pieces with a skip; this works.
   - 04 redoes missed words; this does not work.
   - 05 is the live hook.
-- **Current work: the live test bench**, built and tested on the OptiPlex 2026-12-25, **not yet run on the GPU**.
+- **Current work: the live test bench**, built 2026-12-25, **first run on the GPU 2026-12-28: it works** (18.5 fps,
+  69 GiB peak, about 12 s from Send to screen, the pod switches itself off on Stop; `results.md`, "Live bench on
+  the GPU").
   - David watches her live at http://10.0.0.181:8000/live/ and types prompts.
   - Between his prompts she rotates through idle mannerisms.
   - It has a Record button, frame-rate and prompt displays, and rating buttons (Good / Acceptable / Bad per
     prompt, saved to `prompt_ratings.json`).
   - It has many money-safety auto-stops.
   - Design: `live_bench_plan.md`; details: `results.md`, "Live test bench".
-- **The GPU test was attempted 2026-12-27.** The stopped pod's host was full, and David chose to wait. The step-by-step
-  plan is section 8, "The live bench GPU test".
-- **Money:** $60 cap (all prepaid credit). About $51.17 spent, balance $8.83 on 2026-12-27, 8.97 GPU hours in all.
+- **David's prompt ratings** are in `prompt_ratings.md`: simple arm and head moves work (raise a hand, hands above
+  her head, look up); fiddly ones don't (hair bun, sleeve, necklace, bicep, standing up).
+- **Money:** $80 cap (all prepaid credit; David added $20 on 2026-12-28). About $54.6 spent, balance $25.40 on
+  2026-12-28, 9.50 GPU hours in all.
   The stopped pod's 150 GB volume costs $1.00 a day. Keep at least $3; at $0 Runpod deletes the pod and its disk.
   The full tally is in `results.md`, "GPU time and cost tally".
 
@@ -106,17 +109,18 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 - Before publishing any patch: add LTX license change notices to patches 01 and 02 (03-05 have them).
 - **Her voice.** `CLAUDE.md` names Qwen3-TTS (an invented voice, cloned for consistency), but every clip since
   Session 2 uses David's Fish Audio mp3s (`inputs/fish_script*.mp3`, `inputs/s8_fish_*.mp3`, and the uploads named
-  `inputs/uploads/Lionlisa-*.mp3`), or silence for idle. Not yet recorded: whether
-  "Lionlisa" is a stock Fish voice or a clone, and its terms. The live text-to-speech engine is also undecided.
+  `inputs/uploads/Lionlisa-*.mp3`), or silence for idle. **David (2026-12-27): "Lionlisa" is a Fish Audio stock
+  voice, and Fish Audio is the voice for testing.** Still open: the product's own voice and live engine (check Fish's
+  terms, or self-host a model such as Qwen3-TTS).
 - **Her picture.** The bench and Sessions 6-10 use `inputs/mobile_low2_448x832.png`, one of David's test-only pictures
   that copies a real streamer's room and reads early-20s. The product needs its own picture: invented, clearly about
   30, in a room that isn't copied (`inputs/persona51.png`, the earlier wide pick, follows the rules).
 
 ## 7. Next steps (as planned)
 
-1. **GPU test of the live bench**, about 35 min, about $2.60, following section 8. Check in with David first: show
-   the price and stock, and wait until he says he's at his computer and ready.
-2. Live voice: stream TTS audio in instead of silence. This is the next big step after the bench works.
+1. More live prompt tests (section 8), now with 15 s and 20 s lengths. Check in with David first: show the price and
+   stock, and wait until he says he's at his computer and ready.
+2. Live voice (David, 2026-12-28: Fish Audio for testing): stream TTS audio in instead of silence. This is the next big step after the bench works.
 3. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,
    and a model whose license allows commercial use (the LTX AUP bans explicit content and training on outputs).
 
@@ -209,8 +213,8 @@ stop) at the end. Never leave it unwatched.
 
 ### Money runway
 
-- $8.83 left on 2026-12-27, out of the $60 cap. The stopped pod's storage costs $1.00 a day; a live test costs about
-  $2.60. With no GPU use, the $3 floor is about 6 days away.
+- $25.40 left on 2026-12-28, out of the $80 cap. The stopped pod's storage costs $1.00 a day; a live test costs about
+  $2.60. With no GPU use, the $3 floor is about 22 days away.
 - Before the balance nears $3, ask David to choose: add credit (only he can, and only he raises the cap), or delete
   the pod. Everything on its volume can be rebuilt with `setup`; run outputs are copied back after each run.
 - At $0 Runpod stops every pod and deletes a pod's volume. Never keep two pods' volumes.

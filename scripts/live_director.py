@@ -25,8 +25,9 @@ MAX_QUEUE = 10        # prompts waiting at once
 LIB_PATH = Path(__file__).resolve().parent.parent / "inputs" / "s8_prompts.json"
 FIRST_CHUNK_S = 1.0   # chunk 0: 25 frames
 CHUNK_S = 1.28        # every later chunk: 32 frames at 25 fps
-# Seconds David can choose -> chunks (rounded up to whole chunks: 1.28, 3.84, 5.12, 10.24 s).
-DURATION_CHUNKS = {1: 1, 3: 3, 5: 4, 10: 8}
+# Seconds David can choose -> chunks (rounded up to whole chunks: 1.28, 3.84, 5.12, 10.24, 15.36, 20.48 s).
+# 15 and 20 s added 2026-12-28 (David).
+DURATION_CHUNKS = {1: 1, 3: 3, 5: 4, 10: 8, 15: 12, 20: 16}
 MAX_TEXT = 600
 
 

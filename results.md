@@ -49,6 +49,8 @@ One section per model and session. Copy the "tracking-sheet row" at the end of e
 | Session 10 on Secure H100 SXM (David's fallback, 20:10). Created cgg3uzdxkyrqsn (liveavatar-af-sxm), US-NE-1, CUDA 13.2 host, minCudaVersion 13.0, 26 vCPU, 251 GB RAM, 150 GB /workspace, auto-stop 23:14:43. Read back RUNNING. Fresh setup 20:15-20:33 (setup_base 2 min; packages 9 min; Gemma 24.4 GB in about 4 min, run early in parallel; checkpoint 46.2 GB in about 6 min; mouth venv 2 min; torch 2.11.0+cu130 on driver 595). Batch session10c started 20:33:18, BATCH DONE 21:46:57 (10 runs, all OK, all copied back sha256-checked). Pod stopped 21:48:30 (read back EXITED). Balance read $11.95 after (from $18.70 before the NVL pod): about $6.75 for the session, NVL pod and storage included. The new pod (150 GB) and the old one (200 GB) are both stopped, together about $2.40/day of storage | 2026-12-24 20:14:57 to 21:48:30 | cgg3uzdxkyrqsn | H100 SXM (Secure) | 4.39 + disk | 8.97 | ~$48.05 |
 | Old pod deleted on David's go: ypj0juaqn3yowj (liveavatar-test, AP-JP-1, 200 GB), read first (EXITED), terminated, read back 'pod not found'; list-pods shows only cgg3uzdxkyrqsn (EXITED, 150 GB, about $1/day stopped). Its runs were all on the OptiPlex already. Balance read $10.60 (storage of both pods since 21:48) | 2026-12-25 08:06 | ypj0juaqn3yowj | - | - | 8.97 | ~$49.40 |
 | Live bench GPU test: David's go 2026-12-27. Balance read $8.83 before (list-pod-billing: no GPU time since 2026-12-24, storage $1.00/day). Stock read (get-gpu-type, Secure, CUDA >= 13.0): H100 SXM HIGH overall, LOW in US-NE-1; get-capacity: H100 SXM and H200 SXM High on CUDA 13.2 hosts, H100 PCIe/NVL and H200 NVL out. Start refused at 09:08 ("not enough free GPUs on the host machine"); read back EXITED, nothing billed | 2026-12-27 09:08 | cgg3uzdxkyrqsn | - | - | 8.97 | ~$51.17 (storage included) |
+| Live bench GPU test, second try: David's go 2026-12-28 04:19 UTC ("yes I'm here, start the pod"). Balance read $7.77 before. Stock read (get-gpu-type, CUDA >= 13.0): Secure H100 SXM MEDIUM in US-NE-1 ($4.39/h); Community NONE; Secure H100 PCIe LOW (US-KS-2, $2.89), H100 NVL LOW (US-CA-2, US-KS-2, $3.19). Start refused at 04:20, 04:22, 04:25, 04:27 and 04:30 (host full); David chose to keep retrying for 20 min. Started at 04:32:15 with auto-stop 05:32 (1 h, not 3, so a runaway couldn't take the low balance to $0). David added $20 of credit at about 04:40 (balance read $27.25); cap now $80, all credit loaded | 2026-12-28 04:32:15 | cgg3uzdxkyrqsn | H100 SXM (Secure, CUDA 13.2) | 4.39 + disk | 8.97 | ~$52.2 (storage included) |
+| Stopped by the bench itself: Stop pressed (pod off) at 05:04:09, the pod's own stop command succeeded at 05:04:12, read back EXITED. About 32 min of GPU (refresh 4.5 min, model load 6 min, live 21 min). Balance read $25.40 after | 2026-12-28 05:04:12 | cgg3uzdxkyrqsn | | 0 while stopped; disk $1.00/day | 9.50 | ~$54.6 |
 
 ### Inputs
 
@@ -845,6 +847,41 @@ David asked to watch her live and prompt her himself (plan in `live_bench_plan.m
   `test_lora_match.py` uses a temporary folder instead of a scratch path.
 - Docs: README section 8 ("Running a GPU session") and a glossary; CLAUDE.md now points to the README for the current
   state, and its stale lines are marked as history; Session 3's verdict is filled in (above).
+
+### Live bench on the GPU (2026-12-28, 04:32-05:04 UTC, Secure H100 SXM, about $2.35)
+
+The first real run of the live bench (`live_session.sh refresh`, then `start`, defaults: Gemma kept on the GPU,
+448x832, seed 420, 5 s of video in hand). David typed his own prompts and rated them on the page; Claude only logged
+(`live_probe.py watch`). Logs: `runs/live_logs/` (`live_af.log`, `bench.out`, `session_20261228_044031_1.jsonl`,
+`probe_watch.csv`). No recording was made.
+
+- **Start-up:** refresh 4.5 min (tools back, patches 01-05 re-applied, live patch found; RUNPOD_POD_ID and
+  RUNPOD_API_KEY are only in the container's environment, which the bench reads). Bench start to live: about 6 min
+  (6 idle prompts encoded in 114 s, transformer built in 98.6 s, first video at 04:43).
+- **Speed:** made 18.5 fps (median of 2 s readings; per minute 16.4-19.1, and 13 in the last two minutes, when
+  redos bunched up), played 18.4 fps, video in hand 4.8 s (median). Below the proposed 20 fps mark; play followed
+  generation, so she played a little slow rather than pausing.
+- **Stalls:** 2, at 05:01:21 and 05:02:15 (the slow last two minutes).
+- **GPU memory:** 67.2 GiB in use, 69.2 GiB peak (torch); nvidia-smi showed 76.4 GiB with the cache. Fits without
+  `--gemma-offload`.
+- **Skips:** 685 chunks, 26 redone (39 tries, at most 6 on one chunk), 3 back-ups, 1 chunk left with a skip.
+- **Delay, Send to on screen:** median 11.9 s, 10.2-17.7 s (to within the logger's 2 s); 3 of 21 over 15 s (#10,
+  #11, #20).
+- **The self-stop works:** Stop (pod off) at 05:04:09; the pod's own stop command succeeded at 05:04:12; `get-pod`
+  read EXITED.
+- **David's ratings** (21 prompts, 1-20 s; `prompt_ratings.md`):
+  - Good: raise your right hand; look up toward the ceiling; lift both hands above your head; the Session 10
+    phone-up wording; a sip from a water bottle (good at 10 s, bad at 5 s); finger on lip (good at 10 s, bad at 3 s).
+  - Bad: hair up in a bun, flex your bicep, roll up her sleeve, tongue out, plays with her necklace (bad again),
+    stand up from her chair, sniff her armpit.
+  - Idle mannerisms: hair touch good (twice), head turn good, hair tuck good once and acceptable once.
+  - Not rated: #16 (stand up, hands above head) and #18-#21. Those four asked her to undress (lift her shirt to show
+    her belly button, take her shirt off, put on and take off a white t-shirt), which is outside the project's
+    non-explicit test rule and LTX's AUP; Claude raised it with David.
+- **Page changes after the test (David asked):** 15 s and 20 s lengths (12 and 16 chunks); his prompts in bold red
+  (now playing, waiting list, rating list, and the recording's panel); the prompt box moved above the rating list.
+  Tested on the stand-in model (`test_live.py` ALL PASS; a 20 s and a 15 s prompt ran 16 and 12 chunks; a 4 s
+  prompt is refused).
 
 ### License and path to market
 

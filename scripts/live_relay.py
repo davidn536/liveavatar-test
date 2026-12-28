@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import live_proto as P  # noqa: E402
 import prompt_ratings as R  # noqa: E402
-from live_director import chunk_start_s  # noqa: E402
+from live_director import DURATION_CHUNKS, chunk_start_s  # noqa: E402
 
 FPS = 25
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
@@ -291,6 +291,7 @@ class Recorder:
         styles = [
             ("Small", 15, "&H00B0B0B0", 0, 7, 20), ("Clock", 40, "&H00FFFFFF", 1, 7, 46),
             ("Head", 16, "&H0080D0FF", 1, 7, 110), ("Now", 21, "&H00FFFFFF", 0, 7, 134),
+            ("NowUser", 21, "&H004D4DFF", 1, 7, 134), ("QueueUser", 16, "&H004D4DFF", 1, 7, 354),
             ("QHead", 16, "&H0080D0FF", 1, 7, 330), ("Queue", 16, "&H00D8D8D8", 0, 7, 354),
             ("THead", 16, "&H00A0FFA0", 1, 7, 480), ("Draft", 19, "&H00FFFFFF", 0, 7, 504),
             ("Sent", 18, "&H00FFC0FF", 1, 7, 630), ("Foot", 15, "&H00A0A0A0", 0, 1, 20),
@@ -324,7 +325,12 @@ class Recorder:
         fields = ["Head", "Now", "QHead", "Queue", "THead", "Draft", "Sent", "Foot"]
         for idx, (start, panel) in enumerate(changes):
             end = changes[idx + 1][0] if idx + 1 < len(changes) else n
+            mine = str(panel[0]).startswith("NOW: YOUR PROMPT")
             for style, text in zip(fields, panel):
+                if style == "Now" and mine:
+                    style = "NowUser"      # David's prompts: bold red
+                elif style == "Queue":
+                    style = "QueueUser"    # only his prompts wait
                 ev(start / FPS, end / FPS, style, text)
         sub = job["dir"] / "captions.ass"
         sub.write_text("\n".join(ass) + "\n")
@@ -686,8 +692,10 @@ class Handler(BaseHTTPRequestHandler):
                 seconds = int(body.get("seconds", 3))
             except (TypeError, ValueError):
                 seconds = 0
-            if not text or seconds not in (1, 3, 5, 10):
-                return self._json(400, {"error": "type a prompt and pick 1, 3, 5 or 10 s"})
+            if not text or seconds not in DURATION_CHUNKS:
+                d = sorted(DURATION_CHUNKS)
+                return self._json(400, {"error": "type a prompt and pick " + ", ".join(map(str, d[:-1]))
+                                        + f" or {d[-1]} s"})
             cid = uuid.uuid4().hex[:12]
             if not st.link.send({"t": "prompt", "text": text, "seconds": seconds, "full": bool(body.get("full")),
                                  "client_id": cid}):
@@ -753,7 +761,7 @@ main { display: flex; gap: 1rem; padding: 1rem; align-items: flex-start; flex-wr
 #panel { flex: 1; min-width: 340px; max-width: 560px; }
 .box { background: #221f2a; border-radius: 8px; padding: .7rem .9rem; margin-bottom: .8rem; }
 .clock { font-size: 2rem; font-weight: bold; } .head { color: #8cf; font-weight: bold; font-size: .85rem; }
-.now { font-size: 1.15rem; margin-top: .2rem; } .kind-user { color: #fbf; } .kind-mannerism { color: #9df; }
+.now { font-size: 1.15rem; margin-top: .2rem; } .kind-user { color: #ff4d4d; font-weight: bold; } .kind-mannerism { color: #9df; }
 .kind-calm { color: #ccc; } .small { color: #aaa; font-size: .85rem; }
 textarea { width: 100%; box-sizing: border-box; height: 4.5rem; background: #110f15; color: #fff; border: 1px solid #444;
            border-radius: 6px; padding: .5rem; font-size: 1rem; }
@@ -763,11 +771,12 @@ button.on { background: #b02040; } button.sel { background: #6a5acd; } button.da
 #send { background: #2a7a4a; } #send:hover { background: #349a5c; }
 .warn { color: #fc6; } .err { color: #f77; } .rec { color: #f55; font-weight: bold; }
 ul { margin: .3rem 0 0 1.1rem; padding: 0; } li { margin: .15rem 0; }
+#queue li { color: #ff4d4d; font-weight: bold; }
 a { color: #9cf; }
 .rate { display: flex; align-items: center; gap: .4rem; padding: .3rem 0; border-top: 1px solid #332f3d; }
 .rate:first-child { border-top: 0; } .rname { flex: 1; font-size: .9rem; } .rmeta { color: #999; font-size: .78rem; }
 .rate.onscreen .rname::before { content: "ON SCREEN  "; color: #f9a; font-size: .72rem; font-weight: bold; }
-.rate.kind-user .rname { color: #fbf; } .rate.kind-mannerism .rname { color: #9df; } .rate.kind-calm .rname { color: #ccc; }
+.rate.kind-user .rname { color: #ff4d4d; font-weight: bold; } .rate.kind-mannerism .rname { color: #9df; } .rate.kind-calm .rname { color: #ccc; }
 .rb { padding: .3rem .55rem; font-size: .82rem; margin: 0; white-space: nowrap; }
 .rb.picked[data-r="good"] { background: #2a7a4a; } .rb.picked[data-r="acceptable"] { background: #a07a20; }
 .rb.picked[data-r="bad"] { background: #a03030; }
@@ -780,22 +789,23 @@ a { color: #9cf; }
   <div class="box"><div class="clock" id="clock">-</div>
     <div class="head" id="nowhead">NOW</div><div class="now" id="now">-</div>
     <div class="small" id="queue"></div></div>
+  <div class="box">
+    <textarea id="text" maxlength="600" placeholder="Type a prompt, e.g. She stretches her arms above her head, then relaxes."></textarea>
+    <div><span class="small">Duration:</span>
+      <button class="dur" data-s="1">1 s</button><button class="dur sel" data-s="3">3 s</button>
+      <button class="dur" data-s="5">5 s</button><button class="dur" data-s="10">10 s</button>
+      <button class="dur" data-s="15">15 s</button><button class="dur" data-s="20">20 s</button>
+      <button id="send">Send</button></div>
+    <label class="small"><input type="checkbox" id="full"> use my text as the whole prompt (otherwise it goes into
+      her usual scene description)</label>
+    <div class="small" id="sendmsg">Enter sends, Shift+Enter is a new line. Your prompt waits for her current mannerism to finish.</div>
+  </div>
   <div class="box"><div class="head">RATE HER PROMPTS (newest first)</div>
     <div id="rates"></div><div class="small" id="noaired">Her prompts show here as she plays them.</div>
     <div class="small warn" id="ratepause" style="display:none">List paused while your mouse is over it.</div>
     <div class="small" style="margin-top:.4rem">Good: the prompt works · Acceptable: doesn't always work, or doesn't
       quite do what it should, but looks natural · Bad: doesn't work at all. Click again to clear.
       <a href="/prompt_ratings.html" target="_blank">All ratings</a> <span id="ratemsg"></span></div></div>
-  <div class="box">
-    <textarea id="text" maxlength="600" placeholder="Type a prompt, e.g. She stretches her arms above her head, then relaxes."></textarea>
-    <div><span class="small">Duration:</span>
-      <button class="dur" data-s="1">1 s</button><button class="dur sel" data-s="3">3 s</button>
-      <button class="dur" data-s="5">5 s</button><button class="dur" data-s="10">10 s</button>
-      <button id="send">Send</button></div>
-    <label class="small"><input type="checkbox" id="full"> use my text as the whole prompt (otherwise it goes into
-      her usual scene description)</label>
-    <div class="small" id="sendmsg">Enter sends, Shift+Enter is a new line. Your prompt waits for her current mannerism to finish.</div>
-  </div>
   <div class="box">
     <button id="rec">● Record</button> <span id="recmsg" class="small"></span><br>
     <button id="alive">I'm still here</button> <span id="idle" class="small"></span><br>

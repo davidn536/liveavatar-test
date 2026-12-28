@@ -135,7 +135,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("prompt")
     s.add_argument("text")
-    s.add_argument("--seconds", type=int, default=3, choices=(1, 3, 5, 10))
+    s.add_argument("--seconds", type=int, default=3, choices=(1, 3, 5, 10, 15, 20))
     s.add_argument("--timeout", type=float, default=120.0)
     w = sub.add_parser("watch")
     w.add_argument("--minutes", type=float, default=5.0)
