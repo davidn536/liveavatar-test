@@ -19,6 +19,9 @@ clip (no trimming: 16 kHz mono for the model, 48 kHz mono for playback), sends i
 plays after Sound on) and into recordings (muxed into video.mp4). While she talks, video plays at exactly 25 fps;
 before a line starts, the relay builds a lead (slower idle, and if that isn't enough, a short hold), so the GPU's
 slower rate doesn't make her pause mid-sentence.
+Chat replies (2026-12-28): David types a chat message as a viewer; scripts/live_chat.py has a cheap OpenRouter model
+write her short reply (persona and rules in inputs/live_chat.json; every paid call logged and capped) and Fish Audio
+voice it; the reply then goes out exactly like one of his clips. Optionally she glances down to read it first.
 Standard library only (plus ffmpeg for recordings and clips). Test only: AI-generated video, non-explicit prompts.
 """
 from __future__ import annotations
@@ -42,6 +45,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import live_chat as LC  # noqa: E402
 import live_proto as P  # noqa: E402
 import prompt_ratings as R  # noqa: E402
 from live_director import DURATION_CHUNKS, chunk_start_s  # noqa: E402
@@ -234,6 +238,170 @@ class Voices:
             if secs is not None and secs <= MAX_LINE_S:
                 out.append({"id": rel, "label": clip_label(f), "seconds": round(secs, 1)})
         return out
+
+
+def decode_audio(ffmpeg: str, data: bytes, rate: int) -> bytes:
+    """Audio file bytes -> mono s16le at rate (resampled only, never trimmed)."""
+    r = subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-i", "pipe:0", "-vn", "-ac", "1", "-ar",
+                        str(rate), "-f", "s16le", "-"], input=data, capture_output=True, timeout=60, check=False)
+    if r.returncode != 0 or not r.stdout:
+        raise ValueError(f"ffmpeg could not read the reply audio: {r.stderr.decode(errors='replace')[-200:]}")
+    return r.stdout[:len(r.stdout) // 2 * 2]
+
+
+class ChatDesk:
+    """Chat messages David types as a viewer: one at a time, the brain's reply, her voice, then out as a line."""
+
+    MAX_WAITING = 4
+    DROP_AFTER_S = 120.0     # a reply the pod stopped listing this long ago, and that never played, was dropped
+
+    def __init__(self, state, a):
+        self.st = state
+        self.a = a
+        self.lock = threading.Lock()
+        self.setup_lock = threading.Lock()
+        self.items: collections.deque = collections.deque(maxlen=10)
+        self.jobs: queue.Queue = queue.Queue(maxsize=self.MAX_WAITING)
+        self.chat = None            # live_chat.Chat, made on the first message (a config error shows there)
+        self.ids = iter(range(1, 1_000_000))
+        self.cfg = None
+        self.runs = Path(getattr(a, "runs", ROOT / "runs"))
+        self.config_path = Path(getattr(a, "chat_config", None) or LC.CONFIG)
+        self.ledger = Path(getattr(a, "chat_ledger", None) or LC.LEDGER)
+        self.model = getattr(a, "chat_model", None) or None
+        self.log_path = self.runs / "live_logs" / "chat_log.jsonl"
+        self.audio_dir = self.runs / "live_logs" / "chat_audio"
+        self._spent = (0.0, None, None)
+        threading.Thread(target=self._worker, daemon=True, name="chat").start()
+
+    def _setup(self):
+        with self.setup_lock:
+            if self.chat is None:
+                cfg = LC.load_config(self.config_path)
+                budget = LC.Budget(self.ledger, float(cfg.get("budget_usd", 5.0)), purpose="live")
+                self.chat, self.cfg = LC.Chat(cfg, budget, self.model), cfg
+            return self.chat
+
+    def _state(self, it: dict, now: float) -> str:
+        """An item's state as the page shows it: a sent reply becomes speaking, spoken or dropped."""
+        s = it.get("state")
+        if s != "queued":
+            return s
+        line = it.get("line")
+        if line is not None and line.get("started"):
+            return "spoken" if now - line.get("started_at", now) > (it.get("seconds") or 0) + 1 else "speaking"
+        if (line is None or self.st.lines.get(it.get("client_id")) is not line
+                or now - line.get("seen", now) > self.DROP_AFTER_S):
+            return "dropped"     # refused late, cut by a restart or a lost link: it will never play
+        return "queued"
+
+    def submit(self, name: str, text: str, read_first: bool) -> dict:
+        name, text = LC.clean_viewer(name, text)
+        if not text:
+            raise ValueError("type a chat message")
+        chat = self._setup()
+        now = time.time()
+        with self.lock:      # a reply still to come: no glance, or every glance would play before any reply
+            waiting = any(self._state(it, now) in ("thinking", "voicing", "queued") for it in self.items)
+        read_first = bool(read_first) and not waiting
+        item = {"id": next(self.ids), "name": name, "text": text, "state": "thinking", "t": time.time(),
+                "model": chat.brain.model, "read_first": read_first}
+        if waiting:
+            item["note"] = "no glance: she has a reply waiting"
+        try:
+            self.jobs.put_nowait(item)
+        except queue.Full:
+            raise ValueError(f"{self.MAX_WAITING} chat messages are already waiting for her") from None
+        with self.lock:
+            self.items.append(item)
+        if read_first:       # she glances down to read it while the reply is written and voiced
+            rf = self.cfg.get("read_first") or {}
+            if rf.get("text") and not self.st.link.send({"t": "prompt", "text": rf["text"],
+                                                         "seconds": int(rf.get("seconds", 3)), "full": False,
+                                                         "client_id": "read-" + uuid.uuid4().hex[:8]}):
+                item["note"] = "not connected to the GPU: no glance"
+        return item
+
+    def _worker(self):
+        while True:
+            item = self.jobs.get()
+            try:
+                self._handle(item)
+            except Exception as exc:      # keep the desk alive whatever happens to one message
+                item.update(state="error", error=f"{type(exc).__name__}: {exc}"[:300])
+            self._log(item)
+
+    def _handle(self, item: dict):
+        chat = self.chat
+        st = self.st
+        t0 = time.time()
+        try:
+            r = chat.brain.reply(item["name"], item["text"], list(chat.history))
+        except LC.ChatError as exc:
+            item.update(state="error", error=str(exc)[:300])
+            return
+        item.update(say=r["say"], action=r["action"], brain_s=r["seconds"], usd=r["usd"], flags=r["flags"],
+                    provider=r.get("provider"), state="voicing")
+        try:
+            audio, vusd, vsecs = chat.voice.speak(r["say"], "wav")
+        except LC.ChatError as exc:
+            item.update(state="error", error=str(exc)[:300])
+            return
+        item.update(voice_s=round(vsecs, 2), voice_usd=vusd)
+        try:
+            self.audio_dir.mkdir(parents=True, exist_ok=True)
+            f = self.audio_dir / time.strftime(f"%Y-%m-%d_%H%M%S_{st.run_tag}_{item['id']}.wav")
+            f.write_bytes(audio)
+            item["audio_file"] = str(f.relative_to(self.runs))
+        except OSError:
+            pass
+        pcm16, pcm48 = decode_audio(self.a.ffmpeg, audio, MODEL_RATE), decode_audio(self.a.ffmpeg, audio, PLAY_RATE)
+        secs = len(pcm16) / 2 / MODEL_RATE
+        if secs > MAX_LINE_S:
+            item.update(state="error", error=f"her reply is {secs:.0f} s, longer than {MAX_LINE_S:g} s")
+            return
+        label = f'chat {item["name"]}: "{item["text"][:60]}" / she says: "{r["say"][:140]}"'
+        code, res = st.send_line(pcm16, pcm48, label, r["action_text"],
+                                 {"chat": {k: item.get(k) for k in ("id", "name", "text", "say", "action", "model")}})
+        item["ready_s"] = round(time.time() - t0, 2)
+        if code != 200:
+            item.update(state="error", error=res.get("error", "not sent"))
+            return
+        item.update(state="queued", line_id=res.get("id"), seconds=res.get("seconds"), client_id=res["client_id"],
+                    line=st.lines.get(res["client_id"]))
+        # only a reply that was sent joins the history her next replies follow on from
+        chat.history.append({"name": r["name"], "text": r["text"], "say": r["say"], "action": r["action"]})
+
+    def _log(self, item: dict):
+        try:
+            self.log_path.parent.mkdir(parents=True, exist_ok=True)
+            row = {k: v for k, v in item.items() if k != "line"}
+            row["t"] = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(item["t"]))
+            with self.log_path.open("a") as f:
+                f.write(json.dumps(row) + "\n")
+        except OSError:
+            pass
+
+    def view(self) -> dict:
+        now = time.time()
+        out = []
+        with self.lock:
+            items = list(self.items)
+        for it in reversed(items):
+            v = {k: it.get(k) for k in ("id", "name", "text", "state", "say", "action", "brain_s", "voice_s",
+                                        "ready_s", "usd", "flags", "error", "line_id", "seconds", "model", "note")}
+            v["state"] = self._state(it, now)
+            out.append(v)
+        spent = cap = spend_error = None
+        if self.chat is not None:
+            if now - self._spent[0] > 2.0:       # the page asks every 0.4 s; read the log at most every 2 s
+                try:
+                    self._spent = (now, self.chat.budget.spent(), None)
+                except Exception as exc:         # a broken log line stops paid calls; say so on the page
+                    self._spent = (now, None, str(exc)[:200])
+            spent, spend_error, cap = self._spent[1], self._spent[2], self.chat.budget.cap
+        return {"items": out, "spent_usd": spent, "cap_usd": cap, "spend_error": spend_error,
+                "model": self.chat.brain.model if self.chat else self.model}
 
 
 # ---- recording ------------------------------------------------------------------------------------------------------
@@ -508,6 +676,7 @@ class State:
         self.max_lead_s = float(getattr(a, "max_lead_s", 18.0))
         self.recorder = Recorder(self, a)
         self.link: PodLink | None = None
+        self.desk = ChatDesk(self, a) if not getattr(a, "no_chat", False) else None
         # the prompts she has just shown (newest last), for the rating buttons; aired_id = this relay run, session,
         # and the block's first chunk, so every showing is rated on its own
         self.aired: collections.deque = collections.deque(maxlen=16)
@@ -609,7 +778,9 @@ class State:
         line = self.lines.get(sp.get("client_id")) if sp else None
         if line is None:
             return SILENCE
-        line["started"] = True
+        if not line.get("started"):
+            line["started"] = True
+            line["started_at"] = time.time()
         off = (h.get("frame0", 0) + i - int(sp["start_token"])) * PLAY_BYTES
         pcm = line["pcm"]
         if off < 0 or off >= len(pcm):
@@ -827,6 +998,34 @@ class State:
         self.add_log("info", ("cleared the rating of " if rating == "none" else f"rated {rating}: ") + a["name"][:80])
         return {"ok": True, "rating": rating, "counts": counts, "warning": self.ratings.render_error}
 
+    def upcoming(self, limit: int = 5) -> list[dict]:
+        """What she does next: the blocks in the video in hand after the one on screen (already made, so certain),
+        then the one the GPU is making now. Seconds are wall-clock, at the rate she plays."""
+        rate = max(5.0, self.play_fps() or self.rate())
+        cur = self.current
+        cur_id = (cur[1].get("session"), (cur[1].get("entry") or {}).get("key")) if cur else None
+        out, seen = [], {cur_id}
+        with self.cv:
+            for n, (_, h, i) in enumerate(self.buffer):
+                e = h.get("entry") or {}
+                bid = (h.get("session"), e.get("key"))
+                if bid in seen:
+                    continue
+                seen.add(bid)
+                out.append({"kind": e.get("kind"), "label": e.get("label"), "in_s": round(n / rate, 1),
+                            "made": True, "part": e.get("part")})
+                if len(out) >= limit:
+                    return out
+            n_buf = len(self.buffer)
+        ps = self.pod_status or {}
+        g = ps.get("generating") or {}
+        if g and (ps.get("session"), g.get("key")) not in seen:
+            now = self.now_playing() or {}
+            ahead = (g.get("start_s", 0) - now.get("t_s", 0)) * FPS if now.get("session") == ps.get("session") else n_buf
+            out.append({"kind": g.get("kind"), "label": g.get("label"), "in_s": round(max(n_buf, ahead) / rate, 1),
+                        "made": False, "part": g.get("part")})
+        return out[:limit]
+
     def etas(self) -> list[float]:
         """Seconds until each waiting prompt shows on screen: its start in session time minus the frame on screen."""
         ps, now = self.pod_status or {}, self.now_playing()
@@ -860,11 +1059,35 @@ class State:
         return (head, text[:220], "WAITING PROMPTS" if queue else "", queue, "TEXT BOX",
                 (self.draft[:240] or "(empty)"), sent, self.stats_text)
 
+    def send_line(self, pcm16: bytes, pcm48: bytes, label: str, action: str, note: dict) -> tuple[int, dict]:
+        """Send a line for her to speak (a clip or a chat reply): its audio as it is, resampled only."""
+        cid = uuid.uuid4().hex[:12]
+        seconds = round(len(pcm16) / 2 / MODEL_RATE, 2)
+        frames_est = int((seconds + 0.5) * FPS) + 32    # her speaking block, roughly (whole chunks)
+        with self.cv:
+            self.lines[cid] = {"pcm": pcm48, "label": label, "seconds": seconds, "clip": note.get("clip"),
+                               "frames_est": frames_est, "t": time.time(), "seen": time.time(), "started": False}
+            self.trim_lines()
+        if not self.link.send({"t": "speech", "text": label, "action": action, "rate": MODEL_RATE,
+                               "format": "s16le", "client_id": cid}, pcm16):
+            with self.cv:
+                self.lines.pop(cid, None)
+            return 503, {"error": "not connected to the GPU"}
+        ack = self.wait_ack(cid, 3.0)
+        if ack and ack.get("error"):
+            with self.cv:
+                self.lines.pop(cid, None)
+            return 400, {"error": ack["error"]}
+        self.last_sent = {"text": "SAY: " + label, "seconds": round(seconds), "t": time.time()}
+        self.recorder.note_line({"text": label, "seconds": seconds, "action": action, "line": True, **note})
+        return 200, {"ok": True, "client_id": cid, "id": ack.get("id") if ack else None, "seconds": seconds}
+
     def status(self) -> dict:
         ps = self.pod_status or {}
         rec = self.recorder
         return {
             "link": bool(self.link and self.link.connected), "pod": ps, "now": self.now_playing(), "etas": self.etas(),
+            "upcoming": self.upcoming(),
             "buffer_s": round(self.buffer_seconds(), 2), "gen_fps": self.arrival_fps(), "play_fps": self.play_fps(),
             "max_fps": self.max_fps, "target_buffer": self.target_buffer, "stalls": self.stalls,
             "logs": list(self.logs),
@@ -873,7 +1096,18 @@ class State:
                           "saved": rec.saved[-5:]},
             "bye": self.bye, "relay_started": self.started, "aired": self.aired_view(),
             "holding": self.holding, "listeners": len(self.listeners),
+            "chat": self.chat_view(),
         }
+
+    def chat_view(self) -> dict | None:
+        """The chat box's part of the status; whatever goes wrong there must not take down the rest of the page."""
+        if not self.desk:
+            return None
+        try:
+            return self.desk.view()
+        except Exception as exc:
+            return {"items": [], "spent_usd": None, "cap_usd": None, "model": None,
+                    "spend_error": f"chat status failed: {type(exc).__name__}: {exc}"[:200]}
 
     def wait_ack(self, cid: str, timeout: float) -> dict | None:
         end = time.time() + timeout
@@ -954,29 +1188,21 @@ class Handler(BaseHTTPRequestHandler):
             pcm16, pcm48 = st.voices.pcm(clip, MODEL_RATE), st.voices.pcm(clip, PLAY_RATE)
         except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
             return self._json(500, {"error": f"the clip can't be read: {exc}"})
-        cid = uuid.uuid4().hex[:12]
-        label = cat[clip]["label"]
-        seconds = round(len(pcm16) / 2 / MODEL_RATE, 2)
-        frames_est = int((seconds + 0.5) * FPS) + 32    # her speaking block, roughly (whole chunks)
-        with st.cv:
-            st.lines[cid] = {"pcm": pcm48, "label": label, "seconds": seconds, "clip": clip,
-                             "frames_est": frames_est, "t": time.time(), "seen": time.time(), "started": False}
-            st.trim_lines()
-        if not st.link.send({"t": "speech", "text": label, "action": action, "rate": MODEL_RATE, "format": "s16le",
-                             "client_id": cid}, pcm16):
-            with st.cv:
-                st.lines.pop(cid, None)
-            return self._json(503, {"error": "not connected to the GPU"})
-        ack = st.wait_ack(cid, 3.0)
-        if ack and ack.get("error"):
-            with st.cv:
-                st.lines.pop(cid, None)
-            return self._json(400, {"error": ack["error"]})
-        item = {"text": label, "seconds": seconds, "clip": clip, "action": action, "line": True}
-        st.last_sent = {"text": "SAY: " + label, "seconds": round(seconds), "t": time.time()}
-        st.recorder.note_line(item)
-        return self._json(200, {"ok": True, "client_id": cid, "id": ack.get("id") if ack else None,
-                                "seconds": seconds})
+        code, res = st.send_line(pcm16, pcm48, cat[clip]["label"], action, {"clip": clip})
+        return self._json(code, res)
+
+    def _chat(self, body: dict):
+        """A chat message typed as a viewer: she answers it in her voice (the reply is written and voiced first)."""
+        st = self.state
+        if st.desk is None:
+            return self._json(404, {"error": "chat replies are off (--no-chat)"})
+        try:
+            item = st.desk.submit(str(body.get("name", "")), str(body.get("text", "")), bool(body.get("read_first", True)))
+        except ValueError as exc:
+            return self._json(400, {"error": str(exc)})
+        except (LC.ChatError, OSError, KeyError) as exc:
+            return self._json(500, {"error": f"chat replies can't start: {exc}"})
+        return self._json(200, {"ok": True, "id": item["id"]})
 
     def _stream(self):
         st = self.state
@@ -1033,6 +1259,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, {"ok": True, "client_id": cid, "id": ack.get("id") if ack else None})
         if path == "/live/say":
             return self._say(body)
+        if path == "/live/chat":
+            return self._chat(body)
         if path == "/live/rate":
             try:
                 return self._json(200, st.rate_prompt(str(body.get("aired_id", ""))[:64], str(body.get("rating", ""))))
@@ -1086,6 +1314,9 @@ main { display: flex; gap: 1rem; padding: 1rem; align-items: flex-start; flex-wr
 #over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
         padding: 2rem; color: #ccc; font-size: 1.1rem; }
 #panel { flex: 1; min-width: 340px; max-width: 560px; }
+#side { flex: 1; min-width: 320px; max-width: 520px; }
+#upnext { margin-top: .4rem; } #upnext li { list-style: none; margin-left: -1.1rem; }
+.when { color: #8cf; font-variant-numeric: tabular-nums; display: inline-block; min-width: 3.2rem; }
 .box { background: #221f2a; border-radius: 8px; padding: .7rem .9rem; margin-bottom: .8rem; }
 .clock { font-size: 2rem; font-weight: bold; } .head { color: #8cf; font-weight: bold; font-size: .85rem; }
 .now { font-size: 1.15rem; margin-top: .2rem; } .kind-user, .kind-say { color: #ff4d4d; font-weight: bold; } .kind-mannerism { color: #9df; }
@@ -1110,6 +1341,12 @@ a { color: #9cf; }
 .rb { padding: .3rem .55rem; font-size: .82rem; margin: 0; white-space: nowrap; }
 .rb.picked[data-r="good"] { background: #2a7a4a; } .rb.picked[data-r="acceptable"] { background: #a07a20; }
 .rb.picked[data-r="bad"] { background: #a03030; }
+#chatname { width: 7rem; } #chattext { width: 100%; box-sizing: border-box; margin: .3rem 0; }
+#chatsend { background: #2a7a4a; } #chatsend:hover { background: #349a5c; }
+.chat { padding: .35rem 0; border-top: 1px solid #332f3d; font-size: .9rem; } .chat:first-child { border-top: 0; }
+.chat .q b { color: #9df; } .chat .a { color: #ff4d4d; font-weight: bold; margin-top: .15rem; }
+.chat .a::before { content: "AI: "; color: #f9a; font-size: .72rem; }
+.chat .st { color: #999; font-size: .78rem; } .chat .st.speaking { color: #6f6; font-weight: bold; }
 </style></head><body>
 <header><b>Live test bench</b> · AI-generated test video · keep prompts non-explicit
 <a href="/">gallery</a> <a href="/prompt_ratings.html" target="_blank">prompt ratings</a></header>
@@ -1118,6 +1355,7 @@ a { color: #9cf; }
 <div id="panel">
   <div class="box"><div class="clock" id="clock">-</div>
     <div class="head" id="nowhead">NOW</div><div class="now" id="now">-</div>
+    <div class="small" id="upnext"></div>
     <div class="small" id="queue"></div></div>
   <div class="box">
     <textarea id="text" maxlength="600" placeholder="Type a prompt, e.g. She stretches her arms above her head, then relaxes."></textarea>
@@ -1137,28 +1375,38 @@ a { color: #9cf; }
       placeholder="(optional) what she does while talking, e.g. She smiles and leans toward the camera.">
     <div class="small" id="saymsg">Your Fish Audio clips, played whole. A line waits for a calm moment like a prompt.
       She plays at full speed while talking, so she may slow down or pause briefly first to get ahead.</div></div>
-  <div class="box"><div class="head">RATE HER PROMPTS (newest first)</div>
-    <div id="rates"></div><div class="small" id="noaired">Her prompts show here as she plays them.</div>
-    <div class="small warn" id="ratepause" style="display:none">List paused while your mouse is over it.</div>
-    <div class="small" style="margin-top:.4rem">Good: the prompt works · Acceptable: doesn't always work, or doesn't
-      quite do what it should, but looks natural · Bad: doesn't work at all. Click again to clear.
-      <a href="/prompt_ratings.html" target="_blank">All ratings</a> <span id="ratemsg"></span></div></div>
-  <div class="box">
-    <button id="rec">● Record</button> <span id="recmsg" class="small"></span><br>
-    <button id="alive">I'm still here</button> <span id="idle" class="small"></span><br>
-    <button id="restart">Restart her</button>
-    <button id="stop" class="danger">Stop and switch off the GPU</button>
-  </div>
   <div class="box small"><div id="fps">-</div>
     Max frame rate: <input type="range" id="maxfps" min="10" max="25" step="1" value="25"> <span id="maxfpsv">25</span> fps<br>
     Video in hand: <input type="range" id="buffer" min="2" max="15" step="1" value="5"> <span id="bufferv">5</span> s
     (more: fewer pauses, slower reactions)
     <div id="skips"></div><div id="vram"></div></div>
   <div class="box small"><div class="head">GPU MESSAGES</div><div id="logs"></div></div>
+</div>
+<div id="side">
+  <div class="box">
+    <button id="rec">● Record</button> <span id="recmsg" class="small"></span><br>
+    <button id="alive">I'm still here</button> <span id="idle" class="small"></span><br>
+    <button id="restart">Restart her</button>
+    <button id="stop" class="danger">Stop and switch off the GPU</button>
+  </div>
+  <div class="box"><div class="head">CHAT WITH HER (you type as a viewer; an AI writes her reply)</div>
+    <div><input type="text" id="chatname" maxlength="24" value="viewer" title="the viewer name she sees">
+      <label class="small"><input type="checkbox" id="chatread" checked> she glances down to read it first</label></div>
+    <input type="text" id="chattext" maxlength="300" placeholder="e.g. what's your favorite PS2 video game?">
+    <div><button id="chatsend">Send to her</button> <span class="small" id="chatmsg">Enter sends. Her reply is
+      written, voiced, then spoken at the next calm moment.</span></div>
+    <div class="small" id="chatspend"></div>
+    <div id="chats"></div></div>
+  <div class="box"><div class="head">RATE HER PROMPTS (newest first)</div>
+    <div id="rates"></div><div class="small" id="noaired">Her prompts show here as she plays them.</div>
+    <div class="small warn" id="ratepause" style="display:none">List paused while your mouse is over it.</div>
+    <div class="small" style="margin-top:.4rem">Good: the prompt works · Acceptable: doesn't always work, or doesn't
+      quite do what it should, but looks natural · Bad: doesn't work at all. Click again to clear.
+      <a href="/prompt_ratings.html" target="_blank">All ratings</a> <span id="ratemsg"></span></div></div>
 </div></main>
 <script>
 const $ = id => document.getElementById(id);
-let dur = 3, draftTimer = null, haveFrame = false, down = false, relayStarted = null;
+let dur = 3, draftTimer = null, haveFrame = false, down = false, relayStarted = null, hadNow = null;
 function post(path, body) {
   return fetch('/live/' + path, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Live-Page': '1'},
                                   body: JSON.stringify(body || {})}).then(r => r.json().then(j => [r.ok, j]));
@@ -1229,6 +1477,38 @@ $('rates').onclick = e => {
   }).catch(() => { $('ratemsg').innerHTML = '<span class="err">Not saved: the live bench is not answering.</span>'; })
     .finally(() => { delete row.dataset.pending; row.dataset.hold = Date.now() + 1000; });
 };
+function sendChat() {
+  const text = $('chattext').value.trim(); if (!text) return;
+  post('chat', {name: $('chatname').value.trim(), text, read_first: $('chatread').checked}).then(([ok, j]) => {
+    $('chatmsg').innerHTML = ok ? 'Sent (chat #' + j.id + '). She is thinking...' : '<span class="err">' + esc(j.error) + '</span>';
+    if (ok) $('chattext').value = '';
+  }).catch(() => { $('chatmsg').innerHTML = '<span class="err">Not sent: the live bench is not answering.</span>'; });
+}
+$('chatsend').onclick = sendChat;
+$('chattext').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } });
+const CHATSTATE = {dropped: 'dropped: it never played (refused, or the GPU restarted)',
+  thinking: 'writing her reply...', voicing: 'voicing it...', queued: 'waiting for a calm moment',
+                   speaking: 'SPEAKING NOW', spoken: 'spoken', error: 'not spoken'};
+function renderChat(c) {
+  if (!c) { $('chats').innerHTML = '<div class="small">Chat replies are off.</div>'; return; }
+  $('chatspend').textContent = c.spend_error ? 'API SPEND LOG: ' + c.spend_error
+    : c.spent_usd == null ? (c.model ? 'brain: ' + c.model : '')
+    : 'brain: ' + c.model + ' · API spend logged $' + c.spent_usd.toFixed(4) + ' of $' + c.cap_usd.toFixed(2);
+  $('chats').innerHTML = (c.items || []).map(it => {
+    const t = [];
+    if (it.brain_s != null) t.push('written in ' + it.brain_s.toFixed(1) + ' s');
+    if (it.voice_s != null) t.push('voiced in ' + it.voice_s.toFixed(1) + ' s');
+    if (it.seconds != null) t.push(it.seconds.toFixed(1) + ' s long');
+    if (it.line_id != null) t.push('line #' + it.line_id);
+    if (it.action) t.push(it.action);
+    return '<div class="chat"><div class="q"><b>' + esc(it.name) + '</b>: ' + esc(it.text) + '</div>'
+      + (it.say ? '<div class="a">' + esc(it.say) + '</div>' : '')
+      + '<div class="st ' + esc(it.state) + '">' + esc(CHATSTATE[it.state] || it.state) + (t.length ? ' · ' + esc(t.join(' · ')) : '')
+      + (it.flags && it.flags.length ? ' · <span class="warn">' + esc(it.flags.join(', ')) + '</span>' : '')
+      + (it.error ? ' · <span class="err">' + esc(it.error) + '</span>' : '')
+      + (it.note ? ' · <span class="warn">' + esc(it.note) + '</span>' : '') + '</div></div>';
+  }).join('');
+}
 function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
 function mmss(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
 function tick() {
@@ -1237,6 +1517,10 @@ function tick() {
     if (down || (relayStarted !== null && st.relay_started !== relayStarted)) startStream();
     down = false; relayStarted = st.relay_started;
     const p = st.pod || {}, now = st.now;
+    // a stream opened before she had any video (the model still loading) can time out and leave the picture
+    // blank without an error: open it again when her first frames play
+    if (now && hadNow === false) startStream();
+    hadNow = !!now;
     let over = '';
     if (!st.link && !st.bye) over = 'Not connected to the GPU. It may still be starting, or it is switched off.';
     else if (p.phase === 'loading') over = 'The GPU is loading the model (about 3 minutes)...';
@@ -1252,6 +1536,12 @@ function tick() {
       $('now').className = 'now kind-' + now.kind; $('now').textContent = now.label || '';
     }
     renderRates(st.aired || []);
+    renderChat(st.chat);
+    const up = st.upcoming || [];
+    const kname = {user: 'your prompt', say: 'your line', mannerism: 'idle', calm: 'calm'};
+    $('upnext').innerHTML = up.length ? '<span class="head">COMING UP</span><ul>' + up.map(u => '<li class="kind-' + esc(u.kind)
+      + '"><span class="when">in ' + Math.round(u.in_s) + ' s</span> ' + esc(u.label || kname[u.kind] || '')
+      + (u.made ? '' : ' <span class="small">(being made now)</span>') + '</li>').join('') + '</ul>' : '';
     const q = p.queue || [];
     $('queue').innerHTML = (st.holding ? '<div class="warn">Getting ahead before she speaks...</div>' : '') +
       (q.length ? 'Waiting:<ul>' + q.map((it, i) => '<li>' + (it.kind === 'say' ? 'line ' : '') + '#' + it.id + ' (' + it.seconds + ' s) "' + esc(it.text)
@@ -1349,6 +1639,10 @@ def main() -> int:
     p.add_argument("--ffmpeg", default=str(Path.home() / ".local/bin/ffmpeg"))
     p.add_argument("--runs", default=str(ROOT / "runs"), help="where recordings go (the gallery is rebuilt only for runs/)")
     p.add_argument("--ratings", default=str(R.JSON_PATH), help="the prompt ratings file (default: prompt_ratings.json)")
+    p.add_argument("--chat-model", help="OpenRouter model for her chat replies (default: brain.default_model)")
+    p.add_argument("--chat-config", default=str(LC.CONFIG), help="persona, rules and voice (inputs/live_chat.json)")
+    p.add_argument("--chat-ledger", default=str(LC.LEDGER), help="the paid-call log the budget is counted from")
+    p.add_argument("--no-chat", action="store_true", help="no chat box (no OpenRouter or Fish calls)")
     a = p.parse_args()
     if bool(a.pod) == bool(a.connect):
         p.error("give --pod or --connect")

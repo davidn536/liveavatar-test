@@ -102,6 +102,13 @@ refresh)
 start)
   # live_run.sh switches the pod off whenever the bench exits, unless it was stopped with "keep the pod on".
   # Refuses if a bench is already running; waits for the bench's "bench ready" line, and fails loudly without it.
+  # An old relay left in tmux session "live" would make the relay step fail after the bench started (tmux refuses
+  # a second session of that name), so check that first.
+  if tmux has-session -t live 2>/dev/null; then
+    echo "A RELAY IS STILL IN TMUX SESSION 'live' (from an earlier sitting): end it first (tmux attach -t live,"
+    echo "Ctrl-C, then Enter), then run start again. Nothing was started."
+    exit 5
+  fi
   EXTRA=""
   [[ $# -gt 0 ]] && EXTRA=$(printf ' %q' "$@")
   ssh_pod 'L=/workspace/runs/live_logs; mkdir -p $L

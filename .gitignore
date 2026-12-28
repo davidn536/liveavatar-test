@@ -11,6 +11,9 @@ __pycache__/
 /runs/**/*.mp4
 /runs/**/*.mkv
 /runs/**/*.webm
+# her generated chat replies' audio (Fish Audio), heard on the trial pages
+/runs/**/*.mp3
+/runs/**/*.wav
 # generated pages, the link to the KashKick project, and local backup copies
 /runs/index.html
 /runs/prompt_ratings.html
@@ -39,3 +42,6 @@ __pycache__/
 .env
 *.token
 *_token
+
+# the money log's lock file (live_chat.Budget)
+/runs/live_logs/*.lock

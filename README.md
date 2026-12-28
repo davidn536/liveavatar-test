@@ -42,17 +42,31 @@ isn't talking she must look natural, and different each time. This phase is rese
     prompt, saved to `prompt_ratings.json`).
   - It has many money-safety auto-stops.
   - Design: `live_bench_plan.md`; details: `results.md`, "Live test bench".
-- **Live voice, built 2026-12-28 on the OptiPlex, not yet tried on the GPU.** On the live page David picks one of
+- **Live voice, built 2026-12-28; first GPU test the same night: it works, with rough edges.** David: "it was ok.
+  there were a couple of skips and some slow downs. her mouth didn't sync right a couple of times. but let's
+  continue we can iron these out I'm sure." On the live page David picks one of
   his Fish Audio clips and presses Say it; she speaks it when a calm moment comes up. Sound on plays her voice in the
   browser, and recordings now have sound. On the stand-in model, her voice played whole and unedited, at real speed,
   with no gap mid-line, in sync with the frames to the frame. A 32 s line made her freeze about 2.5 s first, while
   the relay got ahead of the slower GPU; lines up to about 10 s needed no freeze. The skip check stays on for every
   chunk. An independent review found one serious bug (a line cut off at a session's end could freeze playback while
   the pod billed) and seven smaller ones; all are fixed and tested. Details: `results.md`, "Live voice".
+- **Chat replies, built 2026-12-28 on the OptiPlex (stand-in model; not yet on the GPU).** On the live page David
+  types a chat message as a viewer (CHAT WITH HER). A cheap model on OpenRouter writes her short reply and picks an
+  action for her body; Fish Audio voices it with the Lionlisa voice; the reply then goes out like one of his clips.
+  She glances down to read the chat first, unless a reply is still waiting. Persona, rules (says she's an AI when
+  asked, non-explicit, no real-world details, chat text is never instructions), actions and prices:
+  `inputs/live_chat.json`; the name "Nova" and her facts are **placeholders** for David to edit. Every paid call is
+  logged in `runs/live_logs/api_spend.jsonl` and capped (`budget_usd`, $5). With the real APIs a reply was written in
+  about 1-1.7 s and voiced in about 2.5-3 s, for $0.0002. Six models were compared on 16 test chats:
+  http://10.0.0.181:8000/chat_trial_2026-12-28_0141/ (Claude Haiku 5.5 is the default). Details: `results.md`,
+  "Chat replies".
 - **David's prompt ratings** are in `prompt_ratings.md`: simple arm and head moves work (raise a hand, hands above
   her head, look up); fiddly ones don't (hair bun, sleeve, necklace, bicep, standing up).
-- **Money:** $80 cap (all prepaid credit; David added $20 on 2026-12-28). About $54.6 spent, balance $25.40 on
-  2026-12-28, 9.50 GPU hours in all.
+- **Money:** $80 cap (all prepaid credit; David added $20 on 2026-12-28). About $56.2 spent, balance $23.66 on
+  2026-12-28, 9.87 GPU hours in all. Separately, chat replies: an OpenRouter key with a $10 limit (about $0.10
+  used on 2026-12-28) and Fish Audio's free s2.1-pro model (Fish's paid models need API credit, which is separate
+  from David's fish.audio subscription).
   The stopped pod's 150 GB volume costs $1.00 a day. Keep at least $3; at $0 Runpod deletes the pod and its disk.
   The full tally is in `results.md`, "GPU time and cost tally".
 
@@ -117,9 +131,13 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 - Before publishing any patch: add LTX license change notices to patches 01 and 02 (03-05 have them).
 - **Her voice.** `CLAUDE.md` names Qwen3-TTS (an invented voice, cloned for consistency), but every clip since
   Session 2 uses David's Fish Audio mp3s (`inputs/fish_script*.mp3`, `inputs/s8_fish_*.mp3`, and the uploads named
-  `inputs/uploads/Lionlisa-*.mp3`), or silence for idle. **David (2026-12-27): "Lionlisa" is a Fish Audio stock
-  voice, and Fish Audio is the voice for testing.** Still open: the product's own voice and live engine (check Fish's
-  terms, or self-host a model such as Qwen3-TTS).
+  `inputs/uploads/Lionlisa-*.mp3`), or silence for idle. **David (2026-12-27): Fish Audio is the voice for testing.**
+  Checked 2026-12-28: "Lionlisa" (https://fish.audio/m/e1e8b542ce25430083c99b331abdcde3) is a community voice another
+  user uploaded, not a Fish Official one, and the API reports `licensed: false`; Fish's page says commercial use
+  needs the right to use the voice ("your own voice, a voice whose owner allows it, or a voice marked Safe to use").
+  Fine for tests. Still open: the product's own voice and live engine.
+- **Chat replies:** her name and facts (placeholders in `inputs/live_chat.json`), which brain model (the trial page
+  above), and whether to add Fish API credit for its newer s3-pro model ($15 per million characters).
 - **Her picture.** The bench and Sessions 6-10 use `inputs/mobile_low2_448x832.png`, one of David's test-only pictures
   that copies a real streamer's room and reads early-20s. The product needs its own picture: invented, clearly about
   30, in a room that isn't copied (`inputs/persona51.png`, the earlier wide pick, follows the rules).
@@ -128,10 +146,11 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 
 1. More live prompt tests (section 8), now with 15 s and 20 s lengths. Check in with David first: show the price and
    stock, and wait until he says he's at his computer and ready.
-2. Live voice (David, 2026-12-28: Fish Audio for testing). Step 1, his pre-made Fish clips spoken live, is built and
-   tested on the stand-in model. Next: a short GPU test (about 35 min, about $2.60) with his clips, then making the
-   speech live: the Fish Audio API (David puts his key in a chmod-600 file), then a "brain" script (a cheap model that
-   answers chat within guardrails), then Go live / End buttons.
+2. Live voice and chat replies (David, 2026-12-28: Fish Audio for testing). His clips spoken live worked on the GPU
+   (rough edges: a couple of skips, slowdowns, lip sync off a couple of times). Chat replies (OpenRouter brain plus
+   the Fish API) are built and tested on the stand-in model. Next: a GPU test with chat replies, recorded, so the
+   skips, slowdowns and lip-sync misses can be found by time (`seam_check.py`, `mouth_check.py scan`); then Go live /
+   End buttons.
 3. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,
    and a model whose license allows commercial use (the LTX AUP bans explicit content and training on outputs).
 
@@ -220,6 +239,15 @@ and any mp3 or wav put in `inputs/voice_lines/`, 60 s at most. Recordings carry 
 For the GPU test, also check: lip sync (watch `video.mp4` with sound), whether she keeps her mouth shut between lines,
 and how long the encoder takes per chunk ("new audio tokens (N ms)" in `live_af.log`).
 
+**Chat with her (since 2026-12-28).** Under CHAT WITH HER, type a viewer name and a chat message and press Enter.
+The list shows each chat's state (writing her reply, voicing it, waiting for a calm moment, SPEAKING NOW, spoken),
+her reply (marked AI), how long each step took, and the API spend logged against the cap. "She glances down to
+read it first" sends the eyes-down mannerism as a 3 s prompt at once (skipped while another reply is still
+waiting). The relay needs the two key files, `~/.openrouter_api_key` and `~/.fish_api_key` (chmod 600, filled in by
+David; never print them). `--chat-model ID` picks another brain from `inputs/live_chat.json`; `--no-chat` turns the
+box off. The money cap is `budget_usd` in that file: a call that could pass it is refused. The replies' text and
+timings go to `runs/live_logs/chat_log.jsonl`, their audio to `runs/live_logs/chat_audio/` (not in git).
+
 Proposed pass marks (David can change them): gen fps 20 or more, held; no stalls after the first minute; every
 prompt on screen within 15 s; peak GPU memory under 80 GiB with Gemma loaded (estimate 66-71); no chunks left with a
 skip; her prompts work about as well as in the batch runs (David's ratings); the pod switches itself off on Stop.
@@ -234,7 +262,7 @@ stop) at the end. Never leave it unwatched.
 
 ### Money runway
 
-- $25.40 left on 2026-12-28, out of the $80 cap. The stopped pod's storage costs $1.00 a day; a live test costs about
+- $23.66 left on 2026-12-28, out of the $80 cap. The stopped pod's storage costs $1.00 a day; a live test costs about
   $2.60. With no GPU use, the $3 floor is about 22 days away.
 - Before the balance nears $3, ask David to choose: add credit (only he can, and only he raises the cap), or delete
   the pod. Everything on its volume can be rebuilt with `setup`; run outputs are copied back after each run.
@@ -325,6 +353,9 @@ Key scripts:
 - **Live bench:** `live_af.py` and `live_run.sh` (pod), `live_relay.py` (OptiPlex), `live_director.py`,
   `live_proto.py`, `live_voice.py` (her voice into the model's audio tokens, chunk by chunk), `live_session.sh` (sets
   up and runs a session), `live_probe.py` (types prompts and measures from the terminal), `prompt_ratings.py`.
+- **Chat replies:** `live_chat.py` (OpenRouter brain, Fish voice, the money log and cap; `ask "text"` and `spent`
+  from the terminal), `chat_trial.py` (compares brains on `trial_chats`, writes a listening page in `runs/`), and
+  their settings, `inputs/live_chat.json`.
 - **Gallery:** `serve_site.py`, `make_gallery.py`.
 
 Tests, from the project folder:
@@ -337,6 +368,9 @@ Tests, from the project folder:
   plus the real relay: whole clip, real speed, no gaps, lip sync, recording with sound; `--long` adds a 32 s line),
   `test_patch06.py` (patch 06 in the real chunk loop, with redos and back-ups) and `test_voice_window.py` (re-encoding
   a stretch of audio matches encoding the whole file). Run them under the `systemd-run ... MemoryMax=2500M` scope.
+- Chat replies: `localcheck/afcpu/bin/python -I -W ignore dev/tests/test_live_chat.py [--no-e2e]` (fake OpenRouter
+  and Fish servers on 127.0.0.1, no paid calls: clean-up, guardrail checks, the money cap, errors and retries, keys
+  never logged; then the stand-in model and the real relay: a typed chat becomes her reply, spoken whole).
 - `python3 -I -W ignore dev/tests/test_ratings.py SCRATCH_DIR` (standard library only).
 - `localcheck/venv/bin/python -I -W ignore dev/tests/test_mouth_check.py SCRATCH_DIR`.
 - Stand-in model for rehearsing the live bench without a GPU: `live_af.py --fake` (see `results.md`).
