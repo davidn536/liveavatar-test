@@ -1338,8 +1338,8 @@ OptiPlex (setup and commands: `addons/minecraft/README.md`).
 - **One budget across both machines:** `show_box.py push` carries the OptiPlex's spending into the box's ledger,
   and `pull` brings the box's back. Both counted $0.8622 at the end. The relay's bot cap counts the bot's earlier
   spending too: $0.1252 when it started.
-- **Tests:** the commentator, relay and new page tests all pass on both machines (`test_show_pages.py`: 32 checks
-  covering the pages, uploads off, the live view, byte ranges, nothing outside `runs/`, Add a rule with its page
+- **Tests:** the commentator, relay and new page tests all pass on both machines (`test_show_pages.py`: 34 checks
+  covering the pages, uploads off, the live view, `/live/` passed through (with its host and header checks), byte ranges, nothing outside `runs/`, Add a rule with its page
   check, ratings, and the rules-sync rule). `setup_box.sh` was rerun on the existing box: every step ran or was
   skipped cleanly, and nothing broke.
 - **Runs, all started in the box:**
@@ -1361,6 +1361,22 @@ OptiPlex (setup and commands: `addons/minecraft/README.md`).
   - The bot asks for embeddings at each start (about 100 refused calls). Mindcraft falls back to word overlap,
     as on the first night.
   - Mindcraft's `tests/talk.js` waits until the bot is idle, so `show goal` gives it a 3 s timeout.
+- **Her face bench in the box too (no GPU yet).** ffmpeg 8.0.1 (with captions), numpy and Pillow came from
+  Ubuntu's archive. The bench's scripts and David's Fish clips (mp3 only, by name) were copied in, and the box's
+  page server passes `/live/` through to the bench, as the gallery does. `sudo show face fake` starts the stand-in
+  model and the relay as one-off units. Driven from the OptiPlex over the home network at
+  http://10.0.0.55:8090/live/:
+  - The page, its status and David's 20 clips loaded, and the video stream ran at about 15 fps (the stand-in's pace).
+  - A prompt (3 s) was on screen 11.2 s after Send, close to the GPU run's 11.9 s median.
+  - A chat reply from the box, with its own keys: Mistral Nano and Fish wrote and voiced "Just a cozy farming game,
+    with tea and a deeply unimpressive amount of crop planning." in 2.8 s, for $0.00009.
+  - One of David's clips played, and her voice streamed.
+  - Record saved `video.mp4` and the captioned copy in the box's `runs/live_2026-12-29_184929/`; it plays from the
+    home network with seeking (206).
+  - Stop with the pod kept on ended the stand-in with code 10, as designed. `sudo show face stop` left nothing
+    running.
+  - A real GPU session from the box needs the RunPod SSH key there: `sudo show face pod root@IP PORT` refuses
+    without it. Until then the OptiPlex's relay works as before.
 
 ### License and path to market
 

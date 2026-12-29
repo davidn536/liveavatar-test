@@ -67,8 +67,8 @@ ul.tick li{margin-bottom:6px}
  <div class="wrap hero">
   <div>
    <h1>One 20-second hold keeps her, the bot and the game in step</h1>
-   <p class="lead">At go-live, two machines run the show: the Beelink runs Minecraft, her brain and the stream, and a rented GPU makes her face. While we test, the game runs in a sealed container on the Beelink, and the OptiPlex keeps the keys and drives her brain. Making her face takes about 20 seconds, so the game picture is held back by the same 20 seconds, and every joke lands on the moment it's about. Gaming is an add-on: unplug it and the same core runs a non-gaming show.</p>
-   <p class="note">A plan for David and Claude to go over, updated 29 Dec 2026. The face, voice and chat parts were built earlier. Overnight on the 29th, the Minecraft server, the bot, the event tap and a first director ran for real, with her commentating and no face yet. The judge, memory, camera and OBS parts are not built. Chat names and lines in the mock frames are made-up examples.</p>
+   <p class="lead">At go-live, two machines run the show: the Beelink runs Minecraft, her brain and the stream, and a rented GPU makes her face. While we test, the whole show already runs in a sealed container on the Beelink, and the OptiPlex is only the workshop. Making her face takes about 20 seconds, so the game picture is held back by the same 20 seconds, and every joke lands on the moment it's about. Gaming is an add-on: unplug it and the same core runs a non-gaming show.</p>
+   <p class="note">A plan for David and Claude to go over, updated 29 Dec 2026. The face, voice and chat parts were built earlier. Overnight on the 29th, the Minecraft server, the bot, the event tap and a first director ran for real, with her commentating and no face yet. That afternoon the whole show moved into the Beelink container. The judge, memory, camera and OBS parts are not built. Chat names and lines in the mock frames are made-up examples.</p>
   </div>
   <figure>
    <svg viewBox="0 0 800 340" role="img" aria-label="Two mock stream frames: widescreen with the game full screen and her camera in the corner, and a phone layout with the game on top and her camera below" font-family="Nunito Sans, system-ui, sans-serif">
@@ -153,115 +153,118 @@ ul.tick li{margin-bottom:6px}
 
 <section class="band" id="system">
  <div class="wrap">
-  <h2>The system tonight: the game in a sealed box, the keys at home</h2>
-  <p>The Beelink runs the game inside a sealed container that can reach the internet but nothing on the home network. The OptiPlex keeps every API key and drives the tests. Follow the two loops: the bot's decisions come out of the box over SSH to a relay on the OptiPlex, which adds the key, and the game's events come out the same way to the director, which picks a moment for her brain to joke about. The dashed parts are next: the game picture, OBS with the hold, her face and the stream.</p>
+  <h2>The system now: the whole show in one box on the Beelink</h2>
+  <p>Since the afternoon of 29 Dec the Beelink runs everything the show needs inside one sealed container that can reach the internet but nothing on the home network: the game, the bot, the rules, her brain, her voice and the show's pages. Follow the two loops: the bot's decisions go to a relay that adds the key, and the game's events go to the director, which picks a moment for her brain to joke about. The dashed parts are next: the game picture, OBS with the hold, her face and the stream.</p>
   <figure>
    <div class="scroll">
-   <svg viewBox="0 0 1120 810" role="img" aria-label="System diagram as built on 29 December: on the Beelink, a sealed container runs the Minecraft server, the Mindcraft bot, an event tap and later the camera and OBS, next to David's walled-off Qwen setup; the bot's decisions go to a relay on the OptiPlex that adds the key and calls OpenRouter; game events go to the director, then her brain with the safety checks, then Fish for her voice; next, her voice drives the GPU pod, whose face video goes to OBS, which streams to Twitch, YouTube or TikTok" font-family="Nunito Sans, system-ui, sans-serif" fill="var(--ink)">
-    <defs>
-     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--soft)"/></marker>
-     <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--pink)"/></marker>
-    </defs>
-    <text x="20" y="24" font-size="13" fill="var(--sun)">Built and running on 29 Dec · dashed = next</text>
+    <svg viewBox="0 0 1120 810" role="img" aria-label="System diagram as built on 29 December: on the Beelink, next to David's walled-off Qwen setup, one sealed container runs the whole show: the Minecraft server, the Mindcraft bot, an event tap and later the camera and OBS, plus the rules file, the bot's key relay, the director, her brain with the safety checks, and her voice and the show's pages. The bot's decisions go to the relay, which adds the key and calls OpenRouter; game events go to the director, then her brain, then Fish for her voice. The OptiPlex is the workshop that pushes code in. Next, her voice drives the GPU pod, whose face video goes to OBS, which streams to Twitch, YouTube or TikTok" font-family="Nunito Sans, system-ui, sans-serif" fill="var(--ink)">
+     <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--soft)"/></marker>
+      <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--pink)"/></marker>
+     </defs>
+     <text x="20" y="24" font-size="13" fill="var(--sun)">Built and running on 29 Dec · dashed = next</text>
 
-    <rect x="20" y="40" width="440" height="600" rx="16" fill="#241532" stroke="var(--line)"/>
-    <text x="40" y="68" font-family="Fredoka, sans-serif" font-size="17" fill="var(--sun)">Beelink · runs the game</text>
-    <rect x="40" y="82" width="400" height="38" rx="9" fill="none" stroke="var(--line)"/>
-    <text x="56" y="106" font-size="12" fill="var(--soft)">host: David's Qwen setup, walled off · never touched</text>
-    <rect x="40" y="132" width="400" height="494" rx="12" fill="none" stroke="var(--sun)" stroke-dasharray="7 5"/>
-    <text x="56" y="156" font-size="13" font-weight="700" fill="var(--sun)">claudebox container · internet only</text>
+     <rect x="20" y="40" width="800" height="600" rx="16" fill="#241532" stroke="var(--line)"/>
+     <text x="40" y="68" font-family="Fredoka, sans-serif" font-size="17" fill="var(--sun)">Beelink · runs the whole show</text>
+     <rect x="40" y="82" width="760" height="38" rx="9" fill="none" stroke="var(--line)"/>
+     <text x="56" y="106" font-size="12" fill="var(--soft)">host: David's Qwen setup, walled off · never touched</text>
+     <rect x="40" y="132" width="760" height="494" rx="12" fill="none" stroke="var(--sun)" stroke-dasharray="7 5"/>
+     <text x="56" y="156" font-size="13" font-weight="700" fill="var(--sun)">claudebox container · internet only · the keys are readable only by the show</text>
 
-    <rect x="75" y="175" width="215" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="91" y="199" font-size="14" font-weight="700">Minecraft server</text>
-    <text x="91" y="219" font-size="12" fill="var(--soft)">1.21.6, private world</text>
-    <rect x="305" y="175" width="120" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="317" y="199" font-size="13" font-weight="700">MindServer</text>
-    <text x="317" y="219" font-size="11.5" fill="var(--soft)">bot page :8081</text>
-    <rect x="75" y="275" width="225" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="91" y="299" font-size="14" font-weight="700">Mindcraft bot</text>
-    <text x="91" y="319" font-size="12" fill="var(--soft)">her hands; holds no key</text>
-    <rect x="75" y="375" width="225" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="91" y="399" font-size="14" font-weight="700">Event tap</text>
-    <text x="91" y="419" font-size="12" fill="var(--soft)">logs + console every 5 s</text>
-    <rect x="75" y="490" width="225" height="70" rx="10" fill="none" stroke="var(--pink)" stroke-dasharray="6 4" stroke-width="1.6"/>
-    <text x="91" y="515" font-size="14" font-weight="700">Camera + OBS</text>
-    <text x="91" y="535" font-size="12" fill="var(--pink)">holds the game back ~20 s</text>
-    <text x="91" y="551" font-size="12" fill="var(--soft)">adds her cam, chat, AI labels</text>
+     <rect x="75" y="175" width="215" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="91" y="199" font-size="14" font-weight="700">Minecraft server</text>
+     <text x="91" y="219" font-size="12" fill="var(--soft)">1.21.6, private world</text>
+     <rect x="305" y="175" width="120" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="317" y="199" font-size="13" font-weight="700">MindServer</text>
+     <text x="317" y="219" font-size="11.5" fill="var(--soft)">bot page :8081</text>
+     <rect x="75" y="275" width="225" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="91" y="299" font-size="14" font-weight="700">Mindcraft bot</text>
+     <text x="91" y="319" font-size="12" fill="var(--soft)">her hands; holds no key</text>
+     <rect x="75" y="375" width="225" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="91" y="399" font-size="14" font-weight="700">Event tap</text>
+     <text x="91" y="419" font-size="12" fill="var(--soft)">logs + console every 5 s</text>
+     <rect x="75" y="490" width="225" height="70" rx="10" fill="none" stroke="var(--pink)" stroke-dasharray="6 4" stroke-width="1.6"/>
+     <text x="91" y="515" font-size="14" font-weight="700">Camera + OBS</text>
+     <text x="91" y="535" font-size="12" fill="var(--pink)">holds the game back ~20 s</text>
+     <text x="91" y="551" font-size="12" fill="var(--soft)">adds her cam, chat, AI labels</text>
 
-    <rect x="490" y="40" width="330" height="600" rx="16" fill="#241532" stroke="var(--line)"/>
-    <text x="510" y="68" font-family="Fredoka, sans-serif" font-size="17" fill="var(--sun)">OptiPlex · keys and tests</text>
-    <rect x="510" y="175" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="526" y="199" font-size="14" font-weight="700">Rules file + review page</text>
-    <text x="526" y="219" font-size="12" fill="var(--soft)">add a rule; used from her next line</text>
-    <rect x="510" y="275" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--pink)" stroke-width="2"/>
-    <text x="526" y="299" font-size="14" font-weight="700">Bot brain relay</text>
-    <text x="526" y="319" font-size="12" fill="var(--soft)">adds the key · 4 models · $1 cap</text>
-    <rect x="510" y="375" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="526" y="399" font-size="14" font-weight="700">Director</text>
-    <text x="526" y="419" font-size="12" fill="var(--soft)">picks moments; deaths first</text>
-    <rect x="510" y="460" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="526" y="484" font-size="14" font-weight="700">Her brain + safety checks</text>
-    <text x="526" y="504" font-size="12" fill="var(--soft)">persona, rules, every line checked</text>
-    <rect x="510" y="545" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="526" y="569" font-size="14" font-weight="700">Voice + dry-run page</text>
-    <text x="526" y="589" font-size="12" fill="var(--soft)">timeline in the gallery</text>
+     <rect x="490" y="175" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="506" y="199" font-size="14" font-weight="700">Rules file + review page</text>
+     <text x="506" y="219" font-size="12" fill="var(--soft)">main copy; Add a rule works here</text>
+     <rect x="490" y="275" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--pink)" stroke-width="2"/>
+     <text x="506" y="299" font-size="14" font-weight="700">Bot brain relay</text>
+     <text x="506" y="319" font-size="12" fill="var(--soft)">adds the key · 4 models · $1 cap</text>
+     <rect x="490" y="375" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="506" y="399" font-size="14" font-weight="700">Director</text>
+     <text x="506" y="419" font-size="12" fill="var(--soft)">picks moments; deaths first</text>
+     <rect x="490" y="460" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="506" y="484" font-size="14" font-weight="700">Her brain + safety checks</text>
+     <text x="506" y="504" font-size="12" fill="var(--soft)">persona, rules, every line checked</text>
+     <rect x="490" y="545" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="506" y="569" font-size="14" font-weight="700">Voice + show pages</text>
+     <text x="506" y="589" font-size="12" fill="var(--soft)">status, live view, runs · :8090</text>
 
-    <text x="850" y="68" font-family="Fredoka, sans-serif" font-size="17" fill="var(--sun)">Outside services</text>
-    <rect x="850" y="275" width="250" height="241" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="866" y="299" font-size="14" font-weight="700">OpenRouter</text>
-    <text x="866" y="319" font-size="12" fill="var(--soft)">AI models: the bot's decisions</text>
-    <text x="866" y="337" font-size="12" fill="var(--soft)">and her lines</text>
-    <text x="866" y="395" font-size="12" fill="var(--soft)">bot: DeepSeek V4.1 Flash,</text>
-    <text x="866" y="413" font-size="12" fill="var(--soft)">about $0.16 an hour</text>
-    <text x="866" y="455" font-size="12" fill="var(--soft)">her: the funny trial's pick</text>
-    <rect x="850" y="545" width="250" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
-    <text x="866" y="569" font-size="14" font-weight="700">Fish Audio</text>
-    <text x="866" y="589" font-size="12" fill="var(--soft)">her voice (testing voice)</text>
-    <rect x="850" y="650" width="250" height="56" rx="10" fill="var(--box)" stroke="var(--line)" stroke-dasharray="6 4"/>
-    <text x="866" y="674" font-size="14" font-weight="700">GPU pod · her face</text>
-    <text x="866" y="694" font-size="12" fill="var(--soft)">built; not wired in yet</text>
+     <rect x="490" y="656" width="290" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="506" y="680" font-size="14" font-weight="700">OptiPlex · the workshop</text>
+     <text x="506" y="700" font-size="12" fill="var(--soft)">code in; pages and rules back for git</text>
 
-    <rect x="20" y="744" width="1080" height="50" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="6 4"/>
-    <text x="40" y="774" font-size="15" font-weight="700">Twitch · YouTube · TikTok</text>
-    <text x="300" y="774" font-size="13" fill="var(--soft)">later: viewers watch, and their chat comes back to the director</text>
+     <text x="870" y="68" font-family="Fredoka, sans-serif" font-size="17" fill="var(--sun)">Outside services</text>
+     <rect x="870" y="275" width="230" height="241" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="886" y="299" font-size="14" font-weight="700">OpenRouter</text>
+     <text x="886" y="319" font-size="12" fill="var(--soft)">AI models: the bot's decisions</text>
+     <text x="886" y="337" font-size="12" fill="var(--soft)">and her lines</text>
+     <text x="886" y="395" font-size="12" fill="var(--soft)">bot: DeepSeek V4.1 Flash,</text>
+     <text x="886" y="413" font-size="12" fill="var(--soft)">about $0.16 an hour</text>
+     <text x="886" y="455" font-size="12" fill="var(--soft)">her: the funny trial's pick</text>
+     <rect x="870" y="545" width="230" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+     <text x="886" y="569" font-size="14" font-weight="700">Fish Audio</text>
+     <text x="886" y="589" font-size="12" fill="var(--soft)">her voice (testing voice)</text>
+     <rect x="870" y="650" width="230" height="56" rx="10" fill="var(--box)" stroke="var(--line)" stroke-dasharray="6 4"/>
+     <text x="886" y="674" font-size="14" font-weight="700">GPU pod · her face</text>
+     <text x="886" y="694" font-size="12" fill="var(--soft)">built; not wired in yet</text>
 
-    <g fill="none" stroke="var(--soft)" stroke-width="1.6">
-     <path d="M187,275 V235" marker-end="url(#a)"/>
-     <path d="M187,331 V371" marker-end="url(#a)"/>
-     <path d="M75,203 H63 V403 H71" marker-end="url(#a)"/>
-     <path d="M300,403 H506" marker-end="url(#a)"/>
-     <path d="M655,431 V456" marker-end="url(#a)"/>
-     <path d="M800,488 H846" marker-end="url(#a)"/>
-     <path d="M655,516 V541" marker-end="url(#a)"/>
-     <path d="M800,573 H846" marker-end="url(#a)"/>
-    </g>
-    <g fill="none" stroke="var(--pink)" stroke-width="2">
-     <path d="M300,303 H506" marker-end="url(#ap)"/>
-     <path d="M800,303 H846" marker-end="url(#ap)"/>
-    </g>
-    <g fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-dasharray="5 4">
-     <path d="M975,601 V646" marker-end="url(#a)"/>
-     <path d="M850,684 H187 V564" marker-end="url(#a)"/>
-     <path d="M110,560 V740" stroke="var(--pink)" marker-end="url(#ap)"/>
-    </g>
-    <g font-size="12" fill="var(--soft)">
-     <text x="197" y="258">plays</text>
-     <text x="197" y="358">bot log</text>
-     <text transform="translate(56,303) rotate(-90)" text-anchor="middle">server log</text>
-     <text x="380" y="294" text-anchor="middle" fill="var(--pink)">decisions</text>
-     <text x="380" y="394" text-anchor="middle">events</text>
-     <text x="823" y="294" text-anchor="middle" fill="var(--pink)">+ key</text>
-     <text x="823" y="479" text-anchor="middle" font-size="11">a line</text>
-     <text x="823" y="564" text-anchor="middle" font-size="11">text</text>
-     <text x="665" y="449">the moment</text>
-     <text x="665" y="534">approved line</text>
-     <text x="985" y="628">her voice (next)</text>
-     <text x="580" y="677" text-anchor="middle">her face video (next)</text>
-     <text x="120" y="725" fill="var(--pink)">the stream (later)</text>
-    </g>
-   </svg>
+     <rect x="20" y="752" width="1080" height="46" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="6 4"/>
+     <text x="40" y="780" font-size="15" font-weight="700">Twitch · YouTube · TikTok</text>
+     <text x="300" y="780" font-size="13" fill="var(--soft)">later: viewers watch, and their chat comes back to the director</text>
+
+     <g fill="none" stroke="var(--soft)" stroke-width="1.6">
+      <path d="M187,275 V235" marker-end="url(#a)"/>
+      <path d="M187,331 V371" marker-end="url(#a)"/>
+      <path d="M75,203 H63 V403 H71" marker-end="url(#a)"/>
+      <path d="M300,403 H486" marker-end="url(#a)"/>
+      <path d="M635,431 V456" marker-end="url(#a)"/>
+      <path d="M780,488 H866" marker-end="url(#a)"/>
+      <path d="M635,516 V541" marker-end="url(#a)"/>
+      <path d="M780,573 H866" marker-end="url(#a)"/>
+      <path d="M635,652 V630" marker-start="url(#a)" marker-end="url(#a)"/>
+     </g>
+     <g fill="none" stroke="var(--pink)" stroke-width="2">
+      <path d="M300,303 H486" marker-end="url(#ap)"/>
+      <path d="M780,303 H866" marker-end="url(#ap)"/>
+     </g>
+     <g fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-dasharray="5 4">
+      <path d="M985,601 V646" marker-end="url(#a)"/>
+      <path d="M985,706 V730 H262 V564" marker-end="url(#a)"/>
+      <path d="M110,560 V748" stroke="var(--pink)" marker-end="url(#ap)"/>
+     </g>
+     <g font-size="12" fill="var(--soft)">
+      <text x="197" y="258">plays</text>
+      <text x="197" y="358">bot log</text>
+      <text transform="translate(56,303) rotate(-90)" text-anchor="middle">server log</text>
+      <text x="393" y="294" text-anchor="middle" fill="var(--pink)">decisions</text>
+      <text x="393" y="394" text-anchor="middle">events</text>
+      <text x="845" y="294" text-anchor="middle" fill="var(--pink)">+ key</text>
+      <text x="845" y="479" text-anchor="middle" font-size="11">a line</text>
+      <text x="845" y="564" text-anchor="middle" font-size="11">text</text>
+      <text x="645" y="449">the moment</text>
+      <text x="645" y="534">approved line</text>
+      <text x="995" y="628">her voice (next)</text>
+      <text x="380" y="723" text-anchor="middle">her face video (next)</text>
+      <text x="120" y="690" fill="var(--pink)">the stream (later)</text>
+     </g>
+    </svg>
    </div>
-   <figcaption>The pink path is the key safety trick. The bot in the box calls 127.0.0.1:8765 inside the box, an SSH tunnel from the OptiPlex carries the call home, and the relay adds the OpenRouter key, so no key is ever on the Beelink. The box can't open connections to the home network, so everything comes out over SSH sessions that the OptiPlex starts. At go-live the OptiPlex parts move into the box, with keys of their own.</figcaption>
+   <figcaption>The pink path is the key safety trick, now all inside the box. The bot calls 127.0.0.1:8765, and the relay adds the OpenRouter key. The key files belong to the show's own user, so the bot's code (Mindcraft and its many packages, run as another user) can't read them. One command starts a run (<code>sudo show start 20</code>), the bot stops when she does, and the box serves its own pages at http://10.0.0.55:8090. The OptiPlex is just the workshop now: Claude edits the code there, pushes it in, and pulls the pages, rules and spending back for git.</figcaption>
   </figure>
   <div class="cols" style="margin-top:28px">
    <div class="card"><h3>She plays; the bot is her hands</h3><p>Tonight the bot chose its own steps (wood, a crafting table, stone tools, a dirt hole for the night) and she reacted to what it did and said. Next, her brain gives the bot goals ("build the pig a house"), and the bot's own in-game chat goes quiet, so every word on stream is hers.</p></div>
@@ -348,11 +351,12 @@ ul.tick li{margin-bottom:6px}
     <li>The relay, your live page, recording and ratings.</li>
     <li>New on 29 Dec: the funny trial (six models, blind page, two outside judges).</li>
     <li>New on 29 Dec: the sealed Beelink container, the Minecraft server, the Mindcraft bot playing through the key relay, the event tap, and a dry run where she commentates the real game.</li>
+    <li>New on 29 Dec, afternoon: the whole show moved into that container, with one start command and its own pages (status, the bot's live view, every run, the rules with their Add a rule box).</li>
    </ul></div>
    <div class="card"><h3>New for this</h3><ul class="tick">
     <li>Core: the judge, chaos and memory, and a director that gives the bot goals (the first director only picks moments).</li>
     <li>Core: real chat from Twitch or YouTube.</li>
-    <li>Core: moving the live parts (relay, chat, voice) from the OptiPlex into the Beelink container.</li>
+    <li>Core: moving the face bench (its relay to the GPU and your live page) into the Beelink container too.</li>
     <li>Gaming add-on: the camera, a Minecraft client or a lighter in-browser view, plus OBS, both layouts and the 20 s hold.</li>
     <li>Go-live items: a licensed voice, her own picture, rules reviewed for teens.</li>
    </ul></div>
@@ -378,7 +382,7 @@ ul.tick li{margin-bottom:6px}
   <h2>Build order: the GPU comes last</h2>
   <ol class="steps">
    <li><div><b>Funny trial</b> on the OptiPlex: run on 29 Dec for $0.37. Your blind ratings pick the model.</div></li>
-   <li><div><b>Set up the Beelink</b>: done 29 Dec. Your other session built the sealed container (Qwen left as it was); the server, bot, relay and event tap are in.</div></li>
+   <li><div><b>Set up the Beelink</b>: done 29 Dec. Your other session built the sealed container (Qwen left as it was); the server, bot, relay and event tap are in, and that afternoon the whole show moved in with them.</div></li>
    <li><div><b>Minecraft on a private world</b>, her lines as text and voice only: first dry runs on 29 Dec. Next: the director gives the bot goals, and the trial's winning model writes her lines.</div></li>
    <li><div><b>Director, memory and chat</b>, in recorded dry runs on the Beelink.</div></li>
    <li><div><b>Real game picture</b>: OBS layouts and the hold, then a GPU test with her face as a private test stream.</div></li>
@@ -393,7 +397,7 @@ ul.tick li{margin-bottom:6px}
   <ol class="qs">
    <li>Her audience: the rules file's rule 5 says the stream is for adults. For the gaming show, should teens be welcome (rule 5 swapped for a 13+ one), with the adults-only rule kept for a non-gaming show?</li>
    <li>Do you own Minecraft Java Edition? The real game client as the camera needs a Microsoft account that owns it; without one, the camera can be the bot's in-browser view, which is plainer.</li>
-   <li>Once the show runs on the Beelink itself, its parts will need their own keys there. A separate OpenRouter key for the bot, with a small limit, would keep that risk small.</li>
+   <li>How much quiet between her lines? Runs now wait 8 s after each line (at 3 s she talked almost nonstop). Listen to a run at http://10.0.0.55:8090/ and say more or less.</li>
    <li>Which comes first: widescreen (Twitch or YouTube) or phone (TikTok or YouTube)?</li>
    <li>Will you ever be on stream as her developer, by voice or text, or is she always alone?</li>
    <li>Her name: "Nova" is still a placeholder.</li>

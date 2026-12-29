@@ -52,6 +52,14 @@ only using one machine"). The OptiPlex is the workshop: the code is edited and k
   - `xvfb-bot.service`: display :99, so Mindcraft's view renderer has a GL context. It renders in software, which
     is enough at about 2 frames a second. Headless sway with Xwayland renders on the Radeon 680M (glxgears about
     60 fps, 2026-12-29); use it for the real camera.
+  - **Her face bench** (the core's live bench, `scripts/live_relay.py` and the rest) runs here too, as one-off units
+    `face-relay` (and `face-model` for the stand-in): `sudo show face fake` rehearses without a GPU, `sudo show face
+    pod root@IP PORT` connects to a GPU session's bench, `sudo show face stop`. Its live page is
+    **http://10.0.0.55:8090/live/** (prompts, Say it with David's Fish clips, chat replies, Record, ratings), and
+    recordings land in the box's `runs/live_DATE_TIME/`, listed on the home page. A GPU session from here needs the
+    RunPod SSH key in `/home/show/.ssh/runpod_ed25519` (not copied yet: David's OK covered the API keys only); until
+    then the OptiPlex's relay and http://10.0.0.181:8000/live/ still work as before. Prompt ratings
+    (`prompt_ratings.json`) sync both ways like the rules.
 - **OptiPlex** (the workshop): `show_box.py push` (code and settings in), `pull` (pages, spending, rules and ratings
   back, for git), `install` (the box's services and the `show` command, from `box/`), `pages` (earlier pages in).
   The relay and commentator still run here too (over SSH and a tunnel, as on the first night), for tests only.
@@ -67,6 +75,8 @@ sudo show goal "collect wood"                      # a new goal for the bot
 sudo show cmd "time set 1000"                      # a Minecraft console command
 sudo show logs                                     # follow her lines
 sudo show stop                                     # stop her and the bot (the page is still written)
+sudo show face fake                                # her face bench with the stand-in model, at http://10.0.0.55:8090/live/
+sudo show face stop
 ```
 
 Watch at http://10.0.0.55:8090/. After a change on the OptiPlex: `python3 -I addons/minecraft/show_box.py push`

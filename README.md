@@ -99,7 +99,9 @@ isn't talking she must look natural, and different each time. This phase is rese
 - **Current work: the live test bench**, built 2026-12-25, **first run on the GPU 2026-12-28: it works** (18.5 fps,
   69 GiB peak, about 12 s from Send to screen, the pod switches itself off on Stop; `results.md`, "Live bench on
   the GPU").
-  - David watches her live at http://10.0.0.181:8000/live/ and types prompts.
+  - David watches her live at http://10.0.0.181:8000/live/ and types prompts. Since 2026-12-29 the bench also runs
+    in the Beelink box (`sudo show face fake` rehearses it there, tested; live page http://10.0.0.55:8090/live/).
+    A GPU session from the box (`sudo show face pod root@IP PORT`) needs the RunPod SSH key there first (ask David).
   - Between his prompts she rotates through idle mannerisms.
   - It has a Record button, frame-rate and prompt displays, and rating buttons (Good / Acceptable / Bad per
     prompt, saved to `prompt_ratings.json`).
@@ -304,6 +306,11 @@ Only with David's go, after showing the price. About 18 minutes of setup (about 
 Who does what: the agent types the test prompts from the OptiPlex's terminal with `scripts/live_probe.py`, which also
 measures. David watches at http://10.0.0.181:8000/live/, can type his own prompts there, and rates prompts with the
 Good / Acceptable / Bad buttons.
+
+From the Beelink box instead (one machine; needs the RunPod SSH key in the box's `/home/show/.ssh/`): after step 2's
+`live_session.sh start` has started the pod's bench, stop the OptiPlex's relay (`tmux kill-session -t live`) and
+run `ssh beelink-box sudo show face pod root@IP PORT`; David watches at http://10.0.0.55:8090/live/, and the probe
+takes `--base http://10.0.0.55:8090`. Rehearse it first without a GPU: `sudo show face fake`.
 
 1. Restart the pod and refresh (above).
 2. `bash scripts/live_session.sh start IP PORT`. It should print "bench started; loading the model" and "relay started

@@ -5,7 +5,8 @@
                                                    the rules if only the OptiPlex's copy changed, and carry the
                                                    OptiPlex's API spend into the box's ledger
   python3 -I addons/minecraft/show_box.py pull     bring back the box's run pages (for the git record), its API
-                                                   spend, the rules if only the box's copy changed, trial ratings
+                                                   spend, the rules and prompt ratings if only the box's copies
+                                                   changed, trial ratings
   python3 -I addons/minecraft/show_box.py install  install the box's services and the show command (box/*.service,
                                                    box/show.sh as /usr/local/bin/show)
   python3 -I addons/minecraft/show_box.py pages    copy the show's earlier pages (dry runs, the funny trial) in
@@ -15,9 +16,13 @@ only using one machine") the show runs in the box as user show, with the project
 /home/show (chmod 600; the bot's user mindcraft can't read them). It starts with `sudo show start` there and its
 pages are at http://10.0.0.55:8090/, served by the box.
 
-The rules: the box's inputs/safety_rules.json is the one the show uses and the one the Add a rule box on
-http://10.0.0.55:8090/safety_rules.html changes. push and pull copy it whichever way it changed since the last sync
-(the state is in runs/live_logs/show_box_state.json), and refuse when both copies changed: then merge by hand.
+Her face bench (scripts/live_relay.py and the rest, `sudo show face ...`) runs in the box too, with its live page at
+http://10.0.0.55:8090/live/, David's Fish clips (mp3 only) and recordings in the box's runs/live_DATE_TIME/.
+
+Two files change on both machines (TWO_WAY): the rules (the box's is the one the show uses and the one the Add a
+rule box on http://10.0.0.55:8090/safety_rules.html changes) and prompt_ratings.json (the live page's rating
+buttons). push and pull copy each whichever way it changed since the last sync (the state is in
+runs/live_logs/show_box_state.json), and refuse when both copies changed: then merge by hand.
 
 One budget across two machines: each keeps its own ledger and checks the cap against it. push adds a "carried" row
 per purpose to the box's ledger for what the OptiPlex spent since the last push, so the box's total (and the bot's
@@ -42,15 +47,23 @@ BOX = "beelink-box"
 APP = "/srv/show/app"
 HERE = Path(__file__).resolve().parent
 RULES = "inputs/safety_rules.json"
+# Files changed on both machines (the Add a rule box; the live page's prompt ratings): each goes whichever way it
+# changed since the last sync, then its page is rebuilt with this command (run from the project folder).
+TWO_WAY = {RULES: ["scripts/safety_page.py"], "prompt_ratings.json": ["scripts/prompt_ratings.py"]}
 STATE = ROOT / "runs" / "live_logs" / "show_box_state.json"
-FILES = [  # only these go to the box: never inputs/uploads (real screenshots) or anything else
+FILES = [  # only these go to the box: never the screenshots in inputs/uploads (VOICES below takes only mp3 clips)
     "scripts/live_chat.py", "scripts/funny_trial.py", "scripts/chat_trial.py", "scripts/serve_site.py",
     "scripts/safety_page.py",
-    "inputs/live_chat.json", "inputs/funny_trials/round1.json",
+    "scripts/live_relay.py", "scripts/live_director.py", "scripts/live_proto.py", "scripts/prompt_ratings.py",
+    "scripts/live_af.py", "scripts/live_voice.py", "scripts/live_probe.py", "scripts/make_gallery.py",
+    "scripts/caption_prompts.py",
+    "inputs/live_chat.json", "inputs/funny_trials/round1.json", "inputs/s8_prompts.json",
     "addons/minecraft/brain_relay.py", "addons/minecraft/bot_brain.json", "addons/minecraft/commentator.py",
     "addons/minecraft/show_pages.py", "addons/minecraft/show_box.py",
     "dev/tests/test_commentator.py", "dev/tests/test_brain_relay.py", "dev/tests/test_show_pages.py",
 ]
+# David's Fish clips for the live page's Say it list (live_relay.VOICE_GLOBS): mp3 only, by pattern
+VOICES = ["inputs/s8_fish_*.mp3", "inputs/fish_script*.mp3", "inputs/uploads/Lionlisa-*.mp3", "inputs/voice_lines/*.mp3"]
 PAGES = ["runs/funny_trial_round1", "runs/minecraft_dryrun_2026-12-29_0223", "runs/minecraft_dryrun_2026-12-29_0226",
          "runs/minecraft_dryrun_2026-12-29_0250"]
 UNITS = ["show-relay.service", "show-pages.service", "mindcraft-bot.service", "frame-grabber.service"]
@@ -127,41 +140,73 @@ def tar_of(paths: list[str]) -> bytes:
     return buf.getvalue()
 
 
-def box_rules() -> bytes | None:
-    return ssh(f"sudo cat {APP}/{RULES} 2>/dev/null", check=False) or None
-
-
-def rebuild_rules_page() -> None:
-    subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "safety_page.py")], check=True,
-                   capture_output=True, timeout=60)
-
-
 def optiplex_totals() -> dict[str, float]:
     rows = [e for e in C.Budget().entries() if e.get("host") != "box"]
     purposes = {e.get("purpose") for e in rows}
     return {p: C.Budget._total([e for e in rows if e.get("purpose") == p]) for p in purposes if p}
 
 
-def push() -> int:
+def voices() -> list[str]:
+    out = []
+    for g in VOICES:
+        for f in sorted(ROOT.glob(g)):
+            assert f.suffix == ".mp3" and f.is_file() and not f.is_symlink(), f
+            out.append(str(f.relative_to(ROOT)))
+    return out
+
+
+def two_way(mode: str) -> tuple[list[str], bool]:
+    """For push: the two-way files to send. For pull: bring back the ones only the box changed. Returns (files to
+    send, whether any conflict was found); the state of each file is updated."""
     st = load_state()
-    local = (ROOT / RULES).read_bytes()
-    way = direction(sha(local), sha(box_rules()), st.get("rules_sha"))
-    files = FILES + ([RULES] if way == "push" else [])
+    hashes = st.setdefault("two_way", {})
+    if "rules_sha" in st:  # the first version kept only the rules' hash
+        hashes.setdefault(RULES, st.pop("rules_sha"))
+    send, conflict = [], False
+    for rel, rebuild in TWO_WAY.items():
+        here = ROOT / rel
+        local = here.read_bytes() if here.exists() else None
+        boxc = ssh(f"sudo cat {APP}/{rel} 2>/dev/null", check=False) or None
+        way = direction(sha(local), sha(boxc), hashes.get(rel))
+        if way == "same":
+            hashes[rel] = sha(local)
+        elif way == "push" and local is not None:
+            if mode == "push":
+                send.append(rel)
+                hashes[rel] = sha(local)
+            else:
+                print(f"{rel}: the OptiPlex's copy is newer: run push to send it")
+        elif way == "pull" and boxc:
+            if mode == "pull":
+                json.loads(boxc)  # never write a broken file here
+                here.write_bytes(boxc)
+                subprocess.run([sys.executable, "-I", *[str(ROOT / x) for x in rebuild]], check=True,
+                               capture_output=True, timeout=60, cwd=ROOT)
+                hashes[rel] = sha(boxc)
+                print(f"{rel}: the box's copy (changed there) came to the OptiPlex; its page was rebuilt")
+            else:
+                print(f"{rel}: the box's copy is newer (changed there): not overwritten; run pull to bring it here")
+        else:
+            conflict = True
+            keep = ROOT / "runs" / "live_logs" / ("box_conflict_" + Path(rel).name)
+            keep.write_bytes(boxc or b"")
+            print(f"{rel}: BOTH copies changed since the last sync: nothing overwritten; the box's is saved as "
+                  f"{keep.relative_to(ROOT)}, merge by hand")
+    save_state(st)
+    return send, conflict
+
+
+def push() -> int:
+    send, conflict = two_way("push")
+    files = FILES + voices() + send
     ssh(f"sudo -u show tar -x --no-same-owner -C {APP} -f -", tar_of(files))
     print(f"copied {len(files)} files to {BOX}:{APP}")
-    if way in ("push", "same"):
-        st["rules_sha"] = sha(local)
-        if way == "push":
-            ssh(f"cd {APP} && sudo -u show python3 -I scripts/safety_page.py >/dev/null")
-            print("rules: the OptiPlex's copy went to the box (and its rules page was rebuilt)")
-    elif way == "pull":
-        print("rules: the box's copy is newer (added there): not overwritten; run pull to bring it here")
-    else:
-        print("rules: BOTH copies changed since the last sync: nothing overwritten; merge them by hand")
-    save_state(st)
+    for rel in send:
+        ssh(f"cd {APP} && sudo -u show python3 -I {' '.join(TWO_WAY[rel])} >/dev/null")
+        print(f"{rel}: the OptiPlex's copy went to the box (and its page was rebuilt)")
     out = json.loads(ssh("sudo -u show python3 -I -c " + sh_quote(CARRY) + " " + sh_quote(json.dumps(optiplex_totals()))))
     print(f"carried into the box's ledger: {out['added'] or 'nothing new'}; the box now counts ${out['box_total']:.4f}")
-    return 0 if way != "conflict" else 1
+    return 1 if conflict else 0
 
 
 def pull() -> int:
@@ -196,31 +241,8 @@ def pull() -> int:
             names = [m.name for m in tar.getmembers() if m.isfile()]
             tar.extractall(ROOT, filter="data")
         print(f"ratings: {', '.join(names)}")
-    # the rules, whichever way they changed
-    st = load_state()
-    boxr = box_rules()
-    local = (ROOT / RULES).read_bytes()
-    way = direction(sha(local), sha(boxr), st.get("rules_sha"))
-    if way == "pull" and boxr:
-        json.loads(boxr)  # never write a broken file here
-        (ROOT / RULES).write_bytes(boxr)
-        rebuild_rules_page()
-        hist = ssh(f"cd {APP}/runs/live_logs && [ -d safety_rules_history ] && sudo tar -c safety_rules_history", check=False)
-        if hist:
-            with tarfile.open(fileobj=io.BytesIO(hist)) as tar:
-                tar.extractall(ROOT / "runs" / "live_logs", filter="data")
-        st["rules_sha"] = sha(boxr)
-        print("rules: the box's copy (with rules added there) came to the OptiPlex; its page was rebuilt")
-    elif way == "same":
-        st["rules_sha"] = sha(local)
-    elif way == "push":
-        print("rules: the OptiPlex's copy is newer: run push to send it")
-    else:
-        keep = ROOT / "runs" / "live_logs" / "safety_rules_box_conflict.json"
-        keep.write_bytes(boxr or b"")
-        print(f"rules: BOTH copies changed since the last sync; the box's is saved as {keep.relative_to(ROOT)}")
-    save_state(st)
-    return 0 if way != "conflict" else 1
+    _, conflict = two_way("pull")
+    return 1 if conflict else 0
 
 
 def install() -> int:

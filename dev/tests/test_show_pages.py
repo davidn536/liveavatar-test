@@ -86,9 +86,14 @@ def main():
         check("home marks a run without a page as still running", "2026-01-01_0100 (still running)" in page)
         check("home links the rules and the trial", "/safety_rules.html" in page and "/funny_trial_x/" in page)
         check("home says the bot isn't playing (no live view)", "no live view" in page)
-        for m, p in (("GET", "/upload/"), ("GET", "/upload/dests"), ("HEAD", "/upload/"), ("GET", "/live/"),
-                     ("GET", "/live/state")):
+        for m, p in (("GET", "/upload/"), ("GET", "/upload/dests"), ("HEAD", "/upload/")):
             check(f"{m} {p} is off here", req(port, m, p)[0] == 404)
+        st, _, body = req(port, "GET", "/live/")
+        check("/live/ is forwarded to the face bench (not running: says so)", st == 503 and b"live" in body.lower(), st)
+        check("/live/ from another host is refused", req(port, "GET", "/live/", host="evil.example:80")[0] == 403)
+        check("a /live/ post without the live page's header is refused",
+              req(port, "POST", "/live/prompt", {"text": "x"})[0] == 403)
+        check("home links the live page", "/live/" in page)
         check("POST /upload/put is off here", req(port, "POST", "/upload/put", {"x": 1}, {"X-Upload-Page": "1"})[0] == 404)
         check("no frame: 404", req(port, "GET", "/frame.jpg")[0] == 404)
         frame.write_bytes(b"\xff\xd8\xff\xe0" + b"\0" * 200)

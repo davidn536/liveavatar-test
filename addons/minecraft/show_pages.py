@@ -4,13 +4,15 @@
   python3 -I addons/minecraft/show_pages.py [--listen 127.0.0.1] [--port 8090] [--public 10.0.0.55:8090]
 
 Runs as show-pages.service (user show, /srv/show/app). It is the gallery server (scripts/serve_site.py) with the
-uploads and the live bench switched off, so this box serves what the show needs with nothing from the OptiPlex:
+uploads switched off, so this box serves what the show needs with nothing from the OptiPlex:
   /                   what is running, the API spend, the bot's view (live while it plays), every run's page
   /frame.jpg          the bot's latest view (/srv/show/frames/latest.jpg), if under 15 s old
   /minecraft_dryrun_DATE/   a run's timeline (her lines, voice, what the bot saw)
   /safety_rules.html  the rules, with the "Add a rule" box: since 2026-12-29 the main copy of
                       inputs/safety_rules.json is this box's (addons/minecraft/show_box.py pull brings it back)
   /funny_trial_round1/      the funny trial, whose ratings save here (dev/funny_trials/ratings/)
+  /live/              her face bench's live page, forwarded to scripts/live_relay.py on 127.0.0.1:8001 while it runs
+                      (sudo show face ...), as the gallery does; recordings land in runs/live_DATE_TIME/
 Posts need the exact host:port (--public) and their page's header, as in serve_site.py.
 """
 from __future__ import annotations
@@ -32,9 +34,10 @@ import live_chat as C  # noqa: E402
 import serve_site as S  # noqa: E402
 
 FRAME = Path("/srv/show/frames/latest.jpg")
-UNITS = ["minecraft", "show-relay", "mindcraft-bot", "frame-grabber", "show-run", "xvfb-bot"]
+UNITS = ["minecraft", "show-relay", "mindcraft-bot", "frame-grabber", "show-run", "xvfb-bot", "face-relay", "face-model"]
 PLAIN = {"minecraft": "Minecraft server", "show-relay": "the bot's AI relay", "mindcraft-bot": "the bot",
-         "frame-grabber": "the bot's view", "show-run": "her commentary", "xvfb-bot": "virtual display"}
+         "frame-grabber": "the bot's view", "show-run": "her commentary", "xvfb-bot": "virtual display",
+         "face-relay": "her face bench (live page)", "face-model": "the stand-in face model (rehearsals)"}
 
 
 def unit_states() -> dict[str, str]:
@@ -81,6 +84,8 @@ def home_page(root: Path) -> str:
         f"<td>${r['usd']:.4f}</td></tr>" for r in runs(root))
     states = "".join(f"<li class={'on' if s == 'active' else 'off'}><b>{html.escape(PLAIN[u])}</b> "
                      f"<code>{html.escape(u)}</code>: {html.escape(s)}</li>" for u, s in st.items())
+    recs = "".join(f"<li><a href='/{html.escape(d.name)}/'>{html.escape(d.name)}</a></li>"
+                   for d in sorted(root.glob("live_2*"), reverse=True) if d.is_dir())
     trials = "".join(f"<li><a href='/{html.escape(d.name)}/'>{html.escape(d.name)}</a></li>"
                      for d in sorted(root.glob("funny_trial_*")) if (d / "index.html").exists())
     view = ("<p><img id=view src='/frame.jpg' width=640 height=410 alt=\"the bot's view\"></p>"
@@ -99,7 +104,11 @@ streamed. Everything here runs in the Beelink box. Updated {time.strftime('%H:%M
 <p>{html.escape(spent)}</p>
 <h2>What the bot sees</h2>{view}
 <h2>Runs</h2><table><tr><th>run</th><th>her lines</th><th>her brain</th></tr>{rows_html or '<tr><td>none yet</td></tr>'}</table>
-<h2>Also here</h2><ul><li><a href="/safety_rules.html">The rules</a> (with the Add a rule box)</li>{trials}
+<h2>Her face</h2><p><a href="/live/">The live page</a> (while the face bench runs: <code>sudo show face pod
+root@IP PORT</code> for a GPU session, or <code>sudo show face fake</code> to rehearse without one).</p>
+<ul>{recs or '<li>no recordings here yet</li>'}</ul>
+<h2>Also here</h2><ul><li><a href="/safety_rules.html">The rules</a> (with the Add a rule box)</li>
+<li><a href="/prompt_ratings.html">Prompt ratings</a></li>{trials}
 <li><a href="http://10.0.0.55:8081/">MindServer</a> (the bot's own page)</li></ul>
 <p class=note>Start or stop a run in the box: <code>sudo show start 20 --goal "build a small house"</code>,
 <code>sudo show stop</code>, <code>sudo show status</code>.</p>
@@ -113,7 +122,7 @@ class ShowHandler(S.Handler):
     def do_GET(self):
         self.ranges_ok = False
         path = urllib.parse.urlsplit(self.path).path
-        if path.startswith("/upload") or path == "/live" or path.startswith("/live/"):
+        if path.startswith("/upload"):
             return self.send_error(404)
         if path in ("/", "/index.html"):
             data = home_page(Path(self.directory)).encode()
@@ -141,13 +150,13 @@ class ShowHandler(S.Handler):
 
     def do_HEAD(self):
         path = urllib.parse.urlsplit(self.path).path
-        if path.startswith("/upload") or path.startswith("/live"):
+        if path.startswith("/upload"):
             return self.send_error(404)
         return super().do_HEAD()
 
     def do_POST(self):
         path = urllib.parse.urlsplit(self.path).path
-        if path not in ("/rules/add", "/ratings/put"):
+        if path not in ("/rules/add", "/ratings/put") and not path.startswith("/live/"):
             return self.send_json(404, {"error": "not found"}, close=True)
         return super().do_POST()
 

@@ -1,3 +1,6 @@
 {
- "rules_sha": "a1401b2d6d2f8ba24ad79ab38d074ed516febcce90ea27aa1094cb7a753c3eb4"
+ "two_way": {
+  "inputs/safety_rules.json": "a1401b2d6d2f8ba24ad79ab38d074ed516febcce90ea27aa1094cb7a753c3eb4",
+  "prompt_ratings.json": "d6088ecdca31a6efa138d9217038304781de83ec34cb15ac35474cd7b8811014"
+ }
 }
