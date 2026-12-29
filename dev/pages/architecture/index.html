@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI streamer architecture</title>
+<meta name="claude:search" content="A plan of how an AI gaming streamer works end to end: a bot plays Minecraft, an AI brain writes her funny lines, a rented GPU makes her face, and the game picture is held back so everything lines up. It has mock stream frames for widescreen and phone, a system diagram of the Beelink, a rented GPU and the workshop, a timeline of one moment, the personality loop, safety layers, costs and build order. Gaming is shown as an add-on to a core that also runs a non-gaming show. All rules sit in one file with a review page. Night-room colours, like a streamer's purple-pink setup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1e1229;--band:#28183a;--box:#332046;--ink:#f6ecf2;--soft:#cdb9d3;--pink:#ff7eb6;--sun:#ffd479;--line:#4a3562;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3.2vw,34px)}
+h3{font-size:20px;color:var(--sun)}
+p,li{max-width:70ch}
+a{color:var(--pink)}
+a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band:nth-of-type(even){background:var(--band)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:12px;max-width:80ch}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:820px}
+.nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+.nav a{flex:none;color:var(--soft);text-decoration:none}
+.nav a:hover{color:var(--pink)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(18px,3vw,32px)}
+.card{background:var(--box);border-radius:14px;padding:18px 20px}
+.card p{margin:0}
+.tl{display:grid;gap:10px;margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.lab{font-size:15px}
+.track{position:relative;height:22px;background:var(--box);border-radius:6px}
+.track i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--soft)}
+.track i.hold{background:var(--pink)}
+.track i.see{background:var(--sun)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.ax{margin-left:calc(15em + 14px)}
+@media(max-width:600px){.ax{margin-left:0}}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.steps li::before{content:counter(s);font-family:Fredoka,sans-serif;font-size:22px;color:var(--bg);background:var(--pink);border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+.cost{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.cost li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;align-items:baseline}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,4vw,38px);color:var(--sun);line-height:1}
+ul.tick{padding-left:1.2em}
+ul.tick li{margin-bottom:6px}
+.qs li{margin-bottom:8px}
+.src li{font-size:14.5px;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<section class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>One 20-second hold keeps her, the bot and the game in step</h1>
+   <p class="lead">Two machines run the show: the Beelink runs Minecraft, her brain and the stream, and a rented GPU makes her face. The OptiPlex stays the workshop, where the code and backups live. Making her face takes about 20 seconds, so the game picture is held back by the same 20 seconds, and every joke lands on the moment it's about. Gaming is an add-on: unplug it and the same core runs a non-gaming show.</p>
+   <p class="note">A plan for David and Claude to go over, 28 Dec 2026. The face, voice and chat parts are built and tested; the Minecraft, director, judge, memory and OBS parts are not built yet. Chat names and lines in the pictures are made-up examples.</p>
+  </div>
+  <figure>
+   <svg viewBox="0 0 800 340" role="img" aria-label="Two mock stream frames: widescreen with the game full screen and her camera in the corner, and a phone layout with the game on top and her camera below" font-family="Nunito Sans, system-ui, sans-serif">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#d6efff"/></linearGradient>
+     <clipPath id="tv"><rect x="0" y="12" width="560" height="315" rx="12"/></clipPath>
+     <clipPath id="cam"><rect x="402" y="176" width="146" height="110" rx="8"/></clipPath>
+     <clipPath id="ph"><rect x="608" y="14" width="164" height="310" rx="16"/></clipPath>
+     <clipPath id="phcam"><rect x="608" y="170" width="164" height="154"/></clipPath>
+     <g id="her">
+      <ellipse cx="0" cy="62" rx="48" ry="30" fill="#e9dccf"/>
+      <rect x="-7" y="18" width="14" height="22" fill="#f1c7ad"/>
+      <circle cx="0" cy="0" r="24" fill="#f1c7ad"/>
+      <path d="M-28,4 Q-28,-32 0,-32 Q28,-32 28,4 L28,30 Q21,14 19,0 Q0,-16 -19,0 Q-21,14 -28,30 Z" fill="#ffa3d1"/>
+      <path d="M-27,-6 Q0,-46 27,-6" fill="none" stroke="#ff7eb6" stroke-width="5"/>
+      <circle cx="-27" cy="2" r="8" fill="#ff7eb6"/><circle cx="27" cy="2" r="8" fill="#ff7eb6"/>
+      <polygon points="-21,-27 -14,-45 -6,-31" fill="#ff7eb6"/><polygon points="6,-31 14,-45 21,-27" fill="#ff7eb6"/>
+      <circle cx="-8" cy="3" r="2.3" fill="#2a1838"/><circle cx="8" cy="3" r="2.3" fill="#2a1838"/>
+      <path d="M-7,12 Q0,17 7,12" fill="none" stroke="#a0526a" stroke-width="2"/>
+     </g>
+    </defs>
+    <g clip-path="url(#tv)">
+     <rect x="0" y="12" width="560" height="315" fill="url(#sky)"/>
+     <rect x="466" y="40" width="36" height="36" fill="#ffd479"/>
+     <path d="M0,212 H60 V196 H120 V184 H200 V198 H260 V172 H340 V188 H420 V164 H500 V180 H560 V327 H0 Z" fill="#a6d8a0"/>
+     <path d="M0,250 H90 V240 H180 V246 H300 V232 H420 V242 H560 V280 H0 Z" fill="#5aae4f"/>
+     <rect x="0" y="272" width="560" height="55" fill="#8a5a33"/>
+     <rect x="40" y="286" width="16" height="16" fill="#764a29"/><rect x="230" y="296" width="16" height="16" fill="#764a29"/><rect x="380" y="284" width="16" height="16" fill="#764a29"/>
+     <rect x="192" y="198" width="14" height="46" fill="#7a4c2a"/>
+     <rect x="170" y="152" width="58" height="50" fill="#3f8f3a"/><rect x="182" y="142" width="34" height="14" fill="#4fa347"/>
+     <rect x="246" y="174" width="86" height="12" fill="#8a5a33"/><rect x="258" y="164" width="62" height="12" fill="#a06a3d"/>
+     <rect x="252" y="186" width="74" height="48" fill="#b98a56"/><rect x="281" y="206" width="16" height="28" fill="#6b4428"/>
+     <rect x="340" y="214" width="38" height="20" fill="#f4a6b8"/><rect x="374" y="206" width="18" height="18" fill="#f7b6c6"/>
+     <rect x="344" y="234" width="6" height="8" fill="#e58aa0"/><rect x="368" y="234" width="6" height="8" fill="#e58aa0"/>
+     <rect x="14" y="24" width="214" height="26" rx="13" fill="#1e1229" fill-opacity=".82"/>
+     <circle cx="30" cy="37" r="5" fill="#ff4d6d"/>
+     <text x="42" y="42" font-size="12.5" fill="#f6ecf2">AI streamer · game played by AI</text>
+     <rect x="14" y="214" width="172" height="62" rx="8" fill="#1e1229" fill-opacity=".72"/>
+     <text x="24" y="234" font-size="11.5" fill="#ffd479">mo_builds <tspan fill="#f6ecf2">give it a hat</tspan></text>
+     <text x="24" y="251" font-size="11.5" fill="#ffd479">kev <tspan fill="#f6ecf2">the pig is right tbh</tspan></text>
+     <text x="24" y="268" font-size="11.5" fill="#ffd479">sunny <tspan fill="#f6ecf2">name it Gerald</tspan></text>
+     <rect x="196" y="122" width="352" height="40" rx="12" fill="#1e1229" fill-opacity=".88"/>
+     <polygon points="500,162 516,162 508,174" fill="#1e1229" fill-opacity=".88"/>
+     <text x="210" y="147" font-size="13" fill="#f6ecf2">"That pig has judged my house for ten minutes."</text>
+     <rect x="402" y="176" width="146" height="110" rx="8" fill="#3b2152"/>
+     <g clip-path="url(#cam)">
+      <rect x="402" y="182" width="146" height="3" fill="#b46cff"/>
+      <use href="#her" transform="translate(475,232)"/>
+     </g>
+     <rect x="402" y="176" width="146" height="110" rx="8" fill="none" stroke="#ff7eb6" stroke-width="2"/>
+    </g>
+    <text x="280" y="338" font-size="12" fill="#cdb9d3" text-anchor="middle">Widescreen: Twitch or YouTube</text>
+    <rect x="600" y="6" width="180" height="326" rx="22" fill="#0d0814" stroke="#4a3562"/>
+    <g clip-path="url(#ph)">
+     <rect x="608" y="14" width="164" height="156" fill="url(#sky)"/>
+     <rect x="736" y="34" width="20" height="20" fill="#ffd479"/>
+     <path d="M608,118 H650 V108 H700 V114 H772 V170 H608 Z" fill="#5aae4f"/>
+     <rect x="608" y="146" width="164" height="24" fill="#8a5a33"/>
+     <rect x="640" y="84" width="44" height="28" fill="#b98a56"/><rect x="636" y="76" width="52" height="9" fill="#8a5a33"/>
+     <rect x="700" y="96" width="24" height="13" fill="#f4a6b8"/><rect x="721" y="91" width="11" height="11" fill="#f7b6c6"/>
+     <rect x="616" y="22" width="98" height="20" rx="10" fill="#1e1229" fill-opacity=".82"/>
+     <text x="626" y="36" font-size="10.5" fill="#f6ecf2">AI streamer</text>
+     <rect x="608" y="170" width="164" height="154" fill="#3b2152"/>
+     <g clip-path="url(#phcam)">
+      <rect x="608" y="176" width="164" height="3" fill="#b46cff"/>
+      <use href="#her" transform="translate(690,240) scale(1.3)"/>
+     </g>
+     <rect x="614" y="282" width="152" height="34" rx="8" fill="#1e1229" fill-opacity=".72"/>
+     <text x="622" y="297" font-size="10.5" fill="#ffd479">sunny <tspan fill="#f6ecf2">name it Gerald</tspan></text>
+     <text x="622" y="310" font-size="10.5" fill="#ffd479">kev <tspan fill="#f6ecf2">he's family now</tspan></text>
+    </g>
+    <text x="690" y="338" font-size="12" fill="#cdb9d3" text-anchor="middle">Phone</text>
+   </svg>
+   <figcaption>Widescreen puts the game full screen with her camera in a corner; phone stacks the game above her camera. One square camera picture could serve both, which is smaller and probably faster to make than today's 768x512 (to test).</figcaption>
+  </figure>
+ </div>
+</section>
+
+<nav class="nav" aria-label="Sections">
+ <a href="#system">The system</a><a href="#addons">Core and add-ons</a><a href="#moment">One moment</a><a href="#funny">How she stays funny</a><a href="#safety">Safety</a><a href="#have">Built vs new</a><a href="#cost">Cost per hour</a><a href="#build">Build order</a><a href="#questions">Questions</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="system">
+ <div class="wrap">
+  <h2>The system: the Beelink and a rented GPU</h2>
+  <p>During a show only two machines matter: the Beelink (Ryzen 9 6900HX, Radeon 680M, 28 GB usable, wired) runs the game, her brain and OBS, and the rented GPU makes her face. Follow one moment around the loop: the bot reports what happens, her brain writes a line, the GPU makes her face, and OBS holds the game until her face is ready. Viewer chat comes in on the right.</p>
+  <figure>
+   <div class="scroll">
+   <svg viewBox="0 0 1120 700" role="img" aria-label="System diagram: on the Beelink, the gaming add-on runs the Minecraft server, the bot, a spectator camera and OBS, and the core runs the director, personality writer and judge, safety check, voice and relay, with chat filter, memory and control page beside them; the GPU pod runs the idle loop, AvatarForever and the skip and mouth checks; OBS holds the game back about 20 seconds and sends the stream to Twitch, YouTube or TikTok, whose chat comes back to the chat filter" font-family="Nunito Sans, system-ui, sans-serif" fill="var(--ink)">
+    <defs>
+     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--soft)"/></marker>
+     <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--pink)"/></marker>
+    </defs>
+    <rect x="20" y="40" width="290" height="560" rx="16" fill="#241532" stroke="var(--sun)" stroke-dasharray="7 5"/>
+    <rect x="340" y="40" width="450" height="560" rx="16" fill="#241532" stroke="var(--line)"/>
+    <rect x="820" y="40" width="280" height="560" rx="16" fill="#241532" stroke="var(--line)"/>
+    <text x="20" y="24" font-size="13" fill="var(--sun)">The Beelink runs both left lanes · the OptiPlex is only the workshop</text>
+    <path d="M20,32 H790" fill="none" stroke="var(--sun)" stroke-width="1.5"/>
+    <text x="40" y="72" font-family="Fredoka, sans-serif" font-size="17" fill="var(--sun)">Gaming add-on</text>
+    <text x="360" y="72" font-family="Fredoka, sans-serif" font-size="17" fill="var(--sun)">Her brain (core)</text>
+    <text x="840" y="72" font-family="Fredoka, sans-serif" font-size="17" fill="var(--sun)">GPU pod · her face (core)</text>
+
+    <rect x="40" y="95" width="250" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="56" y="119" font-size="14" font-weight="700">Minecraft server</text>
+    <text x="56" y="139" font-size="12" fill="var(--soft)">private world, no strangers</text>
+    <rect x="40" y="200" width="250" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="56" y="224" font-size="14" font-weight="700">Mindcraft bot</text>
+    <text x="56" y="244" font-size="12" fill="var(--soft)">her hands: walks, mines, builds</text>
+    <rect x="40" y="305" width="250" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="56" y="329" font-size="14" font-weight="700">Spectator client</text>
+    <text x="56" y="349" font-size="12" fill="var(--soft)">the camera, through the bot's eyes</text>
+    <rect x="40" y="440" width="250" height="80" rx="10" fill="var(--box)" stroke="var(--pink)" stroke-width="2"/>
+    <text x="56" y="465" font-size="14" font-weight="700">OBS</text>
+    <text x="56" y="486" font-size="12.5" fill="var(--pink)" font-weight="700">holds the game back ~20 s</text>
+    <text x="56" y="506" font-size="12" fill="var(--soft)">adds her camera, chat, labels</text>
+
+    <rect x="360" y="95" width="240" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="376" y="119" font-size="14" font-weight="700">Director</text>
+    <text x="376" y="139" font-size="12" fill="var(--soft)">what's worth a line, and when</text>
+    <rect x="360" y="200" width="240" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="376" y="224" font-size="14" font-weight="700">Personality</text>
+    <text x="376" y="244" font-size="12" fill="var(--soft)">writes 4 lines, keeps the funniest</text>
+    <rect x="360" y="305" width="240" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="376" y="329" font-size="14" font-weight="700">Safety check</text>
+    <text x="376" y="349" font-size="12" fill="var(--soft)">every line, before it's voiced</text>
+    <rect x="360" y="410" width="240" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="376" y="434" font-size="14" font-weight="700">Voice</text>
+    <text x="376" y="454" font-size="12" fill="var(--soft)">Fish Audio</text>
+    <rect x="360" y="515" width="240" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="376" y="539" font-size="14" font-weight="700">Relay</text>
+    <text x="376" y="559" font-size="12" fill="var(--soft)">face and voice in sync</text>
+
+    <rect x="640" y="95" width="130" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="654" y="119" font-size="14" font-weight="700">Chat filter</text>
+    <text x="654" y="139" font-size="12" fill="var(--soft)">drops spam, bait</text>
+    <rect x="640" y="200" width="130" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="654" y="224" font-size="14" font-weight="700">Memory</text>
+    <text x="654" y="244" font-size="12" fill="var(--soft)">jokes, regulars</text>
+    <rect x="640" y="305" width="130" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="654" y="329" font-size="14" font-weight="700">Control page</text>
+    <text x="654" y="349" font-size="12" fill="var(--soft)">you: skip, stop</text>
+
+    <rect x="840" y="305" width="240" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="856" y="329" font-size="14" font-weight="700">Idle loop</text>
+    <text x="856" y="349" font-size="12" fill="var(--soft)">hair tuck, glances at chat</text>
+    <rect x="840" y="410" width="240" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="856" y="434" font-size="14" font-weight="700">AvatarForever</text>
+    <text x="856" y="454" font-size="12" fill="var(--soft)">her video, about 20 fps</text>
+    <rect x="840" y="515" width="240" height="56" rx="10" fill="var(--box)" stroke="var(--line)"/>
+    <text x="856" y="539" font-size="14" font-weight="700">Skip and mouth checks</text>
+    <text x="856" y="559" font-size="12" fill="var(--soft)">remake bad pieces</text>
+
+    <rect x="20" y="630" width="1080" height="54" rx="12" fill="var(--box)" stroke="var(--line)"/>
+    <text x="40" y="662" font-size="15" font-weight="700">Twitch · YouTube · TikTok</text>
+    <text x="250" y="662" font-size="13" fill="var(--soft)">viewers watch the stream and type in chat</text>
+
+    <g fill="none" stroke="var(--soft)" stroke-width="1.6">
+     <path d="M165,151 V196" marker-end="url(#a)"/>
+     <path d="M165,256 V301" marker-end="url(#a)"/>
+     <path d="M165,361 V436" marker-end="url(#a)"/>
+     <path d="M290,216 H320 V112 H356" marker-end="url(#a)"/>
+     <path d="M360,140 H334 V240 H294" marker-end="url(#a)"/>
+     <path d="M480,151 V196" marker-end="url(#a)"/>
+     <path d="M480,256 V301" marker-end="url(#a)"/>
+     <path d="M480,361 V406" marker-end="url(#a)"/>
+     <path d="M640,123 H604" marker-end="url(#a)"/>
+     <path d="M636,228 H604" marker-start="url(#a)" marker-end="url(#a)"/>
+     <path d="M640,333 H604" marker-end="url(#a)"/>
+     <path d="M600,438 H836" marker-end="url(#a)"/>
+     <path d="M960,361 V406" marker-end="url(#a)"/>
+     <path d="M960,466 V511" marker-end="url(#a)"/>
+     <path d="M840,543 H604" marker-end="url(#a)"/>
+     <path d="M805,626 V123 H774" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    </g>
+    <g fill="none" stroke="var(--pink)" stroke-width="2">
+     <path d="M360,543 H326 V490 H294" marker-end="url(#ap)"/>
+     <path d="M165,520 V626" marker-end="url(#ap)"/>
+    </g>
+    <g font-size="12" fill="var(--soft)">
+     <text x="175" y="178">world</text>
+     <text x="175" y="283">what she sees</text>
+     <text x="175" y="402">game picture, live</text>
+     <text x="175" y="578" fill="var(--pink)">the stream</text>
+     <text transform="translate(314,165) rotate(-90)" text-anchor="middle">events</text>
+     <text transform="translate(347,192) rotate(-90)" text-anchor="middle">goals</text>
+     <text x="490" y="178">the moment</text>
+     <text x="490" y="283">best line</text>
+     <text x="490" y="388">approved line</text>
+     <text x="622" y="114" text-anchor="middle">chat</text>
+     <text x="620" y="219" text-anchor="middle">lore</text>
+     <text x="622" y="324" text-anchor="middle">skip</text>
+     <text x="700" y="430" text-anchor="middle">voice + action</text>
+     <text x="970" y="388">between lines</text>
+     <text x="970" y="493">each 1.3 s piece</text>
+     <text x="700" y="535" text-anchor="middle">checked video</text>
+     <text transform="translate(343,517) rotate(-90)" text-anchor="middle" fill="var(--pink)">her cam</text>
+     <text transform="translate(798,380) rotate(-90)" text-anchor="middle">viewer chat</text>
+    </g>
+   </svg>
+   </div>
+   <figcaption>The dashed yellow lane is the gaming add-on; everything else is the core that any show uses. Pink is the part that makes gaming work: OBS waits for her camera, so the game, her words and the bot's moves reach viewers together. The bot and the personality writer use AI models through OpenRouter; the voice is Fish Audio.</figcaption>
+  </figure>
+  <div class="cols" style="margin-top:28px">
+   <div class="card"><h3>She plays; the bot is her hands</h3><p>Her brain decides what to do ("let's build the pig a house") and sends it to the bot as a goal. The bot works out the steps and reports back: died, found diamonds, stuck, night falling. The bot's own chatter is switched off, so every word on stream is hers.</p></div>
+   <div class="card"><h3>Why the hold works</h3><p>When she says "let's go mining", the bot starts at once, but viewers see the bot move 20 s later, exactly when they hear her say it. Words and moves line up because both wait the same 20 s.</p></div>
+   <div class="card"><h3>Chat is like a streamer catching up</h3><p>A viewer's message gets her answer about 20 s later, plus the platform's own few seconds. That's the price of the hold, and it feels like a streamer who reads chat a beat late.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="addons">
+ <div class="wrap">
+  <h2>Core and add-ons: gaming plugs in, it doesn't take over</h2>
+  <p>The live avatar stays the project. Everything that makes her herself is core and works for any show; a show is a small add-on that feeds the director moments and, for a game, takes goals back. Unplug Minecraft and she's a just-chatting streamer with the same face, voice, humor and memory.</p>
+  <div class="cols">
+   <div class="card"><h3>Core, any show</h3><p>Her face, voice, idle loop, relay, chat filter, director, writer and judge, memory, safety rules and your control page. Her persona (name, humor, lore) lives in its own file, so one persona can host any show.</p></div>
+   <div class="card"><h3>Gaming add-on: Minecraft</h3><p>The private world, the bot, the spectator camera, the game events and the OBS layout with the 20 s hold. It talks to the core through one plug: it sends moments ("died", "found diamonds") and takes goals ("build a house").</p></div>
+   <div class="card"><h3>Just chatting: no add-on</h3><p>Chat and her own idle thoughts are already core moments, so she can stream with no game at all; OBS shows her camera large. Topic lists or a "question of the day" would be a small add-on.</p></div>
+   <div class="card"><h3>In the repo</h3><p>Same repo, one folder per add-on (<code>addons/minecraft/</code>, with its own readme), not a separate branch, so the core never drifts. Shows get their own settings file, separate from the persona.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="moment">
+ <div class="wrap">
+  <h2>One moment, start to finish: about 20 seconds</h2>
+  <p>A creeper sneaks up on the bot. Here's where the time goes before viewers see it and hear her react.</p>
+  <div class="tl" aria-label="Timeline from 0 to 22 seconds">
+   <div class="row"><span class="lab">The bot reports it</span><div class="track"><i style="left:0;width:4.5%"></i></div></div>
+   <div class="row"><span class="lab">Director picks it over chat</span><div class="track"><i style="left:4.5%;width:3%"></i></div></div>
+   <div class="row"><span class="lab">4 lines written, best kept, checked</span><div class="track"><i style="left:6.8%;width:11.4%"></i></div></div>
+   <div class="row"><span class="lab">Fish voices it</span><div class="track"><i style="left:18.2%;width:9.1%"></i></div></div>
+   <div class="row"><span class="lab">GPU makes her face; relay keeps 5 s in hand</span><div class="track"><i style="left:27.3%;width:63.6%"></i></div></div>
+   <div class="row"><span class="lab">Game picture held back</span><div class="track"><i class="hold" style="left:0;width:90.9%"></i></div></div>
+   <div class="row"><span class="lab">Viewers see it and hear "oh no. oh no no."</span><div class="track"><i class="see" style="left:90.9%;width:9.1%"></i></div></div>
+   <div class="axis ax"><span>0 s</span><span>10 s</span><span>20 s</span></div>
+  </div>
+  <p class="note">The 15-20 s total was measured in the first chat test on the GPU (28 Dec: Enter to her voice). How it splits between steps is an estimate, and the writing step is new. The hold is set once per stream to match.</p>
+ </div>
+</section>
+
+<section class="band" id="funny">
+ <div class="wrap">
+  <h2>How she stays funny: five parts around one model</h2>
+  <p>What we take from Neuro-sama is the mechanics: unpredictable lines that still land, roasts, chat helping write the show, running jokes, and being open about being an AI. Her name, look, voice, jokes and lore are all her own.</p>
+  <div class="cols">
+   <div class="card"><h3>Director</h3><p>Decides what's worth a line: big game moments first, then chat that's fun to answer, then her own idle thoughts. It keeps lines short and leaves real quiet stretches, which is when the idle mannerisms play.</p></div>
+   <div class="card"><h3>Writer and judge</h3><p>The writer drafts 4 different lines for each moment; the judge keeps the funniest one that's still in character. The judge learns your taste from your ratings, the same way you rate prompts now.</p></div>
+   <div class="card"><h3>Chaos</h3><p>The unpredictable part. Random nudges push her into odd opinions and tangents, and now and then she gives the bot a strange goal (a house for the pig, a war on birch trees). The judge keeps the ones that still make sense.</p></div>
+   <div class="card"><h3>Memory</h3><p>A lore file of running jokes, regulars, past deaths and named builds, updated after each stream; you can read and edit it. Callbacks are what make a character feel like the same person every stream.</p></div>
+   <div class="card"><h3>The model</h3><p>The funny trial picks it: six models, blind ratings by you. Later we can train a small model of our own on the lines you rated funniest, which would be faster, cheaper and ours.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="safety">
+ <div class="wrap">
+  <h2>Safety sits outside the joke writer</h2>
+  <p>Research found that edgier jokes get rated funnier, so the part that writes jokes never decides what's allowed. With teen viewers, these layers stay on all the time.</p>
+  <p><b>Every rule lives in one file</b>, <code>inputs/safety_rules.json</code>, with its review page at <a href="http://10.0.0.181:8000/safety_rules.html">10.0.0.181:8000/safety_rules.html</a> (home network only). Add-ons add their own section to that file rather than keeping rules of their own. Planned: an "add a rule" box on that page, so you never edit the file by hand, and rules that take effect mid-stream without a restart.</p>
+  <div class="cols">
+   <ul class="tick">
+    <li><b>Chat filter:</b> drops spam, hate, asks for personal details and attempts to break her rules.</li>
+    <li><b>Line check:</b> every line before it's voiced; a blocked line becomes a safe fallback.</li>
+    <li><b>Bot limits:</b> AI-written code off, private world, risky commands blocked.</li>
+   </ul>
+   <ul class="tick">
+    <li><b>Your control page:</b> see what's coming, skip a line, mute, switch to a safe scene, stop.</li>
+    <li><b>Labels:</b> "AI streamer · game played by AI" on screen and in the bio, and she says so when asked.</li>
+    <li><b>Teen rules:</b> no flirting or romance, no personal questions, and no encouraging viewers to get attached to her.</li>
+    <li><b>Platform tools:</b> AutoMod and a human moderator once we go live.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="have">
+ <div class="wrap">
+  <h2>About half of it is already built</h2>
+  <div class="cols">
+   <div class="card"><h3>Built and tested</h3><ul class="tick">
+    <li>Her live face on the GPU: about 20 fps, skip redo, missed-word check, idle mannerisms.</li>
+    <li>Live voice with Fish, played in sync with her face.</li>
+    <li>Chat replies written by an AI model, with every rule in one file.</li>
+    <li>The relay, your live page, recording and ratings.</li>
+   </ul></div>
+   <div class="card"><h3>New for this</h3><ul class="tick">
+    <li>Core: director, judge, chaos and memory.</li>
+    <li>Core: real chat from Twitch or YouTube.</li>
+    <li>Core: moving the live parts (relay, chat, voice) from the OptiPlex to the Beelink.</li>
+    <li>Gaming add-on: the Minecraft bot, the private world and the game events.</li>
+    <li>Gaming add-on: Beelink with OBS, both layouts and the 20 s hold.</li>
+    <li>Go-live items: a licensed voice, her own picture, rules reviewed for teens.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="cost">
+ <div class="wrap">
+  <h2>About $6-9 an hour, mostly the GPU</h2>
+  <ul class="cost">
+   <li><span class="big">$5.29</span><span>The GPU that makes her face (Runpod H200, per hour).</span></li>
+   <li><span class="big">$0.07-3</span><span>Her lines, depending on the model the funny trial picks (estimate, writing 4 lines per moment).</span></li>
+   <li><span class="big">?</span><span>The bot's own planning: not measured yet; the first Minecraft test will tell us.</span></li>
+   <li><span class="big">$0-0.20</span><span>Voice: free on today's test model; about $0.20 an hour on Fish's paid model (estimate).</span></li>
+  </ul>
+  <p class="note">Streaming platforms, the OptiPlex and the Beelink add nothing per hour beyond electricity.</p>
+ </div>
+</section>
+
+<section class="band" id="build">
+ <div class="wrap">
+  <h2>Build order: the GPU comes last</h2>
+  <ol class="steps">
+   <li><div><b>Funny trial</b> on the OptiPlex, under $1: pick the model and find her voice on paper.</div></li>
+   <li><div><b>Set up the Beelink</b>: the old Qwen setup removed and graphics access for my account (your other session), then the show's programs in containers.</div></li>
+   <li><div><b>Minecraft on a private world</b> on the Beelink, her lines as text and voice only: does the bot play well, and does she have things to say about it?</div></li>
+   <li><div><b>Director, memory and chat</b>, in recorded dry runs on the Beelink.</div></li>
+   <li><div><b>Real game picture</b>: OBS layouts and the hold, then a GPU test with her face as a private test stream.</div></li>
+   <li><div><b>Go-live prep</b>: licensed voice, her own picture, rules reviewed for teens, platform settings.</div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="questions">
+ <div class="wrap">
+  <h2>Questions for David</h2>
+  <ol class="qs">
+   <li>The Beelink cleanup: has your other session removed the Qwen setup and given my account graphics access?</li>
+   <li>Do you own Minecraft Java Edition? The real game picture needs it; the first tests don't.</li>
+   <li>Which comes first: widescreen (Twitch or YouTube) or phone (TikTok or YouTube)?</li>
+   <li>Will you ever be on stream as her developer, by voice or text, or is she always alone?</li>
+   <li>Her name: "Nova" is still a placeholder.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="sources">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <ul class="src">
+   <li><a href="https://github.com/mindcraft-bots/mindcraft">Mindcraft</a> and <a href="https://github.com/mindcraft-ce/mindcraft-ce">Mindcraft CE</a> (both MIT).</li>
+   <li><a href="https://arxiv.org/html/2509.20817v1">Wei et al., how viewers see AI VTubers</a> and <a href="https://arxiv.org/html/2509.10427v1">Ye et al., "My Favorite Streamer is an LLM"</a>.</li>
+   <li><a href="https://arxiv.org/html/2510.18454v1">Dogra et al., "Engagement Undermines Safety" (EACL 2026)</a>: edgier jokes score as funnier.</li>
+   <li><a href="https://arxiv.org/html/2604.19786v2">HumorRank (June 2026)</a> and <a href="https://arxiv.org/pdf/2502.20356">small-scale human alignment for humor ranking</a>.</li>
+   <li>Our own measurements: <code>results.md</code>, "Chat on the GPU" and "Live voice" (28 Dec 2026).</li>
+  </ul>
+ </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot-played game ideas</title>
+<meta name="claude:search" content="A planning page of game ideas for an AI gaming streamer where a bot plays and she commentates. It ranks bot-friendly games such as Slay the Spire, chess on Lichess and Minecraft by how a bot plays them, the publisher's streaming rules and where they run. Night-room colours, a mock stream frame at the top, then tables, steps and open questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1e1229;--band:#28183a;--ink:#f6ecf2;--soft:#cdb9d3;--pink:#ff7eb6;--sun:#ffd479;--line:#43305a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3.2vw,34px);color:var(--ink)}
+h3{font-size:20px}
+p,li{max-width:70ch}
+a{color:var(--pink)}
+a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band:nth-of-type(even){background:var(--band)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block}
+.picks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.picks li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.picks b{font-family:Fredoka,sans-serif;font-size:26px;color:var(--sun);line-height:1.1}
+.nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+.nav a{flex:none;color:var(--soft);text-decoration:none}
+.nav a:hover{color:var(--pink)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:Fredoka,sans-serif;font-weight:500;color:var(--sun);font-size:15px}
+td:first-child{font-weight:700;color:var(--ink)}
+tr.top td:first-child{color:var(--sun)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,3vw,36px)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.steps li::before{content:counter(s);font-family:Fredoka,sans-serif;font-size:22px;color:var(--bg);background:var(--pink);border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(34px,5vw,48px);color:var(--sun);line-height:1}
+.qs li{margin-bottom:8px}
+.src li{font-size:14.5px;margin-bottom:6px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--sun);font-weight:400}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Turn-based games fit a bot-played stream best</h1>
+   <p class="lead">The game waits while she thinks out loud, and the bot makes the move as she says it, so her 15-20 s reaction time stops mattering. Research for David and Claude to go over together, 2026-12-28. Nothing here is built or tested yet.</p>
+   <ol class="picks">
+    <li><b>1</b><span><strong>Slay the Spire 2</strong> (or the first game): turn-based cards, native Linux, a publisher that encourages streams, mods that let a program play.</span></li>
+    <li><b>2</b><span><strong>Chess on Lichess, viewers against her:</strong> free, runs anywhere, and an official bot account may play people.</span></li>
+    <li><b>3</b><span><strong>A story night we make ourselves:</strong> chat votes on a choose-your-path story she narrates. Cheapest, runs on the OptiPlex, all ours.</span></li>
+    <li><b>4</b><span><strong>Minecraft through Mindcraft:</strong> the biggest draw for AI streamers, but real time and the most work.</span></li>
+   </ol>
+  </div>
+  <svg viewBox="0 0 1200 700" role="img" aria-label="Mock stream frame: a card battle with her facecam in the corner, a chat vote, and her line timed with the bot's move">
+   <rect x="0" y="0" width="1200" height="700" rx="22" fill="#140b1d"/>
+   <rect x="20" y="20" width="860" height="660" rx="16" fill="#2c1d3f"/>
+   <ellipse cx="450" cy="250" rx="300" ry="120" fill="#382650"/>
+   <g>
+    <ellipse cx="610" cy="300" rx="110" ry="22" fill="#1d1229"/>
+    <path d="M520 290 C520 190 560 150 610 150 C660 150 700 190 700 290 Z" fill="#7a5aa6"/>
+    <path d="M545 290 C548 215 575 182 610 182 C600 210 596 250 598 290 Z" fill="#9b7cc6"/>
+    <circle cx="585" cy="215" r="12" fill="#fff"/><circle cx="635" cy="215" r="12" fill="#fff"/>
+    <circle cx="588" cy="218" r="6" fill="#1e1229"/><circle cx="638" cy="218" r="6" fill="#1e1229"/>
+    <rect x="560" y="120" width="100" height="18" rx="9" fill="#ff7eb6"/>
+    <text x="610" y="134" font-family="Fredoka,sans-serif" font-size="14" fill="#1e1229" text-anchor="middle">HP 42</text>
+   </g>
+   <g>
+    <ellipse cx="250" cy="330" rx="70" ry="16" fill="#1d1229"/>
+    <rect x="215" y="230" width="70" height="100" rx="30" fill="#e7a86b"/>
+    <circle cx="250" cy="215" r="34" fill="#f2c08d"/>
+    <rect x="200" y="196" width="100" height="16" rx="8" fill="#ff7eb6"/>
+   </g>
+   <g font-family="Fredoka,sans-serif">
+    <g transform="translate(260 430) rotate(-8)"><rect width="150" height="210" rx="14" fill="#f6ecf2"/><rect x="12" y="12" width="126" height="96" rx="8" fill="#e8452c"/><path d="M45 92 L105 32 M95 30 L108 30 L108 43" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><text x="75" y="150" font-size="26" fill="#1e1229" text-anchor="middle">Bash</text><text x="75" y="182" font-size="16" fill="#6b5876" text-anchor="middle">8 damage</text></g>
+    <g transform="translate(425 420)"><rect width="150" height="210" rx="14" fill="#f6ecf2"/><rect x="12" y="12" width="126" height="96" rx="8" fill="#4fa3c6"/><path d="M75 28 L110 42 C110 75 95 92 75 100 C55 92 40 75 40 42 Z" fill="#fff"/><text x="75" y="150" font-size="26" fill="#1e1229" text-anchor="middle">Defend</text><text x="75" y="182" font-size="16" fill="#6b5876" text-anchor="middle">5 block</text></g>
+    <g transform="translate(590 430) rotate(8)"><rect width="150" height="210" rx="14" fill="#f6ecf2"/><rect x="12" y="12" width="126" height="96" rx="8" fill="#ffd479"/><path d="M75 25 L86 52 L115 54 L92 72 L100 100 L75 84 L50 100 L58 72 L35 54 L64 52 Z" fill="#fff"/><text x="75" y="150" font-size="26" fill="#1e1229" text-anchor="middle">Focus</text><text x="75" y="182" font-size="16" fill="#6b5876" text-anchor="middle">draw 2</text></g>
+    <path d="M335 420 C340 370 420 330 540 300" stroke="#ffd479" stroke-width="5" stroke-dasharray="12 10" fill="none"/>
+    <path d="M528 290 L548 298 L532 314" stroke="#ffd479" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="50" y="70" font-size="26" fill="#ffd479">Turn 3 · a bot plays</text>
+    <text x="50" y="102" font-size="18" fill="#cdb9d3">original mock-up, not a real game's art</text>
+   </g>
+   <rect x="900" y="20" width="280" height="250" rx="16" fill="#3a2350"/>
+   <rect x="900" y="20" width="280" height="250" rx="16" fill="none" stroke="#ff7eb6" stroke-width="4"/>
+   <path d="M985 270 C985 205 1005 175 1040 175 C1075 175 1095 205 1095 270 Z" fill="#1a1020"/>
+   <ellipse cx="1040" cy="130" rx="44" ry="52" fill="#f2c9b0"/>
+   <path d="M992 140 C985 80 1010 64 1040 64 C1072 64 1096 82 1088 140 C1082 110 1070 92 1040 90 C1012 92 1000 110 992 140 Z" fill="#2a1a22"/>
+   <path d="M992 140 C990 190 996 220 1002 240 L985 240 C980 200 982 160 992 140 Z M1088 140 C1090 190 1084 220 1078 240 L1095 240 C1100 200 1098 160 1088 140 Z" fill="#2a1a22"/>
+   <text x="915" y="52" font-family="Fredoka,sans-serif" font-size="18" fill="#ff7eb6">AI streamer</text>
+   <g font-family="Nunito Sans,sans-serif">
+    <rect x="900" y="290" width="280" height="96" rx="16" fill="#ff7eb6"/>
+    <path d="M1000 290 L1020 266 L1036 290 Z" fill="#ff7eb6"/>
+    <text x="918" y="328" font-size="20" font-weight="700" fill="#1e1229">"Okay... Bash</text>
+    <text x="918" y="358" font-size="20" font-weight="700" fill="#1e1229">the big one."</text>
+    <text x="900" y="420" font-size="17" fill="#ffd479">the card plays on that word</text>
+    <rect x="900" y="440" width="280" height="240" rx="16" fill="#2c1d3f"/>
+    <text x="918" y="474" font-size="17" fill="#cdb9d3">chat vote</text>
+    <text x="918" y="506" font-size="17" fill="#f6ecf2">Bash</text>
+    <rect x="1000" y="492" width="150" height="18" rx="9" fill="#43305a"/><rect x="1000" y="492" width="93" height="18" rx="9" fill="#ffd479"/>
+    <text x="918" y="542" font-size="17" fill="#f6ecf2">Defend</text>
+    <rect x="1000" y="528" width="150" height="18" rx="9" fill="#43305a"/><rect x="1000" y="528" width="57" height="18" rx="9" fill="#4fa3c6"/>
+    <text x="918" y="590" font-size="16" fill="#cdb9d3">pixel_fern: bash it!!</text>
+    <text x="918" y="620" font-size="16" fill="#cdb9d3">mochi22: she always bashes</text>
+    <text x="918" y="660" font-size="13" fill="#8f7c99">sample chat</text>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<nav class="nav" aria-label="Sections">
+ <a href="#formats">Formats</a><a href="#shortlist">Shortlist</a><a href="#ours">Our own games</a><a href="#machines">Where games run</a><a href="#pieces">How it fits</a><a href="#rules">Platform rules</a><a href="#money">Money</a><a href="#tests">First tests</a><a href="#questions">Questions</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="formats">
+ <div class="wrap">
+  <h2>Five ways she and the bot can share a game</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Format</th><th>How it works</th><th>Good for</th><th>Watch for</th></tr></thead>
+   <tbody>
+    <tr><td>She plays</td><td>A language model picks each move and she explains it, like "Claude Plays Pokémon" (an AI's reasoning beside the game)</td><td>Card and strategy games</td><td>Models play badly. That can be the fun ("hilariously bad" is already in her persona), but not illegal moves: give her the legal moves to pick from</td></tr>
+    <tr><td>Chat decides</td><td>Viewers vote; she reads the vote, reacts, and the bot carries it out</td><td>Any turn-based game</td><td>Needs a voting window and a fallback when nobody votes</td></tr>
+    <tr><td>She plays viewers</td><td>Viewers challenge her, as on Lichess</td><td>Chess; card games on our own server</td><td>Only on sites that allow bot accounts</td></tr>
+    <tr><td>She narrates</td><td>The game mostly plays itself (RimWorld colonists, OpenTTD's computer companies, a scripted bot) and she comments on the drama</td><td>Colony sims, AI against AI</td><td>Fewest model calls; she isn't "playing", so say so</td></tr>
+    <tr><td>Mixed</td><td>A scripted bot does the fiddly parts; she makes the big calls (which card, which path)</td><td>Roguelikes, Minecraft</td><td>Two brains to keep in step</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="note">Whatever the format, the stream says plainly that she is AI and that a bot plays.</p>
+ </div>
+</section>
+
+<section class="band" id="shortlist">
+ <div class="wrap">
+  <h2>Eleven games a bot can play, and their rules</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Game</th><th>Pace</th><th>How a bot plays it</th><th>Publisher's stream rules</th><th>Runs on</th><th>Catches</th></tr></thead>
+   <tbody>
+    <tr class="top"><td>Slay the Spire 2 (early access since 2026-03-05)</td><td>Turn-based</td><td>Community mods with a local API: STS2-Agent, STS2MCP, STS2 CLI Mod</td><td>Mega Crit: "we encourage you to make content about our games"; monetized streams allowed; mods allowed but can't be sold</td><td>Native Linux (Godot); Beelink</td><td>Early access, so updates can break the mods; mods unverified; about $20 (check the store)</td></tr>
+    <tr class="top"><td>Slay the Spire (first game)</td><td>Turn-based</td><td>CommunicationMod (MIT): the game state goes to our program as data, and moves come back (play a card, end turn, choose)</td><td>Same Mega Crit policy</td><td>Linux; Beelink</td><td>Older game; the mod is mature but quiet</td></tr>
+    <tr><td>Balatro</td><td>Turn-based</td><td>BalatroBot mod (MIT), and BalatroLLM, which already plays with a language model; Linux native or Proton</td><td>Playstack: streams with ads and partner programs; must add "your own creative input and commentary"</td><td>Beelink</td><td>The developer has spoken out against AI art; YouTube once age-restricted Balatro as gambling-like (teen audience)</td></tr>
+    <tr class="top"><td>Chess on Lichess</td><td>Turn-based</td><td>lichess-bot (AGPL) on an official bot account, which may play humans; engines are allowed on bot accounts</td><td>Lichess is free and open source</td><td>OptiPlex or anywhere</td><td>A full-strength engine is dull; a language model alone makes illegal moves (research: a legal-move list helps a lot)</td></tr>
+    <tr class="top"><td>Minecraft (Java)</td><td>Real time</td><td>Mindcraft (MIT): a language model drives a Mineflayer bot</td><td>Mojang allows monetized gameplay videos (from an excerpt; the full guidelines page didn't load)</td><td>Beelink</td><td>Showing what the bot sees needs a second game window following it; never on public servers (Mindcraft's warning); online servers need a Microsoft account for the bot</td></tr>
+    <tr><td>RimWorld</td><td>Pausable real time</td><td>Colonists act on their own; LLM mods exist (RimTalk and add-ons) but no ready outside bot, so we'd write one</td><td>Ludeon's FAQ: anyone may monetize RimWorld videos</td><td>Beelink</td><td>Can get grim (raids, dark events): gentle settings and a content filter for a teen audience</td></tr>
+    <tr><td>Stardew Valley</td><td>Real time</td><td>SMAPI mod framework; no ready bot found, so the biggest build</td><td>ConcernedApe: "feel free to play Stardew Valley on your streams... and also to monetize"</td><td>Beelink</td><td>The perfect cozy match for her, but walking a farm is hard for a bot</td></tr>
+    <tr><td>OpenTTD (free)</td><td>Real time, slow</td><td>Built-in AI framework: computer companies build railways on their own</td><td>Open source (GPL)</td><td>OptiPlex</td><td>Calm trains to narrate; a language model in charge would need a bridge script</td></tr>
+    <tr><td>Freeciv (free)</td><td>Turn-based</td><td>CivRealm (ICLR 2024 research tool) gives a language API; runs in Docker</td><td>Open source (GPL)</td><td>OptiPlex or Beelink</td><td>Models struggle in the full game; it has mini-games</td></tr>
+    <tr><td>Dungeon Crawl Stone Soup (free)</td><td>Turn-based</td><td>qw, a bot kept up by the game's team; it has won games but "does not have a high winrate"</td><td>Open source</td><td>OptiPlex</td><td>Never on official servers; old-school tiles</td></tr>
+    <tr><td>Factorio</td><td>Real time, slow</td><td>Factorio Learning Environment (NeurIPS 2025): a model writes code to play</td><td>Video policy reported to allow monetized videos (not confirmed from Wube)</td><td>Beelink</td><td>Models are still bad at it; heaviest setup</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="note">Gold names are the top picks. Skip: Pokémon (emulator ROMs and Nintendo's rules), online multiplayer games (bots get banned), rhythm games (real time, ranked bans).</p>
+ </div>
+</section>
+
+<section class="band" id="ours">
+ <div class="wrap">
+  <h2>Our own games need no one's permission</h2>
+  <p>No publisher rules and no mods to break; they run on the OptiPlex and fit her pace. The catch is no ready-made audience. Original designs only, not copies of existing games.</p>
+  <div class="cols">
+   <div><h3>Story night</h3><p>A choose-your-path story in a world we write, such as a cozy mystery or a space café. She narrates, chat votes, and the safety rules filter both the story and the votes. Pictures could be simple scene cards we draw.</p></div>
+   <div><h3>Cozy puzzles</h3><p>Tile-matching, a word puzzle or a jigsaw that she solves with chat's hints.</p></div>
+   <div><h3>The Session 9 arcade game</h3><p>The glowing orb that catches stars and dodges spikes, already built (<code>scripts/game_mockup.py</code>).</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="machines">
+ <div class="wrap">
+  <h2>The Beelink suits Steam games; the OptiPlex suits light ones</h2>
+  <div class="cols">
+   <div><h3>OptiPlex</h3><p>Intel i5-8500T (6 cores), 14 GB RAM (about 10 GB available), Intel UHD 630 graphics, and <strong>12 GB of disk free (88% full)</strong>. It has no screen, so games need a virtual one; Xvfb isn't installed, but Docker is. Fine for chess, OpenTTD, Crawl, Freeciv and our own games. Disk is the tight part.</p></div>
+   <div><h3>Beelink, 32 GB RAM</h3><p>The better home for Slay the Spire, Balatro, Minecraft, RimWorld and Stardew. Still to find out: the model (CPU and graphics), Windows or Linux, free disk, and whether it can stay on during streams.</p></div>
+   <div><h3>GPU pod</h3><p>Runs only her (AvatarForever), as now.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pieces">
+ <div class="wrap">
+  <h2>The bot waits for her words, not the other way round</h2>
+  <ol class="steps">
+   <li><span><strong>The game machine</strong> runs the game and the bot bridge. It sends the game state to the brain as data (cheaper and more reliable than screenshots for turn-based games) and its screen picture to the relay.</span></li>
+   <li><span><strong>The brain</strong> picks the move, or reads chat's vote, and writes her line. Fish voices it and the bench makes her video, as now.</span></li>
+   <li><span><strong>Timing:</strong> the bot holds the move until her voice reaches it ("okay... Bash the big one"), so words and move land together. In a real-time game the game picture is delayed by her reaction time instead.</span></li>
+   <li><span><strong>The stream picture:</strong> the game, her facecam and an "AI streamer, bot plays" label, put together by OBS on the Beelink or ffmpeg on the OptiPlex, then sent to the platform.</span></li>
+   <li><span><strong>Chat</strong> from the platform goes through <code>inputs/safety_rules.json</code> before the brain sees it.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="rules">
+ <div class="wrap">
+  <h2>Every platform allows an AI streamer; label her clearly</h2>
+  <p class="note">Mostly secondary sources; re-check before going live.</p>
+  <div class="cols">
+   <div><h3>Twitch</h3><p>No AI-disclosure rule found; its CEO reportedly said in September 2026 that none is needed yet. The streamer answers for everything on stream. We label her as AI anyway, by our own ground rule.</p></div>
+   <div><h3>YouTube</h3><p>Realistic AI content must be disclosed, and she looks realistic. "Inauthentic content" can't earn: per July 2026 reporting, that's template-based videos, off-putting content, and AI personas of real people discussing topics like finance or health. Live gameplay by an invented persona isn't named, but avoid repetitive, templated streams.</p></div>
+   <div><h3>Kick</h3><p>Guidelines updated 2026-03-19: AI is allowed if made with informed consent and disclosed where it mimics reality.</p></div>
+   <div><h3>The games</h3><p>None of the policies read mention bots or AI streamers. Mega Crit (gallery and merch rules) and Balatro's developer dislike AI art.</p></div>
+   <div><h3>A general audience</h3><p>Gaming draws teens, so her persona and rules get reviewed for that: no flirting and no personal questions.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="money">
+ <div class="wrap">
+  <h2>A 3-hour stream is about $16 of GPU</h2>
+  <div class="cols">
+   <div><p class="big">$5.29/h</p><p>The H200 used today, about $16 for 3 hours.</p></div>
+   <div><p class="big">A few calls/min</p><p>The brain in a turn-based game; the first trial measures the real cost.</p></div>
+   <div><p class="big">About $20</p><p>Slay the Spire 2 (check the store). The open-source games are free.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tests">
+ <div class="wrap">
+  <h2>Test on the OptiPlex first, the GPU last</h2>
+  <ol class="steps">
+   <li><span><strong>OptiPlex, no GPU, a few cents of API:</strong> a turn-based prototype, such as chess (python-chess and a weakened Stockfish) or story night. The bot plays 10-15 minutes; she writes and voices her lines; a side-by-side page compares 2-3 commentary styles or models for David to rate.</span></li>
+   <li><span><strong>Beelink:</strong> Slay the Spire (first or second game) with a bridge mod, once David has installed the game, with hand-held steps.</span></li>
+   <li><span><strong>GPU:</strong> one recorded test with the game and her facecam together.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="questions">
+ <div class="wrap">
+  <h2>Five questions for David</h2>
+  <ol class="qs">
+   <li>Which formats appeal: she plays, chat decides, she plays viewers, or she narrates?</li>
+   <li>Which games from the shortlist to try first?</li>
+   <li>The Beelink: model, Windows or Linux, free disk? Would it be set up for SSH from the OptiPlex, or would you run things on it yourself?</li>
+   <li>Do you own any of these on Steam?</li>
+   <li>Which platform first: Twitch, YouTube or Kick?</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="sources">
+ <div class="wrap">
+  <h2>Sources, read 2026-12-28</h2>
+  <ul class="src">
+   <li>Mega Crit <a href="https://megacrit.com/faq/">FAQ</a> and <a href="https://megacrit.com/content-policy/">Content Policy</a>; <a href="https://www.gamingonlinux.com/2026/03/slay-the-spire-2-is-out-now-in-early-access/">Slay the Spire 2 on Linux</a>; <a href="https://github.com/ForgottenArbiter/CommunicationMod">CommunicationMod</a>; STS2 mods: <a href="https://skillsllm.com/skill/sts2mcp">STS2MCP</a>, <a href="https://www.sourcepulse.org/projects/30752070">STS2-Agent</a>, <a href="https://gh.r-mj.com/longkerdandy/STS2-Cli-Mod">STS2 CLI Mod</a></li>
+   <li><a href="https://www.playbalatro.com/video-policy">Balatro video policy</a>; <a href="https://github.com/coder/balatrobot">BalatroBot</a> and its <a href="https://coder.github.io/balatrobot/installation">installation page</a>; <a href="https://coder.github.io/balatrollm">BalatroLLM</a>; PC Gamer on <a href="https://pcgamer.com/software/ai/localthunk-forbids-ai-generated-art-on-the-balatro-subreddit-i-think-it-does-real-harm-to-artists-of-all-kinds">LocalThunk and AI art</a> and <a href="https://www.pcgamer.com/games/youtube-is-conducting-a-platform-wide-review-after-mistakenly-hitting-balatro-videos-with-an-age-restriction-for-gambling-content">YouTube's Balatro age restriction</a></li>
+   <li><a href="https://github.com/lichess-bot-devs/lichess-bot">lichess-bot</a>; <a href="https://lichess.org/blog/WvDNticAAMu_mHKP/welcome-lichess-bots">Lichess on bot accounts</a>; <a href="https://jso.eecs.yorku.ca/wp-content/uploads/2026/07/chessbench-llm-failures-1.pdf">LLM chess failures and legal-move lists</a>; <a href="https://www.chess.com/article/view/magnus-carlsen-chess-vs-chatgpt">Chess.com on Carlsen vs ChatGPT</a></li>
+   <li><a href="https://github.com/mindcraft-bots/mindcraft">Mindcraft</a>; Minecraft <a href="https://www.minecraft.net/en-us/article/commercial-usage-guidelines-updated">guidelines update</a> and <a href="https://conductatlas.com/platform/minecraft/minecraft-usage-guidelines/video-content-monetization-carve-out/">video monetization excerpt</a></li>
+   <li><a href="https://gh.r-mj.com/jlibrary/RimTalk">RimTalk</a>; <a href="https://ludeon.com/blog/?p=370">Ludeon on monetized videos</a>; <a href="https://www.stardewvalley.net/?p=1868">Stardew Valley video policy</a>; <a href="https://github.com/pathoschild/SMAPI">SMAPI</a></li>
+   <li><a href="https://wiki.openttd.org/en/Development/Script/">OpenTTD AI scripting</a>; <a href="https://github.com/bigai-ai/civrealm">CivRealm</a>; <a href="https://github.com/crawl/qw">qw for Crawl</a>; <a href="https://arxiv.org/abs/2503.09617">Factorio Learning Environment</a>; <a href="https://forums.factorio.com/viewtopic.php?p=455420">Factorio video policy (forum quote)</a></li>
+   <li><a href="https://techcrunch.com/2025/02/25/anthropics-claude-ai-is-playing-pokemon-on-twitch-slowly">Claude Plays Pokémon (TechCrunch)</a>; <a href="https://arxiv.org/abs/2505.15146">lmgame-Bench</a>; <a href="https://arxiv.org/abs/2411.13543">BALROG</a></li>
+   <li><a href="https://support.google.com/youtube/answer/14328491">YouTube AI disclosure</a>; <a href="https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/">TechCrunch on YouTube's July 2026 clarification</a>; <a href="https://ag.ny.gov/sites/default/files/social-media-policy-report/2026-q1q2-kick-streaming-pty-ltd-policy-1.pdf">Kick guidelines filing</a>; <a href="https://mintface.ai/blog/ai-influencer-disclosure-requirements-2026">AI disclosure by platform (Twitch CEO remark, secondary)</a></li>
+  </ul>
+ </div>
+</section>
+
+</body>
+</html>

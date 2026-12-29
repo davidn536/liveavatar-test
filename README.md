@@ -21,7 +21,30 @@ relaxed streamer. Delay isn't a problem (about 7 s was the first target; streame
 comments), about 20 fps is fine, and a low-light phone look is fine. When she
 isn't talking she must look natural, and different each time. This phase is research and testing, not going live.
 
-## 2. Where we are now (2026-12-28)
+## 2. Where we are now (2026-12-29)
+
+- **New direction, planning only (2026-12-28/29): a SFW gaming show as an add-on.** David: "A bot plays and she
+  commentates." The game is **Minecraft**, played by a Mindcraft bot (github.com/mindcraft-bots/mindcraft, MIT). She
+  should be funny and witty, with an unpredictable feel like Neuro-sama's, but not a copy.
+  - **Gaming is an add-on to the live avatar, not a rewrite** (David: "I still want to do a non gaming streamer").
+    The core stays generic: face, voice, relay, chat, director, writer and judge, memory, safety, control page.
+    Game code goes in `addons/minecraft/`, with its own README, and her persona file stays separate from each show's
+    settings.
+  - **Every rule stays in `inputs/safety_rules.json`, add-ons included.** David wants to view and add to it, also
+    mid-stream. Planned: an "add a rule" box on the review page, and rules that reload without a restart.
+  - **Machines:**
+    - The **Beelink** (10.0.0.55, SSH alias `beelink`, user `claude`, no sudo) will run the show.
+      - Specs: Ryzen 9 6900HX, Radeon 680M, 28 GB usable, 147 GB free, Ubuntu 26.04.
+      - David's other Claude session is removing an old Qwen Code setup there, and adding `claude` to the `video` and
+        `render` groups, with linger.
+    - The **OptiPlex** stays the workshop: code, keys, backups, the gallery and KashKick.
+    - The **GPU pod** still makes her face.
+  - **The key idea:** her face lags about 20 s, so OBS holds the game picture back by the same 20 s, and her lines,
+    the bot's moves and the game reach viewers together.
+  - **Write-ups** (all are also private claude.ai pages):
+    - `game_ideas.md` and `dev/pages/game_ideas/`: the game shortlist.
+    - `dev/pages/architecture/`: the full design, with the build order.
+  - **Nothing for it is built yet.** Next is a "funny trial" (six models, rated blind by David, under $1).
 
 - **The model is AvatarForever** (LTX-2.3 22B, audio-driven, streaming; github.com/leeruibin/avatarforever, commit
   de4deb6). David: "much, much better" than everything else tried. It runs at about 20-25 fps of denoising on one
@@ -169,7 +192,15 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
    skips, slowdowns and lip-sync misses can be found by time (`seam_check.py`, `mouth_check.py scan`). Done
    2026-12-28 evening (`results.md`, "Chat on the GPU"); next: David's verdict, more actions she can do when chat
    asks, the playback dips after skip redos, then Go live / End buttons.
-3. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,
+3. Gaming add-on, in this order (design: `dev/pages/architecture/index.html`):
+   1. A funny trial on the OptiPlex.
+   2. Minecraft on a private world on the Beelink, with her lines as text and voice only.
+   3. The director, memory and real chat, in recorded dry runs.
+   4. The real game picture with OBS and the 20 s hold, then a private test stream with her face.
+   5. Go-live prep: a licensed voice, her own picture, and the rules reviewed for teen viewers.
+
+   Before step 4, David has to say whether he owns Minecraft Java Edition.
+4. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,
    and a model whose license allows commercial use (the LTX AUP bans explicit content and training on outputs).
 
 ## 8. Running a GPU session
