@@ -66,8 +66,8 @@ FILES = [  # only these go to the box: never the screenshots in inputs/uploads (
 VOICES = ["inputs/s8_fish_*.mp3", "inputs/fish_script*.mp3", "inputs/uploads/Lionlisa-*.mp3", "inputs/voice_lines/*.mp3"]
 PAGES = ["runs/funny_trial_round1", "runs/minecraft_dryrun_2026-12-29_0223", "runs/minecraft_dryrun_2026-12-29_0226",
          "runs/minecraft_dryrun_2026-12-29_0250"]
-UNITS = ["show-relay.service", "show-pages.service", "mindcraft-bot.service", "frame-grabber.service"]
-ENABLED = ["show-relay.service", "show-pages.service"]  # the others start only with `show start`
+UNITS = ["show-guard.service", "show-relay.service", "show-pages.service", "mindcraft-bot.service", "frame-grabber.service"]
+ENABLED = ["show-guard.service", "show-relay.service", "show-pages.service"]  # the others start only with `show start`
 
 # Runs in the box as user show: adds what the OptiPlex spent since the last push, per purpose, under the ledger lock.
 CARRY = r"""
@@ -248,6 +248,7 @@ def pull() -> int:
 def install() -> int:
     for u in UNITS:
         ssh(f"sudo tee /etc/systemd/system/{u} >/dev/null", (HERE / "box" / u).read_bytes())
+    ssh("sudo tee /etc/show-guard.nft >/dev/null && sudo nft -c -f /etc/show-guard.nft", (HERE / "box" / "show-guard.nft").read_bytes())
     ssh("sudo tee /usr/local/bin/show >/dev/null && sudo chmod 755 /usr/local/bin/show", (HERE / "box" / "show.sh").read_bytes())
     ssh("sudo systemctl daemon-reload && sudo systemctl enable " + " ".join(ENABLED) + " >/dev/null 2>&1 && "
         "sudo systemctl restart " + " ".join(ENABLED))

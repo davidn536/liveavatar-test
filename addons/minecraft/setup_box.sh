@@ -64,7 +64,7 @@ $BOX 'sudo tee /etc/systemd/system/xvfb-bot.service >/dev/null' < "$HERE/box/xvf
 $BOX 'sudo systemctl daemon-reload && sudo systemctl enable --now xvfb-bot.service >/dev/null 2>&1; systemctl is-active xvfb-bot.service'
 echo "5. the show: user show, its keys, its code (show_box.py push), its services and pages"
 $BOX 'id show >/dev/null 2>&1 || sudo useradd --system --create-home --home-dir /home/show --shell /usr/sbin/nologin show; sudo chmod 700 /home/show'
-$BOX 'echo "show ALL=(root) NOPASSWD: /usr/bin/python3 -I /srv/show/events.py *" | sudo tee /etc/sudoers.d/show-events >/dev/null && sudo chmod 440 /etc/sudoers.d/show-events && sudo visudo -cf /etc/sudoers.d/show-events'
+$BOX 'echo "show ALL=(root) NOPASSWD: /usr/bin/python3 -I /srv/show/events.py --player Nova" | sudo tee /etc/sudoers.d/show-events >/dev/null && sudo chmod 440 /etc/sudoers.d/show-events && sudo visudo -cf /etc/sudoers.d/show-events'
 $BOX 'sudo install -d -o show -g show -m 755 /srv/show/app'
 for k in .openrouter_api_key .fish_api_key; do  # through ssh's stdin: the key is never printed or put in a command line
   $BOX "sudo -u show sh -c 'umask 077; cat > /home/show/$k'" < "$HOME/$k"

@@ -1,0 +1,14 @@
+# Loads addons/minecraft/box/show-guard.nft (installed as /etc/show-guard.nft) at boot: the bot's user can't reach the
+# show's own local ports.
+[Unit]
+Description=Keep the bot's user off the show's local ports (nft table inet show_guard)
+Before=show-pages.service show-relay.service mindcraft-bot.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/show-guard.nft
+ExecStop=/usr/sbin/nft delete table inet show_guard
+
+[Install]
+WantedBy=multi-user.target

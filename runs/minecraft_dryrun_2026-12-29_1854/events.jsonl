@@ -1,0 +1,59 @@
+{"t": 1798570465.83, "kind": "start", "text": "event tap started", "player": "Nova", "got": 1798570465.83}
+{"t": 1798570465.85, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 150.0, "near": {}, "pos": [159.4, 62.0, -331.5], "got": 1798570465.85}
+{"t": 1798570470.86, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 251.0, "near": {}, "pos": [159.4, 61.0, -331.5], "got": 1798570470.86}
+{"t": 1798570475.87, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 351.0, "near": {}, "pos": [158.5, 61.0, -331.5], "got": 1798570475.87}
+{"t": 1798570480.88, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 451.0, "near": {}, "pos": [159.5, 62.2, -332.5], "got": 1798570480.88}
+{"t": 1798570485.9, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 551.0, "near": {}, "pos": [158.5, 62.0, -332.5], "got": 1798570485.9}
+{"t": 1798570490.91, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 652.0, "near": {}, "pos": [158.5, 61.0, -330.5], "got": 1798570490.91}
+{"t": 1798570495.92, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 752.0, "near": {}, "pos": [158.5, 61.0, -330.8], "got": 1798570495.92}
+{"t": 1798570499.15, "kind": "bot_result_start", "text": "Action output:", "command": "collectBlocks", "got": 1798570499.15}
+{"t": 1798570499.15, "kind": "bot_result", "text": "Collected 25 dirt. Mined 1 more but lost what they dropped. Gained 25 dirt, 1 oak_door, 14 leaf_litter.", "got": 1798570499.15}
+{"t": 1798570500.93, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 852.0, "near": {}, "pos": [158.5, 61.0, -331.7], "got": 1798570500.93}
+{"t": 1798570500.95, "kind": "ingame_chat", "text": "Got plenty of dirt. Now building a small tower. *fillBlocks type=\"dirt\" x1=158 y1=62 z1=-332 x2=158 y2=66 z2=-332*", "who": "Nova", "got": 1798570500.95}
+{"t": 1798570500.95, "kind": "bot_says", "text": "Got plenty of dirt. Now building a small tower.", "got": 1798570500.95}
+{"t": 1798570500.95, "kind": "bot_action", "text": "!fillBlocks { type: 'dirt', x1: 158, y1: 62, z1: -332, x2: 158, y2: 66, z2: -332 }", "got": 1798570500.95}
+{"t": 1798570504.85, "kind": "bot_result_start", "text": "Action output:", "command": "fillBlocks", "got": 1798570504.85}
+{"t": 1798570504.85, "kind": "bot_result", "text": "Placed dirt at (158, 64, -332).", "got": 1798570504.85}
+{"t": 1798570504.85, "kind": "bot_result", "text": "Placed dirt at (158, 65, -332).", "got": 1798570504.85}
+{"t": 1798570504.85, "kind": "bot_result", "text": "Placed dirt at (158, 66, -332).", "got": 1798570504.85}
+{"t": 1798570505.95, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 952.0, "near": {}, "pos": [158.5, 63.0, -332.5], "got": 1798570505.95}
+{"t": 1798570506.35, "kind": "bot_says", "text": "Tower's coming along, extending it up higher.", "got": 1798570506.35}
+{"t": 1798570506.35, "kind": "bot_action", "text": "!fillBlocks { type: 'dirt', x1: 158, y1: 67, z1: -332, x2: 158, y2: 70, z2: -332 }", "got": 1798570506.35}
+{"t": 1798570506.35, "kind": "ingame_chat", "text": "Tower's coming along, extending it up higher. *fillBlocks type=\"dirt\" x1=158 y1=67 z1=-332 x2=158 y2=70 z2=-332*", "who": "Nova", "got": 1798570506.35}
+{"t": 1798570510.86, "kind": "bot_result_start", "text": "Action output:", "command": "fillBlocks", "got": 1798570510.86}
+{"t": 1798570510.86, "kind": "bot_result", "text": "Placed dirt at (158, 67, -332).", "got": 1798570510.86}
+{"t": 1798570510.86, "kind": "bot_result", "text": "Placed dirt at (158, 68, -332).", "got": 1798570510.86}
+{"t": 1798570510.86, "kind": "bot_result", "text": "Placed dirt at (158, 69, -332).", "got": 1798570510.86}
+{"t": 1798570510.86, "kind": "bot_result", "text": "Placed dirt at (158, 70, -332).", "got": 1798570510.86}
+{"t": 1798570510.96, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1053.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570510.96}
+{"t": 1798570511.76, "kind": "bot_says", "text": "Tower's up! Goal done.", "got": 1798570511.76}
+{"t": 1798570511.76, "kind": "ingame_chat", "text": "Tower's up! Goal done. *endGoal*", "who": "Nova", "got": 1798570511.76}
+{"t": 1798570511.76, "kind": "bot_action", "text": "!endGoal {}", "got": 1798570511.76}
+{"t": 1798570511.76, "kind": "bot_result_start", "text": "Self-prompting stopped.", "command": "endGoal", "got": 1798570511.76}
+{"t": 1798570514.46, "kind": "bot_says", "text": "", "got": 1798570514.46}
+{"t": 1798570515.97, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1153.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570515.97}
+{"t": 1798570520.98, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1253.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570520.99}
+{"t": 1798570526.0, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1353.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570526.0}
+{"t": 1798570531.01, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1454.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570531.01}
+{"t": 1798570536.02, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1554.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570536.02}
+{"t": 1798570541.03, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1654.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570541.03}
+{"t": 1798570546.05, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1754.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570546.05}
+{"t": 1798570551.06, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1855.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570551.06}
+{"t": 1798570556.07, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 1955.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570556.07}
+{"t": 1798570561.08, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2055.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570561.08}
+{"t": 1798570566.09, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2155.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570566.09}
+{"t": 1798570571.1, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2256.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570571.1}
+{"t": 1798570576.11, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2356.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570576.11}
+{"t": 1798570581.12, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2456.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570581.12}
+{"t": 1798570586.13, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2556.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570586.13}
+{"t": 1798570591.15, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2656.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570591.15}
+{"t": 1798570596.16, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2757.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570596.16}
+{"t": 1798570601.17, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2857.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570601.17}
+{"t": 1798570606.18, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 2957.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570606.18}
+{"t": 1798570611.19, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 3057.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570611.19}
+{"t": 1798570616.2, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 3158.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570616.2}
+{"t": 1798570621.21, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 3258.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570621.21}
+{"t": 1798570626.22, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 3358.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570626.22}
+{"t": 1798570631.23, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 3458.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570631.23}
+{"t": 1798570636.24, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 3558.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570636.24}
+{"t": 1798570641.25, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 3659.0, "near": {}, "pos": [158.5, 65.0, -333.5], "got": 1798570641.25}

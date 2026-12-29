@@ -1377,6 +1377,14 @@ OptiPlex (setup and commands: `addons/minecraft/README.md`).
     running.
   - A real GPU session from the box needs the RunPod SSH key there: `sudo show face pod root@IP PORT` refuses
     without it. Until then the OptiPlex's relay works as before.
+- **Two holes closed after a self-review.**
+  - The sudo rule let user `show` run the event tap as root with any arguments, and the tap takes log-file paths.
+    It now allows exactly `--player Nova`; extra arguments are refused.
+  - The bot's user `mindcraft` (third-party npm code) could reach the box's own pages on 127.0.0.1 with a forged
+    Host header, and so add a rule to her instructions or drive the live page. A box-only nft table
+    (`show-guard.service`) now resets its connections to 8001, 8002, 8090, 9000 and 25575. It still reaches the
+    game, its MindServer and the relay. Checked from each user, and with a 3-minute run (the guard matched 0 packets:
+    the bot never needed those ports).
 
 ### License and path to market
 

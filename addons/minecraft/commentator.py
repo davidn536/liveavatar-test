@@ -230,7 +230,7 @@ class Show:
         self.next_free = time.time() + dur + self.a.gap
 
     def run(self) -> int:
-        if IN_BOX:  # /etc/sudoers.d/show-events lets user show run exactly this as root
+        if IN_BOX:  # /etc/sudoers.d/show-events lets user show run exactly this as root (with --player Nova)
             cmd = ["sudo", "-n", "/usr/bin/python3", "-I", EVENTS, "--player", self.a.player]
         else:
             cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", "beelink-box",

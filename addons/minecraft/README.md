@@ -28,6 +28,9 @@ only using one machine"). The OptiPlex is the workshop: the code is edited and k
       - `mineflayer` is pinned to 4.39.0 so Mindcraft's patch applies;
       - `settings.js` is set for this server, the survival profile, a first task in `init_message`, and vision off.
     - `keys.json` holds no key, and user `mindcraft` can't read the show's keys.
+    - `show-guard.service` loads the box's own nft table `inet show_guard` (`box/show-guard.nft`): user
+      `mindcraft` (third-party npm code) can't reach the show's pages (Add a rule, ratings, the live page), the
+      face bench, its stand-in or RCON on this box; it still reaches the game, its MindServer and the relay.
     - MindServer, the bot's web page, is on box port 8080, which is http://10.0.0.55:8081 from the home network.
   - `/srv/show`: `events.py`, the event tap (JSON lines on stdout), and `rcon.py`, which sends one console command.
     `frames/latest.jpg` holds the bot's latest view.
@@ -38,7 +41,8 @@ only using one machine"). The OptiPlex is the workshop: the code is edited and k
       127.0.0.1:8765. It adds the OpenRouter key, allows 4 models, caps each answer, and stops at $1 of bot spending
       or the project's cap. It logs every call to `runs/live_logs/api_spend.jsonl` (purpose "bot") and
       `runs/live_logs/bot_brain.jsonl`.
-    - `show-run` (a one-off unit that `show start` makes) runs `commentator.py`. It reads the event tap, a small
+    - `show-run` (a one-off unit that `show start` makes) runs `commentator.py` (`/etc/sudoers.d/show-events` lets
+      `show` run the event tap as root with exactly `--player Nova`, nothing else). It reads the event tap, a small
       director picks moments, and her brain (the funny trial's persona plus the live rules and checks) writes a line,
       which Fish voices. It writes `runs/minecraft_dryrun_DATE/`.
     - `show-pages.service` runs `show_pages.py` on 8090: **http://10.0.0.55:8090/** shows what's running, the API
