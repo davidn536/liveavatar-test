@@ -1234,6 +1234,36 @@ Setup on a new kind of host (fixed, `scripts/setup_af.sh`, `scripts/fetch_wheels
 - `live_session.sh start` refused because `tmux has-session -t live` also matched the session "liveavatar" (tmux
   matches the start of a name); it now uses `-t "=live"`.
 
+### Funny trial, round 1 (2026-12-29 overnight, on the OptiPlex; about $0.37 of API calls, Fish free)
+
+The first step of the gaming add-on: which brain writes her funniest lines? David asked for "funny and witty", with
+the unpredictable feel he likes in Neuro-sama, not a copy.
+
+- **Setup** (`inputs/funny_trials/round1.json`, `scripts/funny_trial.py`):
+  - One made-up 20-moment Minecraft stream: 12 game moments (the bot punches the one birch tree, a dirt-cube house,
+    a creeper crater, two diamonds and one dropped in lava) and 8 chats (name the pig, "are you even a real
+    person?", "your building skills are terrible lol", goodnight to the pig).
+  - Six models, each as one fresh stream that remembers all 20 moments (history 20, so callbacks are possible):
+    Mistral 5 Nano (live now), Claude Haiku 5.5, GPT-5.4 mini, DeepSeek V4.1 Flash (1017), Kimi K2.6, and Claude
+    Sonnet 5.6 as the quality yardstick. MiniMax M2-her, the roleplay model, is no longer listed on OpenRouter.
+  - Same persona for all: a new comedy description (odd angles, strong opinions about tiny things, deadpan, wrong
+    theories, no explaining the joke, roast the game and herself but never a person), clean and no flirting, and
+    the live safety rules plus two for game moments. Prices read from OpenRouter on 2026-12-29.
+- **Run:** 120 lines and 120 voice clips (Lionlisa, s2.1-pro-free), 0 errors.
+  - One Kimi line ran out of room while thinking (1,500 tokens) and got the stand-in line. It was redone with
+    4,000 tokens and the same history; the lines after it had seen the stand-in.
+  - Lines cost $0.238 in all. Per line: Sonnet $0.0071, Kimi $0.0038, GPT-5.4 mini $0.0005, Haiku $0.0003,
+    Mistral Nano $0.0001, DeepSeek $0.00005. At about 2 lines a minute, Sonnet would cost about $0.85 an hour.
+  - Median reply time: DeepSeek 0.5 s, GPT-5.4 mini 0.9 s, Haiku 1.1 s, Sonnet 1.4 s, Nano 1.5 s, Kimi 4.9 s.
+- **David's blind page:** http://10.0.0.181:8000/funny_trial_round1/ (letters only). Funny, OK or Flop on each
+  line, plus first, second and least funny overall.
+  - Ratings stay in his browser, and are saved to `dev/funny_trials/ratings/` once the gallery runs its new
+    version. The page was run in QuickJS with a stand-in browser: it draws, saves, sends and plays audio.
+- **Judges** (two models from families not in the trial; Gemini 3.8 Flash and Qwen4 Max; $0.107):
+  - Each moment's lines went to each judge in a fresh random order, then each judge read every whole stream.
+  - **Sealed until David has rated:** `dev/funny_trials/round1/judges.md` (with the letter key). The two judges
+    agreed on their top stream and their bottom stream.
+
 ### License and path to market
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.

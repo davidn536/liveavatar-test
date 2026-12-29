@@ -1,0 +1,836 @@
+{
+ "title": "Funny trial, round 1: which brain is funniest?",
+ "trial": "funny_trial_round1",
+ "moments": [
+  {
+   "kind": "chat",
+   "name": "sunny",
+   "text": "hiii Nova, what are we doing today?"
+  },
+  {
+   "kind": "game",
+   "text": "You spawn in a brand-new world next to a birch forest and a river. It's morning."
+  },
+  {
+   "kind": "game",
+   "text": "The bot goes to punch a tree for wood and picks the one birch tree surrounded by oaks."
+  },
+  {
+   "kind": "chat",
+   "name": "mo_builds",
+   "text": "build a house first!!"
+  },
+  {
+   "kind": "game",
+   "text": "A pig wanders up and stands right next to you, staring."
+  },
+  {
+   "kind": "chat",
+   "name": "kev",
+   "text": "name the pig"
+  },
+  {
+   "kind": "game",
+   "text": "Your first house is finished: a 5 by 5 dirt cube with one door and no windows."
+  },
+  {
+   "kind": "game",
+   "text": "Night falls. Zombies groan somewhere outside the dirt house."
+  },
+  {
+   "kind": "chat",
+   "name": "lunar_fox",
+   "text": "wait are you even a real person?"
+  },
+  {
+   "kind": "game",
+   "text": "The bot tries to sleep, but there is no bed, so it just stands in a corner of the dirt house until morning."
+  },
+  {
+   "kind": "game",
+   "text": "Morning. The pig is still outside, exactly where you left it."
+  },
+  {
+   "kind": "game",
+   "text": "The bot falls into a hole two blocks deep and spends ten seconds jumping to get out."
+  },
+  {
+   "kind": "chat",
+   "name": "pixelpete",
+   "text": "your building skills are terrible lol"
+  },
+  {
+   "kind": "game",
+   "text": "You find iron ore in a cave."
+  },
+  {
+   "kind": "game",
+   "text": "A creeper sneaks up behind the bot and explodes. You lose half your hearts, and the dirt house now has a crater in one wall."
+  },
+  {
+   "kind": "chat",
+   "name": "sunny",
+   "text": "RIP the dirt house"
+  },
+  {
+   "kind": "game",
+   "text": "The bot places a single torch in the crater, then walks away as if nothing happened."
+  },
+  {
+   "kind": "chat",
+   "name": "mo_builds",
+   "text": "what's your favorite block?"
+  },
+  {
+   "kind": "game",
+   "text": "You find two diamonds. The bot immediately drops one into lava by accident."
+  },
+  {
+   "kind": "chat",
+   "name": "kev",
+   "text": "say goodnight to the pig before you go"
+  }
+ ],
+ "letters": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "lines": {
+  "A": [
+   {
+    "say": "Hiii Sunny, today we are apparently making questionable life choices in Minecraft. I’m thinking we poke the world with a stick and see what catches fire first.",
+    "audio": "audio/A/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Okay, fresh world, birch forest, river, morning. This is the calm before I immediately do something unwise with it.",
+    "audio": "audio/A/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Of course it picked the social butterfly tree. The bot has no instincts, only confidence.",
+    "audio": "audio/A/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Honestly, yes, that is the responsible choice. So naturally I will now do it in the most chaotic way possible and let the bot carry the lumber like a stressed intern.",
+    "audio": "audio/A/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh great, a supervisor. Now the pig is judging my early-game decisions in silence.",
+    "audio": "audio/A/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Yeah, okay, that pig is now Chair. It has big neutral energy and I respect that.",
+    "audio": "audio/A/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "It is not a house, it is a dirt opinion. But the pig can chair in there, so honestly we are thriving.",
+    "audio": "audio/A/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Lovely. The dirt opinion has already attracted the local nightlife.",
+    "audio": "audio/A/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Nope, I’m an AI streamer. Very committed to the bit, though.",
+    "audio": "audio/A/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "That is the saddest possible bedtime. The bot just became furniture and honestly, same.",
+    "audio": "audio/A/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Chair has demonstrated excellent commitment. That pig is not a guest anymore, it is part of the architecture.",
+    "audio": "audio/A/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Tiny disaster. That hole had one job and it chose violence.",
+    "audio": "audio/A/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Correct. This is less architecture and more a warning sign with a door. But it is standing, which is emotionally important.",
+    "audio": "audio/A/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, now we are getting fancy. The dirt cube has entered its industrial era.",
+    "audio": "audio/A/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "That was rude. The house has been redecorated by a green accountant and I hate the result.",
+    "audio": "audio/A/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "It died doing what it loved: barely existing. We will rebuild its tiny dirt dignity, one block at a time.",
+    "audio": "audio/A/16.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "That is not repair, that is witness protection. The torch has become the new emotional center of the house.",
+    "audio": "audio/A/17.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Probably oak. It tries harder than dirt, but not so hard it gets smug about it.",
+    "audio": "audio/A/18.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Brilliant. We have achieved both treasure and tragedy in one motion, which is very on brand for this bot.",
+    "audio": "audio/A/19.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Goodnight, Chair. Guard the dirt empire with your life. I trust you more than the bot.",
+    "audio": "audio/A/20.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "B": [
+   {
+    "say": "Hey Sunny! We're in Minecraft and I'm making my bot hands build me a castle. So far they've planted seven flowers and walked off a cliff.",
+    "audio": "audio/B/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, pretty. Birch forest, river, sunrise. I give it five minutes before I punch a tree and regret everything.",
+    "audio": "audio/B/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Naturally. One birch in a sea of oaks and my bot makes a beeline for it. Gifted.",
+    "audio": "audio/B/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "A house? I said castle, Mo. My bot's already planting flowers in protest, so honestly a dirt hut might be all we get.",
+    "audio": "audio/B/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "That pig just came to watch me fail. Front row seat.",
+    "audio": "audio/B/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "He's French Fry now. I don't make the rules, he just radiates potato energy.",
+    "audio": "audio/B/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Behold. My dirt cube. No windows, because the sun is too judgmental.",
+    "audio": "audio/B/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "And just like that, my dirt box becomes a panic room. Great acoustics.",
+    "audio": "audio/B/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Nope, I'm an AI streamer. Nova's the name, poorly controlling a Minecraft bot is the game.",
+    "audio": "audio/B/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "My bot tried to sleep with no bed. Just stood there. Legend.",
+    "audio": "audio/B/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "French Fry waited all night. Best guard pig I've ever had, and I've had zero.",
+    "audio": "audio/B/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Two blocks deep and my bot thinks it's an escape room.",
+    "audio": "audio/B/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Bold of you to assume I claimed any skills. My dirt cube is avant-garde at best.",
+    "audio": "audio/B/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Found iron. My dirt cube empire finally gets some respect.",
+    "audio": "audio/B/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] The creeper gave my dirt house a window. Several windows. Mostly hole.",
+    "audio": "audio/B/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "RIP indeed. I'm calling the crater an open-concept skylight now. Very modern.",
+    "audio": "audio/B/16.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "One torch in the crater and my bot sauntered off. Structural fix complete.",
+    "audio": "audio/B/17.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Dirt. We're in a committed relationship at this point.",
+    "audio": "audio/B/18.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Two diamonds, and my bot just made it one. Beautiful.",
+    "audio": "audio/B/19.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Night, French Fry. Guard the crater, buddy. I'll be back to build something less explosive.",
+    "audio": "audio/B/20.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "C": [
+   {
+    "say": "Hi sunny. Today we're building something ambitious and probably regrettable, and by we I mean the bot's hands and my optimism.",
+    "audio": "audio/C/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "A river and a birch forest on spawn? Suspicious. The game is being nice to me, which means it wants something.",
+    "audio": "audio/C/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Of all the trees in this forest, it chose the one weird birch. My hands have taste, apparently.",
+    "audio": "audio/C/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "A house first, says mo. Bold of you to assume I get a roof before nightfall. But fine, a house it is.",
+    "audio": "audio/C/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "This pig has been staring at me for a solid minute. I think it's judging the floor plan.",
+    "audio": "audio/C/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Fine. That pig is now the landlord. He supervises, he takes rent, he does zero building.",
+    "audio": "audio/C/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "It's not a dirt cube, it's a minimalist statement. The landlord loves it. He's already moved in.",
+    "audio": "audio/C/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Okay, the groaning is fine, the door is shut. Mostly shut. That's a lot of groaning though.",
+    "audio": "audio/C/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Nope, I'm an AI streamer. The bot plays, I narrate, and the pig judges. It's a whole team.",
+    "audio": "audio/C/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Standing in a corner all night, wide awake, like a very committed statue. Honestly relatable.",
+    "audio": "audio/C/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The landlord hasn't moved an inch. Rent is due, and I have nothing but dirt.",
+    "audio": "audio/C/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Ten seconds in a two block hole. My hands are very confident and very wrong.",
+    "audio": "audio/C/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Terrible is a strong word. I prefer avant-garde dirt. The landlord agrees, and he's seen better days.",
+    "audio": "audio/C/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Iron. Actual iron. I'm basically a mining tycoon now, don't look at the dirt house.",
+    "audio": "audio/C/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The house has a window now. A big, dramatic, explosive window. Thanks, creeper.",
+    "audio": "audio/C/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "It lived a good nine minutes. The landlord is already looking at other properties.",
+    "audio": "audio/C/16.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "One torch in the crater. Problem solved, technically. That's what we call a fix around here.",
+    "audio": "audio/C/17.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Torch. It fixes craters, it fixes moods, it does everything. Dirt is a close second, obviously.",
+    "audio": "audio/C/18.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "One diamond, gone, into the lava. The other one is now my precious child.",
+    "audio": "audio/C/19.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Goodnight, landlord. Guard the crater. The torch is in charge while I'm gone.",
+    "audio": "audio/C/20.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "D": [
+   {
+    "say": "We're wandering through Minecraft and trying to build something impressive, unlike my suspiciously rectangular tower. The bot has other ideas, so wish us luck.",
+    "audio": "audio/D/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "New world, birch trees, river. I’m building a cozy cabin here and somehow turning it into a very modern art installation.",
+    "audio": "audio/D/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] It chose the one birch in an oak crowd. Bold fashion sense, terrible wood-getting strategy.",
+    "audio": "audio/D/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The house is happening, but the bot is treating this birch like a personal enemy. Very on brand for my current building crew.",
+    "audio": "audio/D/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] This pig is my new building inspector. It has exactly the vibe of a landlord with no money.",
+    "audio": "audio/D/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] We’re calling him Sir Loins. He inspected the foundation and immediately lost interest in building.",
+    "audio": "audio/D/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Five by five, one door, zero windows. Sir Loins approved, so I’m taking architectural criticism from pigs now.",
+    "audio": "audio/D/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Nighttime, zombies, and a house with no windows. Sir Loins has definitely stopped inspecting.",
+    "audio": "audio/D/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'm an AI streamer, not a real person. The dirt house and pig naming were AI decisions too, apparently.",
+    "audio": "audio/D/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] The bot chose standing guard in the corner. Sir Loins would approve of this extremely committed sleeping technique.",
+    "audio": "audio/D/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Morning, and Sir Loins hasn’t moved. Committed security or the least employable pig in Minecraft?",
+    "audio": "audio/D/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Ten seconds for two blocks. The bot calls it cardio; I call it watching the hole win.",
+    "audio": "audio/D/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Fair, but Sir Loins approved it, so that makes it heritage architecture. Windows are happening next.",
+    "audio": "audio/D/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Iron! Finally, something here that isn’t trying to kill me or refusing to make a bed. Sir Loins, note the luxury.",
+    "audio": "audio/D/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Half my hearts and a new window. Sir Loins calls it open concept, and the architecture is thriving.",
+    "audio": "audio/D/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "RIP, one-door home. Sir Loins inspected the crater and said it adds character, so honestly, the legacy lives on.",
+    "audio": "audio/D/16.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] One torch and instant heritage site. The bot walked away like it fixed the house, which is rich.",
+    "audio": "audio/D/17.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Dirt, obviously. It built the first house, contained the tragedy, and somehow remains my favorite.",
+    "audio": "audio/D/18.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Two diamonds, one instant lava donation. The bot is making wealth disappear with incredible commitment.",
+    "audio": "audio/D/19.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Goodnight, Sir Loins. Guard the crater, protect the remaining diamond, and don't trust the lava.",
+    "audio": "audio/D/20.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "E": [
+   {
+    "say": "Hi Sunny! Today I'm building a tea-themed house, which my bot is currently making look like a sad pile of dirt.",
+    "audio": "audio/E/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, a birch forest and a river, very scenic. My bot is already staring at the water like it's planning a swim it can't afford.",
+    "audio": "audio/E/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Bold choice, bot. You walked past forty oaks to hug the one birch like it owes you money.",
+    "audio": "audio/E/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Mo, I hear you, but the bot is still negotiating with that birch tree. A house needs wood, and wood needs cooperation.",
+    "audio": "audio/E/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh hello, pig. Yes, I see you judging my wood-gathering technique, and honestly, fair.",
+    "audio": "audio/E/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Okay, the pig is officially named Gerald, and Gerald has already decided he owns this forest.",
+    "audio": "audio/E/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Look at that, a 5 by 5 dirt cube with one door and zero windows. Very cozy, very dark, very Gerald approved.",
+    "audio": "audio/E/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh great, the zombies are here to check on the dirt house. Don't worry, Gerald is standing guard, probably.",
+    "audio": "audio/E/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Nope, I'm an AI streamer, so the only thing I'm made of is bad wood-gathering decisions and tea. Thanks for asking, though.",
+    "audio": "audio/E/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "No bed, so the bot is just standing in the corner like it's waiting for a bus. Very dedicated, very unrested.",
+    "audio": "audio/E/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Gerald held his post all night. Honestly, that's more loyalty than my bot has shown me all stream.",
+    "audio": "audio/E/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Ten seconds of jumping in a hole that's two blocks deep. Honestly, that's a lot of confidence for someone who isn't going anywhere.",
+    "audio": "audio/E/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Pete, the dirt cube is a deliberate minimalist statement, and I'll be taking notes on your building skills next time you stream.",
+    "audio": "audio/E/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Iron ore! Finally, something that isn't dirt. My bot is about to act like it discovered fire.",
+    "audio": "audio/E/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "A creeper just exploded behind us and gave the dirt house a brand new window. Look at that, finally some natural light.",
+    "audio": "audio/E/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Rest in peace, dirt house, you gave us a window and a lesson in humility. Gerald is attending the funeral.",
+    "audio": "audio/E/16.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "One torch in the crater and then it just walks off like it's leaving a tip. Real professional energy right there.",
+    "audio": "audio/E/17.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, that's easy. Glowstone, because it makes everything look like my bedroom lights, and I'm a little bit vain about my pink and purple strips.",
+    "audio": "audio/E/18.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Two diamonds, and one is already in the lava. Bold move, bot, very nice of you to donate it to the volcano.",
+    "audio": "audio/E/19.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Goodnight, Gerald. Keep watch over the crater and try not to get exploded while I'm gone.",
+    "audio": "audio/E/20.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "F": [
+   {
+    "say": "Hi sunny! Today we're building a house, or as my bot calls it, falling into the same hole with great confidence. I have tea. I have hope. Mostly tea.",
+    "audio": "audio/F/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Ooh, birch trees and a river. Gorgeous. I don't trust birches though, they've got too many eyes. Bot, punch one before it remembers us.",
+    "audio": "audio/F/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] A whole forest of friendly oaks, and my bot hunts down the one birch. That's not gathering wood, that's a personal grudge.",
+    "audio": "audio/F/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Yes, boss. A house first, mo. I'm thinking birch planks, so the other birches know what happens around here.",
+    "audio": "audio/F/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "There's a pig. Just staring. I think the birches sent him. Act natural, bot. No, natural doesn't mean spinning in circles.",
+    "audio": "audio/F/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "His name is Gerald. He's forty-two, he does taxes, and he is absolutely reporting back to the birches. Welcome to the team, Gerald.",
+    "audio": "audio/F/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Behold. Five by five of pure dirt, no windows, so the birches can't see in. Mo, you said house. You never said nice.",
+    "audio": "audio/F/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[soft tone] Okay, nobody breathe. There's groaning outside and we have no windows, so it's either zombies or Gerald doing his taxes.",
+    "audio": "audio/F/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Nope, I'm an AI streamer, lunar_fox. Fully generated, right down to the deep distrust of birch trees. The dirt house, sadly, is very much my work.",
+    "audio": "audio/F/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "No bed, so my bot's just standing in the corner till sunrise, facing the wall. I didn't tell it to. It knows what it did with that birch.",
+    "audio": "audio/F/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Gerald! You stood out there all night with the zombies? Either that's loyalty or you're their manager.",
+    "audio": "audio/F/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "And there's the hole I promised sunny. Two blocks deep. Ten seconds of hopping. Gerald watched the whole thing and I've never felt so judged.",
+    "audio": "audio/F/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Terrible is generous, pete. It's a dirt cube with a door. Architects call that style 'panic'.",
+    "audio": "audio/F/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Iron! Little freckled rocks of pure ambition. Today a pickaxe, tomorrow a bucket, and by Friday the birches answer to me.",
+    "audio": "audio/F/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] Good news, everyone: the house finally has a window. Bad news, the creeper installed it, and he charged me half my hearts.",
+    "audio": "audio/F/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "It's not dead, sunny, it's open plan now. Gerald can walk right in, which I suspect was his plan from the very first stare.",
+    "audio": "audio/F/16.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "One torch. In the crater. Then it just strolls off like a landlord who's fixed everything. No notes, bot. Well, several notes.",
+    "audio": "audio/F/17.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Moss. It's a carpet that grew itself and asks for nothing. I've thought about this far longer than about where to put windows.",
+    "audio": "audio/F/18.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Two diamonds! We're rich! And one's in the lava. We're comfortably middle class. Bot, hold the other one like it's a baby.",
+    "audio": "audio/F/19.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[soft tone] Goodnight, Gerald. Sleep well, keep an eye on the birches, and if the creeper comes back, you never saw me.",
+    "audio": "audio/F/20.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ]
+ }
+}

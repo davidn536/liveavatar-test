@@ -2,13 +2,14 @@
 """Write the review page of every rule and limit on her chat replies: runs/safety_rules.html
 (http://10.0.0.181:8000/safety_rules.html), from inputs/safety_rules.json and the live settings.
 
-  python3 -I scripts/safety_page.py
+  python3 -I scripts/safety_page.py [--safety FILE] [--out FILE]
 
 The page shows what the brain model is told, every check the code runs on her replies and on viewers' messages,
 the limits, the money cap, the actions she can take, where each one lives, and what nothing covers yet.
 """
 from __future__ import annotations
 
+import argparse
 import html
 import sys
 from pathlib import Path
@@ -28,9 +29,41 @@ def ul(items) -> str:
     return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 
 
+ADD_BOX = """
+<div class=add><h3 style="margin-top:0">Add a rule</h3>
+<p class=note>Type one rule for her, in plain words, the way the others read (for example: <i>Never talk about
+other streamers by name.</i>). It goes to the end of section 1 in <code>inputs/safety_rules.json</code>, the old file
+is kept in <code>runs/live_logs/safety_rules_history/</code>, and she follows it from her next chat reply: no restart.
+To change or remove a rule, edit the file (or ask Claude).</p>
+<textarea id=rule maxlength=400 rows=2 placeholder="One rule, at most 400 characters"></textarea>
+<p><button id=addrule>Add rule</button> <span id=addmsg class=note></span></p></div>
+<script>
+document.getElementById("addrule").onclick = async () => {
+  const t = document.getElementById("rule").value.trim(), m = document.getElementById("addmsg");
+  if (t.length < 8) { m.textContent = "Type the rule first."; return; }
+  m.textContent = "Saving...";
+  try {
+    const r = await fetch("/rules/add", {method: "POST", headers: {"Content-Type": "application/json",
+      "X-Rules-Page": "1"}, body: JSON.stringify({rule: t})});
+    if (r.status === 404 || r.status === 501) { m.textContent = "This box needs the gallery restarted with its new " +
+      "version first. Until then, tell Claude the rule."; return; }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { m.textContent = "Not saved: " + (j.error || ("HTTP " + r.status)); return; }
+    m.textContent = "Saved as rule " + j.count + ". Reloading..."; setTimeout(() => location.reload(), 700);
+  } catch (e) { m.textContent = "Not saved: the gallery didn't answer."; }
+};
+</script>
+"""
+
+
 def main() -> int:
-    cfg = C.load_config()
+    ap = argparse.ArgumentParser(description=__doc__.split(chr(10))[0])
+    ap.add_argument("--safety", help="the safety file (default: the one live_chat.json names)")
+    ap.add_argument("--out", default=str(OUT))
+    a = ap.parse_args()
+    cfg = C.load_config(C.CONFIG, a.safety)
     s = cfg["safety"]
+    added = {e.get("rule"): e.get("added", "")[:10] for e in s.get("instructions_added") or [] if isinstance(e, dict)}
     rc, vl = s["reply_checks"], s["viewer_limits"]
     brain = C.Brain(cfg, C.Budget(cap_usd=cfg["budget_usd"]))
     acts = "".join(f"<tr><td><b>{esc(k)}</b></td><td>{esc(v['when'])}</td><td>{esc(v['text'])}</td></tr>"
@@ -39,13 +72,15 @@ def main() -> int:
     body = f"""
 <h2>Her chat replies: every rule and limit</h2>
 <p class=note>Built {esc(__import__('time').strftime('%Y-%m-%d %H:%M'))} from <code>inputs/safety_rules.json</code> (edit
-that file; then run <code>python3 -I scripts/safety_page.py</code> and restart the relay). Brain: {esc(brain.model)}.
+that file, or add a rule in the box below; she follows an edit from her next chat reply). Brain: {esc(brain.model)}.
 Test setup: an AI-generated persona, non-explicit chat.</p>
 
 <h3>1. What the brain model is told (instructions, in safety_rules.json)</h3>
 <p class=note>Sent with every chat, after the persona. A model can be talked out of instructions, so sections 2 and 3
 run whatever it writes.</p>
-<ol>{''.join(f'<li>{esc(r)}</li>' for r in s['instructions'])}</ol>
+<ol>{''.join(f'<li>{esc(r)}' + (f' <span class=tag>added on this page {esc(added[r])}</span>' if r in added else '')
+              + '</li>' for r in s['instructions'])}</ol>
+{ADD_BOX}
 
 <h3>2. Checks on every reply before she says it (code: <code>live_chat.finish_reply</code>)</h3>
 {ul([
@@ -102,14 +137,19 @@ run whatever it writes.</p>
     "attempts to break the rules: <code>scripts/chat_trial.py</code>.",
 ])}
 """
-    OUT.write_text(f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Her chat rules</title><style>
+    out = Path(a.out)
+    out.write_text(f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Her chat rules</title><style>
 body {{ font-family: system-ui, sans-serif; background: #15121a; color: #eee; margin: 16px; max-width: 1100px; }}
 li {{ margin: 4px 0; }} code {{ color: #f0c4ff; }} .note {{ color: #cbbfd8; }} h3 {{ margin-top: 26px; }}
 table {{ border-collapse: collapse; }} td, th {{ border: 1px solid #3a3342; padding: 6px; vertical-align: top; }}
 th {{ background: #241e2b; text-align: left; }}
+.add {{ background: #241e2b; border: 1px solid #3a3342; border-radius: 8px; padding: 12px 14px; margin: 14px 0; }}
+.add textarea {{ width: 100%; background: #15121a; color: #eee; border: 1px solid #3a3342; border-radius: 6px;
+  padding: 6px; font: inherit; }} .add button {{ padding: 6px 14px; }}
+.tag {{ font-size: 12px; color: #ffd479; border: 1px solid #5a4a24; border-radius: 99px; padding: 0 6px; }}
 </style></head><body>{body}</body></html>
 """)
-    print(f"wrote {OUT}")
+    print(f"wrote {out}")
     return 0
 
 

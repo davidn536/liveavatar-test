@@ -66,14 +66,20 @@ class BudgetError(ChatError):
     pass
 
 
-def load_config(path: Path = CONFIG) -> dict:
-    """live_chat.json with its safety file (inputs/safety_rules.json) folded in under the names the code uses. Each
-    rule, check and limit is set in one of the two files only: one set in both is refused."""
-    cfg = json.loads(Path(path).read_text())
+def safety_path(cfg: dict) -> Path | None:
     if not cfg.get("safety_file"):
-        return cfg
+        return None
     sp = Path(cfg["safety_file"])
-    sp = sp if sp.is_absolute() else ROOT / sp
+    return sp if sp.is_absolute() else ROOT / sp
+
+
+def load_config(path: Path = CONFIG, safety: Path | None = None) -> dict:
+    """live_chat.json with its safety file (inputs/safety_rules.json, or the one given) folded in under the names the
+    code uses. Each rule, check and limit is set in one of the two files only: one set in both is refused."""
+    cfg = json.loads(Path(path).read_text())
+    if not cfg.get("safety_file") and safety is None:
+        return cfg
+    sp = Path(safety) if safety is not None else safety_path(cfg)
     s = json.loads(sp.read_text())
     both = [k for k in SAFETY_KEYS if k in cfg]
     if both:
@@ -559,12 +565,52 @@ class Chat:
     """One viewer message at a time: the brain's reply, then her voice. Keeps the last few turns for follow-ups."""
 
     def __init__(self, cfg: dict | None = None, budget: Budget | None = None, model: str | None = None,
-                 brain: Brain | None = None, voice: Voice | None = None):
-        self.cfg = cfg or load_config()
+                 brain: Brain | None = None, voice: Voice | None = None, config_path: Path | None = None):
+        self.config_path = Path(config_path) if config_path else None     # set: refresh() follows its edits
+        self.cfg = cfg or load_config(self.config_path or CONFIG)
+        self._stamp = self._files_stamp()
         self.budget = budget or Budget(cap_usd=float(self.cfg.get("budget_usd", 5.0)))
         self.brain = brain or Brain(self.cfg, self.budget, model)
         self.voice = voice or Voice(self.cfg, self.budget)
         self.history: collections.deque = collections.deque(maxlen=max(1, int(self.cfg.get("history_turns", 6))))
+
+    def _files_stamp(self):
+        if self.config_path is None:
+            return None
+        out = []
+        for f in (self.config_path, safety_path(self.cfg)):
+            try:
+                st = f.stat() if f else None
+                out.append((st.st_mtime_ns, st.st_size) if st else None)
+            except OSError:
+                out.append(None)
+        return tuple(out)
+
+    def refresh(self) -> str | None:
+        """If live_chat.json or the safety file changed since the last look, load them again, so a rule added on the
+        review page (or by editing the file) holds from her next reply on, without a restart. A file that doesn't
+        load keeps the rules in use. Returns what happened, or None if nothing changed."""
+        if self.config_path is None:
+            return None
+        stamp = self._files_stamp()
+        if stamp == self._stamp:
+            return None
+        self._stamp = stamp
+        try:
+            cfg = load_config(self.config_path)
+            Brain(cfg, self.budget, self.brain.model)          # the model in use must still be listed
+            Voice(cfg, self.budget)
+        except (ChatError, ValueError, OSError, KeyError, TypeError, re.error) as exc:
+            return f"kept the rules in use: the edited files don't load ({type(exc).__name__}: {str(exc)[:160]})"
+        self.cfg = cfg
+        self.brain.cfg, self.brain.b, self.brain.actions = cfg, cfg["brain"], cfg["actions"]
+        self.voice.v = cfg["voice"]
+        self.budget.cap = float(cfg.get("budget_usd", self.budget.cap))
+        turns = max(1, int(cfg.get("history_turns", 6)))
+        if turns != self.history.maxlen:
+            self.history = collections.deque(self.history, maxlen=turns)
+        self._stamp = self._files_stamp()
+        return f"rules reloaded: {len(cfg.get('rules') or [])} instructions"
 
     def answer(self, name: str, text: str, fmt: str | None = None) -> dict:
         r = self.brain.reply(name, text, list(self.history))

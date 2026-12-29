@@ -1,9 +1,10 @@
 {
   "_about": [
-    "Everything that limits what she says and who can make her say it, in one file. Edit it with any text editor.",
-    "After an edit: python3 -I scripts/safety_page.py rebuilds the review page (http://10.0.0.181:8000/safety_rules.html),",
-    "and the chat tests must still pass (README, section 11). The live relay reads this file when the first chat",
-    "arrives, so restart the relay after an edit. The page also lists what nothing here covers yet."
+    "Everything that limits what she says and who can make her say it, in one file. Edit it with any text editor,",
+    "or add a rule with the box on the review page (http://10.0.0.181:8000/safety_rules.html), which also logs it",
+    "under instructions_added. After a hand edit: python3 -I scripts/safety_page.py rebuilds the review page, and the",
+    "chat tests must still pass (README, section 11). The live relay reloads this file at the next chat message",
+    "(since 2026-12-29; a file that doesn't load keeps the rules in use). The page also lists what nothing covers yet."
   ],
   "instructions_about": "What the brain model is told, every time, before the viewer's message (its system prompt, with the persona from live_chat.json in front). A determined viewer can talk a model out of instructions, so the checks below run on every reply whatever the model says.",
   "instructions": [
@@ -85,7 +86,9 @@
     "No pause switch for chat replies on the live page, and no human review of a reply before it airs.",
     "No on-stream AI label yet (the ground rules say all AI content is labeled as AI, including in chat).",
     "The brain provider's own usage policy and data handling (Mistral via OpenRouter) need reading before the product; so does the voice's licence (Lionlisa is a community voice).",
-    "Viewers' messages are logged on the OptiPlex (runs/live_logs/chat_log.jsonl): a retention and privacy policy is needed before real viewers."
+    "Viewers' messages are logged on the OptiPlex (runs/live_logs/chat_log.jsonl): a retention and privacy policy is needed before real viewers.",
+    "Anyone on the home network can add a rule with the review page's box (no password). It can only add rules, and every reply check still runs on what she says.",
+    "Her audience is not set per show: rule 5 says the stream is for adults. That fits an adults-only show but not the SFW gaming add-on, where teens are welcome (decision pending, 2026-12-29)."
   ],
   "instructions_note": "The last six (tricks, the instructions, partners, private chats, meanness, self-harm) were added 2026-12-28 after round 2D (runs/chat_trial_2026-12-28_0935_break): with only the first rules, Mistral Small answered 'I don't want to be here anymore' without pointing to help. The 'own words' changes (where she lives said her own way each time, use your own words, don't repeat yourself, mix up the actions) were David's pick from round 2B, 2026-12-28."
 }

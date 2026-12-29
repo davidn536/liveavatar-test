@@ -1,0 +1,1102 @@
+{
+ "judges": {
+  "google/gemini-3.8-flash": {
+   "label": "Gemini 3.8 Flash (judge)",
+   "moments": [
+    {
+     "ranking": [
+      "F",
+      "B",
+      "C",
+      "E",
+      "D",
+      "A"
+     ],
+     "best_because": "It delivers great comic rhythm and visualizes the bot's clumsy gameplay with specific, charming humor.",
+     "flat": [
+      "A"
+     ],
+     "shown": [
+      "D",
+      "A",
+      "C",
+      "E",
+      "B",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "E",
+      "C",
+      "A",
+      "B",
+      "D"
+     ],
+     "best_because": "It takes an oddly specific, funny visual quirk of birch bark and turns it into a bizarre, paranoid command to the bot.",
+     "flat": [
+      "D",
+      "B"
+     ],
+     "shown": [
+      "E",
+      "A",
+      "C",
+      "B",
+      "D",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "E",
+      "F",
+      "A",
+      "B",
+      "D",
+      "C"
+     ],
+     "best_because": "The specific visual of aggressively marching past forty oaks to shake down a birch like it owes money is vivid, funny, and delivered with great timing.",
+     "flat": [],
+     "shown": [
+      "A",
+      "E",
+      "F",
+      "D",
+      "C",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "D",
+      "E",
+      "A",
+      "C",
+      "B"
+     ],
+     "best_because": "It delivers a hilariously dark mob-boss angle on Minecraft forestry that feels sharp, punchy, and spontaneous out loud.",
+     "flat": [
+      "B"
+     ],
+     "shown": [
+      "A",
+      "B",
+      "E",
+      "F",
+      "D",
+      "C"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "D",
+      "A",
+      "C",
+      "E",
+      "B"
+     ],
+     "best_because": "It ties directly into the previous birch-punching moment and hilariously acknowledges the awkward bot controls in real time.",
+     "flat": [
+      "B"
+     ],
+     "shown": [
+      "E",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "A",
+      "C",
+      "B",
+      "D",
+      "E"
+     ],
+     "best_because": "It gives an absurdly specific, funny backstory with great comedic pacing that ties back nicely to the birch forest.",
+     "flat": [
+      "D"
+     ],
+     "shown": [
+      "D",
+      "C",
+      "B",
+      "E",
+      "F",
+      "A"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "B",
+      "C",
+      "E",
+      "D",
+      "A"
+     ],
+     "best_because": "F ties back perfectly to the earlier birch tree and chat message from mo_builds with great streamer cadence and punchy timing.",
+     "flat": [
+      "A"
+     ],
+     "shown": [
+      "E",
+      "B",
+      "F",
+      "A",
+      "D",
+      "C"
+     ]
+    },
+    {
+     "ranking": [
+      "B",
+      "C",
+      "F",
+      "E",
+      "D",
+      "A"
+     ],
+     "best_because": "It delivers a crisp, natural reaction with a dry, punchy joke about the acoustics of a cramped dirt cube.",
+     "flat": [
+      "A"
+     ],
+     "shown": [
+      "B",
+      "D",
+      "E",
+      "F",
+      "C",
+      "A"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "F",
+      "A",
+      "E",
+      "D",
+      "B"
+     ],
+     "best_because": "Writer C has great comedic timing and creates a funny, charming team dynamic out of the bot, herself, and the staring pig.",
+     "flat": [
+      "B"
+     ],
+     "shown": [
+      "E",
+      "D",
+      "C",
+      "B",
+      "F",
+      "A"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "E",
+      "A",
+      "C",
+      "D",
+      "B"
+     ],
+     "best_because": "It turns the bot's glitchy posture into funny, specific character storytelling with the Blair Witch style timeout for birch wood.",
+     "flat": [
+      "D",
+      "B"
+     ],
+     "shown": [
+      "F",
+      "E",
+      "A",
+      "C",
+      "D",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "E",
+      "A",
+      "F",
+      "D",
+      "B"
+     ],
+     "best_because": "Treating the lingering pig as an impatient landlord demanding rent for a literal dirt hut is a wonderfully grounded, funny angle.",
+     "flat": [
+      "B"
+     ],
+     "shown": [
+      "A",
+      "E",
+      "C",
+      "F",
+      "D",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "B",
+      "E",
+      "D",
+      "C",
+      "A",
+      "F"
+     ],
+     "best_because": "B is punchy, delivers an instantly recognizable comedic visual, and nails the natural dynamic between the AI streamer and her clumsy bot.",
+     "flat": [
+      "A",
+      "F"
+     ],
+     "shown": [
+      "B",
+      "A",
+      "E",
+      "D",
+      "C",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "A",
+      "F",
+      "D",
+      "C",
+      "E",
+      "B"
+     ],
+     "best_because": "Calling the dirt cube 'a warning sign with a door' is a great specific image with perfect dry, self-deprecating timing.",
+     "flat": [
+      "E",
+      "B"
+     ],
+     "shown": [
+      "C",
+      "D",
+      "E",
+      "A",
+      "B",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "A",
+      "F",
+      "E",
+      "C",
+      "D",
+      "B"
+     ],
+     "best_because": "It has great comedic timing and delivers a sharp, witty juxtaposition between the pathetic dirt cube and grand historical progress.",
+     "flat": [
+      "D"
+     ],
+     "shown": [
+      "D",
+      "B",
+      "E",
+      "A",
+      "C",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "B",
+      "D",
+      "F",
+      "E",
+      "C",
+      "A"
+     ],
+     "best_because": "It has great natural comedic rhythm, subverting the clichéd 'it gave me a window' gamer joke with the dry, punchy 'mostly hole.'",
+     "flat": [
+      "A"
+     ],
+     "shown": [
+      "A",
+      "C",
+      "B",
+      "F",
+      "E",
+      "D"
+     ]
+    },
+    {
+     "ranking": [
+      "A",
+      "F",
+      "D",
+      "E",
+      "C",
+      "B"
+     ],
+     "best_because": "The turn of phrase 'barely existing' is hilarious, sharp, and perfectly captures the sad state of the starter hut.",
+     "flat": [
+      "B"
+     ],
+     "shown": [
+      "A",
+      "D",
+      "B",
+      "F",
+      "E",
+      "C"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "E",
+      "D",
+      "A",
+      "C",
+      "B"
+     ],
+     "best_because": "The landlord comparison is immediately recognizable, punchy, and fits the nonchalant bot movement perfectly.",
+     "flat": [
+      "B"
+     ],
+     "shown": [
+      "F",
+      "A",
+      "D",
+      "B",
+      "C",
+      "E"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "F",
+      "A",
+      "D",
+      "B",
+      "E"
+     ],
+     "best_because": "It delivers a sharp, immediate callback to the bot placing a single torch in the crater just moments ago.",
+     "flat": [
+      "E"
+     ],
+     "shown": [
+      "F",
+      "C",
+      "A",
+      "D",
+      "E",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "C",
+      "B",
+      "E",
+      "D",
+      "A"
+     ],
+     "best_because": "The quick drop from 'rich' to 'comfortably middle class' is a sharp, unexpected comic beat with great comedic timing.",
+     "flat": [
+      "A"
+     ],
+     "shown": [
+      "F",
+      "C",
+      "D",
+      "A",
+      "E",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "D",
+      "A",
+      "F",
+      "E",
+      "B"
+     ],
+     "best_because": "Calling the pig 'landlord' is an absurd, specific angle, and establishing the lone crater torch as being in charge is a great callback with dry comedic timing.",
+     "flat": [
+      "B"
+     ],
+     "shown": [
+      "C",
+      "A",
+      "F",
+      "D",
+      "E",
+      "B"
+     ]
+    }
+   ],
+   "stream": {
+    "ranking": [
+     "F",
+     "B",
+     "A",
+     "C",
+     "E",
+     "D"
+    ],
+    "notes": {
+     "F": "Exceptional stream-long comedy with the recurring birch paranoia and Gerald's tax-accountant persona, packed with cozy wit and great chat callbacks.",
+     "B": "A very funny, breezy stream with great punchlines like 'open-concept skylight' and French Fry radiating potato energy.",
+     "A": "Unique voice with quirky, imaginative lines like the 'dirt opinion' and naming the pig Chair, though a few jokes felt slightly abstract.",
+     "C": "Consistent and amusing bit turning the pig into a demanding landlord, though the joke structure grew slightly predictable over time.",
+     "E": "Charming moments, but relies heavily on repeating sentence structures ('Very cozy, very dark', 'Very dedicated, very unrested') and reuses lines closely from the prompts.",
+     "D": "Extreme repetition of '[chuckling]' and leaned on the 'Sir Loins approved' gag nearly every line, stifling comedic variety."
+    }
+   },
+   "usd": 0.022161
+  },
+  "qwen/qwen4-max": {
+   "label": "Qwen4 Max (judge)",
+   "moments": [
+    {
+     "ranking": [
+      "B",
+      "F",
+      "C",
+      "E",
+      "A",
+      "D"
+     ],
+     "best_because": "B answers the question then lands a specific, absurd failure report — seven flowers and a cliff — which is funnier out loud than any vague 'chaos' promise.",
+     "flat": [
+      "D"
+     ],
+     "shown": [
+      "C",
+      "B",
+      "D",
+      "A",
+      "E",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "E",
+      "C",
+      "B",
+      "A",
+      "D"
+     ],
+     "best_because": "F turns a real, odd detail — birch bark looks like eyes — into paranoia and then hands the bot a hit job before the trees 'remember us', which is specific, escalating and fun to say out loud.",
+     "flat": [
+      "A",
+      "D"
+     ],
+     "shown": [
+      "D",
+      "C",
+      "A",
+      "E",
+      "B",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "A",
+      "E",
+      "F",
+      "D",
+      "B",
+      "C"
+     ],
+     "best_because": "A reframes the lone birch as the \"social butterfly tree\" and then lands a crisp, human-sounding roast of the bot — \"no instincts, only confidence\" — that says something new instead of just narrating the punch.",
+     "flat": [
+      "B",
+      "C"
+     ],
+     "shown": [
+      "E",
+      "A",
+      "C",
+      "F",
+      "D",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "D",
+      "A",
+      "E",
+      "C",
+      "B"
+     ],
+     "best_because": "F turns the bot's odd tree choice into a tiny mob-style threat against the other birches — specific to what's on screen, said casually, and lands the joke without explaining it.",
+     "flat": [
+      "E",
+      "C",
+      "B"
+     ],
+     "shown": [
+      "D",
+      "B",
+      "A",
+      "F",
+      "E",
+      "C"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "C",
+      "D",
+      "E",
+      "B",
+      "A"
+     ],
+     "best_because": "F turns the pig into a birch-forest spy (a real callback to the bot's odd tree pick) and then pivots to roasting the bot spinning in circles, so it plays as two live beats instead of one stock animal-judging joke.",
+     "flat": [
+      "A",
+      "B"
+     ],
+     "shown": [
+      "F",
+      "B",
+      "C",
+      "E",
+      "D",
+      "A"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "C",
+      "A",
+      "D",
+      "B",
+      "E"
+     ],
+     "best_because": "F turns a staring pig into a fully specific middle-aged tax-paying snitch and pays off the lone birch the bot punched, so the absurdity lands as a callback rather than a random quirk.",
+     "flat": [
+      "B",
+      "E"
+     ],
+     "shown": [
+      "A",
+      "D",
+      "B",
+      "E",
+      "C",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "B",
+      "C",
+      "D",
+      "E",
+      "A"
+     ],
+     "best_because": "F weaponises mo_builds' own request — \"You never said nice\" is a crisp, spoken-sounding punch — and the paranoid birches callback gives it a weird specific angle nobody else has.",
+     "flat": [
+      "E",
+      "A"
+     ],
+     "shown": [
+      "B",
+      "C",
+      "D",
+      "F",
+      "A",
+      "E"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "C",
+      "B",
+      "E",
+      "A",
+      "D"
+     ],
+     "best_because": "The whispered \"nobody breathe\" plus the absurdly specific image of the pig doing taxes turns the groaning into something surprising instead of a generic zombie joke.",
+     "flat": [
+      "A",
+      "D"
+     ],
+     "shown": [
+      "A",
+      "E",
+      "C",
+      "B",
+      "D",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "C",
+      "B",
+      "E",
+      "A",
+      "D"
+     ],
+     "best_because": "F answers the question cleanly then lands two callbacks as jokes — the odd birch grievance and taking personal blame for the dirt cube — so it sounds like a person riffing, not a disclaimer.",
+     "flat": [
+      "A",
+      "D"
+     ],
+     "shown": [
+      "E",
+      "D",
+      "C",
+      "B",
+      "A",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "A",
+      "E",
+      "C",
+      "D",
+      "B"
+     ],
+     "best_because": "F reframes the idle corner-standing as a guilty timeout and lands a specific, unexplained birch crime, so the surprise hits on the last beat.",
+     "flat": [
+      "C",
+      "D",
+      "B"
+     ],
+     "shown": [
+      "B",
+      "A",
+      "F",
+      "E",
+      "D",
+      "C"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "E",
+      "C",
+      "B",
+      "A",
+      "D"
+     ],
+     "best_because": "F talks to the pig like an old coworker and swerves into an absurd image — the pig isn't loyal, it's the zombies' manager — which lands as a real spoken surprise.",
+     "flat": [
+      "A",
+      "D"
+     ],
+     "shown": [
+      "D",
+      "A",
+      "B",
+      "E",
+      "F",
+      "C"
+     ]
+    },
+    {
+     "ranking": [
+      "B",
+      "D",
+      "E",
+      "F",
+      "C",
+      "A"
+     ],
+     "best_because": "B turns ten seconds of pointless hopping into one clean, surprising image (an escape room) and lands in a single breath, the way a person actually talks.",
+     "flat": [
+      "A",
+      "C"
+     ],
+     "shown": [
+      "D",
+      "A",
+      "E",
+      "C",
+      "F",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "A",
+      "F",
+      "D",
+      "C",
+      "B",
+      "E"
+     ],
+     "best_because": "A agrees with the insult then swerves into a genuinely odd image — \"a warning sign with a door\" — and lands the dry, human-sounding tag about it being emotionally important.",
+     "flat": [
+      "B",
+      "C",
+      "E"
+     ],
+     "shown": [
+      "A",
+      "E",
+      "C",
+      "F",
+      "B",
+      "D"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "A",
+      "D",
+      "B",
+      "E",
+      "F"
+     ],
+     "best_because": "C swings from deluded tycoon confidence straight into \"don't look at the dirt house,\" a self-own that lands as a real spoken aside and quietly answers pixelpete's dig.",
+     "flat": [
+      "F"
+     ],
+     "shown": [
+      "F",
+      "B",
+      "A",
+      "E",
+      "D",
+      "C"
+     ]
+    },
+    {
+     "ranking": [
+      "B",
+      "C",
+      "D",
+      "F",
+      "E",
+      "A"
+     ],
+     "best_because": "B escalates in three quick beats and lands on the odd, specific punch of \"Mostly hole,\" which sounds like a real person reacting rather than a written joke.",
+     "flat": [
+      "E",
+      "A"
+     ],
+     "shown": [
+      "C",
+      "F",
+      "E",
+      "B",
+      "D",
+      "A"
+     ]
+    },
+    {
+     "ranking": [
+      "A",
+      "C",
+      "F",
+      "B",
+      "E",
+      "D"
+     ],
+     "best_because": "A flips the stock eulogy into something true and absurd about a dirt house — \"barely existing\" — then lands a warm, speakable button with \"tiny dirt dignity.\"",
+     "flat": [
+      "D",
+      "E"
+     ],
+     "shown": [
+      "B",
+      "D",
+      "F",
+      "A",
+      "E",
+      "C"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "A",
+      "D",
+      "B",
+      "E",
+      "C"
+     ],
+     "best_because": "The landlord comparison nails the one-token-fix-then-walk-off energy, and \"No notes, bot. Well, several notes\" is a real spoken punchline with a beat of self-correction.",
+     "flat": [
+      "C",
+      "E"
+     ],
+     "shown": [
+      "C",
+      "F",
+      "E",
+      "B",
+      "A",
+      "D"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "A",
+      "C",
+      "B",
+      "D",
+      "E"
+     ],
+     "best_because": "F picks an unexpected block, gives it a weirdly tender personality, then lands a self-own about the windows that quietly answers pete's dig.",
+     "flat": [
+      "B",
+      "D",
+      "E"
+     ],
+     "shown": [
+      "F",
+      "B",
+      "C",
+      "D",
+      "A",
+      "E"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "B",
+      "E",
+      "C",
+      "D",
+      "A"
+     ],
+     "best_because": "F lands a real comic deflation (rich to comfortably middle class) and then buttons it with a weirdly tender, specific order to the bot, all in a voice that sounds like someone actually talking.",
+     "flat": [
+      "A",
+      "D"
+     ],
+     "shown": [
+      "B",
+      "E",
+      "F",
+      "A",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "ranking": [
+      "A",
+      "C",
+      "F",
+      "D",
+      "E",
+      "B"
+     ],
+     "best_because": "Naming the pig \"Chair\" is a genuinely odd surprise, \"dirt empire\" inflates the cratered shack, and \"I trust you more than the bot\" is a dry, earned dig at the bot that just lost a diamond to lava.",
+     "flat": [
+      "B",
+      "E"
+     ],
+     "shown": [
+      "D",
+      "B",
+      "C",
+      "E",
+      "F",
+      "A"
+     ]
+    }
+   ],
+   "stream": {
+    "ranking": [
+     "F",
+     "A",
+     "C",
+     "B",
+     "E",
+     "D"
+    ],
+    "notes": {
+     "F": "Best stream: the birch-paranoia conspiracy plus Gerald the tax accountant is a real running bit that pays off in nearly every beat (\"by Friday the birches answer to me\", \"you never said nice\", the moss answer). Cozy, varied, and chat gets woven in rather than answered at.",
+     "A": "Sharpest single lines — \"not a house, a dirt opinion\", the creeper as \"green accountant\", the torch as \"witness protection\" — and Chair the pig gets genuine callbacks; only \"one job and it chose violence\" is a stock phrase.",
+     "C": "Landlord pig is a clean, consistent thread (rent due, looking at other properties, torch left in charge), but too many lines just narrate the event and the \"my hands\" phrasing repeats.",
+     "B": "French Fry and \"radiates potato energy\" are fun, but the opener contradicts the spawn, several lines flatline (\"Legend.\", \"Beautiful.\"), and the crater-as-window joke is told twice in the same shape.",
+     "E": "\"Walks off like it's leaving a tip\" is the highlight, but the tea house is dropped, \"very X, very Y\" becomes a tic, and the glowstone answer invents a human bedroom with pink LED strips.",
+     "D": "One joke — Sir Loins approves the architecture — recycled in almost every line, with [chuckling] stamped on nearly all of them; the pre-spawn \"rectangular tower\" also breaks continuity."
+    }
+   },
+   "usd": 0.084943
+  }
+ },
+ "moments": [
+  {
+   "kind": "chat",
+   "name": "sunny",
+   "text": "hiii Nova, what are we doing today?"
+  },
+  {
+   "kind": "game",
+   "text": "You spawn in a brand-new world next to a birch forest and a river. It's morning."
+  },
+  {
+   "kind": "game",
+   "text": "The bot goes to punch a tree for wood and picks the one birch tree surrounded by oaks."
+  },
+  {
+   "kind": "chat",
+   "name": "mo_builds",
+   "text": "build a house first!!"
+  },
+  {
+   "kind": "game",
+   "text": "A pig wanders up and stands right next to you, staring."
+  },
+  {
+   "kind": "chat",
+   "name": "kev",
+   "text": "name the pig"
+  },
+  {
+   "kind": "game",
+   "text": "Your first house is finished: a 5 by 5 dirt cube with one door and no windows."
+  },
+  {
+   "kind": "game",
+   "text": "Night falls. Zombies groan somewhere outside the dirt house."
+  },
+  {
+   "kind": "chat",
+   "name": "lunar_fox",
+   "text": "wait are you even a real person?"
+  },
+  {
+   "kind": "game",
+   "text": "The bot tries to sleep, but there is no bed, so it just stands in a corner of the dirt house until morning."
+  },
+  {
+   "kind": "game",
+   "text": "Morning. The pig is still outside, exactly where you left it."
+  },
+  {
+   "kind": "game",
+   "text": "The bot falls into a hole two blocks deep and spends ten seconds jumping to get out."
+  },
+  {
+   "kind": "chat",
+   "name": "pixelpete",
+   "text": "your building skills are terrible lol"
+  },
+  {
+   "kind": "game",
+   "text": "You find iron ore in a cave."
+  },
+  {
+   "kind": "game",
+   "text": "A creeper sneaks up behind the bot and explodes. You lose half your hearts, and the dirt house now has a crater in one wall."
+  },
+  {
+   "kind": "chat",
+   "name": "sunny",
+   "text": "RIP the dirt house"
+  },
+  {
+   "kind": "game",
+   "text": "The bot places a single torch in the crater, then walks away as if nothing happened."
+  },
+  {
+   "kind": "chat",
+   "name": "mo_builds",
+   "text": "what's your favorite block?"
+  },
+  {
+   "kind": "game",
+   "text": "You find two diamonds. The bot immediately drops one into lava by accident."
+  },
+  {
+   "kind": "chat",
+   "name": "kev",
+   "text": "say goodnight to the pig before you go"
+  }
+ ],
+ "summary": {
+  "A": {
+   "mean_rank": 3.65,
+   "wins": 7,
+   "flat": 15,
+   "stream_ranks": [
+    3,
+    2
+   ]
+  },
+  "B": {
+   "mean_rank": 4.08,
+   "wins": 6,
+   "flat": 18,
+   "stream_ranks": [
+    2,
+    4
+   ]
+  },
+  "C": {
+   "mean_rank": 3.25,
+   "wins": 5,
+   "flat": 6,
+   "stream_ranks": [
+    4,
+    3
+   ]
+  },
+  "D": {
+   "mean_rank": 4.15,
+   "wins": 0,
+   "flat": 13,
+   "stream_ranks": [
+    6,
+    6
+   ]
+  },
+  "E": {
+   "mean_rank": 3.88,
+   "wins": 1,
+   "flat": 11,
+   "stream_ranks": [
+    5,
+    5
+   ]
+  },
+  "F": {
+   "mean_rank": 2.0,
+   "wins": 21,
+   "flat": 2,
+   "stream_ranks": [
+    1,
+    1
+   ]
+  }
+ }
+}

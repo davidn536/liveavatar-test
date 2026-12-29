@@ -31,12 +31,23 @@ isn't talking she must look natural, and different each time. This phase is rese
     Game code goes in `addons/minecraft/`, with its own README, and her persona file stays separate from each show's
     settings.
   - **Every rule stays in `inputs/safety_rules.json`, add-ons included.** David wants to view and add to it, also
-    mid-stream. Planned: an "add a rule" box on the review page, and rules that reload without a restart.
+    mid-stream. Built 2026-12-29: an "Add a rule" box on the review page (`serve_site.py` `/rules/add`; it goes live
+    when the gallery is next restarted), and the relay reloads the file at the next chat message
+    (`live_chat.Chat.refresh`). Tests: `python3 -I -W ignore dev/tests/test_rules_box.py SCRATCH_DIR` (ALL PASS).
+    Open: rule 5 says the stream is for adults, which doesn't fit a teen-friendly gaming show (David to decide).
   - **Machines:**
-    - The **Beelink** (10.0.0.55, SSH alias `beelink`, user `claude`, no sudo) will run the show.
+    - The **Beelink** (10.0.0.55) will run the show.
       - Specs: Ryzen 9 6900HX, Radeon 680M, 28 GB usable, 147 GB free, Ubuntu 26.04.
-      - David's other Claude session is removing an old Qwen Code setup there, and adding `claude` to the `video` and
-        `render` groups, with linger.
+      - The host account `claude` (SSH alias `beelink`) has no sudo, and must never join the `lxd` group. David keeps
+        his Qwen Code setup there, walled off; never touch it.
+      - The show goes in an unprivileged LXD container, `claudebox`, built by David's other Claude session
+        ("Projects on the Optiplex"): Ubuntu 26.04, 22 GiB, 100 GiB disk, passwordless sudo inside, only
+        `/dev/dri/renderD128` (headless sway + Xwayland for GL, VAAPI encode), SSH as `ssh beelink-box`
+        (port 2222).
+      - Ports from the LAN: 8080 (MindServer) and 8090 (our control page). Out of the box: internet only, IPv4; no
+        private ranges, so files are pushed in from the OptiPlex. No nesting, no VNC. Coordinate box matters with
+        that session, not David.
+      - David accepts Mojang's server EULA (2026-12-29).
     - The **OptiPlex** stays the workshop: code, keys, backups, the gallery and KashKick.
     - The **GPU pod** still makes her face.
   - **The key idea:** her face lags about 20 s, so OBS holds the game picture back by the same 20 s, and her lines,
@@ -44,7 +55,12 @@ isn't talking she must look natural, and different each time. This phase is rese
   - **Write-ups** (all are also private claude.ai pages):
     - `game_ideas.md` and `dev/pages/game_ideas/`: the game shortlist.
     - `dev/pages/architecture/`: the full design, with the build order.
-  - **Nothing for it is built yet.** Next is a "funny trial" (six models, rated blind by David, under $1).
+  - **Funny trial, round 1 (2026-12-29, overnight):** six models wrote her lines for one made-up 20-moment
+    Minecraft stream (`inputs/funny_trials/round1.json`, `scripts/funny_trial.py`). The blind page for David is
+    http://10.0.0.181:8000/funny_trial_round1/ (letters only; ratings stay in his browser and are saved to
+    `dev/funny_trials/ratings/` once the gallery runs the new version). Two outside judges (Gemini 3.8 Flash, Qwen4
+    Max) ranked them; their write-up and the letter key are in `dev/funny_trials/round1/` (not served): don't show
+    David until he has rated.
 
 - **The model is AvatarForever** (LTX-2.3 22B, audio-driven, streaming; github.com/leeruibin/avatarforever, commit
   de4deb6). David: "much, much better" than everything else tried. It runs at about 20-25 fps of denoising on one

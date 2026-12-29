@@ -10,6 +10,12 @@ usage: python3 -I scripts/serve_site.py          (serves http://10.0.0.181:8000 
   /live/     the Live Avatar live test bench, forwarded to scripts/live_relay.py on 127.0.0.1:8001 while it runs
              (added 2026-12-25; the version before is serve_site.py.bak-2026-12-25). Its posts need the same
              exact host:port and a header only its page sends.
+  /rules/add     (added 2026-12-29; the version before is serve_site.py.bak-2026-12-29) the "Add a rule" box on
+             /safety_rules.html: one rule (8-400 characters) appended to her instructions in
+             inputs/safety_rules.json, kept only if the file still loads (the page is rebuilt with it); the old file
+             is copied to runs/live_logs/safety_rules_history/ first. The chat code picks it up at her next reply.
+  /ratings/put   a funny-trial page's ratings (runs/funny_trial_NAME/), saved to dev/funny_trials/ratings/NAME.json
+             Both need the exact host:port and a header only their page sends, like uploads.
 
 Uploads: only .png .jpg .jpeg .webp pictures, .mp3 .wav .m4a .flac .ogg audio and .mp4 .m4v .mov .webm
 video, checked by their first bytes. Pictures and audio up to 50 MB a file, video up to 4 GB a file,
@@ -27,7 +33,11 @@ import json
 import os
 import re
 import shutil
+import subprocess
+import sys
 import threading
+import time
+import unicodedata
 import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -49,6 +59,10 @@ DEFAULT_DESTS = [
     ("kashkick", "KashKick", Path.home() / "kashkick" / "assets" / "incoming"),
 ]
 SAVE_LOCK = threading.Lock()
+RULES_LOCK = threading.Lock()
+RULES_FILE = ROOT / "inputs" / "safety_rules.json"
+RATINGS_DIR = ROOT / "dev" / "funny_trials" / "ratings"
+TRIAL_NAME = re.compile(r"funny_trial_[a-z0-9_]{1,40}")
 
 
 def kind(ext):
@@ -169,6 +183,8 @@ class Part:
 class Handler(SimpleHTTPRequestHandler):
     dests = {}             # key -> (label, folder); set in main()
     allowed_host = None    # "10.0.0.181:8000"
+    rules_file = RULES_FILE
+    ratings_dir = RATINGS_DIR
     min_free = MIN_FREE
     receiving = 0          # bytes promised by uploads still arriving, counted against the limits
     ranges_ok = False      # this response is a file: tell the browser it may ask for byte ranges
@@ -305,6 +321,82 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def small_json(self, most):
+        """The request's JSON object, at most `most` bytes; or None, with the error already sent."""
+        try:
+            length = int(self.headers.get("Content-Length", ""))
+        except ValueError:
+            self.send_json(411, {"error": "no size sent"}, close=True)
+            return None
+        if not 0 < length <= most:
+            self.send_json(413, {"error": f"at most {most} bytes"}, close=True)
+            return None
+        try:
+            obj = json.loads(self.rfile.read(length))
+        except (ValueError, UnicodeDecodeError):
+            obj = None
+        if not isinstance(obj, dict):
+            self.send_json(400, {"error": "send a JSON object"}, close=True)
+            return None
+        return obj
+
+    def add_rule(self, body):
+        rule = re.sub(r"\s+", " ", str(body.get("rule") or "")).strip()
+        if any(unicodedata.category(c)[0] == "C" for c in rule):
+            return self.send_json(400, {"error": "the rule has control characters"})
+        if not 8 <= len(rule) <= 400:
+            return self.send_json(400, {"error": "a rule is 8 to 400 characters"})
+        page = Path(self.directory) / "safety_rules.html"
+        with RULES_LOCK:
+            try:
+                data = json.loads(self.rules_file.read_text())
+            except (OSError, ValueError) as exc:
+                return self.send_json(500, {"error": f"can't read the rules file: {type(exc).__name__}"})
+            rules = data.get("instructions")
+            if not isinstance(rules, list):
+                return self.send_json(500, {"error": "the rules file has no instructions list"})
+            if rule in rules:
+                return self.send_json(409, {"error": "that rule is already there"})
+            now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            data["instructions"] = rules + [rule]
+            data["instructions_added"] = list(data.get("instructions_added") or []) + [
+                {"rule": rule, "added": now, "via": "the Add a rule box on the safety rules page"}]
+            tmp = self.rules_file.with_name("." + self.rules_file.name + ".new")
+            page_tmp = page.with_name("." + page.name + ".new")
+            try:
+                tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+                built = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "safety_page.py"),
+                                        "--safety", str(tmp), "--out", str(page_tmp)],
+                                       capture_output=True, text=True, timeout=60)
+                if built.returncode != 0:
+                    return self.send_json(500, {"error": "the rules wouldn't load with it, so nothing changed"})
+                history = Path(self.directory) / "live_logs" / "safety_rules_history"
+                history.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(self.rules_file, history / (now.replace(":", "") + ".json"))
+                os.replace(tmp, self.rules_file)
+                os.replace(page_tmp, page)
+            except (OSError, subprocess.SubprocessError) as exc:
+                return self.send_json(500, {"error": f"not saved: {type(exc).__name__}"})
+            finally:
+                for f in (tmp, page_tmp):
+                    try:
+                        f.unlink()
+                    except FileNotFoundError:
+                        pass
+        print(f"rule added ({len(data['instructions'])} now): {rule[:80]}", flush=True)
+        return self.send_json(200, {"ok": True, "count": len(data["instructions"])})
+
+    def save_ratings(self, trial, body):
+        try:
+            self.ratings_dir.mkdir(parents=True, exist_ok=True)
+            body["saved"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            tmp = self.ratings_dir / f".{trial}.json.new"
+            tmp.write_text(json.dumps(body, indent=1, ensure_ascii=False))
+            os.replace(tmp, self.ratings_dir / f"{trial}.json")
+        except OSError as exc:
+            return self.send_json(500, {"error": f"not saved: {type(exc).__name__}"})
+        return self.send_json(200, {"ok": True})
+
     def folder(self, query):
         key = urllib.parse.parse_qs(query).get("to", ["liveavatar"])[0]
         return self.dests[key][1] if key in self.dests else None
@@ -369,6 +461,19 @@ class Handler(SimpleHTTPRequestHandler):
             if self.headers.get("Host") != self.allowed_host or self.headers.get("X-Live-Page") != "1":
                 return self.send_json(403, {"error": "only from the live page"}, close=True)
             return self.proxy_live("POST")
+        if parts.path == "/rules/add":
+            if self.headers.get("Host") != self.allowed_host or self.headers.get("X-Rules-Page") != "1":
+                return self.send_json(403, {"error": "only from the safety rules page"}, close=True)
+            body = self.small_json(4096)
+            return None if body is None else self.add_rule(body)
+        if parts.path == "/ratings/put":
+            if self.headers.get("Host") != self.allowed_host or self.headers.get("X-Ratings-Page") != "1":
+                return self.send_json(403, {"error": "only from a trial page"}, close=True)
+            trial = urllib.parse.parse_qs(parts.query).get("trial", [""])[0]
+            if not TRIAL_NAME.fullmatch(trial) or not (Path(self.directory) / trial / "blind.json").is_file():
+                return self.send_json(404, {"error": "no such trial"}, close=True)
+            body = self.small_json(64 * 1024)
+            return None if body is None else self.save_ratings(trial, body)
         if parts.path != "/upload/put":
             return self.send_json(404, {"error": "not found"}, close=True)
         if self.headers.get("Host") != self.allowed_host or self.headers.get("X-Upload-Page") != "1":
@@ -578,6 +683,8 @@ def main():
     ap.add_argument("--dest", action="append", metavar="KEY=FOLDER",
                     help="an upload folder; repeat for more (default: Live Avatar and, if ~/kashkick exists, KashKick)")
     ap.add_argument("--live-port", type=int, default=8001, help="where scripts/live_relay.py listens (127.0.0.1)")
+    ap.add_argument("--rules-file", default=str(RULES_FILE), help="where the Add a rule box saves (a test copy: another file)")
+    ap.add_argument("--ratings-dir", default=str(RATINGS_DIR), help="where trial pages' ratings are saved")
     ap.add_argument("--min-free-gb", type=float, default=MIN_FREE / 1024**3,
                     help="refuse uploads that would leave less disk free than this")
     args = ap.parse_args()
@@ -592,6 +699,8 @@ def main():
     Handler.allowed_host = f"{args.host}:{args.port}"
     Handler.live_port = args.live_port
     Handler.min_free = int(args.min_free_gb * 1024**3)
+    Handler.rules_file = Path(args.rules_file).resolve()
+    Handler.ratings_dir = Path(args.ratings_dir).resolve()
     handler = functools.partial(Handler, directory=str(Path(args.runs).resolve()))
     with ThreadingHTTPServer((args.host, args.port), handler) as server:
         where = ", ".join(f"{lab}: {folder}" for lab, folder in Handler.dests.values())

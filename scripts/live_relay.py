@@ -279,7 +279,7 @@ class ChatDesk:
             if self.chat is None:
                 cfg = LC.load_config(self.config_path)
                 budget = LC.Budget(self.ledger, float(cfg.get("budget_usd", 5.0)), purpose="live")
-                self.chat, self.cfg = LC.Chat(cfg, budget, self.model), cfg
+                self.chat, self.cfg = LC.Chat(cfg, budget, self.model, config_path=self.config_path), cfg
             return self.chat
 
     def _state(self, it: dict, now: float) -> str:
@@ -297,6 +297,11 @@ class ChatDesk:
 
     def submit(self, name: str, text: str, read_first: bool) -> dict:
         chat = self._setup()
+        with self.setup_lock:       # a rule added on the review page holds from this message on
+            note = chat.refresh()
+            self.cfg = chat.cfg
+        if note:
+            print("chat:", note, flush=True)
         name, text = LC.clean_viewer(name, text, *LC.viewer_limits(self.cfg))
         if not text:
             raise ValueError("type a chat message")
