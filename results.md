@@ -1311,6 +1311,57 @@ The gaming add-on's first real test, with no face and no game picture. Setup and
 - **Tests:** `dev/tests/test_commentator.py` (21 checks) and `test_brain_relay.py SCRATCH_DIR` (19 checks, against a
   fake OpenRouter): ALL PASS.
 
+### The show moves into the Beelink (2026-12-29 daytime; about $0.03 of API calls, Fish free)
+
+David: "Why don't you just transfer the keys over to the beelink" (he keeps low balances on them), then "Let's move
+into the beelink so we are only using one machine." The show now runs entirely in claudebox, with nothing on the
+OptiPlex (setup and commands: `addons/minecraft/README.md`).
+
+- **Speed isn't why.** Measured first: the two machines are 0.16 ms apart (ping), a new SSH connection takes 0.2 s,
+  and her lines took the same time on either side (ready about 2.4 s after she picks a moment, almost all of it
+  OpenRouter and Fish). The gain is one machine to keep running: the OptiPlex has crashed once, its disk is 88%
+  full, and it also serves the gallery and KashKick.
+- **In the box:**
+  - User `show` (no login) holds the OpenRouter and Fish key files in `/home/show`, chmod 600. They were copied
+    over SSH's stdin, never printed, and checked by hash. The bot's user `mindcraft` can't read them.
+  - `show-relay.service` is the bot's key relay, on at boot (no cost while idle).
+  - `mindcraft-bot.service` and `frame-grabber.service` run only during a run, at most 4 hours in one go.
+  - Her commentary is a one-off `show-run` unit; when it ends, the bot stops too.
+  - `/usr/local/bin/show` does start, stop, status, goal, cmd and logs. A sudoers line lets `show` run exactly
+    the event tap as root.
+  - `show-pages.service` serves http://10.0.0.55:8090/ (`addons/minecraft/show_pages.py`). It's the gallery's server
+    with uploads off, and has:
+    - what's running, the spend, and the bot's view, live;
+    - every run's page;
+    - the rules page, with a working Add a rule box (the box's copy is now the main one);
+    - the funny trial, whose ratings save there.
+- **One budget across both machines:** `show_box.py push` carries the OptiPlex's spending into the box's ledger,
+  and `pull` brings the box's back. Both counted $0.8622 at the end. The relay's bot cap counts the bot's earlier
+  spending too: $0.1252 when it started.
+- **Tests:** the commentator, relay and new page tests all pass on both machines (`test_show_pages.py`: 32 checks
+  covering the pages, uploads off, the live view, byte ranges, nothing outside `runs/`, Add a rule with its page
+  check, ratings, and the rules-sync rule). `setup_box.sh` was rerun on the existing box: every step ran or was
+  skipped cleanly, and nothing broke.
+- **Runs, all started in the box:**
+  - A 4-minute check with `systemd-run`: 5 lines, ready median 2.4 s.
+  - A 5-minute run stopped early with `show stop`: the page was still written, and the bot stopped.
+  - **15 minutes with `show start 15 --goal "gather wood, craft a pickaxe, then build a small house before night"`**
+    (page `runs/minecraft_dryrun_2026-12-29_1823/`):
+    - 23 lines, 0 flagged, every one with voice and the bot's view.
+    - Cost: $0.002 for her brain, and $0.0175 for 34 bot calls (all fine; median 0.85 s each).
+    - Timing (median): ready 2.9 s after she picked the moment (max 6.0), brain 0.94 s, voice 1.9 s; events 7.8 s
+      old when she spoke.
+    - The bot finished the house about 4 minutes in, said it had "clocked out", and stood idle. After that 11 of
+      her 23 lines were quiet filler, one every 45 s: "I've now described this silence five times, which is a
+      genre of content."
+    - The director needs to give the bot its next goal (planned).
+- **Found:**
+  - In the bot's view, some blocks are grey "?" squares. The viewer's newest graphics are for 1.21.4 and the world
+    is 1.21.6, so newer blocks have no picture. Running the server at 1.21.4, in a new world, would fix it.
+  - The bot asks for embeddings at each start (about 100 refused calls). Mindcraft falls back to word overlap,
+    as on the first night.
+  - Mindcraft's `tests/talk.js` waits until the bot is idle, so `show goal` gives it a 3 s timeout.
+
 ### License and path to market
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.

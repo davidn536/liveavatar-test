@@ -3,7 +3,9 @@
 # OptiPlex: bash addons/minecraft/setup_box.sh
 # These are the steps done by hand on 2026-12-29, in order. Each one is skipped if already done; the whole script has
 # not yet been run on a fresh box. Nothing here touches the Beelink host: everything happens over `ssh beelink-box`.
-# No key goes into the box: the bot reaches its AI through addons/minecraft/brain_relay.py on the OptiPlex.
+# Since 2026-12-29 the show runs in the box (David: "just transfer the keys over to the beelink"): step 5 copies the
+# OpenRouter and Fish key files into /home/show (chmod 600, never printed); the bot itself still holds no key and
+# reaches its AI through the relay (show-relay.service), which only user show runs.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BOX="ssh -o BatchMode=yes beelink-box"
@@ -50,7 +52,7 @@ if [ -z "$($BOX 'sudo -u mindcraft git -C /srv/mindcraft/mindcraft status --shor
   $BOX 'sudo -u mindcraft git -C /srv/mindcraft/mindcraft apply' < "$HERE/box/mindcraft_local_changes.diff"
 fi
 $BOX 'sudo -u mindcraft tee /srv/mindcraft/mindcraft/profiles/nova_bot.json >/dev/null' < "$HERE/box/nova_bot.json"
-$BOX "sudo -u mindcraft bash -c 'cd /srv/mindcraft/mindcraft && printf \"{\\n  \\\"OPENROUTER_API_KEY\\\": \\\"not-a-key: calls go to the OptiPlex relay, which adds the real one\\\"\\n}\\n\" > keys.json && chmod 600 keys.json && [ -d node_modules ] || npm install --no-audit --no-fund >/srv/mindcraft/npm_install.log 2>&1'"
+$BOX "sudo -u mindcraft bash -c 'cd /srv/mindcraft/mindcraft && printf \"{\\n  \\\"OPENROUTER_API_KEY\\\": \\\"not-a-key: calls go to the relay, which adds the real one\\\"\\n}\\n\" > keys.json && chmod 600 keys.json && [ -d node_modules ] || npm install --no-audit --no-fund >/srv/mindcraft/npm_install.log 2>&1'"
 $BOX 'sudo -u mindcraft tee /srv/mindcraft/mindcraft/smoke_test.cjs >/dev/null' < "$HERE/box/smoke_test.cjs"
 $BOX 'sudo -u mindcraft tee /srv/mindcraft/mindcraft/frame_grabber.mjs >/dev/null' < "$HERE/box/frame_grabber.mjs"
 
@@ -60,4 +62,15 @@ $BOX 'sudo tee /srv/show/events.py >/dev/null && sudo chmod 755 /srv/show/events
 $BOX 'sudo tee /srv/show/rcon.py >/dev/null && sudo chmod 755 /srv/show/rcon.py' < "$HERE/box/rcon.py"
 $BOX 'sudo tee /etc/systemd/system/xvfb-bot.service >/dev/null' < "$HERE/box/xvfb-bot.service"
 $BOX 'sudo systemctl daemon-reload && sudo systemctl enable --now xvfb-bot.service >/dev/null 2>&1; systemctl is-active xvfb-bot.service'
-echo "done. Start the relay and tunnel on the OptiPlex, then the bot in the box (addons/minecraft/README.md)."
+echo "5. the show: user show, its keys, its code (show_box.py push), its services and pages"
+$BOX 'id show >/dev/null 2>&1 || sudo useradd --system --create-home --home-dir /home/show --shell /usr/sbin/nologin show; sudo chmod 700 /home/show'
+$BOX 'echo "show ALL=(root) NOPASSWD: /usr/bin/python3 -I /srv/show/events.py *" | sudo tee /etc/sudoers.d/show-events >/dev/null && sudo chmod 440 /etc/sudoers.d/show-events && sudo visudo -cf /etc/sudoers.d/show-events'
+$BOX 'sudo install -d -o show -g show -m 755 /srv/show/app'
+for k in .openrouter_api_key .fish_api_key; do  # through ssh's stdin: the key is never printed or put in a command line
+  $BOX "sudo -u show sh -c 'umask 077; cat > /home/show/$k'" < "$HOME/$k"
+  [ "$(sha256sum < "$HOME/$k" | cut -c1-64)" = "$($BOX "sudo sha256sum /home/show/$k" | cut -c1-64)" ] && echo "   $k copied" || echo "   $k: COPY FAILED"
+done
+python3 -I "$HERE/show_box.py" push
+python3 -I "$HERE/show_box.py" install   # show-relay, show-pages, the bot's two units and /usr/local/bin/show
+$BOX "cd /srv/show/app && sudo -u show python3 -I scripts/safety_page.py >/dev/null"
+echo "done. In the box: sudo show start 20; pages at http://10.0.0.55:8090/ (addons/minecraft/README.md)."

@@ -36,7 +36,8 @@ isn't talking she must look natural, and different each time. This phase is rese
     (`live_chat.Chat.refresh`). Tests: `python3 -I -W ignore dev/tests/test_rules_box.py SCRATCH_DIR` (ALL PASS).
     Open: rule 5 says the stream is for adults, which doesn't fit a teen-friendly gaming show (David to decide).
   - **Machines:**
-    - The **Beelink** (10.0.0.55) will run the show.
+    - The **Beelink** (10.0.0.55) runs the show, alone, since 2026-12-29 (David: "let's move into the beelink so we
+      are only using one machine"). Start it in the box with `sudo show start 20`; watch at http://10.0.0.55:8090/.
       - Specs: Ryzen 9 6900HX, Radeon 680M, 28 GB usable, 147 GB free, Ubuntu 26.04.
       - The host account `claude` (SSH alias `beelink`) has no sudo, and must never join the `lxd` group. David keeps
         his Qwen Code setup there, walled off; never touch it.
@@ -44,11 +45,18 @@ isn't talking she must look natural, and different each time. This phase is rese
         ("Projects on the Optiplex"): Ubuntu 26.04, 22 GiB, 100 GiB disk, passwordless sudo inside, only
         `/dev/dri/renderD128` (headless sway + Xwayland for GL, VAAPI encode), SSH as `ssh beelink-box`
         (port 2222).
-      - Ports from the LAN: MindServer at http://10.0.0.55:8081 (box port 8080) and 8090 (our control page). Out of the box: internet only, IPv4; no
+      - Ports from the LAN: MindServer at http://10.0.0.55:8081 (box port 8080) and the show's pages at
+        http://10.0.0.55:8090/ (box port 8090). Out of the box: internet only, IPv4; no
         private ranges, so files are pushed in from the OptiPlex. No nesting, no VNC. Coordinate box matters with
         that session, not David.
       - David accepts Mojang's server EULA (2026-12-29).
-    - The **OptiPlex** stays the workshop: code, keys, backups, the gallery and KashKick.
+      - The project's OpenRouter and Fish key files are copied into the box, in `/home/show` (chmod 600, user `show`;
+        David, 2026-12-29: "I keep a low balance on these api keys... just transfer the keys over"). The bot's
+        user `mindcraft` can't read them.
+      - The rules' main copy is now the box's `inputs/safety_rules.json` (its Add a rule box is at
+        http://10.0.0.55:8090/safety_rules.html); `addons/minecraft/show_box.py pull` brings it back here for git.
+    - The **OptiPlex** stays the workshop: code, git, backups, the gallery and KashKick. `show_box.py push` copies
+      the show's code into the box.
     - The **GPU pod** still makes her face.
   - **The key idea:** her face lags about 20 s, so OBS holds the game picture back by the same 20 s, and her lines,
     the bot's moves and the game reach viewers together.
@@ -58,7 +66,8 @@ isn't talking she must look natural, and different each time. This phase is rese
   - **Funny trial, round 1 (2026-12-29, overnight):** six models wrote her lines for one made-up 20-moment
     Minecraft stream (`inputs/funny_trials/round1.json`, `scripts/funny_trial.py`). The blind page for David is
     http://10.0.0.181:8000/funny_trial_round1/ (letters only; ratings stay in his browser and are saved to
-    `dev/funny_trials/ratings/` once the gallery runs the new version). Two outside judges (Gemini 3.8 Flash, Qwen4
+    `dev/funny_trials/ratings/` once the gallery runs the new version). The same page in the Beelink box,
+    http://10.0.0.55:8090/funny_trial_round1/, saves them now (`show_box.py pull` brings them here). Two outside judges (Gemini 3.8 Flash, Qwen4
     Max) ranked them; their write-up and the letter key are in `dev/funny_trials/round1/` (not served): don't show
     David until he has rated.
   - **Minecraft dry runs (2026-12-29, overnight; `results.md`, "Minecraft dry runs"; setup and commands in
@@ -66,13 +75,16 @@ isn't talking she must look natural, and different each time. This phase is rese
     - The pieces:
       - In claudebox: the Minecraft 1.21.6 server, the Mindcraft bot "Nova", the event tap, and the bot's view (a
         virtual display, about 2 frames a second).
-      - On the OptiPlex: the bot's key relay, through an SSH reverse tunnel, so no key is on the Beelink. Her
-        commentator, which writes a timeline page in the gallery.
+      - On the OptiPlex that night: the bot's key relay (through an SSH reverse tunnel) and her commentator. Since
+        2026-12-29 both run in the box instead (`show-relay.service`, `sudo show start`); see "Machines".
     - In the 20-minute run she said 54 lines, on point and funny (Claude's reading), for $0.011. The bot cost $0.16
       an hour.
     - Open points: she talks almost all the time (try `--gap`); the director doesn't give the bot goals yet; her
       lines aren't yet written by the funny trial's winner.
     - `addons/minecraft/setup_box.sh` repeats the box setup; it hasn't been run on a fresh box.
+    - **Moved into the box (2026-12-29 daytime; `results.md`, "The show moves into the Beelink"):** the same
+      dry run started with `sudo show start` in the box, with nothing on the OptiPlex, works; its page and the
+      bot's live view are at http://10.0.0.55:8090/. The funny trial is there too, and its ratings save there.
 
 - **The model is AvatarForever** (LTX-2.3 22B, audio-driven, streaming; github.com/leeruibin/avatarforever, commit
   de4deb6). David: "much, much better" than everything else tried. It runs at about 20-25 fps of denoising on one
@@ -223,7 +235,7 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 3. Gaming add-on, in this order (design: `dev/pages/architecture/index.html`):
    1. A funny trial on the OptiPlex. Done 2026-12-29; waiting on David's blind ratings.
    2. Minecraft on a private world on the Beelink, with her lines as text and voice only. First dry runs done
-      2026-12-29. Next: David listens to a run and picks the gap; the trial's winner writes her lines; the bot's
+      2026-12-29, and the whole show moved into the Beelink box the same day (`sudo show start`). Next: David listens to a run and picks the gap; the trial's winner writes her lines; the bot's
       in-game chat goes quiet.
    3. The director (giving the bot goals), memory and real chat, in recorded dry runs.
    4. The real game picture with OBS and the 20 s hold, then a private test stream with her face.
@@ -429,7 +441,7 @@ The full set is in `CLAUDE.md`, "Machines and guardrails" and "How David likes t
 | `scripts/` | Everything we wrote. Each file's first lines say what it is |
 | `scripts/af_patches/` | Our AvatarForever patches 01-05 (apply in order to de4deb6, after `setup_af.sh`'s `loras=[]` fix) |
 | `dev/tests/` | CPU tests (see below) |
-| `addons/minecraft/` | The gaming add-on: the bot's key relay, her commentator, the box's files (`box/`) and `setup_box.sh` (its own `README.md`) |
+| `addons/minecraft/` | The gaming add-on: the bot's key relay, her commentator, the box's pages (`show_pages.py`), the sync with the box (`show_box.py`), the box's files and services (`box/`, with the `show` command) and `setup_box.sh` (its own `README.md`) |
 | `dev/pages/` | The claude.ai write-ups' source (architecture, game ideas) |
 | `batches/` | The batch files each GPU session ran |
 | `inputs/` | Persona pictures, prompts (`s8_prompts.json` is the prompt library), voice clips, schedules |
@@ -470,8 +482,10 @@ Tests, from the project folder:
   and Fish servers on 127.0.0.1, no paid calls: clean-up, guardrail checks, the money cap, errors and retries, keys
   never logged; then the stand-in model and the real relay: a typed chat becomes her reply, spoken whole).
 - `python3 -I -W ignore dev/tests/test_ratings.py SCRATCH_DIR` (standard library only).
-- Gaming add-on: `python3 -I -W ignore dev/tests/test_commentator.py` and
-  `python3 -I -W ignore dev/tests/test_brain_relay.py SCRATCH_DIR` (fake OpenRouter, no key read).
+- Gaming add-on: `python3 -I -W ignore dev/tests/test_commentator.py`,
+  `python3 -I -W ignore dev/tests/test_brain_relay.py SCRATCH_DIR` (fake OpenRouter, no key read) and
+  `python3 -I -W ignore dev/tests/test_show_pages.py SCRATCH_DIR` (the box's pages, the Add a rule box there, the
+  rules sync rule). All three also run in the box as user show, from `/srv/show/app`.
 - `localcheck/venv/bin/python -I -W ignore dev/tests/test_mouth_check.py SCRATCH_DIR`.
 - Stand-in model for rehearsing the live bench without a GPU: `live_af.py --fake` (see `results.md`).
 

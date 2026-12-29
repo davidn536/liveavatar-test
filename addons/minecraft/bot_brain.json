@@ -1,5 +1,5 @@
 {
-  "_about": "Settings for addons/minecraft/brain_relay.py: the OptiPlex-side relay that the Minecraft bot (Mindcraft, in the Beelink box) uses as its AI service. The bot never holds a key: an SSH reverse tunnel carries its calls here, and the relay adds the OpenRouter key, allows only the models below, caps each answer's length and the bot's spending, and logs every call in runs/live_logs/api_spend.jsonl (purpose 'bot') with the rest of the project's API spend. Prices in $ per million tokens, read from OpenRouter's /api/v1/models on 2026-12-29.",
+  "_about": "Settings for addons/minecraft/brain_relay.py: the relay that the Minecraft bot (Mindcraft) uses as its AI service. Since 2026-12-29 it runs in the Beelink box next to the bot (show-relay.service, user show); the bot itself holds no key. The relay adds the OpenRouter key, allows only the models below, caps each answer's length and the bot's spending, and logs every call in runs/live_logs/api_spend.jsonl (purpose 'bot'), which addons/minecraft/show_box.py syncs with the OptiPlex's. Prices in $ per million tokens, read from OpenRouter's /api/v1/models on 2026-12-29.",
   "listen_port": 8765,
   "bot_budget_usd": 1.0,
   "bot_budget_note": "The bot's own cap, inside the project's money.budget_usd in inputs/safety_rules.json (both are checked before every call).",

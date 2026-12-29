@@ -1,0 +1,53 @@
+{"t": 1798567740.98, "kind": "start", "text": "event tap started", "player": "Nova", "got": 1798567740.98}
+{"t": 1798567740.99, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 4132.0, "near": {}, "pos": [180.5, 66.0, -313.1], "got": 1798567740.99}
+{"t": 1798567746.0, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 4232.0, "near": {}, "pos": [180.5, 66.0, -313.1], "got": 1798567746.0}
+{"t": 1798567746.38, "kind": "ingame_chat", "text": "Hunting chicken!", "who": "Nova", "got": 1798567746.38}
+{"t": 1798567748.48, "kind": "bot_result", "text": "Successfully killed chicken.", "got": 1798567748.48}
+{"t": 1798567748.49, "kind": "ingame_chat", "text": "Hunting chicken!", "who": "Nova", "got": 1798567748.49}
+{"t": 1798567748.79, "kind": "bot_result", "text": "Successfully killed chicken.", "got": 1798567748.79}
+{"t": 1798567751.01, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 4332.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567751.01}
+{"t": 1798567756.02, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 4432.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567756.02}
+{"t": 1798567761.03, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 4533.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567761.03}
+{"t": 1798567766.04, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 4633.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567766.04}
+{"t": 1798567771.05, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 4733.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567771.05}
+{"t": 1798567776.06, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 4833.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567776.06}
+{"t": 1798567781.07, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 4933.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567781.07}
+{"t": 1798567786.08, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5034.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567786.08}
+{"t": 1798567791.09, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5134.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567791.09}
+{"t": 1798567796.1, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5234.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567796.1}
+{"t": 1798567801.11, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5334.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567801.11}
+{"t": 1798567806.11, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5434.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567806.11}
+{"t": 1798567811.13, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5534.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567811.13}
+{"t": 1798567816.13, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5635.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567816.13}
+{"t": 1798567821.14, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5735.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567821.14}
+{"t": 1798567826.15, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5835.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567826.15}
+{"t": 1798567831.16, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 5935.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567831.16}
+{"t": 1798567836.17, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6035.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567836.17}
+{"t": 1798567841.18, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6136.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567841.18}
+{"t": 1798567846.19, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6236.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567846.19}
+{"t": 1798567851.2, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6336.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567851.2}
+{"t": 1798567856.2, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6436.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567856.21}
+{"t": 1798567861.21, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6536.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567861.21}
+{"t": 1798567866.23, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6636.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567866.23}
+{"t": 1798567871.23, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6737.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567871.23}
+{"t": 1798567876.24, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6837.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567876.24}
+{"t": 1798567881.25, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 6937.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567881.25}
+{"t": 1798567886.26, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7037.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567886.26}
+{"t": 1798567891.28, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7137.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567891.28}
+{"t": 1798567896.29, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7238.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567896.29}
+{"t": 1798567901.29, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7338.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567901.3}
+{"t": 1798567906.3, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7438.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567906.3}
+{"t": 1798567911.31, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7538.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567911.31}
+{"t": 1798567916.32, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7638.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567916.32}
+{"t": 1798567921.33, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7739.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567921.33}
+{"t": 1798567926.34, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7839.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567926.34}
+{"t": 1798567931.35, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 7939.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567931.35}
+{"t": 1798567936.35, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 8039.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567936.35}
+{"t": 1798567941.36, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 8139.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567941.36}
+{"t": 1798567946.37, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 8239.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567946.37}
+{"t": 1798567951.38, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 8340.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567951.38}
+{"t": 1798567956.39, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 8440.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567956.39}
+{"t": 1798567961.39, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 8540.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567961.39}
+{"t": 1798567966.4, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 8640.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567966.4}
+{"t": 1798567971.41, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 8740.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567971.41}
+{"t": 1798567976.42, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 8840.0, "near": {}, "pos": [173.6, 65.0, -310.5], "got": 1798567976.42}

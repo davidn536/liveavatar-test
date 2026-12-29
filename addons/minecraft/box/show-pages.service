@@ -1,0 +1,18 @@
+# The show's pages on the home network: http://10.0.0.55:8090/ (the box's 8090, proxied by the Beelink).
+# addons/minecraft/show_pages.py: status, the bot's view, run pages, the rules page (Add a rule) and trial ratings.
+[Unit]
+Description=Show pages on box port 8090 (http://10.0.0.55:8090/)
+After=network-online.target
+
+[Service]
+User=show
+Group=show
+WorkingDirectory=/srv/show/app
+ExecStart=/usr/bin/python3 -I /srv/show/app/addons/minecraft/show_pages.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

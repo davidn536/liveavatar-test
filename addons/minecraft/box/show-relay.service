@@ -1,0 +1,19 @@
+# The Minecraft bot's AI relay, in the box (addons/minecraft/brain_relay.py). It adds the OpenRouter key, which only
+# user show can read, and caps and logs the bot's spending. Copy the app with addons/minecraft/show_box.py push first.
+[Unit]
+Description=Bot brain relay for Mindcraft (127.0.0.1:8765)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=show
+Group=show
+WorkingDirectory=/srv/show/app
+ExecStart=/usr/bin/python3 -I /srv/show/app/addons/minecraft/brain_relay.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

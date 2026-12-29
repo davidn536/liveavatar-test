@@ -1,0 +1,19 @@
+# The Minecraft bot (Mindcraft, user mindcraft). Started and stopped by /usr/local/bin/show (box/show.sh), not at boot:
+# while it runs it spends (its AI calls go to show-relay, about $0.16 an hour, capped at the bot's own $1).
+[Unit]
+Description=Mindcraft bot Nova (its AI calls go to show-relay on 127.0.0.1:8765)
+Requires=minecraft.service show-relay.service xvfb-bot.service
+After=minecraft.service show-relay.service xvfb-bot.service
+Wants=frame-grabber.service
+
+[Service]
+User=mindcraft
+Group=mindcraft
+WorkingDirectory=/srv/mindcraft/mindcraft
+Environment=DISPLAY=:99
+ExecStart=/usr/bin/node main.js
+StandardOutput=append:/srv/mindcraft/run1.log
+StandardError=append:/srv/mindcraft/run1.log
+# a backstop for money: never more than 4 hours in one go
+RuntimeMaxSec=4h
+Restart=no

@@ -3,7 +3,11 @@
 
   python3 -I addons/minecraft/commentator.py [--minutes 15] [--model ID] [--no-voice] [--no-frames] [--gap 3]
 
-It reads game events from the box (ssh beelink-box sudo python3 -I /srv/show/events.py), picks what is worth a
+Since 2026-12-29 it runs in the Beelink box itself (as user show, from /srv/show/app; addons/minecraft/show_box.py
+copies it there), where it runs /srv/show/events.py and reads the bot's picture directly. Run on the OptiPlex, it
+reaches the same two over ssh beelink-box.
+
+It reads game events from the box (sudo python3 -I /srv/show/events.py), picks what is worth a
 line (a small director: deaths and damage first, then creepers, achievements, nightfall, the bot's successes and
 failures, what the bot says; a quiet line when nothing happens), writes her line with her brain (the funny trial's
 persona and the live safety rules, through live_chat's checks) and voices it (Fish, free model). Everything lands in
@@ -20,6 +24,7 @@ import argparse
 import html
 import json
 import re
+import signal
 import subprocess
 import sys
 import threading
@@ -33,6 +38,9 @@ import live_chat as C  # noqa: E402
 from chat_trial import audio_seconds  # noqa: E402
 
 PERSONA_PLAN = ROOT / "inputs" / "funny_trials" / "round1.json"
+EVENTS = "/srv/show/events.py"
+FRAME = Path("/srv/show/frames/latest.jpg")
+IN_BOX = Path(EVENTS).exists()  # running inside the Beelink box: no ssh needed
 PRIORITY = {"death": 100, "hurt": 80, "creeper_near": 75, "advancement": 70, "night": 60, "bot_fail": 55,
             "morning": 50, "hostiles_near": 50, "bot_done": 45, "dusk": 40, "bot_says": 30, "bot_action": 20}
 FAIL_WORDS = ("fail", "could not", "couldn't", "unable", "no path", "interrupted", "don't have", "not enough", "cannot")
@@ -162,14 +170,21 @@ class Show:
 
     def grab_frame(self, n: int, into: dict):
         """What the bot sees now, if the box's picture is fresh (under 12 s old) and really a JPEG."""
-        try:
-            r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "beelink-box",
-                                "find /srv/show/frames/latest.jpg -mmin -0.2 -exec cat {} +"],
-                               capture_output=True, timeout=8)
-        except (subprocess.TimeoutExpired, OSError):
-            return
-        img = r.stdout
-        if r.returncode == 0 and img[:3] == b"\xff\xd8\xff" and len(img) < 2_000_000:
+        if IN_BOX:
+            try:
+                if time.time() - FRAME.stat().st_mtime > 12:
+                    return
+                img, ok = FRAME.read_bytes(), True
+            except OSError:
+                return
+        else:
+            try:
+                r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "beelink-box",
+                                    f"find {FRAME} -mmin -0.2 -exec cat {{}} +"], capture_output=True, timeout=8)
+            except (subprocess.TimeoutExpired, OSError):
+                return
+            img, ok = r.stdout, r.returncode == 0
+        if ok and img[:3] == b"\xff\xd8\xff" and len(img) < 2_000_000:
             (self.out / "frames" / f"{n:03d}.jpg").write_bytes(img)
             into["frame"] = f"frames/{n:03d}.jpg"
 
@@ -215,8 +230,11 @@ class Show:
         self.next_free = time.time() + dur + self.a.gap
 
     def run(self) -> int:
-        cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", "beelink-box",
-               "sudo python3 -I /srv/show/events.py --player " + self.a.player]
+        if IN_BOX:  # /etc/sudoers.d/show-events lets user show run exactly this as root
+            cmd = ["sudo", "-n", "/usr/bin/python3", "-I", EVENTS, "--player", self.a.player]
+        else:
+            cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", "beelink-box",
+                   f"sudo python3 -I {EVENTS} --player " + self.a.player]
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         threading.Thread(target=self.read_events, args=(proc,), daemon=True).start()
         end = self.t0 + self.a.minutes * 60
@@ -283,6 +301,8 @@ def main() -> int:
     ap.add_argument("--no-voice", action="store_true")
     ap.add_argument("--no-frames", action="store_true", help="don't save what the bot saw with each line")
     ap.add_argument("--gap", type=float, default=3.0, help="seconds of quiet after each of her lines (default 3)")
+    # sudo show stop (systemd) ends a run with SIGTERM: exit normally, so the run's page is still written
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     return Show(ap.parse_args()).run()
 
 

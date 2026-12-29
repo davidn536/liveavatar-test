@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""The Minecraft bot's AI service, on the OptiPlex: an OpenAI-style /api/v1/chat/completions that forwards to
-OpenRouter. The bot (Mindcraft, in the Beelink box) calls http://127.0.0.1:8765/api/v1 inside the box, which an SSH
-reverse tunnel from the OptiPlex carries here, so no key ever goes to the Beelink.
+"""The Minecraft bot's AI service: an OpenAI-style /api/v1/chat/completions that forwards to OpenRouter. The bot
+(Mindcraft) calls http://127.0.0.1:8765/api/v1 and never holds a key itself.
 
-  python3 -I addons/minecraft/brain_relay.py             (listens on 127.0.0.1:8765 on the OptiPlex)
-  ssh -N -o ExitOnForwardFailure=yes -R 127.0.0.1:8765:127.0.0.1:8765 beelink-box     (the tunnel)
+Since 2026-12-29 it runs in the Beelink box next to the bot, as show-relay.service (user show, /srv/show/app; the key
+is in /home/show, which the bot's user mindcraft can't read). Before that it ran on the OptiPlex, reached through an
+SSH reverse tunnel; that still works for tests:
+  python3 -I addons/minecraft/brain_relay.py             (listens on 127.0.0.1:8765)
+  ssh -N -o ExitOnForwardFailure=yes -R 127.0.0.1:8765:127.0.0.1:8765 beelink-box     (the tunnel, OptiPlex only)
 
 What it allows (addons/minecraft/bot_brain.json): only the listed models; no streaming and no pictures; at most
 max_tokens per answer (it forces that number); at most max_calls_per_minute. Every call is reserved at its worst case
