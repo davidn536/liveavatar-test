@@ -1264,6 +1264,53 @@ the unpredictable feel he likes in Neuro-sama, not a copy.
   - **Sealed until David has rated:** `dev/funny_trials/round1/judges.md` (with the letter key). The two judges
     agreed on their top stream and their bottom stream.
 
+### Minecraft dry runs: the bot plays, she commentates (2026-12-29 overnight; about $0.08 of API calls, Fish free)
+
+The gaming add-on's first real test, with no face and no game picture. Setup and commands:
+`addons/minecraft/README.md`.
+
+- **Where it runs:**
+  - The game runs in claudebox, a sealed container on the Beelink built by David's other session. It reaches the
+    internet but nothing on the home network.
+  - Inside it: the Minecraft 1.21.6 server (Mojang's jar, sha1 checked; David accepted the EULA), the Mindcraft
+    v0.2.0 bot "Nova" and an event tap.
+  - The bot's AI calls come back over an SSH tunnel to `addons/minecraft/brain_relay.py` on the OptiPlex. The relay
+    adds the key, allows 4 models, caps each answer at 2,000 tokens and the bot at $1, and limits it to 40 calls a
+    minute. No key is on the Beelink.
+  - She commentates from the OptiPlex (`addons/minecraft/commentator.py`). The director picks moments, her brain is
+    DeepSeek V4.1 Flash with the funny trial's persona and the live rules and checks, and Fish voices the lines.
+- **The bot:** DeepSeek V4.1 Flash, through the relay.
+  - It played on its own: wood, a crafting table, stone tools, a dirt hole for the night, chickens to heal, a house
+    with a roof and no door. It ran from skeletons and creepers, died once in lava and once more, then came back.
+  - 138 decisions overnight for $0.067, about 5,000 tokens each. That's about $0.16 an hour at 5 decisions a minute.
+  - With no goal it waits out the night in a hole; given one (`node tests/talk.js Nova "!goal(...)"`) it works on
+    it.
+- **3-minute test:** page http://10.0.0.181:8000/minecraft_dryrun_2026-12-29_0223/, 10 lines for $0.0008.
+- **20-minute run:** page http://10.0.0.181:8000/minecraft_dryrun_2026-12-29_0226/.
+  - 54 lines for $0.011 of her brain, 54 voice clips, and none flagged by the checks.
+  - What she reacted to most: the bot failing (12) or finishing (12) something, monsters near (8), what the bot
+    said (8), quiet stretches (5), a creeper (3), big hits (3), deaths (2), nightfall (1).
+  - Speed per line: her brain median 0.7 s (max 3.3), Fish 1.5 s, ready 2.4 s after the director picked the moment
+    (max 4.9). The moment was a median 10 s old when picked (max 23), because she waits for her last line to end.
+  - Lines (Claude's reading; David hasn't heard them): on point and in character, roasting the bot as "my hands". For
+    example: "Swam in lava, which is the one swimming lesson nobody needs." and "One heart left and it's
+    considering eating a spider eye. That's not a survival plan, that's a dare." Some patterns repeat ("my hands
+    are…").
+  - **She talks almost all the time:** a 20-word line every 15 s (median; at least 11.5 s apart). The brief wants
+    a relaxed streamer with real quiet. `--gap` now sets the quiet after each line (default 3 s, as in this run).
+  - **6-minute run with `--gap 8` and pictures:** page http://10.0.0.181:8000/minecraft_dryrun_2026-12-29_0250/.
+    17 lines, a median 20 s apart (at least 17 s), each with the bot's view when she picked the moment. None
+    flagged; $0.0004. Still a lot of talk. A longer gap, or a higher bar for small events, would give more quiet.
+  - Fixed after this run: the bot's in-game chat still carried its command code (```` ``` ````, `*command*`,
+    `!goTo(...)`), and she once joked about "talking in code blocks". The director now strips the code before she
+    sees the chat.
+- **The bot's camera view works** (2026-12-29). Mindcraft's renderer needs a GL context, so the box runs a virtual
+  display (`xvfb-bot.service`, software GL). It gives 800x512 frames about twice a second: plain, with no hand or
+  HUD, but recognisable. `frame_grabber.mjs` keeps the latest one, and the commentator saves one with each line.
+  Headless sway with Xwayland renders on the Radeon 680M (glxgears about 60 fps), which suits the real camera later.
+- **Tests:** `dev/tests/test_commentator.py` (21 checks) and `test_brain_relay.py SCRATCH_DIR` (19 checks, against a
+  fake OpenRouter): ALL PASS.
+
 ### License and path to market
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.

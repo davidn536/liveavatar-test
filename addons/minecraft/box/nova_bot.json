@@ -1,0 +1,5 @@
+{
+    "name": "Nova",
+    "model": {"api": "openrouter", "model": "deepseek/deepseek-v4.1-flash-1017", "url": "http://127.0.0.1:8765/api/v1"},
+    "embedding": {"api": "openrouter", "url": "http://127.0.0.1:8765/api/v1"}
+}

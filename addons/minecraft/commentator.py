@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""A dry run of the gaming show, with no face: the bot plays on the Beelink, and she commentates out loud.
+
+  python3 -I addons/minecraft/commentator.py [--minutes 15] [--model ID] [--no-voice] [--no-frames] [--gap 3]
+
+It reads game events from the box (ssh beelink-box sudo python3 -I /srv/show/events.py), picks what is worth a
+line (a small director: deaths and damage first, then creepers, achievements, nightfall, the bot's successes and
+failures, what the bot says; a quiet line when nothing happens), writes her line with her brain (the funny trial's
+persona and the live safety rules, through live_chat's checks) and voices it (Fish, free model). Everything lands in
+runs/minecraft_dryrun_DATE/: events.jsonl, lines.jsonl, audio/, frames/ and index.html, a timeline to read and
+listen to. frames/ holds what the bot saw as she picked each moment (the box's /srv/show/frames/latest.jpg, written by
+frame_grabber.mjs; skipped when that picture is more than 12 s old or the grabber isn't running).
+
+Paid calls go through live_chat.Budget (runs/live_logs/api_spend.jsonl, purpose "commentary"). Test only: an
+AI persona, a private world, nothing is streamed.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import funny_trial as F  # noqa: E402
+import live_chat as C  # noqa: E402
+from chat_trial import audio_seconds  # noqa: E402
+
+PERSONA_PLAN = ROOT / "inputs" / "funny_trials" / "round1.json"
+PRIORITY = {"death": 100, "hurt": 80, "creeper_near": 75, "advancement": 70, "night": 60, "bot_fail": 55,
+            "morning": 50, "hostiles_near": 50, "bot_done": 45, "dusk": 40, "bot_says": 30, "bot_action": 20}
+FAIL_WORDS = ("fail", "could not", "couldn't", "unable", "no path", "interrupted", "don't have", "not enough", "cannot")
+
+
+def moment_text(e: dict) -> str | None:
+    k, t = e["kind"], e.get("text", "")
+    if k == "death":
+        return f"You just died: {t}."
+    if k == "hurt":
+        return f"You just took damage ({t})."
+    if k == "creeper_near":
+        return "A creeper is close to you."
+    if k == "advancement":
+        return f"You just got the advancement [{t}]."
+    if k in ("night", "dusk", "morning"):
+        return {"night": "Night falls; monsters will come out.", "dusk": "The sun is setting.",
+                "morning": "Morning comes; you made it through the night."}[k]
+    if k == "hostiles_near":
+        return f"Monsters nearby: {t}."
+    if k in ("bot_done", "bot_fail"):
+        return f"Your bot (your hands) reports: {t[:160]}"
+    if k == "bot_says":
+        return f"Your bot (your hands) just said in the game chat: \"{t[:160]}\""
+    if k == "bot_action":
+        return f"Your bot is now doing: {t[:120]}"
+    return None
+
+
+def classify(e: dict) -> dict | None:
+    """Raw tap events -> director events (or None for ones she never reacts to)."""
+    k = e.get("kind")
+    if k == "bot_result":
+        txt = e.get("text", "")
+        if txt.startswith("Action output:") and len(txt) < 16:
+            return None
+        k = "bot_fail" if any(w in txt.lower() for w in FAIL_WORDS) else "bot_done"
+        return {**e, "kind": k}
+    if k == "hurt":
+        try:
+            a, b = [float(x) for x in e["text"].split()[1:4:2]]
+            if a - b < 3:
+                return None
+        except (ValueError, IndexError):
+            pass
+        return e
+    if k == "ingame_chat" and e.get("who") == "Nova":
+        return None      # the bot's own chat arrives as bot_says from Mindcraft's log
+    if k == "bot_says":
+        # what the bot said, without its command code (```command ...```, {"name": ...}, *command args*)
+        txt = re.sub(r"```.*?(```|$)", " ", e.get("text", ""), flags=re.S)
+        txt = re.sub(r"\*[a-zA-Z]+(\s[^*]*)?\*|\{.*?\}|!\w+\([^)]*\)", " ", txt)
+        txt = re.sub(r"\s+", " ", txt).strip(" `")
+        if len(txt) < 8 or txt.lower().startswith(("command", "```")):
+            return None
+        return {**e, "text": txt}
+    return e if k in PRIORITY else None
+
+
+class Show:
+    def __init__(self, a):
+        self.a = a
+        plan = F.load_plan(PERSONA_PLAN)
+        self.cfg = F.trial_cfg(plan)
+        self.budget = C.Budget(cap_usd=float(self.cfg.get("budget_usd", 5.0)), purpose="commentary")
+        self.brain = F.ShowBrain(self.cfg, self.budget, a.model)
+        self.voice = None if a.no_voice else C.Voice(self.cfg, self.budget)
+        stamp = time.strftime("%Y-%m-%d_%H%M")
+        self.out = ROOT / "runs" / f"minecraft_dryrun_{stamp}"
+        (self.out / "audio").mkdir(parents=True, exist_ok=True)
+        (self.out / "frames").mkdir(exist_ok=True)
+        self.events: list[dict] = []
+        self.pending: list[dict] = []
+        self.lines: list[dict] = []
+        self.history: list[dict] = []
+        self.lock = threading.Lock()
+        self.t0 = time.time()
+        self.next_free = self.t0 + 5
+        self.last_line_t = self.t0
+        self.last_action = ""
+        self.status: dict = {}
+        self.usd = 0.0
+
+    def read_events(self, proc):
+        with (self.out / "events.jsonl").open("a") as log:
+            for raw in proc.stdout:
+                try:
+                    e = json.loads(raw)
+                except ValueError:
+                    continue
+                e["got"] = round(time.time(), 2)
+                log.write(json.dumps(e) + "\n")
+                log.flush()
+                if e.get("kind") == "status":
+                    self.status = e
+                    continue
+                if e.get("kind") == "bot_action":
+                    self.last_action = e.get("text", "")
+                d = classify(e)
+                if d:
+                    with self.lock:
+                        self.events.append(d)
+                        self.pending.append(d)
+
+    def pick(self, now: float) -> tuple[str, list[dict]] | None:
+        with self.lock:
+            self.pending = [e for e in self.pending if now - e["got"] <= 25]
+            cands = sorted(self.pending, key=lambda e: (-PRIORITY[e["kind"]], -e["got"]))
+            quiet = now - self.last_line_t
+            if cands and (PRIORITY[cands[0]["kind"]] >= 40 or quiet >= 18):
+                top = cands[0]
+                rest = [e for e in cands[1:3] if PRIORITY[e["kind"]] >= 30]
+                self.pending = []
+                text = moment_text(top)
+                if rest:
+                    text += " Also just now: " + " ".join(moment_text(e) for e in rest)
+                return text, [top] + rest
+            if quiet >= 45:
+                st = self.status
+                bits = [f"your bot is busy with {self.last_action[:100]}" if self.last_action else
+                        "your bot is wandering"]
+                if st.get("health") is not None:
+                    bits.append(f"health {st['health']:.0f} of 20, food {st.get('food') or 0:.0f} of 20")
+                return "Nothing big is happening right now: " + "; ".join(bits) + ". Fill the quiet like a " \
+                       "streamer would.", []
+        return None
+
+    def grab_frame(self, n: int, into: dict):
+        """What the bot sees now, if the box's picture is fresh (under 12 s old) and really a JPEG."""
+        try:
+            r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "beelink-box",
+                                "find /srv/show/frames/latest.jpg -mmin -0.2 -exec cat {} +"],
+                               capture_output=True, timeout=8)
+        except (subprocess.TimeoutExpired, OSError):
+            return
+        img = r.stdout
+        if r.returncode == 0 and img[:3] == b"\xff\xd8\xff" and len(img) < 2_000_000:
+            (self.out / "frames" / f"{n:03d}.jpg").write_bytes(img)
+            into["frame"] = f"frames/{n:03d}.jpg"
+
+    def speak(self, text: str, used: list[dict]):
+        t_start = time.time()
+        rec = {"t": round(t_start - self.t0, 1), "moment": text,
+               "event_age_s": round(t_start - min(e["got"] for e in used), 1) if used else None,
+               "events": [e["kind"] for e in used]}
+        grab = None
+        if not self.a.no_frames:
+            grab = threading.Thread(target=self.grab_frame, args=(len(self.lines) + 1, rec), daemon=True)
+            grab.start()
+        try:
+            r = self.brain.reply(F.GAME, text, list(self.history))
+        except C.ChatError as exc:
+            rec["error"] = str(exc)[:200]
+            self.lines.append(rec)
+            print("brain error:", exc, flush=True)
+            self.next_free = time.time() + 10
+            return
+        self.history.append({"name": F.GAME, "text": r["text"], "say": r["say"], "action": r["action"]})
+        self.usd += r["usd"]
+        rec.update(say=r["say"], action=r["action"], brain_s=r["seconds"], flags=r["flags"], usd=r["usd"])
+        dur = max(2.0, len(r["say"].split()) / 2.6)
+        if self.voice:
+            try:
+                audio, vusd, vsecs = self.voice.speak(r["say"], "mp3")
+                n = len(self.lines) + 1
+                f = self.out / "audio" / f"{n:03d}.mp3"
+                f.write_bytes(audio)
+                rec.update(audio=f"audio/{n:03d}.mp3", voice_s=round(vsecs, 2))
+                dur = max(dur, audio_seconds(audio) or dur)
+            except C.ChatError as exc:
+                rec["flags"] = rec.get("flags", []) + [f"voice failed: {str(exc)[:60]}"]
+        rec["ready_after_s"] = round(time.time() - t_start, 1)
+        if grab:
+            grab.join(timeout=8)
+        self.lines.append(rec)
+        with (self.out / "lines.jsonl").open("a") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        print(f"{rec['t']:7.1f}s  [{', '.join(rec['events']) or 'quiet'}]  {r['say']}", flush=True)
+        self.last_line_t = time.time() + dur
+        self.next_free = time.time() + dur + self.a.gap
+
+    def run(self) -> int:
+        cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", "beelink-box",
+               "sudo python3 -I /srv/show/events.py --player " + self.a.player]
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        threading.Thread(target=self.read_events, args=(proc,), daemon=True).start()
+        end = self.t0 + self.a.minutes * 60
+        try:
+            while time.time() < end and proc.poll() is None:
+                now = time.time()
+                if now >= self.next_free:
+                    got = self.pick(now)
+                    if got:
+                        self.speak(*got)
+                time.sleep(0.5)
+        finally:
+            proc.terminate()
+            self.write_page()
+        print(f"\n{len(self.lines)} lines, ${self.usd:.4f} for her brain; page: {self.out}/index.html", flush=True)
+        return 0
+
+    def write_page(self):
+        evs = []
+        for e in self.events:
+            evs.append({"t": round(e["got"] - self.t0, 1), "kind": e["kind"], "text": e.get("text", "")[:200]})
+        rows, ei = [], 0
+        for ln in self.lines:
+            while ei < len(evs) and evs[ei]["t"] <= ln["t"]:
+                e = evs[ei]
+                rows.append(f"<div class=ev><span class=t>{e['t']:.0f}s</span> {html.escape(e['kind'])}: "
+                            f"{html.escape(e['text'])}</div>")
+                ei += 1
+            audio = (f"<audio controls preload=none src=\"{html.escape(ln['audio'])}\"></audio>"
+                     if ln.get("audio") else "")
+            if ln.get("frame"):
+                audio += (f"<div><img loading=lazy alt=\"what the bot saw\" src=\"{html.escape(ln['frame'])}\" "
+                          f"width=400 height=256></div>")
+            rows.append(f"<div class=line><span class=t>{ln['t']:.0f}s</span> <b>Nova:</b> "
+                        f"{html.escape(ln.get('say') or ln.get('error', ''))} {audio}<div class=m>moment: "
+                        f"{html.escape(ln['moment'])} · ready {ln.get('ready_after_s', '?')} s after the director "
+                        f"picked it" + (f" · event was {ln['event_age_s']} s old" if ln.get("event_age_s") else "")
+                        + "</div></div>")
+        mins = (time.time() - self.t0) / 60
+        page = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Minecraft dry run</title><style>
+body{{background:#1e1229;color:#f6ecf2;font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:auto;padding:16px}}
+.ev{{color:#cdb9d3;font-size:13px;margin:2px 0 2px 18px}} .line{{background:#28183a;border:1px solid #4a3562;
+border-radius:10px;padding:8px 12px;margin:8px 0}} .t{{color:#ffd479;display:inline-block;min-width:44px}}
+.m{{color:#9d8aa6;font-size:12px}} audio{{height:28px;vertical-align:middle}}
+img{{max-width:100%;height:auto;border-radius:6px;margin-top:6px}}</style></head><body>
+<h1>Minecraft dry run: the bot plays, she commentates</h1>
+<p>{mins:.0f} minutes on the private test world (Beelink box). The bot is Mindcraft
+({html.escape(self.a.bot_model)}); her lines come from {html.escape(self.a.model)} with the funny trial's persona and the
+live safety rules, voiced by Fish (Lionlisa, testing only). No face and no game picture yet: this checks what she
+reacts to and how fast. Grey lines are game events; the boxes are what she said, with what the bot saw when
+she picked the moment (its plain built-in view, not the real game picture).</p>
+{''.join(rows)}
+</body></html>"""
+        (self.out / "index.html").write_text(page)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--minutes", type=float, default=15)
+    ap.add_argument("--model", default="deepseek/deepseek-v4.1-flash-1017")
+    ap.add_argument("--bot-model", default="deepseek/deepseek-v4.1-flash-1017", help="for the page only")
+    ap.add_argument("--player", default="Nova")
+    ap.add_argument("--no-voice", action="store_true")
+    ap.add_argument("--no-frames", action="store_true", help="don't save what the bot saw with each line")
+    ap.add_argument("--gap", type=float, default=3.0, help="seconds of quiet after each of her lines (default 3)")
+    return Show(ap.parse_args()).run()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

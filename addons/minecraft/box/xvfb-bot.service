@@ -1,0 +1,10 @@
+[Unit]
+Description=Virtual X display :99 for the Minecraft bot view renderer (software GL; the real camera will use sway with the GPU)
+
+[Service]
+User=mindcraft
+ExecStart=/usr/bin/Xvfb :99 -screen 0 1280x720x24 -nolisten tcp
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

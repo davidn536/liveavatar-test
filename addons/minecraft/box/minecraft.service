@@ -1,0 +1,17 @@
+[Unit]
+Description=Minecraft server 1.21.6 (private test world for the Nova gaming add-on)
+After=network.target
+
+[Service]
+User=mc
+Group=mc
+WorkingDirectory=/srv/minecraft
+ExecStart=/usr/bin/java -Xms1G -Xmx4G -jar server-1.21.6.jar nogui
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

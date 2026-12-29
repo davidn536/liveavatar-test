@@ -23,7 +23,7 @@ isn't talking she must look natural, and different each time. This phase is rese
 
 ## 2. Where we are now (2026-12-29)
 
-- **New direction, planning only (2026-12-28/29): a SFW gaming show as an add-on.** David: "A bot plays and she
+- **New direction (2026-12-28/29): a SFW gaming show as an add-on; first dry runs work.** David: "A bot plays and she
   commentates." The game is **Minecraft**, played by a Mindcraft bot (github.com/mindcraft-bots/mindcraft, MIT). She
   should be funny and witty, with an unpredictable feel like Neuro-sama's, but not a copy.
   - **Gaming is an add-on to the live avatar, not a rewrite** (David: "I still want to do a non gaming streamer").
@@ -44,7 +44,7 @@ isn't talking she must look natural, and different each time. This phase is rese
         ("Projects on the Optiplex"): Ubuntu 26.04, 22 GiB, 100 GiB disk, passwordless sudo inside, only
         `/dev/dri/renderD128` (headless sway + Xwayland for GL, VAAPI encode), SSH as `ssh beelink-box`
         (port 2222).
-      - Ports from the LAN: 8080 (MindServer) and 8090 (our control page). Out of the box: internet only, IPv4; no
+      - Ports from the LAN: MindServer at http://10.0.0.55:8081 (box port 8080) and 8090 (our control page). Out of the box: internet only, IPv4; no
         private ranges, so files are pushed in from the OptiPlex. No nesting, no VNC. Coordinate box matters with
         that session, not David.
       - David accepts Mojang's server EULA (2026-12-29).
@@ -61,6 +61,18 @@ isn't talking she must look natural, and different each time. This phase is rese
     `dev/funny_trials/ratings/` once the gallery runs the new version). Two outside judges (Gemini 3.8 Flash, Qwen4
     Max) ranked them; their write-up and the letter key are in `dev/funny_trials/round1/` (not served): don't show
     David until he has rated.
+  - **Minecraft dry runs (2026-12-29, overnight; `results.md`, "Minecraft dry runs"; setup and commands in
+    `addons/minecraft/README.md`):**
+    - The pieces:
+      - In claudebox: the Minecraft 1.21.6 server, the Mindcraft bot "Nova", the event tap, and the bot's view (a
+        virtual display, about 2 frames a second).
+      - On the OptiPlex: the bot's key relay, through an SSH reverse tunnel, so no key is on the Beelink. Her
+        commentator, which writes a timeline page in the gallery.
+    - In the 20-minute run she said 54 lines, on point and funny (Claude's reading), for $0.011. The bot cost $0.16
+      an hour.
+    - Open points: she talks almost all the time (try `--gap`); the director doesn't give the bot goals yet; her
+      lines aren't yet written by the funny trial's winner.
+    - `addons/minecraft/setup_box.sh` repeats the box setup; it hasn't been run on a fresh box.
 
 - **The model is AvatarForever** (LTX-2.3 22B, audio-driven, streaming; github.com/leeruibin/avatarforever, commit
   de4deb6). David: "much, much better" than everything else tried. It runs at about 20-25 fps of denoising on one
@@ -209,9 +221,11 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
    2026-12-28 evening (`results.md`, "Chat on the GPU"); next: David's verdict, more actions she can do when chat
    asks, the playback dips after skip redos, then Go live / End buttons.
 3. Gaming add-on, in this order (design: `dev/pages/architecture/index.html`):
-   1. A funny trial on the OptiPlex.
-   2. Minecraft on a private world on the Beelink, with her lines as text and voice only.
-   3. The director, memory and real chat, in recorded dry runs.
+   1. A funny trial on the OptiPlex. Done 2026-12-29; waiting on David's blind ratings.
+   2. Minecraft on a private world on the Beelink, with her lines as text and voice only. First dry runs done
+      2026-12-29. Next: David listens to a run and picks the gap; the trial's winner writes her lines; the bot's
+      in-game chat goes quiet.
+   3. The director (giving the bot goals), memory and real chat, in recorded dry runs.
    4. The real game picture with OBS and the 20 s hold, then a private test stream with her face.
    5. Go-live prep: a licensed voice, her own picture, and the rules reviewed for teen viewers.
 
@@ -415,6 +429,8 @@ The full set is in `CLAUDE.md`, "Machines and guardrails" and "How David likes t
 | `scripts/` | Everything we wrote. Each file's first lines say what it is |
 | `scripts/af_patches/` | Our AvatarForever patches 01-05 (apply in order to de4deb6, after `setup_af.sh`'s `loras=[]` fix) |
 | `dev/tests/` | CPU tests (see below) |
+| `addons/minecraft/` | The gaming add-on: the bot's key relay, her commentator, the box's files (`box/`) and `setup_box.sh` (its own `README.md`) |
+| `dev/pages/` | The claude.ai write-ups' source (architecture, game ideas) |
 | `batches/` | The batch files each GPU session ran |
 | `inputs/` | Persona pictures, prompts (`s8_prompts.json` is the prompt library), voice clips, schedules |
 | `runs/<run>/` | One folder per GPU run: settings, logs, metrics and stills. **The videos are not in git** (see below) |
@@ -454,6 +470,8 @@ Tests, from the project folder:
   and Fish servers on 127.0.0.1, no paid calls: clean-up, guardrail checks, the money cap, errors and retries, keys
   never logged; then the stand-in model and the real relay: a typed chat becomes her reply, spoken whole).
 - `python3 -I -W ignore dev/tests/test_ratings.py SCRATCH_DIR` (standard library only).
+- Gaming add-on: `python3 -I -W ignore dev/tests/test_commentator.py` and
+  `python3 -I -W ignore dev/tests/test_brain_relay.py SCRATCH_DIR` (fake OpenRouter, no key read).
 - `localcheck/venv/bin/python -I -W ignore dev/tests/test_mouth_check.py SCRATCH_DIR`.
 - Stand-in model for rehearsing the live bench without a GPU: `live_af.py --fake` (see `results.md`).
 
