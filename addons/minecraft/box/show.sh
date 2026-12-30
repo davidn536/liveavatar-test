@@ -1,8 +1,10 @@
 #!/bin/bash
 # The gaming show's one command, inside the Beelink box (installed as /usr/local/bin/show; run it with sudo).
 #
-#   sudo show start [MINUTES] [--gap SECONDS] [--goal "build a small house"] [--no-voice]
-#                       start the bot and her commentary for MINUTES (default 20); the bot stops when she does
+#   sudo show start [MINUTES] [--gap SECONDS] [--goal "build a small house"] [--no-voice] [--face [--record]]
+#                       start the bot and her commentary for MINUTES (default 20); the bot stops when she does.
+#                       --face: her face bench (sudo show face start|fake first) says each line; --record also
+#                       records her face and, when the run ends, makes the phone video (her on top, the game below)
 #   sudo show stop      stop her and the bot now (the run's page is still written)
 #   sudo show status    what is running, her last lines, the API spend
 #   sudo show goal "collect wood"     give the bot a new goal
@@ -47,31 +49,76 @@ bot = C.Budget._total([e for e in rows if e.get("purpose") == "bot"])
 print(f"API spend: ${b.spent():.4f} of the project cap; the bot ${bot:.4f} of its own $1")'
 }
 
+face_post() {  # face_post PATH JSON: a call to her face bench's relay, as its own page makes it
+  curl -s -m 15 -X POST -H "Content-Type: application/json" -H "X-Live-Page: 1" -d "$2" "http://127.0.0.1:8001$1"
+}
+face_status() {  # face_status KEY: one field of the face bench's status (recording.on, recording.saving, link)
+  curl -s -m 10 http://127.0.0.1:8001/live/status | python3 -I -c "
+import json, sys
+d = json.load(sys.stdin)
+for k in sys.argv[1].split('.'):
+    d = d.get(k) if isinstance(d, dict) else None
+print(d)" "$1"
+}
+
 case "${1:-status}" in
   start)
     shift
-    minutes=20 gap=8 goal="" extra=()
+    minutes=20 gap=8 goal="" extra=() face=0 record=0
     while [ $# -gt 0 ]; do
       case "$1" in
         --gap) gap=$2; shift 2 ;;
         --goal) goal=$2; shift 2 ;;
         --no-voice) extra+=(--no-voice); shift ;;
+        --face) face=1; shift ;;
+        --record) record=1; shift ;;
         [0-9]*) minutes=$1; shift ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
       esac
     done
     [[ "$minutes" =~ ^[0-9]+([.][0-9]+)?$ && "$gap" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "minutes and gap are numbers" >&2; exit 2; }
     if systemctl is-active -q show-run; then echo "a run is already on: sudo show stop first" >&2; exit 1; fi
-    systemctl reset-failed show-run 2>/dev/null || true
+    post=()
+    if [ "$face" = 1 ]; then   # her face says each line: the face bench must be on (sudo show face start|fake)
+      [ "$(face_status link)" = True ] || { echo "her face bench isn't connected: sudo show face start IP PORT first" >&2; exit 1; }
+      extra+=(--face http://127.0.0.1:8001)
+    fi
+    if [ "$record" = 1 ]; then
+      [ "$face" = 1 ] || { echo "--record goes with --face" >&2; exit 2; }
+      name=$(face_post /live/record '{"on": true}' | python3 -I -c "import json,sys; print(json.load(sys.stdin).get('name',''))")
+      [[ "$name" =~ ^live_[0-9_-]+$ ]] || { echo "her face bench didn't start recording" >&2; exit 1; }
+      echo "$name" > /run/show-recording
+      echo "recording her face: $name"
+      post=(-p "ExecStopPost=+/usr/bin/systemd-run --quiet --no-block --unit show-finish /usr/local/bin/show finish")
+    fi
+    systemctl reset-failed show-run show-finish 2>/dev/null || true
     systemctl start minecraft.service show-relay.service xvfb-bot.service
     systemctl start mindcraft-bot.service
     echo "bot starting (its view and the game take about 20 s)"
     if [ -n "$goal" ]; then say_goal "$goal" || true; fi
     limit=$(python3 -c "print(int(float('$minutes') * 60 + 180))")
     systemd-run --quiet --unit show-run --uid show --gid show -p WorkingDirectory=$APP \
-      -p RuntimeMaxSec="$limit" -p "ExecStopPost=+/usr/bin/systemctl --no-block stop mindcraft-bot.service" \
+      -p RuntimeMaxSec="$limit" -p "ExecStopPost=+/usr/bin/systemctl --no-block stop mindcraft-bot.service" "${post[@]}" \
       /usr/bin/python3 -I $APP/addons/minecraft/commentator.py --minutes "$minutes" --gap "$gap" "${extra[@]}"
     echo "she's on for $minutes minutes (gap $gap s); follow: sudo show logs; page: http://10.0.0.55:8090/"
+    ;;
+  finish)
+    # after a --face --record run (show-run starts this as unit show-finish): her last line airs (the commentator
+    # already waited for the face's delay; this covers the last one), the recording stops and saves, then the phone
+    # video (stream_video.py: her face on top, the bot's view below) goes into the recording's folder.
+    name=$(cat /run/show-recording 2>/dev/null || true)
+    [[ "$name" =~ ^live_[0-9_-]+$ ]] || { echo "no recording to finish" >&2; exit 1; }
+    sleep 35
+    face_post /live/record '{"on": false}' >/dev/null
+    for _ in $(seq 1 150); do
+      [ "$(face_status recording.on)" = False ] && [ -z "$(face_status recording.saving)" ] && break
+      sleep 2
+    done
+    rm -f /run/show-recording
+    game=$(ls -td $APP/runs/minecraft_dryrun_* 2>/dev/null | head -1)
+    [ -s "$game/game/frames.jsonl" ] || { echo "the run kept no game pictures: $game" >&2; exit 1; }
+    runuser -u show -- python3 -I $APP/addons/minecraft/stream_video.py "$APP/runs/$name" "$game" --ffmpeg /usr/bin/ffmpeg
+    echo "the stream: http://10.0.0.55:8090/$name/stream_phone.mp4"
     ;;
   stop)
     if systemctl is-active -q show-run; then systemctl stop show-run; echo "stopped her (the page is written)"; fi

@@ -29,6 +29,8 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +43,7 @@ PERSONA_PLAN = ROOT / "inputs" / "funny_trials" / "round1.json"
 EVENTS = "/srv/show/events.py"
 FRAME = Path("/srv/show/frames/latest.jpg")
 IN_BOX = Path(EVENTS).exists()  # running inside the Beelink box: no ssh needed
+FACE_DELAY = 12.0  # seconds from a line sent to her face bench to its start on screen (GPU run 2026-12-28: 11.9 median)
 PRIORITY = {"death": 100, "hurt": 80, "creeper_near": 75, "advancement": 70, "night": 60, "bot_fail": 55,
             "morning": 50, "hostiles_near": 50, "bot_done": 45, "dusk": 40, "bot_says": 30, "bot_action": 20}
 FAIL_WORDS = ("fail", "could not", "couldn't", "unable", "no path", "interrupted", "don't have", "not enough", "cannot")
@@ -220,14 +223,61 @@ class Show:
             except C.ChatError as exc:
                 rec["flags"] = rec.get("flags", []) + [f"voice failed: {str(exc)[:60]}"]
         rec["ready_after_s"] = round(time.time() - t_start, 1)
+        if self.a.face and rec.get("audio"):
+            rec["face"] = self.to_face(rec, r.get("action_text", ""))
         if grab:
             grab.join(timeout=8)
         self.lines.append(rec)
         with (self.out / "lines.jsonl").open("a") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"{rec['t']:7.1f}s  [{', '.join(rec['events']) or 'quiet'}]  {r['say']}", flush=True)
-        self.last_line_t = time.time() + dur
-        self.next_free = time.time() + dur + self.a.gap
+        # with her face on, wait for the face to say it (it airs FACE_DELAY s after it is sent) before the next line
+        wait = FACE_DELAY if rec.get("face", {}).get("ok") else 0.0
+        self.last_line_t = time.time() + wait + dur
+        self.next_free = time.time() + wait + dur + self.a.gap
+
+    def record_game(self, stop: threading.Event):
+        """Keep the bot's view (the frame grabber's latest.jpg, about 2 a second) with wall times, for the stream
+        video (addons/minecraft/stream_video.py puts it under her face's recording)."""
+        d = self.out / "game"
+        d.mkdir(exist_ok=True)
+        last, n = 0, 0
+        with (d / "frames.jsonl").open("a") as log:
+            while not stop.is_set() and n < 20000:
+                try:
+                    m = FRAME.stat().st_mtime_ns
+                    if m != last:
+                        img = FRAME.read_bytes()
+                        if img[:3] == b"\xff\xd8\xff" and len(img) < 2_000_000:
+                            n += 1
+                            (d / f"{n:05d}.jpg").write_bytes(img)
+                            log.write(json.dumps({"n": n, "t": round(time.time(), 3)}) + "\n")
+                            log.flush()
+                        last = m
+                except OSError:
+                    pass
+                stop.wait(0.2)
+
+    def to_face(self, rec: dict, action_text: str) -> dict:
+        """Hand a line to her face bench (scripts/live_relay.py's /live/line): the relay reads the mp3 from this run's
+        folder and queues it like a chat reply."""
+        body = {"audio": str((self.out / rec["audio"]).relative_to(ROOT)), "say": rec.get("say", ""),
+                "moment": rec.get("moment", ""), "action": action_text}
+        req = urllib.request.Request(self.a.face.rstrip("/") + "/live/line", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json", "X-Live-Page": "1"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                out = json.loads(resp.read() or b"{}")
+            return {"ok": True, "id": out.get("id"), "seconds": out.get("seconds"),
+                    "sent_t": round(time.time() - self.t0, 1)}
+        except urllib.error.HTTPError as exc:
+            try:
+                err = json.loads(exc.read() or b"{}").get("error", str(exc))
+            except ValueError:
+                err = str(exc)
+            return {"ok": False, "error": str(err)[:200]}
+        except (OSError, ValueError) as exc:
+            return {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:200]}
 
     def run(self) -> int:
         if IN_BOX:  # /etc/sudoers.d/show-events lets user show run exactly this as root (with --player Nova)
@@ -237,6 +287,9 @@ class Show:
                    f"sudo python3 -I {EVENTS} --player " + self.a.player]
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         threading.Thread(target=self.read_events, args=(proc,), daemon=True).start()
+        game_stop = threading.Event()
+        if self.a.face and IN_BOX:
+            threading.Thread(target=self.record_game, args=(game_stop,), daemon=True).start()
         end = self.t0 + self.a.minutes * 60
         try:
             while time.time() < end and proc.poll() is None:
@@ -247,6 +300,7 @@ class Show:
                         self.speak(*got)
                 time.sleep(0.5)
         finally:
+            game_stop.set()
             proc.terminate()
             self.write_page()
         print(f"\n{len(self.lines)} lines, ${self.usd:.4f} for her brain; page: {self.out}/index.html", flush=True)
@@ -272,8 +326,13 @@ class Show:
                         f"{html.escape(ln.get('say') or ln.get('error', ''))} {audio}<div class=m>moment: "
                         f"{html.escape(ln['moment'])} · ready {ln.get('ready_after_s', '?')} s after the director "
                         f"picked it" + (f" · event was {ln['event_age_s']} s old" if ln.get("event_age_s") else "")
+                        + (" · her face: " + ("said it" if ln["face"].get("ok") else
+                                              "not sent: " + html.escape(str(ln["face"].get("error", ""))))
+                           if ln.get("face") else "")
                         + "</div></div>")
         mins = (time.time() - self.t0) / 60
+        face = ("Her face bench said each line (her recording and the phone video are linked from the show's home "
+                "page)." if self.a.face else "No face and no game picture yet: this checks what she reacts to and how fast.")
         page = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Minecraft dry run</title><style>
 body{{background:#1e1229;color:#f6ecf2;font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:auto;padding:16px}}
@@ -284,8 +343,7 @@ img{{max-width:100%;height:auto;border-radius:6px;margin-top:6px}}</style></head
 <h1>Minecraft dry run: the bot plays, she commentates</h1>
 <p>{mins:.0f} minutes on the private test world (Beelink box). The bot is Mindcraft
 ({html.escape(self.a.bot_model)}); her lines come from {html.escape(self.a.model)} with the funny trial's persona and the
-live safety rules, voiced by Fish (Lionlisa, testing only). No face and no game picture yet: this checks what she
-reacts to and how fast. Grey lines are game events; the boxes are what she said, with what the bot saw when
+live safety rules, voiced by Fish (Lionlisa, testing only). {face} Grey lines are game events; the boxes are what she said, with what the bot saw when
 she picked the moment (its plain built-in view, not the real game picture).</p>
 {''.join(rows)}
 </body></html>"""
@@ -301,6 +359,8 @@ def main() -> int:
     ap.add_argument("--no-voice", action="store_true")
     ap.add_argument("--no-frames", action="store_true", help="don't save what the bot saw with each line")
     ap.add_argument("--gap", type=float, default=3.0, help="seconds of quiet after each of her lines (default 3)")
+    ap.add_argument("--face", metavar="URL", help="her face bench's relay (e.g. http://127.0.0.1:8001): each line is "
+                    "sent there for her face to say (in the box it also keeps the bot's view, for the stream video)")
     # sudo show stop (systemd) ends a run with SIGTERM: exit normally, so the run's page is still written
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     return Show(ap.parse_args()).run()

@@ -433,7 +433,8 @@ class Recorder:
             self.dir = Path(self.a.runs) / self.name
             self.dir.mkdir(parents=True)
             self.n = 0
-            self.stats = {"dropped": 0, "voiced": False}
+            self.times: list[list] = []   # [frame number, wall time] every 25 frames: lines the video up with other
+            self.stats = {"dropped": 0, "voiced": False}   # recordings (the gaming show's view), since it plays slower
             self.changes: list[tuple[int, tuple]] = []
             self.last_panel = None
             self.t0 = time.time()
@@ -497,6 +498,8 @@ class Recorder:
                 self.changes.append((self.n, panel))
                 self.last_panel = panel
             self.sessions.add(session)
+            if self.n % FPS == 0:
+                self.times.append([self.n, round(time.time(), 3)])
             self.n += 1
             self.q.append((jpeg, audio))
             self.cv.notify()
@@ -523,7 +526,7 @@ class Recorder:
                 self.cv.notify()
             job = dict(name=self.name, dir=self.dir, n=self.n, changes=list(self.changes), t0=self.t0, t1=time.time(),
                        sent=list(self.sent), rated=list(self.rated), sessions=sorted(self.sessions), stats=self.stats,
-                       lines=list(self.lines),
+                       lines=list(self.lines), times=list(self.times),
                        writer=self.writer, proc=self.proc)
             self.saving.append(self.name)
             t = threading.Thread(target=self._finish, args=(job,), daemon=True, name="recfinish")
@@ -571,6 +574,7 @@ class Recorder:
                 "frames": job["n"], "fps": FPS, "dropped_frames": job["stats"]["dropped"],
                 "sessions": job["sessions"], "mode": pods.get("mode"), "prompts_sent": job["sent"],
                 "prompts_rated": job["rated"], "lines_spoken": job["lines"],
+                "frame_times": "frame_times.json: [frame, wall time] every 25 frames (it played live slower than 25 fps)",
                 "audio": ("her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames"
                           if has_voice else "none"),
                 "note": (f"LIVE TEST BENCH recording, {job['n'] / FPS:.0f} s, {len(job['sent'])} prompt(s) typed live, "
@@ -580,6 +584,7 @@ class Recorder:
             }
             # settings first, so the plain video reaches the gallery even if the captioned copy fails
             (job["dir"] / "settings.json").write_text(json.dumps(settings, indent=2))
+            (job["dir"] / "frame_times.json").write_text(json.dumps(job.get("times", [])))
             self._captions(job)
             if Path(self.a.runs).resolve() == (ROOT / "runs").resolve():
                 subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "make_gallery.py")], check=False,
@@ -1198,6 +1203,35 @@ class Handler(BaseHTTPRequestHandler):
         code, res = st.send_line(pcm16, pcm48, cat[clip]["label"], action, {"clip": clip})
         return self._json(code, res)
 
+    GAME_LINE = re.compile(r"runs/minecraft_dryrun_[0-9_-]{6,40}/audio/[0-9]{3}\.mp3")
+
+    def _game_line(self, body: dict):
+        """One of her gaming-show lines (addons/minecraft/commentator.py --face): its Fish audio, already written by
+        the commentator in its run folder, said with the action its brain picked. Only that folder's mp3s are read."""
+        st = self.state
+        rel = str(body.get("audio", ""))
+        f = ROOT / rel
+        try:
+            ok = (self.GAME_LINE.fullmatch(rel) and f.is_file() and not f.is_symlink()
+                  and f.resolve().is_relative_to((ROOT / "runs").resolve()) and f.stat().st_size < 5_000_000)
+        except OSError:
+            ok = False
+        if not ok:
+            return self._json(400, {"error": "not one of the gaming show's line files"})
+        say = str(body.get("say", "")).strip()[:300]
+        moment = str(body.get("moment", "")).strip()[:120]
+        action = str(body.get("action", "")).strip()[:600]
+        try:
+            data = f.read_bytes()
+            pcm16, pcm48 = decode_audio(st.voices.ffmpeg, data, MODEL_RATE), decode_audio(st.voices.ffmpeg, data, PLAY_RATE)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            return self._json(500, {"error": f"the line can't be read: {exc}"})
+        if len(pcm16) / 2 / MODEL_RATE > MAX_LINE_S:
+            return self._json(400, {"error": f"the line is longer than {MAX_LINE_S:g} s"})
+        label = f'game: {moment[:60]} / she says: "{say[:140]}"'
+        code, res = st.send_line(pcm16, pcm48, label, action, {"game": {"audio": rel, "say": say, "moment": moment}})
+        return self._json(code, res)
+
     def _chat(self, body: dict):
         """A chat message typed as a viewer: she answers it in her voice (the reply is written and voiced first)."""
         st = self.state
@@ -1268,6 +1302,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._say(body)
         if path == "/live/chat":
             return self._chat(body)
+        if path == "/live/line":
+            return self._game_line(body)
         if path == "/live/rate":
             try:
                 return self._json(200, st.rate_prompt(str(body.get("aired_id", ""))[:64], str(body.get("rating", ""))))

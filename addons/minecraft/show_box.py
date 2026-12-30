@@ -63,8 +63,9 @@ FILES = [  # only these go to the box: never the screenshots in inputs/uploads (
     "scripts/caption_prompts.py",
     "inputs/live_chat.json", "inputs/funny_trials/round1.json", "inputs/s8_prompts.json",
     "addons/minecraft/brain_relay.py", "addons/minecraft/bot_brain.json", "addons/minecraft/commentator.py",
-    "addons/minecraft/show_pages.py", "addons/minecraft/show_box.py",
+    "addons/minecraft/show_pages.py", "addons/minecraft/show_box.py", "addons/minecraft/stream_video.py",
     "dev/tests/test_commentator.py", "dev/tests/test_brain_relay.py", "dev/tests/test_show_pages.py",
+    "dev/tests/test_stream_video.py",
 ]
 # What a GPU session from the box needs: scripts/live_session.sh and what it copies to the pod (its SCRIPTS and INPUTS;
 # test_show_pages checks the two lists agree). The patches go by pattern, and push first clears the box's old ones,
