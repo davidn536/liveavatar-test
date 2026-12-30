@@ -9,8 +9,12 @@
 #   sudo show cmd "time set 1000"     a Minecraft console command (RCON)
 #   sudo show logs      follow her lines as they come
 #   sudo show face fake                 her face bench with the stand-in model (no GPU): rehearse the live page
-#   sudo show face pod root@IP PORT     her face bench for a GPU session (the pod's bench started by
-#                                       scripts/live_session.sh start); needs the RunPod SSH key in /home/show/.ssh
+#   sudo show face refresh IP PORT      a GPU session from the box (the pod running; IP and PORT from its "SSH over
+#   sudo show face start IP PORT        exposed TCP" address): refresh after every pod restart, then start (the bench
+#                                       on the pod and the relay here; extra options go to live_af.py, e.g.
+#                                       --gemma-offload). Uses the RunPod SSH key in /home/show/.ssh. A new pod's setup
+#                                       runs on the OptiPlex (David's Hugging Face token stays there).
+#   sudo show face pod IP PORT          the relay only, for a bench already running;  face logs IP PORT: its logs
 #   sudo show face stop
 #
 # Pages: http://10.0.0.55:8090/ (status, the bot's view, every run's page, the rules). Everything runs in this box:
@@ -97,18 +101,31 @@ case "${1:-status}" in
           /usr/bin/python3 -I $APP/scripts/live_relay.py --connect 127.0.0.1:9000 --ffmpeg /usr/bin/ffmpeg
         echo "rehearsal on (stand-in model): http://10.0.0.55:8090/live/   stop: sudo show face stop"
         ;;
-      pod)
-        pod=${2:?say root@IP}; port=${3:?say the SSH port}
-        [[ "$pod" =~ ^root@[0-9.]+$ && "$port" =~ ^[0-9]+$ ]] || { echo "pod is root@IP and port a number" >&2; exit 2; }
+      pod|refresh|start|logs)
+        # a GPU session from the box (the pod must be running: its IP and SSH port from get-pod's ssh.direct).
+        #   refresh IP PORT: after every pod restart, puts the tools, the bench's files and the patches back (minutes)
+        #   start IP PORT [live_af.py options]: starts the bench on the pod, then the relay here
+        #   pod IP PORT: the relay only (the bench is already running);  logs IP PORT: the pod's bench logs to the box
+        # A new pod's setup needs David's Hugging Face token, which stays on the OptiPlex: run setup there.
+        what=$1; ip=${2:?say the pod IP}; port=${3:?say the SSH port}; ip=${ip#root@}; shift 3
+        [[ "$ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ && "$port" =~ ^[0-9]{1,5}$ ]] || { echo "say the pod's IP and SSH port" >&2; exit 2; }
+        [[ $what == start || $# -eq 0 ]] || { echo "only start takes options (for live_af.py)" >&2; exit 2; }
+        for o in "$@"; do [[ "$o" =~ ^[A-Za-z0-9._=-]+$ ]] || { echo "odd option: $o" >&2; exit 2; }; done
         key=/home/show/.ssh/runpod_ed25519
-        [ -f "$key" ] || { echo "no RunPod SSH key in the box yet ($key)" >&2; exit 1; }
-        stop_face
+        [ -f "$key" ] || { echo "no RunPod SSH key in the box ($key)" >&2; exit 1; }
+        session() { runuser -u show -- env HOME=/home/show LIVE_RELAY=none bash $APP/scripts/live_session.sh "$@"; }
+        case $what in
+          refresh) session refresh "$ip" "$port"; exit ;;
+          logs) session logs "$ip" "$port"; exit ;;
+          start) stop_face; session start "$ip" "$port" "$@" ;;
+          pod) stop_face ;;
+        esac
         systemd-run --quiet --unit face-relay --uid show --gid show -p WorkingDirectory=$APP -p RuntimeMaxSec=4h \
-          /usr/bin/python3 -I $APP/scripts/live_relay.py --pod "$pod" --ssh-port "$port" --key "$key" --ffmpeg /usr/bin/ffmpeg
-        echo "face bench relay on for $pod:$port: http://10.0.0.55:8090/live/   stop: sudo show face stop"
+          /usr/bin/python3 -I $APP/scripts/live_relay.py --pod "root@$ip" --ssh-port "$port" --key "$key" --ffmpeg /usr/bin/ffmpeg
+        echo "face bench relay on for root@$ip:$port: http://10.0.0.55:8090/live/   stop: sudo show face stop"
         ;;
       stop) stop_face; echo "face bench stopped" ;;
-      *) echo "sudo show face fake | pod root@IP PORT | stop" >&2; exit 2 ;;
+      *) echo "sudo show face fake | refresh IP PORT | start IP PORT [options] | pod IP PORT | logs IP PORT | stop" >&2; exit 2 ;;
     esac
     ;;
   goal) shift; say_goal "${1:?say the goal}" ;;

@@ -137,6 +137,20 @@ def main():
     check("rules sync: only the box changed (a rule added there) -> pull", d("a", "b", "a") == "pull")
     check("rules sync: both changed -> conflict, nothing overwritten", d("b", "c", "a") == "conflict")
     check("rules sync: first sync with different copies -> conflict", d("b", "c", None) == "conflict")
+    # a GPU session from the box: everything live_session.sh copies to the pod must go to the box too
+    sess = (show_box.ROOT / "scripts" / "live_session.sh").read_text()
+    wanted = []
+    for var in ("SCRIPTS", "INPUTS"):
+        body = sess.split(f"\n{var}=(", 1)[1].split(")", 1)[0]
+        wanted += body.split()
+    sent = set(show_box.FILES + show_box.SESSION)
+    check("box gets every file live_session.sh sends to the pod", len(wanted) > 8 and set(wanted) <= sent,
+          str(sorted(set(wanted) - sent)))
+    check("live_session.sh's patches match the box's pattern", "PATCHES=(scripts/af_patches/*.patch)" in sess
+          and show_box.PATCHES == "scripts/af_patches/*.patch")
+    check("every file for the box exists", all((show_box.ROOT / f).is_file() for f in show_box.FILES + show_box.SESSION))
+    check("no uploads screenshot goes to the box", not any("uploads/" in f and not f.endswith(".mp3")
+                                                           for f in show_box.FILES + show_box.SESSION + show_box.voices()))
     print("ALL PASS" if not FAILS else f"FAILED: {FAILS}")
     return 1 if FAILS else 0
 

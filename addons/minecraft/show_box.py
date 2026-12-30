@@ -17,7 +17,11 @@ only using one machine") the show runs in the box as user show, with the project
 pages are at http://10.0.0.55:8090/, served by the box.
 
 Her face bench (scripts/live_relay.py and the rest, `sudo show face ...`) runs in the box too, with its live page at
-http://10.0.0.55:8090/live/, David's Fish clips (mp3 only) and recordings in the box's runs/live_DATE_TIME/.
+http://10.0.0.55:8090/live/, David's Fish clips (mp3 only) and recordings in the box's runs/live_DATE_TIME/. Since
+2026-12-30 (David: "copy our existing key") a GPU session runs from the box as well: the RunPod SSH key is in
+/home/show/.ssh, and push sends what scripts/live_session.sh copies to the pod (SESSION, the patches). pull brings
+the box's recordings and bench logs back to runs/box/ (settings, captions and logs for git; the videos stay in the
+box, watched at http://10.0.0.55:8090/).
 
 Two files change on both machines (TWO_WAY): the rules (the box's is the one the show uses and the one the Add a
 rule box on http://10.0.0.55:8090/safety_rules.html changes) and prompt_ratings.json (the live page's rating
@@ -62,6 +66,15 @@ FILES = [  # only these go to the box: never the screenshots in inputs/uploads (
     "addons/minecraft/show_pages.py", "addons/minecraft/show_box.py",
     "dev/tests/test_commentator.py", "dev/tests/test_brain_relay.py", "dev/tests/test_show_pages.py",
 ]
+# What a GPU session from the box needs: scripts/live_session.sh and what it copies to the pod (its SCRIPTS and INPUTS;
+# test_show_pages checks the two lists agree). The patches go by pattern, and push first clears the box's old ones,
+# because live_session.sh refuses a patches folder that holds other patches.
+SESSION = [
+    "scripts/live_session.sh", "scripts/live_run.sh", "scripts/setup_base.sh", "scripts/setup_af.sh",
+    "scripts/get_gemma.sh", "scripts/avatarforever_requirements.txt", "scripts/fetch_wheels.py",
+    "inputs/mobile_low2_448x832.png",
+]
+PATCHES = "scripts/af_patches/*.patch"
 # David's Fish clips for the live page's Say it list (live_relay.VOICE_GLOBS): mp3 only, by pattern
 VOICES = ["inputs/s8_fish_*.mp3", "inputs/fish_script*.mp3", "inputs/uploads/Lionlisa-*.mp3", "inputs/voice_lines/*.mp3"]
 PAGES = ["runs/funny_trial_round1", "runs/minecraft_dryrun_2026-12-29_0223", "runs/minecraft_dryrun_2026-12-29_0226",
@@ -198,7 +211,9 @@ def two_way(mode: str) -> tuple[list[str], bool]:
 
 def push() -> int:
     send, conflict = two_way("push")
-    files = FILES + voices() + send
+    patches = sorted(str(f.relative_to(ROOT)) for f in ROOT.glob(PATCHES))
+    files = FILES + SESSION + patches + voices() + send
+    ssh(f"sudo -u show find {APP}/scripts/af_patches -maxdepth 1 -type f -name '*.patch' -delete 2>/dev/null; true")
     ssh(f"sudo -u show tar -x --no-same-owner -C {APP} -f -", tar_of(files))
     print(f"copied {len(files)} files to {BOX}:{APP}")
     for rel in send:
@@ -241,6 +256,23 @@ def pull() -> int:
             names = [m.name for m in tar.getmembers() if m.isfile()]
             tar.extractall(ROOT, filter="data")
         print(f"ratings: {', '.join(names)}")
+    # her face bench's recordings (no video or audio: those stay in the box) and logs, kept apart from the OptiPlex's
+    names = [n for n in ssh(f"cd {APP}/runs 2>/dev/null && ls -d live_2* 2>/dev/null", check=False).decode().split()
+             if n.replace("_", "").replace("-", "").isalnum()]
+    box = ROOT / "runs" / "box"
+    if names:
+        cut = " ".join(f"--exclude='*.{x}'" for x in ("mp4", "mkv", "webm", "mp3", "wav"))
+        with tarfile.open(fileobj=io.BytesIO(ssh(f"sudo tar -C {APP}/runs -c {cut} {' '.join(names)}"))) as tar:
+            box.mkdir(parents=True, exist_ok=True)
+            tar.extractall(box, filter="data")
+    logs = ssh(f"cd {APP}/runs/live_logs && sudo find . -maxdepth 1 -type f \\( -name bench.out -o -name live_af.log "
+               "-o -name 'session_*.jsonl' -o -name chat_log.jsonl -o -name 'probe_*.csv' \\) -print0 | "
+               "sudo tar -c --null -T -", check=False)
+    if logs:
+        with tarfile.open(fileobj=io.BytesIO(logs)) as tar:
+            (box / "live_logs").mkdir(parents=True, exist_ok=True)
+            tar.extractall(box / "live_logs", filter="data")
+    print(f"face bench: {len(names)} recordings and the bench logs in runs/box/ (videos stay in the box)")
     _, conflict = two_way("pull")
     return 1 if conflict else 0
 

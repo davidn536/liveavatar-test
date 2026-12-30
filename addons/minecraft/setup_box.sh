@@ -4,8 +4,9 @@
 # These are the steps done by hand on 2026-12-29, in order. Each one is skipped if already done; the whole script has
 # not yet been run on a fresh box. Nothing here touches the Beelink host: everything happens over `ssh beelink-box`.
 # Since 2026-12-29 the show runs in the box (David: "just transfer the keys over to the beelink"): step 5 copies the
-# OpenRouter and Fish key files into /home/show (chmod 600, never printed); the bot itself still holds no key and
-# reaches its AI through the relay (show-relay.service), which only user show runs.
+# OpenRouter and Fish key files into /home/show (chmod 600, never printed), and since 2026-12-30 the RunPod SSH key;
+# the bot itself still holds no key and reaches its AI through the relay (show-relay.service), which only user show
+# runs.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BOX="ssh -o BatchMode=yes beelink-box"
@@ -68,6 +69,13 @@ $BOX 'echo "show ALL=(root) NOPASSWD: /usr/bin/python3 -I /srv/show/events.py --
 $BOX 'sudo install -d -o show -g show -m 755 /srv/show/app'
 for k in .openrouter_api_key .fish_api_key; do  # through ssh's stdin: the key is never printed or put in a command line
   $BOX "sudo -u show sh -c 'umask 077; cat > /home/show/$k'" < "$HOME/$k"
+  [ "$(sha256sum < "$HOME/$k" | cut -c1-64)" = "$($BOX "sudo sha256sum /home/show/$k" | cut -c1-64)" ] && echo "   $k copied" || echo "   $k: COPY FAILED"
+done
+# the RunPod SSH key, for GPU sessions from the box (David, 2026-12-30: "copy our existing key"); the GitHub key stays
+$BOX 'sudo install -d -m 700 -o show -g show /home/show/.ssh'
+for k in .ssh/runpod_ed25519 .ssh/runpod_ed25519.pub; do
+  m=077; [[ $k == *.pub ]] && m=022
+  $BOX "sudo -u show sh -c 'umask $m; cat > /home/show/$k'" < "$HOME/$k"
   [ "$(sha256sum < "$HOME/$k" | cut -c1-64)" = "$($BOX "sudo sha256sum /home/show/$k" | cut -c1-64)" ] && echo "   $k copied" || echo "   $k: COPY FAILED"
 done
 python3 -I "$HERE/show_box.py" push

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Live test bench, GPU session helper (2026-12-25; setup and safer refresh 2026-12-27). Runs on the OptiPlex.
+# Live test bench, GPU session helper (2026-12-25; setup and safer refresh 2026-12-27). Runs on the OptiPlex, or in the
+# Beelink box as user show (since 2026-12-30: `sudo show face refresh|start|logs IP PORT`, which sets LIVE_RELAY=none
+# and starts the relay as a unit; setup stays on the OptiPlex, the one place with David's Hugging Face token).
 # The pod must already be running: IP and PORT are its "SSH over exposed TCP" address (get-pod: ssh.direct).
 #   bash scripts/live_session.sh setup   IP PORT   a NEW pod: tools, AvatarForever with its 46 GB checkpoint, and the
 #                                                 gated Gemma text encoder (24.4 GB; David's token goes over SSH stdin,
@@ -106,7 +108,8 @@ start)
   # a second session of that name), so check that first.
   # "=live" matches the name exactly: a bare "live" also matches any session whose name starts with it (2026-12-28:
   # "liveavatar", the session Claude runs in, made start refuse).
-  if tmux has-session -t "=live" 2>/dev/null; then
+  RELAY=${LIVE_RELAY:-tmux}   # none: the caller starts the relay (the box's `show face start` does)
+  if [[ $RELAY == tmux ]] && tmux has-session -t "=live" 2>/dev/null; then
     echo "A RELAY IS STILL IN TMUX SESSION 'live' (from an earlier sitting): end it first (tmux attach -t live,"
     echo "Ctrl-C, then Enter), then run start again. Nothing was started."
     exit 5
@@ -122,6 +125,10 @@ start)
              grep -q "exited with code\|already running" $L/bench.out 2>/dev/null && break
            done
            echo "THE BENCH DID NOT START:"; tail -15 $L/bench.out; exit 4'
+  if [[ $RELAY == none ]]; then
+    echo "the bench is starting on the pod; start the relay now (the box's show face start does)"
+    exit 0
+  fi
   tmux new-session -d -s live -c "$PWD" \
     "python3 -I scripts/live_relay.py --pod root@$IP --ssh-port $PORT; echo; echo 'The relay stopped. Press Enter.'; read"
   echo "relay started in tmux session 'live'; the page is http://10.0.0.181:8000/live/"

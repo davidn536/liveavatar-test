@@ -101,7 +101,9 @@ isn't talking she must look natural, and different each time. This phase is rese
   the GPU").
   - David watches her live at http://10.0.0.181:8000/live/ and types prompts. Since 2026-12-29 the bench also runs
     in the Beelink box (`sudo show face fake` rehearses it there, tested; live page http://10.0.0.55:8090/live/).
-    A GPU session from the box (`sudo show face pod root@IP PORT`) needs the RunPod SSH key there first (ask David).
+    Since 2026-12-30 a GPU session runs from the box too (David: "copy our existing key"; the RunPod SSH key is in
+    the box's `/home/show/.ssh/`): `sudo show face refresh IP PORT`, then `sudo show face start IP PORT`. Not yet
+    tried on a real pod.
   - Between his prompts she rotates through idle mannerisms.
   - It has a Record button, frame-rate and prompt displays, and rating buttons (Good / Acceptable / Bad per
     prompt, saved to `prompt_ratings.json`).
@@ -307,10 +309,17 @@ Who does what: the agent types the test prompts from the OptiPlex's terminal wit
 measures. David watches at http://10.0.0.181:8000/live/, can type his own prompts there, and rates prompts with the
 Good / Acceptable / Bad buttons.
 
-From the Beelink box instead (one machine; needs the RunPod SSH key in the box's `/home/show/.ssh/`): after step 2's
-`live_session.sh start` has started the pod's bench, stop the OptiPlex's relay (`tmux kill-session -t live`) and
-run `ssh beelink-box sudo show face pod root@IP PORT`; David watches at http://10.0.0.55:8090/live/, and the probe
-takes `--base http://10.0.0.55:8090`. Rehearse it first without a GPU: `sudo show face fake`.
+**From the Beelink box instead (one machine, since 2026-12-30; not yet tried on a real pod).** The RunPod SSH key is
+in the box's `/home/show/.ssh/` (David: "copy our existing key"; only `show` can read it), and `show_box.py push`
+sends everything `live_session.sh` copies to the pod. Start the pod (step 1's restart; the Runpod MCP still runs from
+Claude's session on the OptiPlex), then on the box:
+- `sudo show face refresh IP PORT` (step 1's refresh: tools, the bench's files and the patches back on the pod);
+- `sudo show face start IP PORT [--gemma-offload]` (the bench on the pod, then the relay in the box as unit
+  `face-relay`); David watches at http://10.0.0.55:8090/live/, and the probe takes `--base http://10.0.0.55:8090`;
+- `sudo show face logs IP PORT` afterwards, then `show_box.py pull` on the OptiPlex: recordings (without video) and
+  bench logs land in `runs/box/` for git, and the videos stay in the box (watch them at http://10.0.0.55:8090/).
+A new pod's setup still runs on the OptiPlex: David's Hugging Face token stays there. Rehearse without a GPU first:
+`sudo show face fake`.
 
 1. Restart the pod and refresh (above).
 2. `bash scripts/live_session.sh start IP PORT`. It should print "bench started; loading the model" and "relay started

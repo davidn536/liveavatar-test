@@ -1377,6 +1377,18 @@ OptiPlex (setup and commands: `addons/minecraft/README.md`).
     running.
   - A real GPU session from the box needs the RunPod SSH key there: `sudo show face pod root@IP PORT` refuses
     without it. Until then the OptiPlex's relay works as before.
+- **GPU sessions from the box (2026-12-30; David: "copy our existing key. the beelink is just as safe of an
+  environment as the optiplex").** No GPU used yet.
+  - The RunPod SSH key went in over SSH input like the API keys: `/home/show/.ssh/runpod_ed25519`, mode 600 from
+    creation. Its checksum matches the OptiPlex's, it opens without a passphrase and matches its public half, and
+    users `mindcraft`, `mc` and `claude` can't read it. The GitHub deploy key stays on the OptiPlex.
+  - The box reaches ssh.runpod.io:22 and arbitrary high ports (pods use one for SSH), tested with portquiz.net.
+  - `show_box.py push` now sends what `live_session.sh` copies to the pod (its scripts, the six patches, the
+    picture); a test checks the two lists stay in step. `live_session.sh` runs in the box as `show` with
+    `LIVE_RELAY=none`, and `sudo show face refresh|start|logs IP PORT` drive it; `start` starts the relay unit
+    only if the bench started. Bad addresses and options are refused.
+  - `show_box.py pull` brings the box's recordings (without video or audio) and bench logs to `runs/box/`.
+  - Still to try on a real pod: refresh, start, her on http://10.0.0.55:8090/live/, Stop.
 - **Two holes closed after a self-review.**
   - The sudo rule let user `show` run the event tap as root with any arguments, and the tap takes log-file paths.
     It now allows exactly `--player Nova`; extra arguments are refused.

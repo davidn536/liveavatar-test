@@ -1,0 +1,43 @@
+{
+  "run": "live_2026-12-29_184929",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798570169.9420638,
+  "recorded_to": 1798570258.1204822,
+  "frames": 1604,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "fake",
+  "prompts_sent": [],
+  "prompts_rated": [],
+  "lines_spoken": [
+    {
+      "text": "chat pixel_pancake: \"what are you playing today?\" / she says: \"Just a cozy farming game, with tea and a deeply unimpressive amount of crop planning.\"",
+      "seconds": 5.34,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "chat": {
+        "id": 1,
+        "name": "pixel_pancake",
+        "text": "what are you playing today?",
+        "say": "Just a cozy farming game, with tea and a deeply unimpressive amount of crop planning.",
+        "action": "smile",
+        "model": "mistralai/mistral-5-nano"
+      },
+      "at_s": 3.12
+    },
+    {
+      "text": "excited Hiii Welcome in I m so happy you re",
+      "seconds": 3.79,
+      "action": "",
+      "line": true,
+      "clip": "inputs/uploads/Lionlisa-2026-12-24-00-42-_excited_-Hiii_-Welcome-in_-I_m-so-happy-you_re.mp3",
+      "at_s": 42.8
+    }
+  ],
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 64 s, 0 prompt(s) typed live, 2 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}
