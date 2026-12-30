@@ -1,0 +1,81 @@
+{
+  "run": "live_2026-12-30_084811",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798620491.6908538,
+  "recorded_to": 1798620716.826838,
+  "frames": 3871,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "fake",
+  "prompts_sent": [],
+  "prompts_rated": [],
+  "lines_spoken": [
+    {
+      "text": "game: Your bot (your hands) reports: Placed crafting_table at (159 / she says: \"My hands are getting sassy in the game chat now. Placed a crafting table and immediately announced their retirement plan.\"",
+      "seconds": 6.56,
+      "action": "She laughs softly and leans back a little in her chair, then settles.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_0848/audio/001.mp3",
+        "say": "My hands are getting sassy in the game chat now. Placed a crafting table and immediately announced their retirement plan.",
+        "moment": "Your bot (your hands) reports: Placed crafting_table at (159, 62, -333). Also just now: Your bot (your hands) just said "
+      },
+      "at_s": 8.76
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Collected 10 oak_log. Gained  / she says: \"Ten logs, my hands actually did something useful. Frame this moment, it may never happen again.\"",
+      "seconds": 6.06,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_0848/audio/002.mp3",
+        "say": "Ten logs, my hands actually did something useful. Frame this moment, it may never happen again.",
+        "moment": "Your bot (your hands) reports: Collected 10 oak_log. Gained 10 oak_log."
+      },
+      "at_s": 41.36
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (157, 62 / she says: \"Three planks in a tidy little row. My hands are building something and I'm as surprised as you are.\"",
+      "seconds": 6.06,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_0848/audio/003.mp3",
+        "say": "Three planks in a tidy little row. My hands are building something and I'm as surprised as you are.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (157, 62, -336). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 71.4
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Don't have any oak_planks to  / she says: \"And there it is, the planks are gone. My hands built three blocks and then forgot how inventory works.\"",
+      "seconds": 5.88,
+      "action": "She laughs softly and leans back a little in her chair, then settles.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_0848/audio/004.mp3",
+        "say": "And there it is, the planks are gone. My hands built three blocks and then forgot how inventory works.",
+        "moment": "Your bot (your hands) reports: Don't have any oak_planks to place. Also just now: Your bot (your hands) reports: Don't h"
+      },
+      "at_s": 93.96
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (161, 63 / she says: \"Planks are back and now they're floating. We've gone from building to abstract art in about thirty seconds.\"",
+      "seconds": 6.37,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_0848/audio/005.mp3",
+        "say": "Planks are back and now they're floating. We've gone from building to abstract art in about thirty seconds.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (161, 63, -332). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 113.44
+    }
+  ],
+  "frame_times": "frame_times.json: [frame, wall time] every 25 frames (it played live slower than 25 fps)",
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 155 s, 0 prompt(s) typed live, 5 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}

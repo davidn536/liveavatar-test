@@ -1,0 +1,47 @@
+== 10:40:58 GPU
+NVIDIA H200, 0 MiB, 143771 MiB
+== 10:40:58 venv (Python 3.11) with torch, transformers, peft
+/root/lora/venv/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+torch 2.11.0+cu130 | transformers 4.57.6 | peft 0.22.0 | cuda True
+== 10:41:22 base model mistralai/Mistral-Nemo-Instruct-2407 at 04d8a90549d23fc6bd7f642064003592df51e9b3 (HF-format shards only, not consolidated.safetensors)
+23G	/root/lora/nemo
+== 10:42:29 serving the adapters on 127.0.0.1:8095
+/root/lora/venv/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:07,  1.88s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.89s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.88s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:07<00:01,  1.88s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:09<00:00,  1.94s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:09<00:00,  1.91s/it]
+model loaded; adapters: ['e2', 'e1']
+serving on 127.0.0.1:8095 for at most 30 min
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+10:43:14 e2 in 1232 out 30 3.6s
+10:43:19 e2 in 1295 out 35 2.8s
+10:43:24 e2 in 1375 out 28 2.2s
+10:43:28 e2 in 1435 out 35 2.7s
+10:43:34 e2 in 1502 out 35 3.0s
+10:43:38 e2 in 1565 out 25 2.0s
+10:43:42 e2 in 1627 out 30 2.4s
+10:43:47 e2 in 1683 out 27 2.1s
+10:43:52 e2 in 1743 out 38 2.9s
+10:43:59 e2 in 1823 out 41 3.0s
+10:44:04 e2 in 1916 out 37 2.9s
+10:44:10 e2 in 1985 out 39 2.9s
+10:44:16 e2 in 2057 out 35 2.9s
+10:44:21 e2 in 2125 out 34 2.6s
+10:44:26 e2 in 2191 out 29 2.2s
+10:44:30 e2 in 2252 out 28 2.1s
+10:44:34 e1 in 1232 out 30 2.3s
+10:44:39 e1 in 1295 out 35 2.7s
+10:44:44 e1 in 1375 out 30 2.2s
+10:44:50 e1 in 1437 out 31 2.5s
+10:44:55 e1 in 1500 out 34 2.6s
+10:44:59 e1 in 1562 out 25 2.0s
+10:45:04 e1 in 1624 out 36 2.9s
+10:45:07 e1 in 1686 out 20 1.6s
+10:45:11 e1 in 1739 out 34 2.7s
+10:45:17 e1 in 1815 out 41 3.3s
+10:45:23 e1 in 1908 out 35 2.9s
+10:45:28 e1 in 1975 out 38 3.0s
+10:45:34 e1 in 2046 out 38 3.3s
+10:45:40 e1 in 2117 out 32 2.6s
+10:45:45 e1 in 2181 out 36 2.9s
+10:45:50 e1 in 2249 out 26 2.2s

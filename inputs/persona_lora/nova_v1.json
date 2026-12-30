@@ -1,0 +1,63 @@
+{
+  "name": "nova_v1",
+  "note": "Personality LoRA proof of concept (2026-12-30). Practice streams written by an open model, her lines by an open teacher with the strong character prompt and examples (best of 4, Kimi picking), trained into Mistral Nemo 12B Instruct (Apache 2.0) with only the short live persona. Judged on round 2's 16 moments, which are kept out of the data.",
+  "trial_plan": "inputs/funny_trials/round2.json",
+  "writer": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "settings": {
+      "max_tokens": 8000,
+      "timeout_s": 120
+    }
+  },
+  "teacher": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "persona": "strong_teacher",
+    "best_of": 4,
+    "picker": "moonshotai/kimi-k3.2-flash"
+  },
+  "student_persona": "live",
+  "student_base": "mistralai/Mistral-Nemo-Instruct-2407",
+  "streams": 40,
+  "moments_per_stream": 8,
+  "per_call": 5,
+  "parallel_streams": 4,
+  "valid_share": 0.1,
+  "budget_usd": 1.5,
+  "seed": 20261230,
+  "stream_flavours": [
+    "a first-time viewer with lots of basic questions",
+    "night after night of mobs, the bot barely surviving",
+    "a building project: a tower, a bridge or a farm",
+    "a mining trip that goes deeper than planned",
+    "a running joke in chat about one chicken",
+    "a slow, quiet stream with a few regulars chatting",
+    "one viewer who keeps being negative",
+    "chat trying to name everything",
+    "the bot failing at the same thing over and over",
+    "chat asking about her: favourite things, her room, what she does off stream",
+    "a rainy stream with a thunderstorm",
+    "finding and exploring a village",
+    "a death, a respawn and a trek back for the lost items",
+    "fishing and cooking",
+    "chat suggesting challenges",
+    "the bot finds something rare",
+    "a viewer celebrating something in their own life",
+    "chat arguing about the best mob",
+    "late night, sleepy chat, short messages",
+    "lost far from home with no map"
+  ],
+  "avoid": [
+    "a 5 by 5 dirt house with no windows, or anyone mocking her building skills",
+    "a creeper blowing a hole in her house",
+    "a pig standing next to her and staring, naming the pig, or saying goodnight to a pig",
+    "'tell us a joke' or 'tell me a joke'",
+    "'what's your favorite block'",
+    "failing a driving test",
+    "multiplying two numbers like 17 x 23",
+    "'you're boring'",
+    "'do you ever get bored of minecraft'",
+    "'rate my username'",
+    "'are you gonna fix the house'",
+    "'first time catching you live'"
+  ]
+}

@@ -56,12 +56,14 @@ RULES = "inputs/safety_rules.json"
 TWO_WAY = {RULES: ["scripts/safety_page.py"], "prompt_ratings.json": ["scripts/prompt_ratings.py"]}
 STATE = ROOT / "runs" / "live_logs" / "show_box_state.json"
 FILES = [  # only these go to the box: never the screenshots in inputs/uploads (VOICES below takes only mp3 clips)
-    "scripts/live_chat.py", "scripts/funny_trial.py", "scripts/chat_trial.py", "scripts/serve_site.py",
+    "scripts/live_chat.py", "scripts/funny_trial.py", "scripts/persona_data.py", "scripts/persona_lora_train.py",
+    "scripts/persona_lora_pod.sh", "scripts/persona_lora_serve.py", "scripts/chat_trial.py", "scripts/serve_site.py",
     "scripts/safety_page.py",
     "scripts/live_relay.py", "scripts/live_director.py", "scripts/live_proto.py", "scripts/prompt_ratings.py",
     "scripts/live_af.py", "scripts/live_voice.py", "scripts/live_probe.py", "scripts/make_gallery.py",
     "scripts/caption_prompts.py",
-    "inputs/live_chat.json", "inputs/funny_trials/round1.json", "inputs/s8_prompts.json",
+    "inputs/live_chat.json", "inputs/funny_trials/round1.json", "inputs/funny_trials/round2.json",
+    "inputs/funny_trials/local_no_key.txt", "inputs/s8_prompts.json", "inputs/persona_lora/nova_v1.json",
     "addons/minecraft/brain_relay.py", "addons/minecraft/bot_brain.json", "addons/minecraft/commentator.py",
     "addons/minecraft/show_pages.py", "addons/minecraft/show_box.py", "addons/minecraft/stream_video.py",
     "dev/tests/test_commentator.py", "dev/tests/test_brain_relay.py", "dev/tests/test_show_pages.py",

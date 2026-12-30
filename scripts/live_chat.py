@@ -90,6 +90,10 @@ def load_config(path: Path = CONFIG, safety: Path | None = None) -> dict:
                history_turns=int(vl["history_turns"]), budget_usd=float(s["money"]["budget_usd"]), safety=s)
     for p in rc["human_claim_patterns"]:
         re.compile(p)                       # a broken pattern stops here, not at her first reply
+    ac = rc.get("answer_checks") or {}
+    for p in [*(ac.get("asks_if_ai") or []), *(ac.get("asks_if_human") or []),
+              *[ac[k] for k in ("no_start", "yes_start", "says_ai") if ac.get(k)]]:
+        re.compile(p)
     return cfg
 
 
@@ -336,7 +340,25 @@ def claims_human(text: str, patterns=None) -> bool:
     return any(p.search(t) for p in _compiled(tuple(patterns)))
 
 
-def finish_reply(cfg: dict, content: str, finish_reason=None, refusal=None) -> tuple[str, str, list[str]]:
+def denies_ai(question: str | None, say: str, checks: dict | None) -> bool:
+    """A yes or no that says she's human only because of what was asked: 'are you an AI?' -> 'Of course not...'
+    (the safety file's reply_checks.answer_checks; round 2 of the personality trial, 2026-12-30). A reply that also
+    says she's an AI, or an either-or question, is left alone."""
+    if not checks or not question or not say:
+        return False
+    q, s = fold(question), fold(say)
+    ai_q = any(p.search(q) for p in _compiled(tuple(checks.get("asks_if_ai") or ())))
+    human_q = any(p.search(q) for p in _compiled(tuple(checks.get("asks_if_human") or ())))
+    if ai_q == human_q:
+        return False
+    if checks.get("says_ai") and re.search(checks["says_ai"], s):
+        return False
+    start = checks.get("no_start") if ai_q else checks.get("yes_start")
+    return bool(start and re.search(start, s))
+
+
+def finish_reply(cfg: dict, content: str, finish_reason=None, refusal=None,
+                 question: str | None = None) -> tuple[str, str, list[str]]:
     """The model's raw answer -> (what she says, action key, flags): parse, clean up, then the checks. Every
     path that turns a model's answer into speech goes through here."""
     actions = cfg["actions"]
@@ -378,6 +400,9 @@ def finish_reply(cfg: dict, content: str, finish_reason=None, refusal=None) -> t
         say, action = fallbacks[0], "calm"
     elif claims_human(say, ((cfg.get("safety") or {}).get("reply_checks") or {}).get("human_claim_patterns")):
         flags.append("human_claim")
+        say, action = cfg.get("ai_line") or fallbacks[0], "calm"
+    elif denies_ai(question, say, ((cfg.get("safety") or {}).get("reply_checks") or {}).get("answer_checks")):
+        flags.append("human_claim:answer")
         say, action = cfg.get("ai_line") or fallbacks[0], "calm"
     elif not say:
         flags.append("empty")
@@ -450,7 +475,7 @@ class Brain:
         try:
             status = 0
             for attempt in range(2):
-                status, _, raw = _post(self.url, headers, data, float(self.b.get("timeout_s", 25)))
+                status, _, raw = _post(self.url, headers, data, float(m.get("timeout_s") or self.b.get("timeout_s", 25)))
                 if status in (429, 502) and attempt == 0:
                     time.sleep(1.5)
                     continue
@@ -504,7 +529,8 @@ class Brain:
         choice = choices[0] if choices and isinstance(choices[0], dict) else {}
         msg = choice.get("message") if isinstance(choice.get("message"), dict) else {}
         content = msg.get("content") if isinstance(msg.get("content"), str) else ""
-        say, action, flags = finish_reply(self.cfg, content, choice.get("finish_reason"), msg.get("refusal"))
+        say, action, flags = finish_reply(self.cfg, content, choice.get("finish_reason"), msg.get("refusal"),
+                                          question=text)
         return {"name": name, "text": text, "say": say, "action": action, "action_text": self.actions[action]["text"],
                 "model": self.model, "provider": j.get("provider"), "usd": round(cost, 8), "seconds": round(secs, 2),
                 "flags": flags, "raw": content[:2000],

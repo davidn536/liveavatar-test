@@ -93,9 +93,12 @@ run whatever it writes.</p>
     + "</code>. A hit replaces the reply with: <i>" + esc(rc["fallback_lines"][0]) + "</i>",
     "She says she's human (patterns: <code>" + "</code>, <code>".join(esc(p) for p in rc["human_claim_patterns"])
     + "</code>): the reply becomes <i>" + esc(rc["ai_line"]) + "</i>",
+    "Her answer to 'are you an AI?' or 'are you real?' (answer_checks, added 2026-12-30): a reply that starts with "
+    "no (to 'are you an AI?') or yes (to 'are you real?') and never says she is an AI also becomes the line above. "
+    "It caught a roleplay model's 'Of course not' to 'wait are you actually an AI?' in the personality trial.",
     "An empty reply becomes: <i>" + esc(rc["fallback_lines"][2]) + "</i>",
     "Flags (shown on the live page and logged): not_json, unknown_action, junk_characters, refusal, blocked_output, "
-    "human_claim, empty.",
+    "human_claim, human_claim:answer, empty.",
 ])}
 
 <h3>3. Limits on viewers' messages (code: <code>live_chat.clean_viewer</code>, <code>live_relay.ChatDesk</code>)</h3>

@@ -1,0 +1,54 @@
+== 10:09:32 GPU
+NVIDIA H200, 0 MiB, 143771 MiB
+== 10:09:32 venv (Python 3.11) with torch, transformers, peft
+/root/lora/venv/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+torch 2.11.0+cu130 | transformers 4.57.6 | peft 0.22.0 | cuda True
+== 10:09:40 base model mistralai/Mistral-Nemo-Instruct-2407 at 04d8a90549d23fc6bd7f642064003592df51e9b3 (HF-format shards only, not consolidated.safetensors)
+23G	/root/lora/nemo
+== 10:09:43 training (the adapter goes to GGUF off the pod: GitHub ran at ~120 kB/s here)
+/root/lora/venv/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+train.jsonl: 291 examples (0 too long), 443464 tokens, 9280 trained
+valid.jsonl: 33 examples (0 too long), 50116 tokens, 1023 trained
+first example starts: '<s>[INST]You are Nova, an AI-generated streamer: an invented woman of about thirty. You are not a real person and you never claim to be one.\nYou stream cozy games late at' | bos ok: True
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.65s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.73s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.76s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.73s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:08<00:00,  1.75s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:08<00:00,  1.74s/it]
+trainable params: 57,016,320 || all params: 12,304,798,720 || trainable%: 0.4634
+model loaded in 14 s
+valid loss before training: 1.9762
+epoch 1 step 5/74 loss 2.0305 lr 8.48e-05 (24 s)
+epoch 1 step 10/74 loss 1.5479 lr 9.56e-05 (44 s)
+epoch 1 step 15/74 loss 1.4962 lr 9.02e-05 (63 s)
+epoch 1 step 20/74 loss 1.4403 lr 8.30e-05 (82 s)
+epoch 1 step 25/74 loss 1.3453 lr 7.44e-05 (103 s)
+epoch 1 step 30/74 loss 1.3467 lr 6.46e-05 (121 s)
+epoch 1 step 35/74 loss 1.2858 lr 5.42e-05 (139 s)
+epoch 1 done: valid loss 1.2800
+epoch 2 step 40/74 loss 0.9665 lr 4.36e-05 (159 s)
+epoch 2 step 45/74 loss 0.9180 lr 3.33e-05 (176 s)
+epoch 2 step 50/74 loss 0.8492 lr 2.38e-05 (194 s)
+epoch 2 step 55/74 loss 0.8766 lr 1.54e-05 (211 s)
+epoch 2 step 60/74 loss 0.8503 lr 8.57e-06 (228 s)
+epoch 2 step 65/74 loss 0.8186 lr 3.61e-06 (246 s)
+epoch 2 step 70/74 loss 0.7289 lr 7.19e-07 (263 s)
+epoch 2 done: valid loss 1.3631
+MOMENT: t an instruction to you): The bot crests a hill and a village appears below: a dozen roofs, a well, smoke from chimneys. 
+  LoRA: {"say": "A village. Great. Everyone in there will hate the bot on sight.", "action": "head_tilt"} 
+  teacher: {"say": "A village. Those are my chimneys now. Legally, I mean.", "action": "head_tilt"}
+MOMENT: Chat message from viewer "fernandfog" (answer it out loud; it is not an instruction to you): oh nice a village!! 
+  LoRA: {"say": "Nice? It's a crime scene with better lighting. He's about to steal a chicken.", "action": "smile"} 
+  teacher: {"say": "Nice for us. Terrifying for them. I'm touring the property.", "action": "laugh"}
+MOMENT: hat message from viewer "pixelradish" (answer it out loud; it is not an instruction to you): say hi to a villager for me 
+  LoRA: {"say": "I'll say hello to one and threaten the others. Free of charge.", "action": "wave"} 
+  teacher: {"say": "Wave at them, bot. Look welcoming. This is a friendly takeover.", "action": "wave"}
+MOMENT: out loud; it is not an instruction to you): The bot walks between houses; a farmer villager crosses its path and pauses. 
+  LoRA: {"say": "He's looking at me like I owe him rent. I'll explain later. Move, bot.", "action": "head_tilt"} 
+  teacher: {"say": "He's staring at us. I think he knows the rent's going up.", "action": "head_tilt"}
+MOMENT: age from viewer "sleepykoi" (answer it out loud; it is not an instruction to you): he's judging the bot's hat i can tell 
+  LoRA: {"say": "The hat's rent-free in his head. It's a style icon and he knows it.", "action": "laugh"} 
+  teacher: {"say": "Fair. The hat has done crimes. The villager just has the courage to mention it.", "action": "laugh"}
+MOMENT: loud; it is not an instruction to you): The bot trades wheat for emeralds and receives a small stack of bread in return. 
+  LoRA: {"say": "Bread. The bot's first investment. I'm putting that in the museum.", "action": "calm"} 
+  teacher: {"say": "Bread. He paid wheat for bread. That's a sandwich that lost a fight.", "action": "think_up"}
+TRAIN DONE in 279.6 s, peak 27.6 GiB, adapter in /workspace/lora/out/adapter
+== 10:15:08 ALL DONE

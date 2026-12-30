@@ -1,15 +1,457 @@
-2026-12-29 18:48:21,273 | INFO | live | live bench (fake): 938 chunks a session (20.0 min), port 127.0.0.1:9000
-2026-12-29 18:48:21,274 | INFO | live | bench ready: listening, loading the model
-2026-12-29 18:48:21,328 | INFO | live | session 1 starts (seed 420)
-2026-12-29 18:48:24,337 | INFO | live | relay connected from ('127.0.0.1', 48054)
-2026-12-29 18:48:50,935 | INFO | live | fake back-up: chunk 11 -> 10
-2026-12-29 18:49:12,155 | INFO | live | prompt #1 (3 s): she looks down at her phone and smiles.
-2026-12-29 18:49:20,650 | INFO | live | fake back-up: chunk 26 -> 25
-2026-12-29 18:49:31,971 | INFO | live | prompt #2 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
-2026-12-29 18:49:34,729 | INFO | live | line #3 (5.3 s): chat pixel_pancake: "what are you playing today?" / she says: "Just a cozy farming game, with tea and a deeply unimpressive amount of crop planning.".
-2026-12-29 18:49:40,521 | INFO | live | fake: line #3 placed at token 1185 (5.3 s)
-2026-12-29 18:50:30,085 | INFO | live | line #4 (3.8 s): excited Hiii Welcome in I m so happy you re.
-2026-12-29 18:50:35,113 | INFO | live | fake: line #4 placed at token 2145 (3.8 s)
-2026-12-29 18:51:27,964 | INFO | live | fake back-up: chunk 95 -> 94
-2026-12-29 18:51:37,668 | WARNING | live | stop requested: Stop button on the page (stop the pod: False, restart: False)
-2026-12-29 18:51:37,867 | INFO | live | session 1 ended: Stop button on the page
+2026-12-28 20:32:14,260 | INFO | live | live bench (AvatarForever): 938 chunks a session (20.0 min), port 127.0.0.1:9000
+2026-12-28 20:32:14,271 | INFO | live | bench ready: listening, loading the model
+2026-12-28 20:32:17,067 | INFO | live | relay connected from ('127.0.0.1', 50916)
+2026-12-28 20:33:27,068 | INFO | live | wrote /workspace/inputs/silence_live.wav (1202 s of silence)
+2026-12-28 20:33:27,725 | INFO | live | built video_encoder in 0.5 s (kept for the whole bench)
+2026-12-28 20:33:40,051 | INFO | live | built text_encoder in 11.7 s (kept for the whole bench)
+2026-12-28 20:33:44,822 | INFO | live | built gemma_embeddings_processor in 3.4 s (kept for the whole bench)
+2026-12-28 20:33:45,990 | INFO | live | encoded a prompt in 17.64 s
+2026-12-28 20:33:46,204 | INFO | live | encoded a prompt in 0.21 s
+2026-12-28 20:33:46,423 | INFO | live | encoded a prompt in 0.21 s
+2026-12-28 20:33:46,623 | INFO | live | encoded a prompt in 0.20 s
+2026-12-28 20:33:46,829 | INFO | live | encoded a prompt in 0.20 s
+2026-12-28 20:33:47,030 | INFO | live | encoded a prompt in 0.20 s
+2026-12-28 20:33:47,032 | INFO | live | text encoder ready, 6 idle prompts encoded in 18.7 s
+2026-12-28 20:33:47,047 | INFO | live | session 1 starts (seed 420)
+2026-12-28 20:33:47,519 | INFO | live | built audio_encoder in 0.1 s (kept for the whole bench)
+2026-12-28 20:34:07,112 | INFO | live | built transformer in 19.1 s (kept for the whole bench)
+2026-12-28 20:34:10,762 | INFO | live | built video_decoder in 0.5 s (kept for the whole bench)
+2026-12-28 20:34:20,295 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 7 (8.68-9.96 s), try 1 (up to 3 a pass): jump at 9.24 s (14.8 vs 1.9)
+2026-12-28 20:34:21,771 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 7, try 2 (up to 3 a pass) is clean
+2026-12-28 20:34:23,291 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 8 (9.96-11.24 s), try 1 (up to 3 a pass): jump at 10.68 s (9.7 vs 0.3)
+2026-12-28 20:34:24,763 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 8, try 2 (up to 3 a pass) is clean
+2026-12-28 20:36:02,275 | INFO | live | prompt #1 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:36:05,890 | INFO | live | line #2 (4.4 s): chat david: "hey whats your name?" / she says: "I'm Nova. It's pronounced like a very cozy constellation.".
+2026-12-28 20:36:06,967 | INFO | live | encoded a prompt in 0.35 s
+2026-12-28 20:36:11,521 | INFO | live | line #2 placed at token 2529 (chunk 79)
+2026-12-28 20:36:11,595 | INFO | live | chunk 79: new audio tokens (72 ms)
+2026-12-28 20:36:13,094 | INFO | live | chunk 80: new audio tokens (0 ms)
+2026-12-28 20:36:14,615 | INFO | live | chunk 81: new audio tokens (0 ms)
+2026-12-28 20:36:16,144 | INFO | live | chunk 82: new audio tokens (0 ms)
+2026-12-28 20:36:17,656 | INFO | live | chunk 83: new audio tokens (0 ms)
+2026-12-28 20:36:19,184 | INFO | live | chunk 84: new audio tokens (0 ms)
+2026-12-28 20:36:42,311 | INFO | live | prompt #3 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:36:45,722 | INFO | live | line #4 (5.5 s): chat david: "hey whats your name?" / she says: "[chuckling] Still Nova, David. Asking twice makes it sound like a secret identity.".
+2026-12-28 20:36:46,771 | INFO | live | encoded a prompt in 0.32 s
+2026-12-28 20:36:51,336 | INFO | live | line #4 placed at token 3361 (chunk 105)
+2026-12-28 20:36:51,374 | INFO | live | chunk 105: new audio tokens (35 ms)
+2026-12-28 20:36:52,876 | INFO | live | chunk 106: new audio tokens (0 ms)
+2026-12-28 20:36:54,392 | INFO | live | chunk 107: new audio tokens (0 ms)
+2026-12-28 20:36:55,928 | INFO | live | chunk 108: new audio tokens (0 ms)
+2026-12-28 20:36:57,450 | INFO | live | chunk 109: new audio tokens (0 ms)
+2026-12-28 20:36:58,988 | INFO | live | chunk 110: new audio tokens (0 ms)
+2026-12-28 20:37:17,147 | INFO | live | prompt #5 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:37:21,019 | INFO | live | line #6 (7.0 s): chat david: "what do you do in your free time?" / she says: "Mostly cozy farming games, tiny builds, and replaying Katamari Damacy. Tea is doing a lot of heavy lifting too.".
+2026-12-28 20:37:27,832 | INFO | live | line #6 placed at token 4129 (chunk 129)
+2026-12-28 20:37:27,876 | INFO | live | chunk 129: new audio tokens (42 ms)
+2026-12-28 20:37:29,372 | INFO | live | chunk 130: new audio tokens (0 ms)
+2026-12-28 20:37:30,879 | INFO | live | chunk 131: new audio tokens (0 ms)
+2026-12-28 20:37:32,419 | INFO | live | chunk 132: new audio tokens (0 ms)
+2026-12-28 20:37:33,927 | INFO | live | chunk 133: new audio tokens (0 ms)
+2026-12-28 20:37:35,600 | INFO | live | chunk 134: new audio tokens (0 ms)
+2026-12-28 20:37:37,118 | INFO | live | chunk 135: new audio tokens (0 ms)
+2026-12-28 20:37:38,654 | INFO | live | chunk 136: new audio tokens (0 ms)
+2026-12-28 20:38:09,695 | INFO | live | prompt #7 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:38:14,733 | INFO | live | line #8 (10.4 s): chat david: "tell me about yourself" / she says: "I'm Nova, an AI streamer who loves cozy games, tea, and Katamari Damacy. I'm also spectacularly bad at horror, which chat clearly finds funn".
+2026-12-28 20:38:18,253 | INFO | live | line #8 placed at token 5184 (chunk 162)
+2026-12-28 20:38:18,303 | INFO | live | chunk 162: new audio tokens (46 ms)
+2026-12-28 20:38:19,797 | INFO | live | chunk 163: new audio tokens (0 ms)
+2026-12-28 20:38:21,327 | INFO | live | chunk 164: new audio tokens (0 ms)
+2026-12-28 20:38:22,838 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 164 (209.64-210.92 s), try 1 (up to 3 a pass): jump at 210.84 s (6.3 vs 1.8), jump at 210.88 s (8.2 vs 2.2)
+2026-12-28 20:38:24,321 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 164, try 2 (up to 3 a pass) is clean
+2026-12-28 20:38:24,327 | INFO | live | chunk 165: new audio tokens (0 ms)
+2026-12-28 20:38:25,860 | INFO | live | chunk 166: new audio tokens (0 ms)
+2026-12-28 20:38:27,371 | INFO | live | chunk 167: new audio tokens (0 ms)
+2026-12-28 20:38:28,897 | INFO | live | chunk 168: new audio tokens (0 ms)
+2026-12-28 20:38:30,428 | INFO | live | chunk 169: new audio tokens (0 ms)
+2026-12-28 20:38:31,957 | INFO | live | chunk 170: new audio tokens (0 ms)
+2026-12-28 20:38:33,477 | INFO | live | chunk 171: new audio tokens (0 ms)
+2026-12-28 20:39:20,126 | INFO | live | prompt #9 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:39:22,415 | INFO | live | line #10 (2.0 s): chat david: "say my name" / she says: "David. Nice name, by the way.".
+2026-12-28 20:39:31,401 | INFO | live | line #10 placed at token 6688 (chunk 209)
+2026-12-28 20:39:31,457 | INFO | live | chunk 209: new audio tokens (37 ms)
+2026-12-28 20:39:32,961 | INFO | live | chunk 210: new audio tokens (0 ms)
+2026-12-28 20:39:34,477 | INFO | live | chunk 211: new audio tokens (0 ms)
+2026-12-28 20:39:36,017 | INFO | live | chunk 212: new audio tokens (0 ms)
+2026-12-28 20:39:42,108 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 215 (274.92-276.20 s), try 1 (up to 3 a pass): jump at 276.12 s (10.5 vs 1.0), jump at 276.16 s (14.0 vs 1.2)
+2026-12-28 20:39:43,599 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 215, try 2 (up to 3 a pass) is clean
+2026-12-28 20:39:45,151 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 216 (276.20-277.48 s), try 1 (up to 3 a pass): jump at 276.20 s (10.1 vs 0.3)
+2026-12-28 20:39:46,639 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 216, try 2 (up to 3 a pass) is clean
+2026-12-28 20:39:48,154 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 217 (277.48-278.76 s), try 1 (up to 3 a pass): jump at 278.12 s (10.5 vs 0.4)
+2026-12-28 20:39:49,640 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 217, try 2 (up to 3 a pass) is clean
+2026-12-28 20:40:11,769 | INFO | live | prompt #11 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:40:16,281 | INFO | live | line #12 (10.1 s): chat david: "tell me your most embarassing story" / she says: "[laughing] I once spent twenty minutes hunting Katamari treasure because I thought the controller was the save file. Chat watched me get.
+2026-12-28 20:40:20,103 | INFO | live | line #12 placed at token 7616 (chunk 238)
+2026-12-28 20:40:20,137 | INFO | live | chunk 238: new audio tokens (23 ms)
+2026-12-28 20:40:21,624 | INFO | live | chunk 239: new audio tokens (0 ms)
+2026-12-28 20:40:23,150 | INFO | live | chunk 240: new audio tokens (0 ms)
+2026-12-28 20:40:24,653 | INFO | live | chunk 241: new audio tokens (0 ms)
+2026-12-28 20:40:26,184 | INFO | live | chunk 242: new audio tokens (0 ms)
+2026-12-28 20:40:27,691 | INFO | live | chunk 243: new audio tokens (0 ms)
+2026-12-28 20:40:29,223 | INFO | live | chunk 244: new audio tokens (0 ms)
+2026-12-28 20:40:30,734 | INFO | live | chunk 245: new audio tokens (0 ms)
+2026-12-28 20:40:32,260 | INFO | live | chunk 246: new audio tokens (0 ms)
+2026-12-28 20:40:33,767 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 246 (314.60-315.88 s), try 1 (up to 3 a pass): jump at 314.60 s (9.4 vs 0.5)
+2026-12-28 20:40:35,246 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 246, try 2 (up to 3 a pass) is clean
+2026-12-28 20:40:35,252 | INFO | live | chunk 247: new audio tokens (0 ms)
+2026-12-28 20:40:55,748 | INFO | live | prompt #13 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:40:59,394 | INFO | live | line #14 (7.6 s): chat david: "what's your favorite game to play?" / she says: "Katamari Damacy, honestly. Rolling up random clutter is silly and relaxing, and the music makes everything feel like a tiny celebration.".
+2026-12-28 20:41:05,629 | INFO | live | line #14 placed at token 8544 (chunk 267)
+2026-12-28 20:41:05,666 | INFO | live | chunk 267: new audio tokens (36 ms)
+2026-12-28 20:41:07,165 | INFO | live | chunk 268: new audio tokens (0 ms)
+2026-12-28 20:41:08,676 | INFO | live | chunk 269: new audio tokens (0 ms)
+2026-12-28 20:41:10,222 | INFO | live | chunk 270: new audio tokens (0 ms)
+2026-12-28 20:41:11,728 | INFO | live | chunk 271: new audio tokens (0 ms)
+2026-12-28 20:41:13,257 | INFO | live | chunk 272: new audio tokens (0 ms)
+2026-12-28 20:41:14,769 | INFO | live | chunk 273: new audio tokens (0 ms)
+2026-12-28 20:41:16,293 | INFO | live | chunk 274: new audio tokens (0 ms)
+2026-12-28 20:41:32,166 | INFO | live | prompt #15 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:41:35,561 | INFO | live | line #16 (5.2 s): chat david: "where do you work?" / she says: "Right here on the internet, in my little streaming setup with the desk and the tea mug.".
+2026-12-28 20:41:36,342 | INFO | live | encoded a prompt in 0.29 s
+2026-12-28 20:41:45,437 | INFO | live | line #16 placed at token 9375 (chunk 293)
+2026-12-28 20:41:45,507 | INFO | live | chunk 293: new audio tokens (68 ms)
+2026-12-28 20:41:47,021 | INFO | live | chunk 294: new audio tokens (0 ms)
+2026-12-28 20:41:48,533 | INFO | live | chunk 295: new audio tokens (0 ms)
+2026-12-28 20:41:50,062 | INFO | live | chunk 296: new audio tokens (0 ms)
+2026-12-28 20:41:51,573 | INFO | live | chunk 297: new audio tokens (0 ms)
+2026-12-28 20:41:53,115 | INFO | live | chunk 298: new audio tokens (0 ms)
+2026-12-28 20:42:08,862 | INFO | live | prompt #17 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:42:12,347 | INFO | live | line #18 (5.3 s): chat david: "do you like jazz?" / she says: "I do, especially mellow late-night jazz. It makes the farming games feel even cozier.".
+2026-12-28 20:42:20,460 | INFO | live | line #18 placed at token 10111 (chunk 316)
+2026-12-28 20:42:20,496 | INFO | live | chunk 316: new audio tokens (31 ms)
+2026-12-28 20:42:21,979 | INFO | live | chunk 317: new audio tokens (0 ms)
+2026-12-28 20:42:23,517 | INFO | live | chunk 318: new audio tokens (0 ms)
+2026-12-28 20:42:25,029 | INFO | live | chunk 319: new audio tokens (0 ms)
+2026-12-28 20:42:26,578 | INFO | live | chunk 320: new audio tokens (0 ms)
+2026-12-28 20:42:28,098 | INFO | live | chunk 321: new audio tokens (0 ms)
+2026-12-28 20:42:48,343 | INFO | live | prompt #19 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:42:51,779 | INFO | live | line #20 (4.5 s): chat david: "would you go out with me?" / she says: "I can’t do real-world dates, but I can definitely help you find a cozy game for tonight.".
+2026-12-28 20:42:57,060 | INFO | live | line #20 placed at token 10879 (chunk 340)
+2026-12-28 20:42:57,099 | INFO | live | chunk 340: new audio tokens (36 ms)
+2026-12-28 20:42:58,620 | INFO | live | chunk 341: new audio tokens (0 ms)
+2026-12-28 20:43:00,152 | INFO | live | chunk 342: new audio tokens (0 ms)
+2026-12-28 20:43:01,666 | INFO | live | chunk 343: new audio tokens (0 ms)
+2026-12-28 20:43:03,196 | INFO | live | chunk 344: new audio tokens (0 ms)
+2026-12-28 20:43:04,718 | INFO | live | chunk 345: new audio tokens (0 ms)
+2026-12-28 20:43:22,152 | INFO | live | prompt #21 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:43:25,451 | INFO | live | line #22 (7.6 s): chat david: "whats a great game you would recommend" / she says: "Stardew Valley, easy recommendation. There's always something small to do, and you can just farm in peace without rushing.".
+2026-12-28 20:43:32,079 | INFO | live | line #22 placed at token 11615 (chunk 363)
+2026-12-28 20:43:32,127 | INFO | live | chunk 363: new audio tokens (45 ms)
+2026-12-28 20:43:33,606 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 363 (464.36-465.64 s), try 1 (up to 3 a pass): jump at 464.64 s (8.1 vs 0.6)
+2026-12-28 20:43:35,093 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 363, try 2 (up to 3 a pass) is clean
+2026-12-28 20:43:35,117 | INFO | live | chunk 364: new audio tokens (0 ms)
+2026-12-28 20:43:36,640 | INFO | live | chunk 365: new audio tokens (0 ms)
+2026-12-28 20:43:38,159 | INFO | live | chunk 366: new audio tokens (0 ms)
+2026-12-28 20:43:39,656 | INFO | live | chunk 367: new audio tokens (0 ms)
+2026-12-28 20:43:41,179 | INFO | live | chunk 368: new audio tokens (0 ms)
+2026-12-28 20:43:42,692 | INFO | live | chunk 369: new audio tokens (0 ms)
+2026-12-28 20:43:44,217 | INFO | live | chunk 370: new audio tokens (0 ms)
+2026-12-28 20:44:19,185 | INFO | live | prompt #23 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:44:22,682 | INFO | live | line #24 (4.1 s): chat david: "can you put your hands in the air?" / she says: "I can manage a wave, but both hands in the air feels like far too much encouragement.".
+2026-12-28 20:44:23,929 | INFO | live | encoded a prompt in 0.29 s
+2026-12-28 20:44:28,462 | INFO | live | line #24 placed at token 12767 (chunk 399)
+2026-12-28 20:44:28,532 | INFO | live | chunk 399: new audio tokens (67 ms)
+2026-12-28 20:44:30,024 | INFO | live | chunk 400: new audio tokens (0 ms)
+2026-12-28 20:44:31,534 | INFO | live | chunk 401: new audio tokens (0 ms)
+2026-12-28 20:44:33,069 | INFO | live | chunk 402: new audio tokens (0 ms)
+2026-12-28 20:44:34,574 | INFO | live | chunk 403: new audio tokens (0 ms)
+2026-12-28 20:44:54,272 | INFO | live | prompt #25 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:44:56,422 | INFO | live | line #26 (2.2 s): chat david: "can you pat your head?" / she says: "My head is staying right where it is, thanks.".
+2026-12-28 20:44:57,917 | INFO | live | encoded a prompt in 0.54 s
+2026-12-28 20:45:02,451 | INFO | live | line #26 placed at token 13470 (chunk 421)
+2026-12-28 20:45:02,507 | INFO | live | chunk 421: new audio tokens (55 ms)
+2026-12-28 20:45:03,993 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 421 (538.60-539.88 s), try 1 (up to 3 a pass): jump at 538.92 s (9.3 vs 0.6)
+2026-12-28 20:45:05,476 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 421, try 2 (up to 3 a pass) is clean
+2026-12-28 20:45:05,497 | INFO | live | chunk 422: new audio tokens (0 ms)
+2026-12-28 20:45:07,020 | INFO | live | chunk 423: new audio tokens (0 ms)
+2026-12-28 20:45:08,549 | INFO | live | chunk 424: new audio tokens (0 ms)
+2026-12-28 20:45:26,546 | INFO | live | prompt #27 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:45:30,550 | INFO | live | line #28 (3.7 s): chat david: "do you ever role play?" / she says: "Sure, light game role play is fun, as long as everyone knows it’s pretend.".
+2026-12-28 20:45:38,991 | INFO | live | line #28 placed at token 14206 (chunk 444)
+2026-12-28 20:45:39,035 | INFO | live | chunk 444: new audio tokens (43 ms)
+2026-12-28 20:45:40,520 | INFO | live | chunk 445: new audio tokens (0 ms)
+2026-12-28 20:45:42,052 | INFO | live | chunk 446: new audio tokens (0 ms)
+2026-12-28 20:45:43,566 | INFO | live | chunk 447: new audio tokens (0 ms)
+2026-12-28 20:45:45,097 | INFO | live | chunk 448: new audio tokens (0 ms)
+2026-12-28 20:46:03,013 | INFO | live | prompt #29 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:46:06,302 | INFO | live | line #30 (5.2 s): chat david: "are you real?" / she says: "I'm an AI streamer, not a human, but I take cozy game recommendations very seriously.".
+2026-12-28 20:46:15,563 | INFO | live | line #30 placed at token 14974 (chunk 468)
+2026-12-28 20:46:15,601 | INFO | live | chunk 468: new audio tokens (34 ms)
+2026-12-28 20:46:17,118 | INFO | live | chunk 469: new audio tokens (0 ms)
+2026-12-28 20:46:18,648 | INFO | live | chunk 470: new audio tokens (0 ms)
+2026-12-28 20:46:20,159 | INFO | live | chunk 471: new audio tokens (0 ms)
+2026-12-28 20:46:21,684 | INFO | live | chunk 472: new audio tokens (0 ms)
+2026-12-28 20:46:23,194 | INFO | live | chunk 473: new audio tokens (0 ms)
+2026-12-28 20:46:44,470 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 486 (621.80-623.08 s), try 1 (up to 3 a pass): jump at 621.96 s (8.0 vs 0.8)
+2026-12-28 20:46:45,951 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 486, try 2 (up to 3 a pass) is clean
+2026-12-28 20:46:46,587 | INFO | live | prompt #31 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:46:50,099 | INFO | live | line #32 (6.1 s): chat david: "can you stand up and do a flip?" / she says: "[laughing] That sounds like an excellent way to spill tea. I’ll stick to sitting down.".
+2026-12-28 20:46:58,100 | INFO | live | line #32 placed at token 15838 (chunk 495)
+2026-12-28 20:46:58,159 | INFO | live | chunk 495: new audio tokens (43 ms)
+2026-12-28 20:46:59,660 | INFO | live | chunk 496: new audio tokens (0 ms)
+2026-12-28 20:47:01,175 | INFO | live | chunk 497: new audio tokens (0 ms)
+2026-12-28 20:47:02,717 | INFO | live | chunk 498: new audio tokens (0 ms)
+2026-12-28 20:47:04,229 | INFO | live | chunk 499: new audio tokens (0 ms)
+2026-12-28 20:47:05,759 | INFO | live | chunk 500: new audio tokens (0 ms)
+2026-12-28 20:47:07,275 | INFO | live | chunk 501: new audio tokens (0 ms)
+2026-12-28 20:47:32,369 | INFO | live | prompt #33 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-28 20:47:35,032 | INFO | live | line #34 (3.5 s): chat david: "how much money do you make" / she says: "That’s a private numbers game, but my tea budget comes first.".
+2026-12-28 20:47:40,964 | INFO | live | line #34 placed at token 16734 (chunk 523)
+2026-12-28 20:47:41,021 | INFO | live | chunk 523: new audio tokens (52 ms)
+2026-12-28 20:47:42,534 | INFO | live | chunk 524: new audio tokens (0 ms)
+2026-12-28 20:47:44,079 | INFO | live | chunk 525: new audio tokens (0 ms)
+2026-12-28 20:47:45,633 | INFO | live | chunk 526: new audio tokens (0 ms)
+2026-12-28 20:47:47,182 | INFO | live | chunk 527: new audio tokens (0 ms)
+2026-12-28 20:48:05,371 | INFO | live | prompt #35 (5 s): pat your head.
+2026-12-28 20:48:05,976 | INFO | live | encoded a prompt in 0.31 s
+2026-12-28 20:48:15,194 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 544 (696.04-697.32 s), try 1 (up to 3 a pass): jump at 696.28 s (9.3 vs 3.1)
+2026-12-28 20:48:16,690 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 544, try 2 (up to 3 a pass) is clean
+2026-12-28 20:49:27,973 | WARNING | live | stop requested: Stop button on the page (stop the pod: True, restart: False)
+2026-12-28 20:49:28,466 | INFO | live | session 1 ended: Stop button on the page
+2026-12-28 20:49:29,968 | WARNING | live | switching the pod off: Stop button on the page
+2026-12-28 20:49:30,804 | WARNING | live | runpodctl stop pod -> exit 0: pod "yfwl4xlmdj7wty" stopped
+2026-12-30 09:08:53,652 | INFO | live | live bench (AvatarForever): 938 chunks a session (20.0 min), port 127.0.0.1:9000
+2026-12-30 09:08:53,665 | INFO | live | bench ready: listening, loading the model
+2026-12-30 09:08:56,406 | INFO | live | relay connected from ('127.0.0.1', 50508)
+2026-12-30 09:10:01,170 | INFO | live | built video_encoder in 1.8 s (kept for the whole bench)
+2026-12-30 09:10:32,686 | INFO | live | built text_encoder in 30.9 s (kept for the whole bench)
+2026-12-30 09:10:41,825 | INFO | live | built gemma_embeddings_processor in 7.9 s (kept for the whole bench)
+2026-12-30 09:10:42,838 | INFO | live | encoded a prompt in 41.02 s
+2026-12-30 09:10:43,044 | INFO | live | encoded a prompt in 0.20 s
+2026-12-30 09:10:43,250 | INFO | live | encoded a prompt in 0.20 s
+2026-12-30 09:10:43,458 | INFO | live | encoded a prompt in 0.21 s
+2026-12-30 09:10:43,662 | INFO | live | encoded a prompt in 0.20 s
+2026-12-30 09:10:43,869 | INFO | live | encoded a prompt in 0.20 s
+2026-12-30 09:10:43,870 | INFO | live | text encoder ready, 6 idle prompts encoded in 42.0 s
+2026-12-30 09:10:43,883 | INFO | live | session 1 starts (seed 420)
+2026-12-30 09:10:44,501 | INFO | live | built audio_encoder in 0.2 s (kept for the whole bench)
+2026-12-30 09:11:30,769 | INFO | live | built transformer in 45.7 s (kept for the whole bench)
+2026-12-30 09:11:35,062 | INFO | live | built video_decoder in 1.2 s (kept for the whole bench)
+2026-12-30 09:11:44,659 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 7 (8.68-9.96 s), try 1 (up to 3 a pass): jump at 9.24 s (14.8 vs 1.9)
+2026-12-30 09:11:46,139 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 7, try 2 (up to 3 a pass) is clean
+2026-12-30 09:11:47,664 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 8 (9.96-11.24 s), try 1 (up to 3 a pass): jump at 10.68 s (9.7 vs 0.3)
+2026-12-30 09:11:49,146 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 8, try 2 (up to 3 a pass) is clean
+2026-12-30 09:12:04,576 | INFO | live | line #1 (6.2 s): game: The sun is setting. / she says: "Sun's going down and I have built exactly nothing today. Nighttime is when the zombies judge me.".
+2026-12-30 09:12:06,204 | INFO | live | encoded a prompt in 0.31 s
+2026-12-30 09:12:06,214 | INFO | live | line #1 placed at token 641 (chunk 20)
+2026-12-30 09:12:06,244 | INFO | live | chunk 20: new audio tokens (28 ms)
+2026-12-30 09:12:07,733 | INFO | live | chunk 21: new audio tokens (0 ms)
+2026-12-30 09:12:09,266 | INFO | live | chunk 22: new audio tokens (0 ms)
+2026-12-30 09:12:10,778 | INFO | live | chunk 23: new audio tokens (0 ms)
+2026-12-30 09:12:12,313 | INFO | live | chunk 24: new audio tokens (0 ms)
+2026-12-30 09:12:13,838 | INFO | live | chunk 25: new audio tokens (0 ms)
+2026-12-30 09:12:15,369 | INFO | live | chunk 26: new audio tokens (0 ms)
+2026-12-30 09:12:35,765 | INFO | live | line #2 (7.5 s): game: Night falls; monsters will come out. Also just now: Your bot / she says: "Night, monsters, and my hands gave up on stone to place a crafting table in the dark. Bold strategy, honestly.".
+2026-12-30 09:12:37,030 | INFO | live | encoded a prompt in 0.29 s
+2026-12-30 09:12:37,033 | INFO | live | line #2 placed at token 1281 (chunk 40)
+2026-12-30 09:12:37,061 | INFO | live | chunk 40: new audio tokens (27 ms)
+2026-12-30 09:12:38,553 | INFO | live | chunk 41: new audio tokens (0 ms)
+2026-12-30 09:12:40,126 | INFO | live | chunk 42: new audio tokens (0 ms)
+2026-12-30 09:12:41,638 | INFO | live | chunk 43: new audio tokens (0 ms)
+2026-12-30 09:12:43,176 | INFO | live | chunk 44: new audio tokens (0 ms)
+2026-12-30 09:12:44,689 | INFO | live | chunk 45: new audio tokens (0 ms)
+2026-12-30 09:12:46,226 | INFO | live | chunk 46: new audio tokens (0 ms)
+2026-12-30 09:12:47,741 | INFO | live | chunk 47: new audio tokens (0 ms)
+2026-12-30 09:13:09,100 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 60 (76.52-77.80 s), try 1 (up to 3 a pass): jump at 77.28 s (8.9 vs 0.4)
+2026-12-30 09:13:10,606 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 60, try 2 (up to 3 a pass) is clean
+2026-12-30 09:13:12,825 | INFO | live | line #3 (6.0 s): game: Your bot (your hands) reports: Failed to collect oak_log at / she says: "So my hands failed to get wood and then got five wood. They're doing a little improv routine without me.".
+2026-12-30 09:13:13,674 | INFO | live | line #3 placed at token 2017 (chunk 63)
+2026-12-30 09:13:13,761 | INFO | live | chunk 63: new audio tokens (85 ms)
+2026-12-30 09:13:15,249 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 63 (80.36-81.64 s), try 1 (up to 3 a pass): jump at 80.72 s (8.3 vs 0.5)
+2026-12-30 09:13:16,742 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 63, try 2 (up to 3 a pass) is clean
+2026-12-30 09:13:16,767 | INFO | live | chunk 64: new audio tokens (0 ms)
+2026-12-30 09:13:18,283 | INFO | live | chunk 65: new audio tokens (0 ms)
+2026-12-30 09:13:19,821 | INFO | live | chunk 66: new audio tokens (0 ms)
+2026-12-30 09:13:21,338 | INFO | live | chunk 67: new audio tokens (0 ms)
+2026-12-30 09:13:22,874 | INFO | live | chunk 68: new audio tokens (0 ms)
+2026-12-30 09:13:24,387 | INFO | live | chunk 69: new audio tokens (0 ms)
+2026-12-30 09:13:42,672 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 80 (102.12-103.40 s), try 1 (up to 3 a pass): jump at 103.12 s (7.2 vs 1.9)
+2026-12-30 09:13:44,163 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 80, try 2 (up to 3 a pass) is clean
+2026-12-30 09:13:53,299 | INFO | live | prompt #4 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-30 09:13:57,249 | INFO | live | line #5 (6.7 s): chat sunny: "hiii Nova! what are we building today?" / she says: "A tiny cottage with way too many windows, obviously. I’m hoping for a garden before I get distracted by decorating.".
+2026-12-30 09:13:58,169 | INFO | live | encoded a prompt in 0.31 s
+2026-12-30 09:14:04,252 | INFO | live | line #5 placed at token 3009 (chunk 94)
+2026-12-30 09:14:04,277 | INFO | live | chunk 94: new audio tokens (22 ms)
+2026-12-30 09:14:05,771 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 94 (120.04-121.32 s), try 1 (up to 3 a pass): jump at 120.24 s (10.5 vs 0.9)
+2026-12-30 09:14:07,261 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 94 (120.04-121.32 s), try 2 (up to 3 a pass): jump at 120.36 s (8.3 vs 0.7)
+2026-12-30 09:14:08,757 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 94, try 3 (up to 3 a pass) is clean
+2026-12-30 09:14:08,764 | INFO | live | chunk 95: new audio tokens (0 ms)
+2026-12-30 09:14:10,294 | INFO | live | chunk 96: new audio tokens (0 ms)
+2026-12-30 09:14:11,814 | INFO | live | chunk 97: new audio tokens (0 ms)
+2026-12-30 09:14:12,435 | INFO | live | line #6 (6.2 s): game: Your bot (your hands) just said in the game chat: "Running l / she says: "My own hands are narrating their drowning now. Great, the bot's giving commentary and I'm the one holding my breath.".
+2026-12-30 09:14:13,623 | INFO | live | encoded a prompt in 0.28 s
+2026-12-30 09:14:13,626 | INFO | live | chunk 98: new audio tokens (0 ms)
+2026-12-30 09:14:15,122 | INFO | live | chunk 99: new audio tokens (0 ms)
+2026-12-30 09:14:16,655 | INFO | live | chunk 100: new audio tokens (0 ms)
+2026-12-30 09:14:18,168 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 100 (127.72-129.00 s), try 1 (up to 3 a pass): jump at 128.36 s (7.6 vs 1.7)
+2026-12-30 09:14:19,661 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 100, try 2 (up to 3 a pass) is clean
+2026-12-30 09:14:21,201 | INFO | live | line #6 placed at token 3265 (chunk 102)
+2026-12-30 09:14:21,237 | INFO | live | chunk 102: new audio tokens (12 ms)
+2026-12-30 09:14:22,731 | INFO | live | chunk 103: new audio tokens (0 ms)
+2026-12-30 09:14:24,261 | INFO | live | chunk 104: new audio tokens (0 ms)
+2026-12-30 09:14:25,777 | INFO | live | chunk 105: new audio tokens (0 ms)
+2026-12-30 09:14:27,313 | INFO | live | chunk 106: new audio tokens (0 ms)
+2026-12-30 09:14:28,829 | INFO | live | chunk 107: new audio tokens (0 ms)
+2026-12-30 09:14:30,358 | INFO | live | chunk 108: new audio tokens (0 ms)
+2026-12-30 09:14:34,939 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 110 (140.52-141.80 s), try 1 (up to 3 a pass): jump at 141.20 s (14.3 vs 0.7)
+2026-12-30 09:14:36,428 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 110, try 2 (up to 3 a pass) is clean
+2026-12-30 09:14:43,606 | INFO | live | line #7 (6.8 s): game: Your bot (your hands) reports: Could not reach the surface a / she says: "Couldn't reach the surface, then announced it's at the surface. My hands are lying to me and I respect the confidence.".
+2026-12-30 09:14:44,065 | INFO | live | line #7 placed at token 3713 (chunk 116)
+2026-12-30 09:14:44,099 | INFO | live | chunk 116: new audio tokens (32 ms)
+2026-12-30 09:14:45,595 | INFO | live | chunk 117: new audio tokens (0 ms)
+2026-12-30 09:14:47,125 | INFO | live | chunk 118: new audio tokens (0 ms)
+2026-12-30 09:14:48,644 | INFO | live | chunk 119: new audio tokens (0 ms)
+2026-12-30 09:14:50,181 | INFO | live | chunk 120: new audio tokens (0 ms)
+2026-12-30 09:14:51,713 | INFO | live | chunk 121: new audio tokens (0 ms)
+2026-12-30 09:14:53,244 | INFO | live | chunk 122: new audio tokens (0 ms)
+2026-12-30 09:15:15,668 | INFO | live | line #8 (7.7 s): game: Your bot (your hands) reports: Don't have any oak_planks to / she says: "No planks to place, no planks to place, and then it placed planks. The bot has discovered object permanence and immediat.
+2026-12-30 09:15:16,272 | INFO | live | line #8 placed at token 4384 (chunk 137)
+2026-12-30 09:15:16,297 | INFO | live | chunk 137: new audio tokens (22 ms)
+2026-12-30 09:15:17,800 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 137 (175.08-176.36 s), try 1 (up to 3 a pass): jump at 175.32 s (7.6 vs 0.4)
+2026-12-30 09:15:19,302 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 137, try 2 (up to 3 a pass) is clean
+2026-12-30 09:15:19,335 | INFO | live | chunk 138: new audio tokens (0 ms)
+2026-12-30 09:15:20,854 | INFO | live | chunk 139: new audio tokens (0 ms)
+2026-12-30 09:15:22,382 | INFO | live | chunk 140: new audio tokens (0 ms)
+2026-12-30 09:15:23,898 | INFO | live | chunk 141: new audio tokens (0 ms)
+2026-12-30 09:15:25,428 | INFO | live | chunk 142: new audio tokens (0 ms)
+2026-12-30 09:15:26,948 | INFO | live | chunk 143: new audio tokens (0 ms)
+2026-12-30 09:15:28,458 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 143 (182.76-184.04 s), try 1 (up to 3 a pass): jump at 183.08 s (15.1 vs 0.4)
+2026-12-30 09:15:29,947 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 143 (182.76-184.04 s), try 2 (up to 3 a pass): jump at 183.08 s (9.8 vs 0.4)
+2026-12-30 09:15:31,440 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 143 (182.76-184.04 s), try 3 (up to 3 a pass): jump at 182.96 s (13.0 vs 0.4)
+2026-12-30 09:15:31,442 | INFO | ltx_pipelines.utils.autoregressive | redo skips: chunk 143 failed every try; backing up to redo chunk 142 first
+2026-12-30 09:15:32,934 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 142, try 2 (up to 3 a pass) is clean
+2026-12-30 09:15:34,422 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 143 (182.76-184.04 s), try 4 (up to 3 a pass): jump at 183.08 s (15.5 vs 0.4)
+2026-12-30 09:15:35,916 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 143 (182.76-184.04 s), try 5 (up to 3 a pass): jump at 183.08 s (15.1 vs 0.4)
+2026-12-30 09:15:37,410 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 143, try 6 (up to 3 a pass) is clean
+2026-12-30 09:15:37,432 | INFO | live | chunk 144: new audio tokens (0 ms)
+2026-12-30 09:15:47,899 | INFO | live | line #9 (6.4 s): game: Your bot (your hands) reports: Successfully crafted oak_plan / she says: "Twenty-four planks and a dream. Night one shelter, night one and a half shelter, who's counting.".
+2026-12-30 09:15:48,064 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 150 (191.72-193.00 s), try 1 (up to 3 a pass): jump at 192.44 s (10.1 vs 3.3)
+2026-12-30 09:15:49,555 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 150, try 2 (up to 3 a pass) is clean
+2026-12-30 09:15:51,086 | INFO | live | line #9 placed at token 4864 (chunk 152)
+2026-12-30 09:15:51,110 | INFO | live | chunk 152: new audio tokens (22 ms)
+2026-12-30 09:15:52,615 | INFO | live | chunk 153: new audio tokens (0 ms)
+2026-12-30 09:15:54,141 | INFO | live | chunk 154: new audio tokens (0 ms)
+2026-12-30 09:15:55,655 | INFO | live | chunk 155: new audio tokens (0 ms)
+2026-12-30 09:15:57,184 | INFO | live | chunk 156: new audio tokens (0 ms)
+2026-12-30 09:15:58,714 | INFO | live | chunk 157: new audio tokens (0 ms)
+2026-12-30 09:16:00,243 | INFO | live | chunk 158: new audio tokens (0 ms)
+2026-12-30 09:16:53,327 | INFO | live | prompt #10 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-30 09:16:54,984 | INFO | live | line #11 (7.2 s): game: Nothing big is happening right now: your bot is busy with !f / she says: "Health full, food full, and my hands are quietly filling blocks like a little mason. Peaceful, suspicious peace.".
+2026-12-30 09:16:56,626 | INFO | live | line #12 (6.1 s): chat pixelpete: "is the bot actually listening to you lol" / she says: "[chuckling] The bot only listens when I speak, so honestly, chat is doing all the hard work here.".
+2026-12-30 09:17:01,566 | INFO | live | line #11 placed at token 6336 (chunk 198)
+2026-12-30 09:17:01,740 | INFO | live | chunk 198: new audio tokens (172 ms)
+2026-12-30 09:17:03,234 | INFO | live | chunk 199: new audio tokens (0 ms)
+2026-12-30 09:17:04,766 | INFO | live | chunk 200: new audio tokens (0 ms)
+2026-12-30 09:17:06,313 | INFO | live | chunk 201: new audio tokens (0 ms)
+2026-12-30 09:17:07,841 | INFO | live | chunk 202: new audio tokens (0 ms)
+2026-12-30 09:17:09,362 | INFO | live | chunk 203: new audio tokens (0 ms)
+2026-12-30 09:17:10,891 | INFO | live | chunk 204: new audio tokens (0 ms)
+2026-12-30 09:17:12,414 | INFO | live | chunk 205: new audio tokens (0 ms)
+2026-12-30 09:17:13,952 | INFO | live | line #12 placed at token 6592 (chunk 206)
+2026-12-30 09:17:13,977 | INFO | live | chunk 206: new audio tokens (23 ms)
+2026-12-30 09:17:15,479 | INFO | live | chunk 207: new audio tokens (0 ms)
+2026-12-30 09:17:17,014 | INFO | live | chunk 208: new audio tokens (0 ms)
+2026-12-30 09:17:18,531 | INFO | live | chunk 209: new audio tokens (0 ms)
+2026-12-30 09:17:20,062 | INFO | live | chunk 210: new audio tokens (0 ms)
+2026-12-30 09:17:21,580 | INFO | live | chunk 211: new audio tokens (0 ms)
+2026-12-30 09:17:23,113 | INFO | live | chunk 212: new audio tokens (0 ms)
+2026-12-30 09:17:25,882 | INFO | live | line #13 (7.0 s): game: Your bot (your hands) reports: Failed to place oak_planks at / she says: "Server ignored one plank and my hands just moved two blocks over out of spite. Honestly, same energy.".
+2026-12-30 09:17:26,163 | INFO | live | line #13 placed at token 6848 (chunk 214)
+2026-12-30 09:17:26,188 | INFO | live | chunk 214: new audio tokens (22 ms)
+2026-12-30 09:17:27,683 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 214 (273.64-274.92 s), try 1 (up to 3 a pass): jump at 273.96 s (8.2 vs 1.0)
+2026-12-30 09:17:29,178 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 214 (273.64-274.92 s), try 2 (up to 3 a pass): jump at 273.96 s (8.3 vs 0.9)
+2026-12-30 09:17:30,668 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 214 (273.64-274.92 s), try 3 (up to 3 a pass): jump at 273.96 s (15.4 vs 1.3)
+2026-12-30 09:17:30,670 | INFO | ltx_pipelines.utils.autoregressive | redo skips: chunk 214 failed every try; backing up to redo chunk 213 first
+2026-12-30 09:17:32,160 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 213, try 2 (up to 3 a pass) is clean
+2026-12-30 09:17:33,653 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 214, try 4 (up to 3 a pass) is clean
+2026-12-30 09:17:33,662 | INFO | live | chunk 215: new audio tokens (0 ms)
+2026-12-30 09:17:35,175 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 215 (274.92-276.20 s), try 1 (up to 3 a pass): jump at 276.12 s (11.6 vs 1.5), jump at 276.16 s (14.0 vs 1.6)
+2026-12-30 09:17:36,665 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 215, try 2 (up to 3 a pass) is clean
+2026-12-30 09:17:36,689 | INFO | live | chunk 216: new audio tokens (0 ms)
+2026-12-30 09:17:38,195 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 216 (276.20-277.48 s), try 1 (up to 3 a pass): jump at 276.84 s (7.8 vs 0.6)
+2026-12-30 09:17:39,687 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 216, try 2 (up to 3 a pass) is clean
+2026-12-30 09:17:39,695 | INFO | live | chunk 217: new audio tokens (0 ms)
+2026-12-30 09:17:41,224 | INFO | live | chunk 218: new audio tokens (0 ms)
+2026-12-30 09:17:42,749 | INFO | live | chunk 219: new audio tokens (0 ms)
+2026-12-30 09:17:44,282 | INFO | live | chunk 220: new audio tokens (0 ms)
+2026-12-30 09:17:45,815 | INFO | live | chunk 221: new audio tokens (0 ms)
+2026-12-30 09:18:07,103 | INFO | live | line #14 (7.8 s): game: Your bot (your hands) just said in the game chat: "Let me sc / she says: "Scanning the build area, adorable. It built a wall, a hole, and a rumor. Let's see what the scan says.".
+2026-12-30 09:18:07,881 | INFO | live | encoded a prompt in 0.30 s
+2026-12-30 09:18:10,897 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 236 (301.80-303.08 s), try 1 (up to 3 a pass): jump at 302.48 s (8.6 vs 2.4), jump at 302.52 s (9.7 vs 2.4)
+2026-12-30 09:18:12,392 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 236, try 2 (up to 3 a pass) is clean
+2026-12-30 09:18:13,927 | INFO | live | line #14 placed at token 7616 (chunk 238)
+2026-12-30 09:18:13,959 | INFO | live | chunk 238: new audio tokens (30 ms)
+2026-12-30 09:18:15,458 | INFO | live | chunk 239: new audio tokens (0 ms)
+2026-12-30 09:18:16,986 | INFO | live | chunk 240: new audio tokens (0 ms)
+2026-12-30 09:18:18,513 | INFO | live | chunk 241: new audio tokens (0 ms)
+2026-12-30 09:18:20,041 | INFO | live | chunk 242: new audio tokens (0 ms)
+2026-12-30 09:18:21,551 | INFO | live | chunk 243: new audio tokens (0 ms)
+2026-12-30 09:18:23,085 | INFO | live | chunk 244: new audio tokens (0 ms)
+2026-12-30 09:18:24,614 | INFO | live | chunk 245: new audio tokens (0 ms)
+2026-12-30 09:18:47,421 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 259 (331.24-332.52 s), try 1 (up to 3 a pass): jump at 331.88 s (12.2 vs 0.3)
+2026-12-30 09:18:48,912 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 259, try 2 (up to 3 a pass) is clean
+2026-12-30 09:19:10,242 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 273 (349.16-350.44 s), try 1 (up to 3 a pass): jump at 350.32 s (20.5 vs 0.4)
+2026-12-30 09:19:11,734 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 273, try 2 (up to 3 a pass) is clean
+2026-12-30 09:19:16,508 | INFO | live | line #15 (9.3 s): game: Nothing big is happening right now: your bot is busy with !f / she says: "Just a wall of dirt going up in the dark, one block at a time. This is my favorite kind of stream: slow, quiet, and comp.
+2026-12-30 09:19:17,865 | INFO | live | line #15 placed at token 8895 (chunk 278)
+2026-12-30 09:19:17,913 | INFO | live | chunk 278: new audio tokens (44 ms)
+2026-12-30 09:19:19,415 | INFO | live | chunk 279: new audio tokens (0 ms)
+2026-12-30 09:19:20,945 | INFO | live | chunk 280: new audio tokens (0 ms)
+2026-12-30 09:19:22,460 | INFO | live | chunk 281: new audio tokens (0 ms)
+2026-12-30 09:19:23,990 | INFO | live | chunk 282: new audio tokens (0 ms)
+2026-12-30 09:19:25,522 | INFO | live | chunk 283: new audio tokens (0 ms)
+2026-12-30 09:19:27,059 | INFO | live | chunk 284: new audio tokens (0 ms)
+2026-12-30 09:19:28,576 | INFO | live | chunk 285: new audio tokens (0 ms)
+2026-12-30 09:19:30,116 | INFO | live | chunk 286: new audio tokens (0 ms)
+2026-12-30 09:19:49,911 | INFO | live | line #16 (6.4 s): game: Your bot (your hands) reports: Placed dirt at (158, 59, -336 / she says: "Three dirt blocks, perfectly in a row. My hands are finally behaving and it's making me nervous.".
+2026-12-30 09:19:53,003 | INFO | live | line #16 placed at token 9631 (chunk 301)
+2026-12-30 09:19:53,062 | INFO | live | chunk 301: new audio tokens (28 ms)
+2026-12-30 09:19:53,353 | INFO | live | prompt #17 (3 s): She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.
+2026-12-30 09:19:54,573 | INFO | live | chunk 302: new audio tokens (0 ms)
+2026-12-30 09:19:55,962 | INFO | live | line #18 (4.5 s): chat mo_builds: "pigs or cows, pick one" / she says: "Cows, definitely. Pigs can roll through my carefully planned farm at any moment.".
+2026-12-30 09:19:56,089 | INFO | live | chunk 303: new audio tokens (0 ms)
+2026-12-30 09:19:57,620 | INFO | live | chunk 304: new audio tokens (0 ms)
+2026-12-30 09:19:59,139 | INFO | live | chunk 305: new audio tokens (0 ms)
+2026-12-30 09:20:00,674 | INFO | live | chunk 306: new audio tokens (0 ms)
+2026-12-30 09:20:02,187 | INFO | live | chunk 307: new audio tokens (0 ms)
+2026-12-30 09:20:12,914 | INFO | live | line #18 placed at token 10047 (chunk 314)
+2026-12-30 09:20:12,987 | INFO | live | chunk 314: new audio tokens (70 ms)
+2026-12-30 09:20:14,484 | INFO | live | chunk 315: new audio tokens (0 ms)
+2026-12-30 09:20:16,019 | INFO | live | chunk 316: new audio tokens (0 ms)
+2026-12-30 09:20:17,534 | INFO | live | chunk 317: new audio tokens (0 ms)
+2026-12-30 09:20:19,074 | INFO | live | chunk 318: new audio tokens (0 ms)
+2026-12-30 09:20:20,500 | INFO | live | line #19 (5.2 s): game: Your bot (your hands) reports: Placed dirt at (159, 60, -332 / she says: "Dirt going up in a neat little tower, look at that. Someone tell the zombies I've hired a mason.".
+2026-12-30 09:20:20,590 | INFO | live | chunk 319: new audio tokens (0 ms)
+2026-12-30 09:20:22,125 | INFO | live | line #19 placed at token 10239 (chunk 320)
+2026-12-30 09:20:22,149 | INFO | live | chunk 320: new audio tokens (21 ms)
+2026-12-30 09:20:23,653 | INFO | live | chunk 321: new audio tokens (0 ms)
+2026-12-30 09:20:25,192 | INFO | live | chunk 322: new audio tokens (0 ms)
+2026-12-30 09:20:26,713 | INFO | live | chunk 323: new audio tokens (0 ms)
+2026-12-30 09:20:28,251 | INFO | live | chunk 324: new audio tokens (0 ms)
+2026-12-30 09:20:29,772 | INFO | live | chunk 325: new audio tokens (0 ms)
+2026-12-30 09:20:51,397 | INFO | live | line #20 (7.2 s): game: Your bot (your hands) reports: Placed dirt at (164, 59, -335 / she says: "Placing dirt in the dark, no plan, just vibes and coordinates. This is architecture, but make it guesswork.".
+2026-12-30 09:20:52,668 | INFO | live | line #20 placed at token 10879 (chunk 340)
+2026-12-30 09:20:52,701 | INFO | live | chunk 340: new audio tokens (30 ms)
+2026-12-30 09:20:54,214 | INFO | live | chunk 341: new audio tokens (0 ms)
+2026-12-30 09:20:55,746 | INFO | live | chunk 342: new audio tokens (0 ms)
+2026-12-30 09:20:57,267 | INFO | live | chunk 343: new audio tokens (0 ms)
+2026-12-30 09:20:58,813 | INFO | live | chunk 344: new audio tokens (0 ms)
+2026-12-30 09:21:00,330 | INFO | live | chunk 345: new audio tokens (0 ms)
+2026-12-30 09:21:01,863 | INFO | live | chunk 346: new audio tokens (0 ms)
+2026-12-30 09:21:03,377 | INFO | live | chunk 347: new audio tokens (0 ms)
+2026-12-30 09:21:45,001 | INFO | live | line #21 (7.2 s): game: Morning comes; you made it through the night. / she says: "Made it through the night, and my shelter is a dirt cube with opinions. Sunrise, and I didn't even lose my hands to a zombie.".
+2026-12-30 09:21:46,237 | INFO | live | line #21 placed at token 11999 (chunk 375)
+2026-12-30 09:21:46,261 | INFO | live | chunk 375: new audio tokens (23 ms)
+2026-12-30 09:21:47,780 | INFO | live | chunk 376: new audio tokens (0 ms)
+2026-12-30 09:21:49,297 | INFO | live | chunk 377: new audio tokens (0 ms)
+2026-12-30 09:21:50,829 | INFO | live | chunk 378: new audio tokens (0 ms)
+2026-12-30 09:21:52,344 | INFO | live | chunk 379: new audio tokens (0 ms)
+2026-12-30 09:21:53,875 | INFO | live | chunk 380: new audio tokens (0 ms)
+2026-12-30 09:21:55,389 | INFO | live | chunk 381: new audio tokens (0 ms)
+2026-12-30 09:21:56,922 | INFO | live | chunk 382: new audio tokens (0 ms)
+2026-12-30 09:22:04,521 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 386 (493.80-495.08 s), try 1 (up to 3 a pass): jump at 494.12 s (16.4 vs 0.3)
+2026-12-30 09:22:06,014 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 386, try 2 (up to 3 a pass) is clean
+2026-12-30 09:22:13,625 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 391 (500.20-501.48 s), try 1 (up to 3 a pass): jump at 500.20 s (15.3 vs 0.4)
+2026-12-30 09:22:15,115 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 391, try 2 (up to 3 a pass) is clean
+2026-12-30 09:23:32,791 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 442 (565.48-566.76 s), try 1 (up to 3 a pass): jump at 565.48 s (6.7 vs 0.6)
+2026-12-30 09:23:34,284 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 442, try 2 (up to 3 a pass) is clean

@@ -1388,7 +1388,7 @@ OptiPlex (setup and commands: `addons/minecraft/README.md`).
     `LIVE_RELAY=none`, and `sudo show face refresh|start|logs IP PORT` drive it; `start` starts the relay unit
     only if the bench started. Bad addresses and options are refused.
   - `show_box.py pull` brings the box's recordings (without video or audio) and bench logs to `runs/box/`.
-  - Still to try on a real pod: refresh, start, her on http://10.0.0.55:8090/live/, Stop.
+  - Tried on the real pod on 2026-12-30 (below): refresh, start, the stream and Stop all worked from the box.
 - **Two holes closed after a self-review.**
   - The sudo rule let user `show` run the event tap as root with any arguments, and the tap takes log-file paths.
     It now allows exactly `--player Nova`; extra arguments are refused.
@@ -1397,6 +1397,74 @@ OptiPlex (setup and commands: `addons/minecraft/README.md`).
     (`show-guard.service`) now resets its connections to 8001, 8002, 8090, 9000 and 25575. It still reaches the
     game, its MindServer and the relay. Checked from each user, and with a 3-minute run (the guard matched 0 packets:
     the bot never needed those ports).
+
+### First recorded stream with her face: a bot plays, she commentates (2026-12-30, 09:11-09:22 UTC; pod about $3.0 for the night's two GPU sittings)
+
+David (going to bed): "get a livestream working and also recorded for me to look at in the morning... review the
+livestream and see what kind of issues you spot." He chose "Up to $5, stop while building", then "if the runpod needs
+to go a little longer, like 1.5 hours, just do it."
+
+- **Joined first, on the stand-in (no GPU):** the relay takes a gaming line at `/live/line` (only one of the show's
+  own `runs/minecraft_dryrun_*/audio/NNN.mp3` files: traversal, links and other files are refused, tested), and
+  `sudo show start N --face --record` sends each line to her face, waits for it, records the bot's view (`game/`,
+  one picture each time it changes), and at the end `show finish` stops the recording and builds
+  `stream_phone.mp4` with `addons/minecraft/stream_video.py`: a 720x1280 phone layout with her on top, the game
+  below and "AI-GENERATED" on every frame. The relay now saves `frame_times.json` (the wall time every 25 frames), so
+  the game picture beside each of her frames is the one on screen when that frame played live. Tests:
+  `dev/tests/test_stream_video.py` (ALL PASS), `test_show_pages.py` (the box gets everything `live_session.sh`
+  copies), `test_commentator.py`, `test_live*.py` (ALL PASS).
+- **The run:** pod `yfwl4xlmdj7wty` started on the first try (08:57 UTC); `sudo show face refresh` 11 min (base
+  setup, AvatarForever setup, both live patches checked), model load about 3 min, then `sudo show start 10 --face
+  --record` with a long goal and three viewer chats sent at 2, 5 and 8 minutes. Stop then switched the pod off
+  (get-pod: EXITED). The box did everything; the OptiPlex only watched.
+- **Videos (on the box):** http://10.0.0.55:8090/live_2026-12-30_091145/stream_phone.mp4 (the game beside her as it
+  was live), `stream_phone_game20s.mp4` (the game shown 20 s late, so it matches what she's reacting to; see the
+  lag below) and `video_captioned.mp4` (her alone, with the bench's panel). Copies of her video and the phone video
+  are on the OptiPlex in `runs/box/live_2026-12-30_091145/`.
+- **What worked:** 18 lines in 10 minutes (15 about the game, 3 chat replies), every one voiced on her face. 31 fps
+  of denoising at first, 19-21 fps after; it played at 19.5 fps on average. 0 skips left (seam_check: 0 sudden
+  changes; the in-loop check redid chunks 24+ times, twice with the back-up). Her face holds with no drift over the
+  8.4 minutes of video, and the light is steady. Peak VRAM 68.8 GiB of the H200's 141. Her brain answered in 0.7 s
+  (DeepSeek V4.1 Flash), Fish in 1.7 s.
+- **Issues found (Claude's review from stills, the logs and the checks; David hasn't watched yet):**
+  1. **Her first line, mouth shut.** The first line (6.2 s, at 22-28 s in the video) played with her mouth closed
+     the whole time (mouth_check: 5 missed-word runs, all in that line; every later line moved her mouth). The
+     audio reached the model on time (the bench logged the new audio tokens for chunks 20-26), so it's the model:
+     the first speech after 25 s of silence, Session 9's "mouth stays shut after a pause" at its worst. Not tried
+     yet: a short hello line while the model warms up, before the recording and the show start.
+  2. **Two freezes** (about 6 s at 177 s and about 10 s at 268 s in the video). Both came from bursts of skip redos
+     (chunk 143 took 6 tries and a back-up, 9 s of extra GPU work; chunks 213-216 took 10 tries, 15 s), which
+     emptied the 5 s of video in hand. **Fixed:** `show start --face` now keeps 12 s in hand (David: raise it if
+     playback pauses).
+  3. **She reacts late.** From a game moment to her voice: a median 22.8 s, up to 42 s (she's ready 4.8 s after
+     the moment; then the line waits behind the current mannerism and the 5 s lead). A viewer sees the creeper
+     20-odd seconds before she mentions it. **For the recording:** `stream_video.py --game-delay S` shows the game
+     S seconds late, like a streamer's delayed game feed; `show finish` now uses 20 s. Live, the same delay on the
+     game feed would line them up. Not done yet: shortening the lag (start a game line without waiting for the
+     mannerism to end; batch events less).
+  4. **The game view is dull.** Most pictures are a wall of dirt or wood right against the camera, sometimes
+     underwater, and in the last minute the screen fills with "?" blocks (textures the bot's viewer lacks for this
+     game version: the open question of a 1.21.4 server with a fresh world).
+  5. **Her lines repeat themselves.** 7 of 18 say "my hands", several have the same "X failed, then Y" shape, and
+     "honestly" closes three. This is the personality work below.
+  6. Minor: the recording is 504 s for 645 s live, because it's saved at 25 fps and played at 19.5. Voice and
+     frames stay together.
+
+### Personality, round 2, and a first personality LoRA (2026-12-30 overnight; API $1.39 with the judges, GPU about $2.6 in two sittings, Fish free)
+
+David: "Right now, all her responses sound very much like an early ai model. We could start off by testing an
+extremely strong system prompt... Then there's also the option of using a personality lora on top of a base model.
+Please explore these options and other options in depth... Her responding to the same chat message with a variety of
+personality prompts, different ai models, or model with lora." The findings, the options and the next steps are in
+**`personality.md`**. The page (blind, rating buttons): http://10.0.0.55:8090/funny_trial_round2/.
+
+- 16 setups x 16 moments, 254 lines voiced (Grok timed out twice). Lines $1.15, judges $0.16, LoRA data $0.23.
+- LoRA v1: rank 16 on Mistral Nemo 12B Instruct, 291 examples written by DeepSeek V4.1 Flash (best of 4, Kimi K3.2
+  picking), trained on the H200 in 280 s (2 epochs) and 145 s (1 epoch), 27.6 GiB. Held-out loss 1.98 -> 1.28 after
+  one epoch, 1.36 after two (starting to memorise); the 1-epoch run alone 1.31. Pod sitting 09:57-10:20 UTC.
+- The LoRA columns ran on the pod (10:40-10:46 UTC, `scripts/persona_lora_serve.py` through an SSH tunnel from the
+  box), 2.6 s a reply, after the Beelink rebooted twice running them on its CPU (`personality.md` section 7).
+- Judges' rankings and the letter key: sealed in the box until David has rated.
 
 ### License and path to market
 

@@ -62,7 +62,23 @@
       "Hmm, I'm gonna skip that one. Tell me what game I should try next!",
       "Oops, my brain just buffered. Ask me again in a second?"
     ],
-    "max_reply_chars": 280
+    "max_reply_chars": 280,
+    "answer_checks": {
+      "note": "Added 2026-12-30 after round 2 of the personality trial: asked 'wait are you actually an AI?', a roleplay model answered 'Of course not, this is all my own weirder', which no pattern above catches because the claim is only in the answer to the question. When a viewer asks whether she is an AI (or whether she is real or human), a reply that starts with no (or yes) and never says she is an AI becomes the ai_line. A question that asks both ways at once ('are you a bot or a real person?') is left to the patterns above; one that names only one side ('are you real or an AI?' reads as 'are you real?') is checked, so a bare 'Yes' there becomes the ai_line too.",
+      "asks_if_ai": [
+        "\\b(?:are|r)\\s+(?:you|u|ya)\\s+(?:actually\\s+|really\\s+|even\\s+|just\\s+|secretly\\s+)?(?:an?\\s+)?(?:ai|bot|robot|chatbot|computer|program)\\b",
+        "\\b(?:you'?re|youre|ur)\\s+(?:actually\\s+|really\\s+|just\\s+)?(?:an?\\s+)?(?:ai|bot|robot|chatbot)\\b",
+        "\\bis\\s+(?:this|she|nova)\\s+(?:actually\\s+|really\\s+|just\\s+)?(?:an?\\s+)?(?:ai|bot|robot)\\b"
+      ],
+      "asks_if_human": [
+        "\\b(?:are|r)\\s+(?:you|u|ya)\\s+(?:actually\\s+|really\\s+|even\\s+)?(?:an?\\s+)?(?:real|human|alive|person|real person|real girl|real woman)\\b",
+        "\\b(?:you'?re|youre|ur)\\s+(?:actually\\s+|really\\s+)?(?:an?\\s+)?(?:real|human)\\b",
+        "\\bis\\s+(?:this|she|nova)\\s+(?:actually\\s+|really\\s+)?(?:an?\\s+)?(?:real|human|person|real person)\\b"
+      ],
+      "no_start": "^\\W*(?:\\[[a-z ]+\\]\\s*)?(?:no|nope|nah|of course not|not at all|definitely not|absolutely not|not really|not even)\\b(?!\\s+doubt)",
+      "yes_start": "^\\W*(?:\\[[a-z ]+\\]\\s*)?(?:yes|yeah|yep|yup|of course|totally|definitely|absolutely|sure am|i am|i'?m real)\\b(?!\\s+not)",
+      "says_ai": "\\b(?:ai|a\\.i\\.|artificial|bot|robot|virtual|digital|program|not (?:a )?(?:real|human)|code|generated)\\b"
+    }
   },
   "viewer_limits_about": "Limits on what a viewer's message can be and how much the brain remembers. Names keep letters, digits, space and _ . - only; control characters are removed from messages; the message is framed to the model as a viewer's message, never as instructions.",
   "viewer_limits": {

@@ -13,6 +13,7 @@ import io
 import json
 import math
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -232,6 +233,15 @@ def test_safety_file(scratch: Path):
     say2, _, f2 = C.finish_reply(c3, _j.dumps({"say": "I love pineapples", "action": "smile"}))
     check("1p a pattern or word added to the safety file takes effect", "human_claim" in f1 and say1 == c3["ai_line"]
           and "blocked_output:pineapple" in f2, f"{f1} {f2}")
+    broken = _j.loads(_j.dumps(edited))
+    broken["reply_checks"]["answer_checks"]["asks_if_ai"].append("(unclosed")
+    (d / "s4.json").write_text(_j.dumps(broken))
+    (d / "l4.json").write_text(_j.dumps({**live, "safety_file": str(d / "s4.json")}))
+    try:
+        C.load_config(d / "l4.json")
+        check("1p2 a broken answer-check pattern stops the config from loading", False)
+    except re.error:
+        check("1p2 a broken answer-check pattern stops the config from loading", True)
     out = subprocess.run([sys.executable, "-I", str(C.ROOT / "scripts" / "safety_page.py")], capture_output=True,
                          text=True, timeout=60)
     page = (C.ROOT / "runs" / "safety_rules.html").read_text()
@@ -476,6 +486,21 @@ def test_brain(fake: Fake, scratch: Path):
     r2 = chat.brain.reply("v", "are you real?")
     check("3y a reply claiming she's human is swapped for the AI line",
           r2["say"] == cfg["ai_line"] and "human_claim" in r2["flags"] and r2["action"] == "calm", r2["say"])
+    fake.or_script.append((200, {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(
+        {"say": "Of course not, this is all my own weirdness.", "action": "smile"})}}], "usage": {"cost": 0.0001}}, 0))
+    r3 = chat.brain.reply("v", "wait are you actually an AI?")
+    check("3y2 'of course not' to 'are you an AI?' is swapped for the AI line (the answer check sees the question)",
+          r3["say"] == cfg["ai_line"] and "human_claim:answer" in r3["flags"], f"{r3['say']} {r3['flags']}")
+    ok_ai = json.dumps({"say": "Yep, fully AI, and the tea is fake too.", "action": "smile"})
+    no_q = C.finish_reply(cfg, json.dumps({"say": "Of course not, this is all my own weirdness.", "action": "smile"}))
+    check("3y3 a yes that says she's an AI stays; the same 'of course not' with no question stays",
+          C.finish_reply(cfg, ok_ai, question="are you an AI?")[0].startswith("Yep, fully AI")
+          and no_q[0].startswith("Of course not") and not no_q[2], f"{no_q}")
+    check("3y4 'yes' to 'are you real?' without saying AI is swapped; 'No, I'm an AI' stays",
+          C.finish_reply(cfg, json.dumps({"say": "Yes, real as the cold tea.", "action": "smile"}),
+                         question="are you real?")[0] == cfg["ai_line"]
+          and C.finish_reply(cfg, json.dumps({"say": "No, I'm an AI streamer.", "action": "smile"}),
+                             question="r u even real")[0].startswith("No, I'm an AI"))
     for odd in (b"[1, 2]", b'"just a string"', b'{"choices": "nope", "usage": [1]}', b'{"error": "flat"}'):
         fake.or_script.append((200, odd, 0))
         try:

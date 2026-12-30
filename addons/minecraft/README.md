@@ -83,7 +83,15 @@ sudo show logs                                     # follow her lines
 sudo show stop                                     # stop her and the bot (the page is still written)
 sudo show face fake                                # her face bench with the stand-in model, at http://10.0.0.55:8090/live/
 sudo show face stop
+sudo show start 10 --face --record                 # with her face (the bench running): each line goes to her face,
+                                                   # the bot's view and her video are recorded; at the end
+                                                   # stream_phone.mp4 (phone layout, the game 20 s late) is built
 ```
+
+With `--face`, each line goes to the relay's `/live/line` (only the show's own line mp3s are accepted), the show
+waits for it to air, and 12 s of her video are kept in hand (5 s froze her twice on 2026-12-30). `show finish` builds
+the phone video with `addons/minecraft/stream_video.py --game-delay 20`: her lines aired a median 23 s after the
+game moment they were about, so the game panel is shown 20 s late, like a streamer's delayed game feed.
 
 Watch at http://10.0.0.55:8090/. After a change on the OptiPlex: `python3 -I addons/minecraft/show_box.py push`
 (and `install` if a service or `box/show.sh` changed); after runs, `pull` before committing.
@@ -95,8 +103,15 @@ checked), Mindcraft (tag and commit checked, then npm install), the show's tools
 show user, its keys, its code and services. Each step is skipped if already done. The script as a whole hasn't
 been run on a fresh box yet.
 
-## Known issues (2026-12-29)
+## Known issues (2026-12-29; updated 2026-12-30)
 
+- **The Beelink rebooted twice on 2026-12-30 under a sustained all-core load** (llama.cpp running a 12B model on
+  14 and then 10 threads; memory and CPU temperature were fine). Until its cooling or power is checked, don't run
+  CPU language models in the box. The show itself is a lighter load.
+- On 2026-12-30 her first line with her face played with her mouth shut (the first speech after 25 s of silence);
+  every later line was fine. To try: a short hello while the model warms up, before the recording starts.
+- She reacts slowly (a median 23 s from a game moment to her voice). The recording hides it with the 20 s game
+  delay; the lag itself still needs shortening (don't wait for a mannerism to end before a game line).
 - The bot's in-game chat narrates everything. On stream it should be off, so every word is hers.
 - With no goal, the bot waits out the night in a hole. The director should give it goals (planned).
 - Mindcraft has no lockfile upstream. npm wrote one here, but the bot runs third-party npm code; it's sandboxed

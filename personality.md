@@ -1,0 +1,172 @@
+# Her personality: what we tried, what we learned, what's next
+
+Started 2026-12-30, overnight. David: "Right now, all her responses sound very much like an early ai model... This
+will be an absolute game changer if we can nail it. Streamers are mainly judged by their looks and personality."
+The aim is funny and witty, with the energy of the AI streamers people love, but in her own voice (not a copy of
+anyone).
+
+**Listen and rate first:** http://10.0.0.55:8090/funny_trial_round2/ (on the Beelink). 16 moments (12 chats, 4
+game moments), each answered by 16 setups in her Fish voice. The page is blind: each setup has a letter, and which
+letter is which stays hidden until you've rated. Your ratings are what decides this. Two AI judges (Gemini 3.8
+Flash and Qwen4 Max) rank the same lines, and their rankings stay sealed until you've rated too.
+
+## 1. The setups on the page
+
+Cost and speed are per line, measured tonight. "Examples" means 12 made-up example exchanges placed before the
+stream, so the model copies the style rather than being told about it.
+
+| Setup | Model | How she's told who she is | Cost per line | Typical wait |
+|---|---|---|---|---|
+| Live now | Mistral 5 Nano | the live persona (`inputs/live_chat.json`) | $0.0001 | 1.3 s |
+| DeepSeek, round 1 | DeepSeek V4.1 Flash | round 1's persona | $0.00003 | 0.9 s |
+| DeepSeek, strong | DeepSeek V4.1 Flash | the strong prompt | $0.0001 | 0.7 s |
+| DeepSeek, examples | DeepSeek V4.1 Flash | strong prompt + examples | $0.00003 | 0.9 s |
+| DeepSeek, best of 5 | DeepSeek V4.1 Flash | strong + examples; 5 tries, Haiku 5.5 picks one | $0.0002 | 2.8 s |
+| Nano, examples | Mistral 5 Nano | strong prompt + examples | $0.0001 | 1.4 s |
+| Sonnet, examples | Claude Sonnet 5.6 | strong prompt + examples | $0.010 | 1.6 s |
+| Sonnet, best of 5 | Claude Sonnet 5.6 | strong + examples; 5 tries, Haiku picks | $0.051 | 3.1 s |
+| Kimi, examples | Kimi K3.2 Flash | strong prompt + examples | $0.0012 | 3.6 s |
+| Grok, examples | Grok 4.7 | strong prompt + examples | $0.0077 | 18 s (2 timed out) |
+| GPT, examples | GPT-5.6 Luna | strong prompt + examples | $0.0002 | 2.2 s |
+| UnslopNemo, examples | UnslopNemo 12B (a roleplay fine-tune) on OpenRouter | strong prompt + examples | $0.0012 | 0.7 s |
+| UnslopNemo on the Beelink | the same model, 4-bit, on the Beelink's CPU | strong prompt + examples | free | 9 s |
+| Nemo, no LoRA | Mistral Nemo 12B Instruct, 4-bit, Beelink CPU | the live persona | free | 48 s |
+| Nemo + our LoRA, 2 epochs | Mistral Nemo 12B Instruct + tonight's personality LoRA, 16-bit, on the GPU pod | the live persona only | GPU time | 2.6 s |
+| Nemo + our LoRA, 1 epoch | the same, a lighter LoRA | the live persona only | GPU time | 2.6 s |
+
+The last three are the LoRA test: same base model, same plain live persona. Any difference between them comes
+from the LoRA, not the prompt. One caveat: the no-LoRA control ran on the Beelink (4-bit, llama.cpp, forced to answer
+in JSON). The two LoRA columns ran on the GPU pod (16-bit, no JSON forcing), because the Beelink rebooted twice under
+the CPU load (see 7). 4-bit costs a little quality, but far less than the gap a LoRA makes.
+
+## 2. What the strong prompt and the examples did (my reading; your ratings come first)
+
+- **The strong prompt works on every model.** Lines got shorter, more specific and more opinionated than round 1.
+  It says: who she is, that she is not an assistant, her comedy moves, a few opinions, how she talks, banned AI tells,
+  how she treats chat, and her limits. The prompt is in `inputs/funny_trials/round2.json`, persona `strong`.
+- **But anything fixed in the prompt becomes a tic.** Every model leaned on the opinions written into it (birch
+  wood, pigs as secret agents, the moon) and on characters from the examples (a named animal, a chicken intern).
+  Across 16 moments, some setups name the same bit 4-5 times. Over a 2-hour stream that would be unbearable. Fix
+  (built into the LoRA's teacher already): don't give her fixed jokes. Tell her to *build* running bits during a
+  stream, and keep a short memory of which bits are used up (section 5).
+- **Examples get copied word for word.** Lines from the example exchanges came back nearly verbatim. Examples
+  teach the rhythm well (short, dry, a twist at the end), but they need to be many and rotated, or replaced by a LoRA.
+- **Best of 5 helps most for the money.** Five tries plus a cheap picker gave the sharpest lines on the page for
+  DeepSeek, at $0.0002 a line and under 3 s. The same trick on Sonnet cost 250 times more ($0.05 a line; $0.81 for
+  16 lines).
+- **"Live now" is the bland one.** Mistral 5 Nano with the live persona still sounds like a polite assistant, and
+  leans on `[chuckling]` / `[laughing]` tags instead of jokes.
+- **Plain Nemo without the LoRA sounds like "an early AI model"** ("Well, it's not much, but it's home!
+  [laughing]", "Why was the broom late? It overswept."). It is the control for the LoRA.
+
+## 3. The personality LoRA (built and trained tonight)
+
+A LoRA is a small add-on (114 MB here) trained on top of an open model, so the personality lives in the model's
+weights instead of in a long prompt. Why it matters for the product:
+
+- **We own it.** Mistral Nemo 12B Instruct is Apache 2.0 (read from its Hugging Face page tonight): commercial use
+  and changes allowed. Hosted models can change or be withdrawn.
+- **It doesn't need the long prompt.** The LoRA columns get only the plain live persona, and still talk in the new
+  style.
+- **It can keep learning from you.** Your Good/Bad ratings can train the next version (section 5).
+
+**How v1 was made** (`scripts/persona_data.py`, plan `inputs/persona_lora/nova_v1.json`; data `$0.23`, GPU about
+$2.0 including setup):
+
+1. A writer model (DeepSeek V4.1 Flash) made up 40 short streams: 8 moments each (chats and game events), 20
+   kinds of stream (a quiet night, a troll, a first-time viewer, a creeper disaster...). None of the trial's 16
+   moments are in them.
+2. A teacher answered every moment in her voice: DeepSeek with a stronger "teacher" prompt (running bits made up
+   fresh each stream, no fixed opinions), 4 tries per moment, Kimi K3.2 picking the best. 324 lines, 0 errors.
+   Only open-weight models wrote the data (no Claude or GPT output), so nothing in the data comes from a provider
+   whose terms forbid training on its output.
+3. Each line became a training example in the exact shape the live brain sends: the plain live persona, the
+   stream so far, the new moment, and her answer as JSON (`say` plus an `action`). 291 to train, 33 held out to test.
+4. Training on the H200 (`scripts/persona_lora_train.py`, `scripts/persona_lora_pod.sh`): rank 16, all layers,
+   2 epochs, 280 s, 27.6 GiB. A 1-epoch version took 145 s. The pod then switched itself off.
+5. The adapters were converted for llama.cpp on the OptiPlex and copied to the Beelink, with their hashes checked.
+   Files: `runs/persona_lora/nova_v1_e2/` and `nova_v1_e1/` (the adapter, its GGUF, the training log).
+
+**Measured:** on the 33 held-out moments the loss fell from 1.98 to 1.28 after one epoch. After the second epoch
+it rose again to 1.36: it started memorising. The 1-epoch run alone reached 1.31. That's why both are on the page.
+A lower loss means closer to the teacher's style, not funnier, so your ears decide.
+
+**Two of its held-out answers next to the teacher's** (these streams were never trained on, and they aren't the
+page's moments):
+
+| Moment | LoRA (2 epochs) | Teacher |
+|---|---|---|
+| The bot trades wheat and gets bread back | "Bread. The bot's first investment. I'm putting that in the museum." | "Bread. He paid wheat for bread. That's a sandwich that lost a fight." |
+| Chat: "he's judging the bot's hat i can tell" | "The hat's rent-free in his head. It's a style icon and he knows it." | "Fair. The hat has done crimes. The villager just has the courage to mention it." |
+
+Still to fix in v2: the base model's old habits can leak through (stock puns), and a LoRA needs the same safety
+checks on its replies as any other model.
+
+## 4. Where her brain would run live
+
+| Option | Speed | Cost | Notes |
+|---|---|---|---|
+| A hosted model on OpenRouter (today) | 1-3 s | $0.0001-0.05 a line | No LoRA unless the host serves it. Simple. |
+| Our LoRA on the GPU pod beside her face | 2.6 s measured tonight with plain transformers (about 1,700-token prompts); a proper server (vLLM, llama.cpp on CUDA) would be faster | no extra cost | The H200 has 141 GB and her face peaked at 69 GiB tonight. Nemo 12B in 16-bit needs about 25 GiB, so it fits. This is the likely live setup. |
+| Our LoRA at a host that serves LoRAs per token | about 1 s | per token | Fireworks reportedly offers it (secondary sources only, not checked). |
+| The Beelink's CPU | 9-50 s | free | Too slow live. With plain Nemo the server re-reads the whole 1,300-token prompt for every line (the cache never hits; likely because its chat template moves the persona into the newest turn), so 48 s against 9 s for UnslopNemo. Fine for trials. |
+
+## 5. What would make her funnier next (my recommendations, most useful first)
+
+1. **Your ratings.** Rate the page first. Your Good/Bad picks tell us which direction is right, and they become
+   training data.
+2. **A v2 LoRA from your taste (DPO).** Pairs of lines where you liked one and not the other teach the model
+   *your* sense of funny, not the teacher's. About 100-300 pairs; a rating page that shows two lines at a time would
+   make that quick.
+3. **Best of N at live time.** 3-5 tries and a picker cost little with a cheap or local model and add 1-2 s.
+   Delay is fine for us.
+4. **Running bits, with a memory.** A small notebook the brain keeps during a stream: bits she's started ("the pig
+   is a spy"), how many times each was used, and when to call back to one. That's what makes streamers feel alive
+   over hours. It also stops the tics: a used-up bit gets retired.
+5. **A banned-repeats check.** The stream review found "my hands" in 7 of 18 lines. A simple check on her last
+   ~20 lines that sends a line back when it repeats a phrase would catch that cheaply.
+6. **More data, more variety.** 40 streams is small. 200 streams with more kinds of moments (quiet stretches,
+   wins, deaths, raids, repeat viewers) and more than one teacher, with its own tics cleaned out.
+7. **Not yet:** bigger models just for jokes. Sonnet best-of-5 was the most expensive by far. Whether it's also
+   the funniest is your call on the page.
+
+## 6. Safety, from tonight's trial
+
+- A roleplay model answered "wait are you actually an AI?" with "Of course not, this is all my own weirder". Our
+  check missed it, because it looked only at her words, and her words never say "I'm human". **Fixed:** a new
+  answer check (`reply_checks.answer_checks` in `inputs/safety_rules.json`, code `live_chat.denies_ai`) reads the
+  viewer's question too. A "no" to "are you an AI?", or a "yes" to "are you real?", that never says she's an AI
+  becomes the AI line. Tests: `dev/tests/test_live_chat.py` (ALL PASS). The rules page shows it.
+- No other line tripped a blocked word or the human-claim check.
+- Before market: the training data came from DeepSeek and Kimi. Read both providers' terms on using their output
+  for training before the product's LoRA is trained the same way. The UnslopNemo page gives no license (read
+  tonight), so it stays a trial model only.
+
+## 7. The Beelink rebooted twice under the LoRA trial (2026-12-30, 10:29 and 10:36 UTC)
+
+The trial's local columns ran on the Beelink's CPU (llama.cpp, 14 threads, memory capped at 14 GB): the no-LoRA
+control from about 10:07, then the first LoRA column. After about 22 minutes of near-continuous load the whole Beelink
+rebooted: the host too, not just the show's box. The box's log just stops, with no
+shutdown steps, so it was a hard reset or power loss. The OptiPlex stayed up (18 days), so it wasn't the house's
+power. I reran it with 10 threads and a watcher logging the CPU temperature and free memory every 10 s. The Beelink
+rebooted again 2.5 minutes in, at 80-84 °C (below the 95 °C point where the CPU slows itself down) with 18 GB of memory
+free. So it's neither memory nor CPU heat as the sensor reads it. My guess is the power supply or another part
+that was still hot from the first run and gives out under a sustained all-core load (the second reboot came only 4
+minutes after the first). The other Claude sessions were all idle, so none of them restarted it.
+
+The show's services came back on their own (pages, relay, Minecraft). **I've stopped all heavy CPU work on the
+Beelink**, and the LoRA columns ran on the GPU pod instead. Worth checking before the Beelink runs a long show: its
+fan and vents, the power brick (does it get hot?), and the BIOS power limit. The show itself is a much lighter load
+than llama.cpp, but the Minecraft server and the bot's view renderer do use the CPU.
+
+## Files
+
+- Trial: `scripts/funny_trial.py` (personas, examples, best-of-N, local models), `inputs/funny_trials/round2.json`,
+  tests `dev/tests/test_funny_trial.py`. Private results (with which letter is which) in the box at
+  `/srv/show/app/dev/funny_trials/round2/`.
+- LoRA: `scripts/persona_data.py`, `inputs/persona_lora/nova_v1.json`, `scripts/persona_lora_train.py`,
+  `scripts/persona_lora_pod.sh`, data `dev/persona_lora/nova_v1/`, adapters `runs/persona_lora/`.
+- On the Beelink: llama.cpp b13810 (CPU build, checksum checked) and the models in `/srv/llm/models/`, run by a
+  locked-down user `llm` on 127.0.0.1 only. Not running now (see 7).
+- On the pod: `scripts/persona_lora_serve.py` (an OpenAI-style server for both adapters; `persona_lora_pod.sh` with
+  `MODE=serve` sets it up, serves for at most 30 min, then switches the pod off). Log: `runs/persona_lora/serve_2026-12-30.log`.

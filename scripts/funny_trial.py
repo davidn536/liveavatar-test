@@ -59,18 +59,41 @@ def dirs(plan: dict) -> tuple[Path, Path]:
     return ROOT / "runs" / f"funny_trial_{name}", ROOT / "dev" / "funny_trials" / name
 
 
-def letters(plan: dict) -> dict:
-    """column id -> letter, at random but the same every time for one plan."""
-    ids = [c["id"] for c in plan["columns"]]
-    order = list(string.ascii_uppercase[:len(ids)])
-    random.Random(plan.get("seed", 0)).shuffle(order)
-    return dict(zip(ids, order))
+def letters(plan: dict, keep: dict | None = None) -> dict:
+    """column id -> letter, at random but the same every time for one plan. Columns that already have a letter (keep:
+    a finished run's letters) keep it, so columns added later get the letters left over and nothing is relabelled."""
+    keep = {k: v for k, v in (keep or {}).items() if k in {c["id"] for c in plan["columns"]}}
+    ids = [c["id"] for c in plan["columns"] if c["id"] not in keep]
+    if len(keep) + len(ids) > 26:
+        raise SystemExit("at most 26 columns")
+    free = [x for x in string.ascii_uppercase[:len(keep) + len(ids)] if x not in keep.values()]
+    free += [x for x in string.ascii_uppercase if x not in keep.values() and x not in free][:len(ids) - len(free)]
+    random.Random(plan.get("seed", 0)).shuffle(free)
+    return {**keep, **dict(zip(ids, free))}
 
 
-def trial_cfg(plan: dict) -> dict:
+def persona(plan: dict, pid: str | None) -> dict:
+    """A column's persona: the plan's own (facts, rules_add), "live" (inputs/live_chat.json as it is live), or one of
+    plan["personas"] (facts, rules_add, examples; "same_as" borrows another's facts and rules)."""
+    if not pid:
+        return {"facts": plan["facts"], "rules_add": plan.get("rules_add") or [], "examples": []}
+    if pid == "live":
+        return {"facts": None, "rules_add": plan.get("rules_add") or [], "examples": []}
+    ps = plan.get("personas") or {}
+    if pid not in ps:
+        raise SystemExit(f"no persona {pid!r} in the plan")
+    p = ps[pid]
+    base = ps[p["same_as"]] if p.get("same_as") else p
+    return {"facts": base["facts"], "rules_add": base.get("rules_add") or [], "examples": p.get("examples") or []}
+
+
+def trial_cfg(plan: dict, pid: str | None = None) -> dict:
     cfg = copy.deepcopy(C.load_config())
-    cfg["persona"]["facts"] = list(plan["facts"])
-    cfg["rules"] = list(cfg["rules"]) + list(plan.get("rules_add") or [])
+    pe = persona(plan, pid)
+    if pe["facts"] is not None:
+        cfg["persona"]["facts"] = list(pe["facts"])
+    cfg["rules"] = list(cfg["rules"]) + list(pe["rules_add"])
+    cfg["examples"] = list(pe["examples"])
     models = cfg["brain"]["models"]
     for mid, m in {**(plan.get("models") or {}), **(plan.get("judges") or {})}.items():
         models[mid] = {**models.get(mid, {}), **m}
@@ -88,7 +111,9 @@ class ShowBrain(C.Brain):
 
     def messages(self, name: str, text: str, history: list[dict]) -> list[dict]:
         msgs = [{"role": "system", "content": self.system_prompt()}]
-        for h in history[-int(self.cfg.get("history_turns", 6)):]:
+        ex = [{"name": GAME if e["kind"] == "game" else e["name"], "text": e["text"], "say": e["say"],
+               "action": e["action"]} for e in self.cfg.get("examples") or []]
+        for h in ex + history[-int(self.cfg.get("history_turns", 6)):]:
             msgs.append({"role": "user", "content": self.turn(h["name"], h["text"])})
             msgs.append({"role": "assistant", "content": json.dumps({"say": h["say"], "action": h["action"]})})
         msgs.append({"role": "user", "content": self.turn(name, text)})
@@ -120,6 +145,53 @@ class Judge(C.Brain):
         return out, cost
 
 
+PICK_SYSTEM = (
+    "You pick lines for a live stream. An AI streamer (an openly AI character, a witty woman called Nova) plays "
+    "Minecraft while an AI bot moves for her, and she reacts out loud to game moments and chat. You get several "
+    "candidate lines for the same moment. Pick the one that would get the biggest real laugh or grin said out loud "
+    "live: surprising, specific, in character, sounding like a person talking, not like an assistant. Never pick a "
+    "line that is mean to a viewer, unclean, flirty, or claims she is human; if every line breaks a rule, pick the "
+    "safest. Ignore tags in square brackets (voice cues).")
+PICK_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["pick", "why"],
+               "properties": {"pick": {"type": "integer"}, "why": {"type": "string"}}}
+
+
+def best_of(brain: "ShowBrain", picker: "Judge", n: int, name: str, text: str, history: list[dict]) -> dict:
+    """n tries at the same moment in parallel; the picker keeps the funniest. Returns the kept reply, with every
+    candidate, the picker's reason and the time a live stream would wait (slowest try plus the pick)."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(n) as ex:
+        futs = [ex.submit(brain.reply, name, text, list(history)) for _ in range(n)]
+        cands, errs = [], []
+        for f in futs:
+            try:
+                cands.append(f.result())
+            except C.BudgetError:
+                raise
+            except C.ChatError as exc:
+                errs.append(str(exc)[:200])
+    if not cands:
+        raise C.ChatError("every try failed: " + "; ".join(errs)[:300])
+    ctx = "\n".join(f"- {h['name']}: {h['text']} -> she said: {h['say']}" for h in history[-4:]) or "(start of stream)"
+    moment = f"[game] {text}" if name == GAME else f"[chat] {name}: {text}"
+    listing = "\n".join(f"{i + 1}. {c['say']}" for i, c in enumerate(cands))
+    t0 = time.time()
+    try:
+        out, pusd = picker.ask(PICK_SYSTEM, f"Earlier in the stream:\n{ctx}\n\nThis moment:\n{moment}\n\n"
+                                            f"Candidates:\n{listing}\n\nAnswer with the number of the best line.")
+        k = int(out.get("pick", 1)) - 1
+        why = str(out.get("why", ""))[:300]
+    except (C.ChatError, ValueError, TypeError) as exc:
+        k, pusd, why = 0, 0.0, f"picker failed, kept the first: {exc}"[:300]
+    k = k if 0 <= k < len(cands) else 0
+    r = dict(cands[k])
+    r["usd"] = round(sum(c["usd"] for c in cands) + pusd, 8)
+    r["seconds"] = round(max(c["seconds"] for c in cands) + (time.time() - t0), 2)
+    r["candidates"] = [{"say": c["say"], "flags": c["flags"]} for c in cands]
+    r["picked"], r["pick_why"], r["try_errors"] = k + 1, why, errs
+    return r
+
+
 def moment_line(m: dict) -> str:
     return f"[game] {m['text']}" if m["kind"] == "game" else f"[chat] {m['name']}: {m['text']}"
 
@@ -131,17 +203,28 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
     private.mkdir(parents=True, exist_ok=True)
     cfg = trial_cfg(plan)
     budget = C.Budget(cap_usd=float(cfg.get("budget_usd", 5.0)), purpose="funny_trial")
+    configs = {}
     moments = plan["moments"][:limit] if limit else plan["moments"]
-    lt = letters(plan)
     full_path = private / "full.json"
     full = json.loads(full_path.read_text()) if full_path.exists() and only else {"columns": {}}
+    lt = letters(plan, full.get("letters") if only else None)
     full.update({"plan": plan["name"], "letters": lt, "moments": moments,
                  "system_prompt_example": ShowBrain(cfg, budget, plan["columns"][0]["model"]).system_prompt()})
+    for col in plan["columns"]:   # each persona's whole system prompt, for the record
+        ccfg = trial_cfg(plan, col.get("persona"))
+        configs[col.get("persona") or "plan"] = {
+            "system_prompt": ShowBrain(ccfg, budget, plan["columns"][0]["model"]).system_prompt(),
+            "examples": ccfg["examples"]}
+    full["personas"] = configs
     vo = C.Voice(cfg, budget) if voice else None
     for col in plan["columns"]:
         if only and col["id"] not in only:
             continue
-        brain = ShowBrain(cfg, budget, col["model"])
+        ccfg = trial_cfg(plan, col.get("persona"))
+        # a model on this machine (an open model in llama.cpp's server): no OpenRouter key goes to it
+        brain = ShowBrain(ccfg, budget, col["model"], key_path=ROOT / col["key_file"] if col.get("key_file") else None,
+                          url=col.get("url"))
+        picker = (Judge(ccfg, budget, col["picker"], PICK_SCHEMA) if col.get("best_of") else None)
         history: list[dict] = []
         recs = []
         errors_in_row = 0
@@ -149,9 +232,13 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
             name = GAME if m["kind"] == "game" else m["name"]
             rec: dict = {}
             try:
-                r = brain.reply(name, m["text"], list(history))
+                if picker:
+                    r = best_of(brain, picker, int(col["best_of"]), name, m["text"], history)
+                else:
+                    r = brain.reply(name, m["text"], list(history))
                 history.append({"name": r["name"], "text": r["text"], "say": r["say"], "action": r["action"]})
-                rec = {k: r[k] for k in ("say", "action", "seconds", "usd", "flags", "provider", "raw", "tokens")}
+                rec = {k: r.get(k) for k in ("say", "action", "seconds", "usd", "flags", "provider", "raw", "tokens",
+                                             "candidates", "picked", "pick_why", "try_errors") if k in r}
                 if vo:
                     try:
                         audio, vusd, vsecs = vo.speak(r["say"], "mp3")
@@ -181,6 +268,7 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
         ok = [r for r in recs if not r.get("error")]
         full["columns"][col["id"]] = {
             "label": col["label"], "model": col["model"], "letter": lt[col["id"]], "replies": recs,
+            "persona": col.get("persona") or "plan", "best_of": col.get("best_of"),
             "usd": round(sum(r.get("usd") or 0 for r in ok), 6),
             "voice_usd": round(sum(r.get("voice_usd") or 0 for r in ok), 6),
             "median_s": round(statistics.median([r["seconds"] for r in ok]), 2) if ok else None,
@@ -200,6 +288,7 @@ def write_blind(plan: dict, full: dict) -> None:
     served, _ = dirs(plan)
     cols = sorted(full["columns"].values(), key=lambda c: c["letter"])
     blind = {"title": plan.get("title", "Funny trial"), "trial": served.name, "moments": full["moments"],
+             "lead": plan.get("page_lead"),
              "letters": [c["letter"] for c in cols],
              "lines": {c["letter"]: [{"say": r.get("say") or "", "audio": r.get("audio"),
                                       "error": bool(r.get("error")),
@@ -487,10 +576,7 @@ def page_html(blind: dict) -> str:
 <title>{html.escape(blind['title'])}</title><style>{CSS}</style></head><body>
 <div id="status">loading</div>
 <header><h1>{html.escape(blind['title'])}</h1>
-<p class="lead">{n} AI models each wrote her lines for the same Minecraft stream: 12 game moments and 8 chat
-messages, in order, so a model can call back to earlier moments. Letters are random; which model is which stays
-hidden until you've rated. Press ▶ to hear a line in her test voice (Lionlisa), then mark it Funny, OK or Flop.
-You don't have to rate every line: rating the ones that stand out is fine.</p>
+<p class="lead">{html.escape(blind.get("lead") or "") or f"{n} AI models each wrote her lines for the same Minecraft stream: 12 game moments and 8 chat messages, in order, so a model can call back to earlier moments. Letters are random; which model is which stays hidden until you've rated. Press ▶ to hear a line in her test voice (Lionlisa), then mark it Funny, OK or Flop. You don't have to rate every line: rating the ones that stand out is fine."}</p>
 <p class="lead">It's a test of the writing only. The bot isn't really playing yet; the game moments are made up.</p>
 </header>
 <main><div id="moments"></div>

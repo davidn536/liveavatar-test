@@ -45,3 +45,11 @@ __pycache__/
 
 # the money log's lock file (live_chat.Budget)
 /runs/live_logs/*.lock
+
+# personality LoRA weights (2026-12-30): 114-228 MB each, too big for GitHub; kept on the OptiPlex, the Beelink
+# (/srv/llm/models) and the pod volume (/workspace/lora/out). Their hashes (SHA256SUMS, *.sha256) are in git.
+runs/persona_lora/**/*.safetensors
+runs/persona_lora/**/*.gguf
+# the recorded game feed (show start --record, 2026-12-30): one picture each time the view changes, like a video;
+# kept in the box and on the OptiPlex, not in git (the stills in frames/ are)
+runs/minecraft_dryrun_*/game/

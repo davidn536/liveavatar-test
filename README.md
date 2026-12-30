@@ -21,7 +21,25 @@ relaxed streamer. Delay isn't a problem (about 7 s was the first target; streame
 comments), about 20 fps is fine, and a low-light phone look is fine. When she
 isn't talking she must look natural, and different each time. This phase is research and testing, not going live.
 
-## 2. Where we are now (2026-12-29)
+## 2. Where we are now (2026-12-30)
+
+- **Overnight 2026-12-30 (David asleep; "Up to $5" of GPU, stretched to "like 1.5 hours"; about 64 min and $5.45
+  used, balance $10.23):**
+  - **First recorded stream with her face, run entirely from the Beelink box** (`results.md`, "First recorded stream
+    with her face"): 10 minutes, 18 lines voiced on her face, 0 skips left, her face steady. Watch:
+    http://10.0.0.55:8090/live_2026-12-30_091145/stream_phone_game20s.mp4 (phone layout, the game held back 20 s to
+    match her). Issues: her first line's mouth stayed shut; two freezes from skip-redo bursts (fixed: 12 s of video
+    in hand); she reacts a median 23 s after a game moment; the bot's view is dull, with "?" blocks at the end; her
+    lines repeat "my hands".
+  - **Personality, round 2, and a first personality LoRA** (`personality.md`): a blind page with 16 setups (strong
+    prompt, examples, best of 5, seven models, a LoRA we trained on Mistral Nemo 12B, Apache 2.0):
+    http://10.0.0.55:8090/funny_trial_round2/. The judges' rankings and the letter key are sealed in the box
+    (`/srv/show/app/dev/funny_trials/round2/`) until David has rated.
+  - **New safety check:** a "no" to "are you an AI?" (or a "yes" to "are you real?") that never says she's an AI is
+    swapped for the AI line (`reply_checks.answer_checks`, `live_chat.denies_ai`).
+  - **The Beelink rebooted twice under llama.cpp's all-core load** (10:29 and 10:36 UTC; memory and CPU temperature
+    were fine; `personality.md` section 7, watcher log `runs/box/beelink_guard_2026-12-30.log`). No heavy CPU work
+    runs there now; David should check its fan, vents and power brick before a long show.
 
 - **New direction (2026-12-28/29): a SFW gaming show as an add-on; first dry runs work.** David: "A bot plays and she
   commentates." The game is **Minecraft**, played by a Mindcraft bot (github.com/mindcraft-bots/mindcraft, MIT). She
@@ -204,6 +222,8 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 
 ## 6. Open questions waiting on David
 
+- **New 2026-12-30:** rate the round-2 funny trial (blind); watch the recorded stream; why the Beelink reboots under
+  load (fan, vents, power brick, BIOS power limit); whether to train a v2 personality LoRA from his ratings.
 - The 9 stricter-skip timestamps in s9_stream10: real skips or not?
 - Which missed-word idea to try next.
 - Watching the other Session 9 and Session 10 clips (he has seen s9_idle_loop and s9_stream10).
@@ -237,7 +257,8 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
    2026-12-28 evening (`results.md`, "Chat on the GPU"); next: David's verdict, more actions she can do when chat
    asks, the playback dips after skip redos, then Go live / End buttons.
 3. Gaming add-on, in this order (design: `dev/pages/architecture/index.html`):
-   1. A funny trial on the OptiPlex. Done 2026-12-29; waiting on David's blind ratings.
+   1. A funny trial on the OptiPlex. Done 2026-12-29; waiting on David's blind ratings. Round 2 (strong prompt,
+      examples, best of 5, a personality LoRA) done 2026-12-30 in the box; next steps in `personality.md` section 5.
    2. Minecraft on a private world on the Beelink, with her lines as text and voice only. First dry runs done
       2026-12-29, and the whole show moved into the Beelink box the same day (`sudo show start`). Next: David listens to a run and picks the gap; the trial's winner writes her lines; the bot's
       in-game chat goes quiet.

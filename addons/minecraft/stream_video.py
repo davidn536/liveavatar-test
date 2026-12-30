@@ -56,12 +56,15 @@ def game_frames(game: Path) -> list[tuple[float, Path]]:
     return sorted(rows)
 
 
-def plan(times: list[float], frames: list[tuple[float, Path]]) -> list[tuple[Path, int]]:
-    """(game picture, how many of her frames it stays for), in order; before the first picture, the first one."""
+def plan(times: list[float], frames: list[tuple[float, Path]], delay: float = 0.0) -> list[tuple[Path, int]]:
+    """(game picture, how many of her frames it stays for), in order; before the first picture, the first one.
+    With a delay, each of her frames shows the game as it was that many seconds earlier, like a streamer's delayed
+    game feed: her lines air about 20 s after the moment they're about (2026-12-30), so an undelayed game panel runs
+    ahead of what she's saying."""
     ts = [t for t, _ in frames]
     runs: list[tuple[Path, int]] = []
     for t in times:
-        f = frames[max(0, bisect.bisect_right(ts, t) - 1)][1]
+        f = frames[max(0, bisect.bisect_right(ts, t - delay) - 1)][1]
         if runs and runs[-1][0] == f:
             runs[-1] = (f, runs[-1][1] + 1)
         else:
@@ -74,6 +77,8 @@ def main() -> int:
     ap.add_argument("live", type=Path, help="her face bench's recording (runs/live_DATE_TIME)")
     ap.add_argument("game", type=Path, help="the gaming show's run (runs/minecraft_dryrun_DATE), made with --face")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--game-delay", type=float, default=0.0, metavar="S",
+                    help="show the game S seconds behind her, so it matches what she's reacting to (default 0)")
     ap.add_argument("--ffmpeg", default="ffmpeg")
     a = ap.parse_args()
     out = a.out or a.live / "stream_phone.mp4"
@@ -82,8 +87,8 @@ def main() -> int:
     if not times or not frames:
         print("nothing to put together: no recorded frames or no game pictures", file=sys.stderr)
         return 1
-    runs = plan(times, frames)
-    overlap = sum(1 for t in times if t >= frames[0][0])
+    runs = plan(times, frames, a.game_delay)
+    overlap = sum(1 for t in times if t - a.game_delay >= frames[0][0])
     with tempfile.TemporaryDirectory() as tmp:
         lst = Path(tmp) / "game.ffconcat"
         body = ["ffconcat version 1.0"]

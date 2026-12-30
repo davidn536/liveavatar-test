@@ -1,0 +1,43 @@
+{
+ "run": "live_2026-12-30_091145",
+ "source": "measured here (1300 frames in 73 s, every 2, det 320)",
+ "rule": {
+  "loud_db": -30.0,
+  "shut": 0.035,
+  "lag": 2,
+  "max_gap": 2,
+  "min_frames": 8
+ },
+ "missed_words": [
+  {
+   "chunk": 17,
+   "from_s": 21.96,
+   "to_s": 22.76,
+   "seconds": 0.76
+  },
+  {
+   "chunk": 18,
+   "from_s": 22.76,
+   "to_s": 24.04,
+   "seconds": 1.08
+  },
+  {
+   "chunk": 19,
+   "from_s": 24.04,
+   "to_s": 24.96,
+   "seconds": 0.84
+  },
+  {
+   "chunk": 20,
+   "from_s": 25.88,
+   "to_s": 26.6,
+   "seconds": 0.72
+  },
+  {
+   "chunk": 21,
+   "from_s": 26.6,
+   "to_s": 27.88,
+   "seconds": 1.16
+  }
+ ]
+}

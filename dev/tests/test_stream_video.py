@@ -63,6 +63,10 @@ def main() -> int:
     # frame 50 is at t0+3.0: the pictures are at t0+0.2+0.5(i-1), so the latest at or before 3.0 is i=6 (t0+2.7)
     check("frame 50 shows the picture on screen at that moment", flat[50].name == "00006.jpg", flat[50].name)
     check("frame 99 shows the last picture", flat[99].name == "00012.jpg", flat[99].name)
+    # with the game 1.5 s behind, frame 50 (t0+3.0) shows the game at t0+1.5: the latest picture then is i=3 (t0+1.2)
+    late = [f for f, c in V.plan(times, frames, 1.5) for _ in range(c)]
+    check("a game delay shows the game as it was that long before", late[50].name == "00003.jpg", late[50].name)
+    check("a game delay still covers every frame", len(late) == n)
 
     out = scratch / "stream_phone.mp4"
     r = subprocess.run([sys.executable, "-I", str(ROOT / "addons" / "minecraft" / "stream_video.py"), str(live), str(game),

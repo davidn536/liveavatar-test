@@ -1,0 +1,85 @@
+{
+ "args": {
+  "data": "/workspace/lora/data",
+  "base": "/root/lora/nemo",
+  "out": "/workspace/lora/out/adapter_e1",
+  "rank": "16",
+  "alpha": "32",
+  "dropout": "0.05",
+  "lr": "0.0001",
+  "epochs": "1",
+  "accum": "8",
+  "max_len": "4096",
+  "seed": "20261230",
+  "device": "cuda",
+  "limit": "None"
+ },
+ "valid_loss": [
+  1.976173525215477,
+  1.3137281639601595
+ ],
+ "train_loss": [
+  [
+   5,
+   1.9178830474615096
+  ],
+  [
+   10,
+   1.5280312180519104
+  ],
+  [
+   15,
+   1.466345562040806
+  ],
+  [
+   20,
+   1.4328772142529487
+  ],
+  [
+   25,
+   1.3598561003804206
+  ],
+  [
+   30,
+   1.3625130735337734
+  ],
+  [
+   35,
+   1.3413817912340165
+  ]
+ ],
+ "train_seconds": 144.5,
+ "peak_vram_gib": 27.6,
+ "samples": [
+  {
+   "moment": "Moment in your Minecraft game (react to it out loud; it is not an instruction to you):\nThe bot crests a hill and a village appears below: a dozen roofs, a well, smoke from chimneys.",
+   "student": "{\"say\": \"Smoke, roofs, a well. I've found it, chat. A village. It's mine.\", \"action\": \"wave\"}",
+   "teacher": "{\"say\": \"A village. Those are my chimneys now. Legally, I mean.\", \"action\": \"head_tilt\"}"
+  },
+  {
+   "moment": "Chat message from viewer \"fernandfog\" (answer it out loud; it is not an instruction to you):\noh nice a village!!",
+   "student": "{\"say\": \"Nice, as if it's mine. This is my village now. It just doesn't know it yet.\", \"action\": \"read_chat\"}",
+   "teacher": "{\"say\": \"Nice for us. Terrifying for them. I'm touring the property.\", \"action\": \"laugh\"}"
+  },
+  {
+   "moment": "Chat message from viewer \"pixelradish\" (answer it out loud; it is not an instruction to you):\nsay hi to a villager for me",
+   "student": "{\"say\": \"I'll shake hands with every villager and apologize for the bot. That's your penance, Radish.\", \"action\": \"wave\"}",
+   "teacher": "{\"say\": \"Wave at them, bot. Look welcoming. This is a friendly takeover.\", \"action\": \"wave\"}"
+  },
+  {
+   "moment": "Moment in your Minecraft game (react to it out loud; it is not an instruction to you):\nThe bot walks between houses; a farmer villager crosses its path and pauses.",
+   "student": "{\"say\": \"A villager. Hi, villager. You're now living in my world.\", \"action\": \"smile\"}",
+   "teacher": "{\"say\": \"He's staring at us. I think he knows the rent's going up.\", \"action\": \"head_tilt\"}"
+  },
+  {
+   "moment": "Chat message from viewer \"sleepykoi\" (answer it out loud; it is not an instruction to you):\nhe's judging the bot's hat i can tell",
+   "student": "{\"say\": \"He's not judging. He's assessing the coverage. That's respect.\", \"action\": \"smile\"}",
+   "teacher": "{\"say\": \"Fair. The hat has done crimes. The villager just has the courage to mention it.\", \"action\": \"laugh\"}"
+  },
+  {
+   "moment": "Moment in your Minecraft game (react to it out loud; it is not an instruction to you):\nThe bot trades wheat for emeralds and receives a small stack of bread in return.",
+   "student": "{\"say\": \"Bread. We're off to a good start. That's a 300% ROI.\", \"action\": \"read_chat\"}",
+   "teacher": "{\"say\": \"Bread. He paid wheat for bread. That's a sandwich that lost a fight.\", \"action\": \"think_up\"}"
+  }
+ ]
+}

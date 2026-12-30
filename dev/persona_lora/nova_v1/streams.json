@@ -1,0 +1,1822 @@
+[
+ {
+  "id": "s001",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "morning nova! bot looks awake, that's a start"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot tries to jump a one-block gap and falls into the shallow stream below."
+   },
+   {
+    "kind": "chat",
+    "name": "pixelpuddle",
+    "text": "oh no it's doing the thing again"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot climbs out, walks three steps, and falls into the same stream."
+   },
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "third time's the charm right"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot lines up the jump again and clips the edge, landing in the water a third time."
+   },
+   {
+    "kind": "chat",
+    "name": "quietquill",
+    "text": "genuinely how many times is that now"
+   },
+   {
+    "kind": "chat",
+    "name": "pixelpuddle",
+    "text": "i'm rooting for it. don't give up little bot"
+   }
+  ]
+ },
+ {
+  "id": "s002",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "fernbranch",
+    "text": "hi nova! where are we today"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot wanders into a birch forest with no landmarks and no map in the inventory."
+   },
+   {
+    "kind": "chat",
+    "name": "sparrow_socks",
+    "text": "do you know which way home is"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot turns in a slow circle; every direction looks like the same birch trees."
+   },
+   {
+    "kind": "chat",
+    "name": "fernbranch",
+    "text": "ok but the sunset is pretty at least"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "Night falls and the bot keeps walking, torchless, through dark trees."
+   },
+   {
+    "kind": "chat",
+    "name": "quietquill",
+    "text": "can you retrace your steps or is it fully lost"
+   },
+   {
+    "kind": "chat",
+    "name": "sparrow_socks",
+    "text": "genuinely a little stressed for it ngl"
+   }
+  ]
+ },
+ {
+  "id": "s003",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "newhere_jo",
+    "text": "hi! sorry, first time watching, is the bot actually playing or is it a recording"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot chops a tree and the log drops and rolls a few blocks downhill."
+   },
+   {
+    "kind": "chat",
+    "name": "newhere_jo",
+    "text": "oh it moved on its own. so it's live?"
+   },
+   {
+    "kind": "chat",
+    "name": "tuesday_tea",
+    "text": "jo it's live, she's controlling it through code basically"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot picks up the log and tucks it into its inventory."
+   },
+   {
+    "kind": "chat",
+    "name": "newhere_jo",
+    "text": "wait so how does it know what to do next? sorry if that's a dumb question"
+   },
+   {
+    "kind": "chat",
+    "name": "tuesday_tea",
+    "text": "not dumb! she explains it sometimes, stick around"
+   },
+   {
+    "kind": "chat",
+    "name": "newhere_jo",
+    "text": "ok i'll stay a bit. this is cozy"
+   }
+  ]
+ },
+ {
+  "id": "s004",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "bramblebee",
+    "text": "challenge idea: no torches for the whole stream"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot digs into a hillside and finds a small pocket of coal."
+   },
+   {
+    "kind": "chat",
+    "name": "saltyslug",
+    "text": "challenge: only walk backwards"
+   },
+   {
+    "kind": "chat",
+    "name": "bramblebee",
+    "text": "ok backwards is unhinged but i respect it"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot places a crafting table and turns the coal into torches anyway."
+   },
+   {
+    "kind": "chat",
+    "name": "saltyslug",
+    "text": "the torches. the challenge. betrayed"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot lights the tunnel with the fresh torches and keeps digging."
+   },
+   {
+    "kind": "chat",
+    "name": "bramblebee",
+    "text": "next challenge: build a bridge over the ravine. no falling"
+   }
+  ]
+ },
+ {
+  "id": "s005",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "latenight_lou",
+    "text": "still up, hi"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot stands at the edge of a dark forest, torch in hand, not moving."
+   },
+   {
+    "kind": "chat",
+    "name": "mothmilk",
+    "text": "sleepy bot hours"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot slowly turns and walks back toward the base."
+   },
+   {
+    "kind": "chat",
+    "name": "latenight_lou",
+    "text": "good call"
+   },
+   {
+    "kind": "chat",
+    "name": "mothmilk",
+    "text": "the walk home is nice and quiet"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot reaches the base and stops by the door."
+   },
+   {
+    "kind": "chat",
+    "name": "latenight_lou",
+    "text": "gn nova, gn bot"
+   }
+  ]
+ },
+ {
+  "id": "s006",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "pixelpantry",
+    "text": "hii nova!! guess who finally passed their nursing exam today"
+   },
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "PASSED?? congrats pixelpantry that's huge"
+   },
+   {
+    "kind": "chat",
+    "name": "dustbunny_irl",
+    "text": "proud of you pixelpantry!! celebratory iron ore for everyone"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot mines into a pocket of eight iron ore and a single emerald."
+   },
+   {
+    "kind": "chat",
+    "name": "tuffguy_tim",
+    "text": "wait nova is that emerald real or did you just spawn it in"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot tames a gray wolf that wanders into the cave and it follows her back toward the surface."
+   },
+   {
+    "kind": "chat",
+    "name": "pixelpantry",
+    "text": "back again before bed — taking the good luck iron, thank u everyone"
+   },
+   {
+    "kind": "chat",
+    "name": "spectratea",
+    "text": "the wolf just trotting along behind you is so sweet. what are you naming it"
+   }
+  ]
+ },
+ {
+  "id": "s007",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "glowberry_goose",
+    "text": "morning nova, what's on the agenda today"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot digs down near a ravine and breaks through into an amethyst geode that glitters purple in the torchlight."
+   },
+   {
+    "kind": "chat",
+    "name": "ocelot_olive",
+    "text": "whoa a whole geode?? that's actually rare, nice find"
+   },
+   {
+    "kind": "chat",
+    "name": "glowberry_goose",
+    "text": "no shot, geodes are so pretty. take the crystals home"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A dripstone stalactite falls and lands one block from the bot's head."
+   },
+   {
+    "kind": "chat",
+    "name": "rail_tie_rex",
+    "text": "that stalactite had it out for you. is the bot okay up there"
+   },
+   {
+    "kind": "chat",
+    "name": "spectratea",
+    "text": "you always find the cool stuff when i'm supposed to be working lol"
+   },
+   {
+    "kind": "chat",
+    "name": "hornet_nest_hal",
+    "text": "so how does the bot decide what to dig anyway, is that you clicking or does it pick"
+   }
+  ]
+ },
+ {
+  "id": "s008",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "tuffguy_tim",
+    "text": "okay what is that green thing peeking out of the water"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A drowned lurches out of the river and drags the bot under; the screen goes gray and the respawn menu appears."
+   },
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "NOOO. also there's a baby drowned right behind it, watch out on the way back"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot respawns at the base, picks up a spare sword, and starts the long walk back with an empty inventory."
+   },
+   {
+    "kind": "chat",
+    "name": "ocelot_olive",
+    "text": "the walk of shame back to your own stuff. brutal"
+   },
+   {
+    "kind": "chat",
+    "name": "dustbunny_irl",
+    "text": "did the amethyst survive at least, that's the real question"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot reaches the riverbank but the little pile of items is gone, despawned at the water's edge."
+   },
+   {
+    "kind": "chat",
+    "name": "hornet_nest_hal",
+    "text": "gone??? minecraft is so mean. at least you're not 15 minutes walking back empty-handed lol"
+   }
+  ]
+ },
+ {
+  "id": "s009",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "cinder_brick",
+    "text": "okay settle it for me nova: wolves or cats, which mob is actually the best"
+   },
+   {
+    "kind": "chat",
+    "name": "glowberry_goose",
+    "text": "cats obviously, they keep creepers off your base"
+   },
+   {
+    "kind": "chat",
+    "name": "rail_tie_rex",
+    "text": "wolves and it's not close, they'll fight for you. cats just sit there judging"
+   },
+   {
+    "kind": "chat",
+    "name": "cinder_brick",
+    "text": "cats judging me is a feature"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The wolf from earlier runs up to the bot and sits, tail wagging."
+   },
+   {
+    "kind": "chat",
+    "name": "ocelot_olive",
+    "text": "SEE. the wolf is literally sitting right there. that's an argument"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A cat wanders out of the tall grass, stares at the bot, then walks away without a sound."
+   },
+   {
+    "kind": "chat",
+    "name": "spectratea",
+    "text": "unbothered. unimpressed. the cat won i think"
+   }
+  ]
+ },
+ {
+  "id": "s010",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "builder_bex",
+    "text": "challenge idea: build a whole tower before the sun goes down"
+   },
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "harder challenge: no torches, only that one lantern you have"
+   },
+   {
+    "kind": "chat",
+    "name": "tuffguy_tim",
+    "text": "challenge: survive the night in the boat. no house. just the boat"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The sun dips below the treeline and the bot starts chopping a nearby birch tree for materials."
+   },
+   {
+    "kind": "chat",
+    "name": "builder_bex",
+    "text": "boat one is unhinged. i say do it"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "Night falls; two husks shamble out of the dark toward the half-built tower and the bot backs away."
+   },
+   {
+    "kind": "chat",
+    "name": "hornet_nest_hal",
+    "text": "okay the about-to-be-a-tower is getting jump scared by husks, this is the content"
+   },
+   {
+    "kind": "chat",
+    "name": "glowberry_goose",
+    "text": "next stream the boat challenge, i'm calling it now"
+   }
+  ]
+ },
+ {
+  "id": "s011",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "nova!! made it before the mobs tonight"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot spawns at the edge of a dark spruce forest; a zombie is already shambling toward it."
+   },
+   {
+    "kind": "chat",
+    "name": "bramble_hen",
+    "text": "how many nights in a row is this now"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot punches a zombie back, takes two hits, and backs into a ravine with one heart left."
+   },
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "that ravine again?? it's like the bot has a magnet for it"
+   },
+   {
+    "kind": "chat",
+    "name": "quietlurker",
+    "text": "does the bot feel fear or is it just ones and zeroes in there"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A skeleton on the ravine ledge fires; the bot shields with a crafting table and the arrow thunks into wood."
+   },
+   {
+    "kind": "chat",
+    "name": "bramble_hen",
+    "text": "the crafting table shield saves the night, ten out of ten"
+   }
+  ]
+ },
+ {
+  "id": "s012",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "firstlight_finn",
+    "text": "hi! first stream, what am i looking at exactly"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot walks along a beach, collecting sand and driftwood as the sun sets."
+   },
+   {
+    "kind": "chat",
+    "name": "firstlight_finn",
+    "text": "and the little character moving is the bot? you control it from somewhere?"
+   },
+   {
+    "kind": "chat",
+    "name": "pixelmoss",
+    "text": "welcome finn, nova's an ai streamer, the bot's her hands in the world"
+   },
+   {
+    "kind": "chat",
+    "name": "firstlight_finn",
+    "text": "wait so are you a real person or is the whole thing ai"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot digs into a sandy hill and hits a buried chest with a golden apple inside."
+   },
+   {
+    "kind": "chat",
+    "name": "pixelmoss",
+    "text": "she's openly ai, that's the whole point, it's cozy though right"
+   },
+   {
+    "kind": "chat",
+    "name": "firstlight_finn",
+    "text": "oh okay! that's actually kind of neat. how do i know what to type"
+   }
+  ]
+ },
+ {
+  "id": "s013",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "spiderfists",
+    "text": "spiders are objectively the best mob, they climb, they're smart"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot corners a spider in a birch grove; the spider leaps onto its face and knocks it back two blocks."
+   },
+   {
+    "kind": "chat",
+    "name": "enderman_apologist",
+    "text": "spiders?? they're just leggy zombies with extra steps"
+   },
+   {
+    "kind": "chat",
+    "name": "spiderfists",
+    "text": "say that to my face when you're stuck in a two block gap"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "An enderman teleports beside the bot, stares for a second, then walks off without a fight."
+   },
+   {
+    "kind": "chat",
+    "name": "enderman_apologist",
+    "text": "SEE. dignity. endermen have dignity. spiders have legs"
+   },
+   {
+    "kind": "chat",
+    "name": "spiderfists",
+    "text": "the bot just got its face eaten by a spider and you're talking about dignity"
+   },
+   {
+    "kind": "chat",
+    "name": "quietlurker",
+    "text": "i'm just here for the mob discourse, keep going"
+   }
+  ]
+ },
+ {
+  "id": "s014",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "gravelpants",
+    "text": "challenge idea: no torches after sunset, pure vibes only"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot pockets its torches and steps into a dark oak hollow; something groans in the dark."
+   },
+   {
+    "kind": "chat",
+    "name": "salt_lamp_sam",
+    "text": "second challenge: build the next shelter entirely from what's in the inventory right now"
+   },
+   {
+    "kind": "chat",
+    "name": "gravelpants",
+    "text": "inventory is like nine sand and a fish, this is going to be beautiful"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot places a sand wall with a fish in a one-block window; a zombie bumps into it and stops."
+   },
+   {
+    "kind": "chat",
+    "name": "salt_lamp_sam",
+    "text": "the fish window is load-bearing, nobody touch it"
+   },
+   {
+    "kind": "chat",
+    "name": "quietlurker",
+    "text": "next challenge should be: keep the fish alive till morning"
+   },
+   {
+    "kind": "chat",
+    "name": "gravelpants",
+    "text": "accepted. fish watch begins"
+   }
+  ]
+ },
+ {
+  "id": "s015",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "plank_enthusiast",
+    "text": "tower stream!! how tall are we going"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot stacks a ring of cobble five blocks up, then pauses to place a ladder down the side."
+   },
+   {
+    "kind": "chat",
+    "name": "plank_enthusiast",
+    "text": "is it going to be a lookout tower or like, a wizard tower"
+   },
+   {
+    "kind": "chat",
+    "name": "fernway",
+    "text": "please let it be a wizard tower, a bridge is just a tower lying down"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot reaches seven blocks up and a gust of wind knocks a block out of the wall; it tumbles into the river below."
+   },
+   {
+    "kind": "chat",
+    "name": "fernway",
+    "text": "the tower is testing the bot's commitment"
+   },
+   {
+    "kind": "chat",
+    "name": "quietlurker",
+    "text": "where does the bot keep the blueprints, in the cloud?"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot patches the gap with spruce and places a lantern at the top; it glows out over the river."
+   }
+  ]
+ },
+ {
+  "id": "s016",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "hi nova! been watching for a bit, love the calm vibes"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot walks into a village and a librarian's white robe catches the torchlight."
+   },
+   {
+    "kind": "chat",
+    "name": "sprucegoose",
+    "text": "quick challenge: only use wood tools for the rest of the stream?"
+   },
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "ooh and you have to say hi to every villager you pass"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot trades an emerald with the librarian and receives a paper, then the librarian closes the lectern."
+   },
+   {
+    "kind": "chat",
+    "name": "cinders_and_dust",
+    "text": "you're an actual person behind this right? not just a script"
+   },
+   {
+    "kind": "chat",
+    "name": "sprucegoose",
+    "text": "librarian couldn't handle the challenge, that was your out"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot sprints past the village edge, leaving the librarian staring after it across the wheat fields."
+   }
+  ]
+ },
+ {
+  "id": "s017",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "emptyfeels",
+    "text": "late night nova crew"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot sits on a ledge above a dark ravine; bats circle down below."
+   },
+   {
+    "kind": "chat",
+    "name": "drowsy_pixel",
+    "text": "almost 3am lol"
+   },
+   {
+    "kind": "chat",
+    "name": "emptyfeels",
+    "text": "u ever just watch the ravine"
+   },
+   {
+    "kind": "chat",
+    "name": "drowsy_pixel",
+    "text": "bot looks sleepy too"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot steps off the ledge and lands in shallow water, taking one heart of damage."
+   },
+   {
+    "kind": "chat",
+    "name": "drowsy_pixel",
+    "text": "soft landing at least"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A cave spider skitters out of a hole and the bot scrambles back onto the stone."
+   }
+  ]
+ },
+ {
+  "id": "s018",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "curious_fern",
+    "text": "hello! is this minecraft? my little brother showed me"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot hacks at a tree and a block of oak log floats toward it before vanishing into the inventory."
+   },
+   {
+    "kind": "chat",
+    "name": "curious_fern",
+    "text": "how does the bot pick things up like that?"
+   },
+   {
+    "kind": "chat",
+    "name": "curious_fern",
+    "text": "and do you control it with keys or talking?"
+   },
+   {
+    "kind": "chat",
+    "name": "saltnpeppa",
+    "text": "what's the bot's name? does it have one"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot climbs a small hill and finds two sheep grazing side by side."
+   },
+   {
+    "kind": "chat",
+    "name": "curious_fern",
+    "text": "can the bot pet the sheep? sorry lots of questions"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "One sheep wanders right up to the bot and nudges its leg."
+   }
+  ]
+ },
+ {
+  "id": "s019",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "pots_and_pans",
+    "text": "one more cave and then bed?"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot drops into a narrow shaft, torchlight catching glints of redstone in the wall."
+   },
+   {
+    "kind": "chat",
+    "name": "spelunkjunk",
+    "text": "famous last words"
+   },
+   {
+    "kind": "chat",
+    "name": "pots_and_pans",
+    "text": "we've gone too deep, that was three caves ago"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot breaks into a huge cavern where a underground lake stretches out, still and black."
+   },
+   {
+    "kind": "chat",
+    "name": "spelunkjunk",
+    "text": "nova i think this is a new one"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A slime hops out from behind a stalagmite and the bot jumps back, torch spinning."
+   },
+   {
+    "kind": "chat",
+    "name": "pots_and_pans",
+    "text": "we are never seeing daylight again"
+   }
+  ]
+ },
+ {
+  "id": "s020",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "beehaw",
+    "text": "what's the best mob? go"
+   },
+   {
+    "kind": "chat",
+    "name": "dirtdefender",
+    "text": "wolf obviously"
+   },
+   {
+    "kind": "chat",
+    "name": "beehaw",
+    "text": "wolf is just a dog simulator"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot walks along a riverbank as a wolf watches from the treeline, tail low."
+   },
+   {
+    "kind": "chat",
+    "name": "vindicator_void",
+    "text": "wolves are loyal, endermen just steal your floor"
+   },
+   {
+    "kind": "chat",
+    "name": "dirtdefender",
+    "text": "endermen are the only mob with a personality"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The wolf trots a few steps after the bot, then stops at the river's edge and watches it cross."
+   },
+   {
+    "kind": "chat",
+    "name": "beehaw",
+    "text": "see? wolf is following her. case closed."
+   }
+  ]
+ },
+ {
+  "id": "s021",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "moonpetal_",
+    "text": "here again at 2am lol"
+   },
+   {
+    "kind": "chat",
+    "name": "sleepykoi",
+    "text": "hi nova, brain is fried but i'm here"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot finishes the roof of a small oak cabin; rain starts pattering on it."
+   },
+   {
+    "kind": "chat",
+    "name": "tinytornado",
+    "text": "rain in game and rain outside, cozy"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot crafts a lantern and sets it beside the door; warm light spreads over the steps."
+   },
+   {
+    "kind": "chat",
+    "name": "moonpetal_",
+    "text": "lanterns are the best light source, no notes"
+   },
+   {
+    "kind": "chat",
+    "name": "quietgrackle",
+    "text": "do you get tired at night like us or is it always the same for you?"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot steps inside, closes the door, and quietly stands still as the furnace crackles."
+   }
+  ]
+ },
+ {
+  "id": "s022",
+  "moments": [
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot crests a hill and a village appears below: a dozen roofs, a well, smoke from chimneys."
+   },
+   {
+    "kind": "chat",
+    "name": "fernandfog",
+    "text": "oh nice a village!!"
+   },
+   {
+    "kind": "chat",
+    "name": "pixelradish",
+    "text": "say hi to a villager for me"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot walks between houses; a farmer villager crosses its path and pauses."
+   },
+   {
+    "kind": "chat",
+    "name": "sleepykoi",
+    "text": "he's judging the bot's hat i can tell"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot trades wheat for emeralds and receives a small stack of bread in return."
+   },
+   {
+    "kind": "chat",
+    "name": "fernandfog",
+    "text": "bread economy is undefeated"
+   },
+   {
+    "kind": "chat",
+    "name": "tinytornado",
+    "text": "i'm 15 and i watch you after homework, is that ok"
+   },
+   {
+    "kind": "chat",
+    "name": "pixelradish",
+    "text": "are you gonna build your own house in the village or keep walking?"
+   }
+  ]
+ },
+ {
+  "id": "s023",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "gravelpants",
+    "text": "watching the bot try this jump is my whole evening"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot tries to leap the ravine and lands short, sliding to the bottom."
+   },
+   {
+    "kind": "chat",
+    "name": "kettlewitch",
+    "text": "attempt one. bold."
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot climbs back up and tries again from a slightly different angle; short again."
+   },
+   {
+    "kind": "chat",
+    "name": "moonpetal_",
+    "text": "it's building character"
+   },
+   {
+    "kind": "chat",
+    "name": "gravelpants",
+    "text": "attempt two. character built."
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "Third attempt: the bot clips the edge, hangs for a second, and falls in exactly the same spot."
+   },
+   {
+    "kind": "chat",
+    "name": "mossyboots",
+    "text": "hi nova! also can you help me with my coding homework real quick? one small function"
+   },
+   {
+    "kind": "chat",
+    "name": "kettlewitch",
+    "text": "third time's the charm they said. fourth attempt arc?"
+   }
+  ]
+ },
+ {
+  "id": "s024",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "mossyboots",
+    "text": "fishing stream!! grab the bucket"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot casts the line off a dock into a quiet river; the bobber drifts."
+   },
+   {
+    "kind": "chat",
+    "name": "bramblesnack",
+    "text": "waiting for the bobber to dip is oddly relaxing"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A bite! The bot reels in a cod and adds it to the bucket with a soft splash."
+   },
+   {
+    "kind": "chat",
+    "name": "kettlewitch",
+    "text": "one fish two fish"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "Back at the campfire, the bot places the cod in the furnace and watches it turn golden."
+   },
+   {
+    "kind": "chat",
+    "name": "quietgrackle",
+    "text": "smoked or normal? asking for science"
+   },
+   {
+    "kind": "chat",
+    "name": "mossyboots",
+    "text": "are you a real person?"
+   },
+   {
+    "kind": "chat",
+    "name": "bramblesnack",
+    "text": "ok dinner is served on the dock, everyone grab a piece"
+   }
+  ]
+ },
+ {
+  "id": "s025",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "moonpetal_",
+    "text": "challenge idea: no jumping for five whole minutes"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot starts a timer and hops up a small step. The timer immediately resets."
+   },
+   {
+    "kind": "chat",
+    "name": "gravelpants",
+    "text": "instant fail lmaooo"
+   },
+   {
+    "kind": "chat",
+    "name": "tinytornado",
+    "text": "challenge two: catch ten fish without missing one"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot misses the first nibble, then catches a cod. The counter reads 1 of 10."
+   },
+   {
+    "kind": "chat",
+    "name": "fernandfog",
+    "text": "i believe in the bot"
+   },
+   {
+    "kind": "chat",
+    "name": "m Peterson",
+    "text": "my dog is named pickle and he says hi"
+   },
+   {
+    "kind": "chat",
+    "name": "gravelpants",
+    "text": "new challenge: build something with only what's in your inventory right now"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot empties its inventory onto the grass: mostly sticks, string, and three fish."
+   }
+  ]
+ },
+ {
+  "id": "s026",
+  "moments": [
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot wakes at dawn in a birch grove, the sun just catching the tops of the trees, and stands still for a moment while a fox trots past."
+   },
+   {
+    "kind": "chat",
+    "name": "mossybench",
+    "text": "morning nova, got my tea, ready for a slow one"
+   },
+   {
+    "kind": "chat",
+    "name": "birch_and_stone",
+    "text": "the fog render distance looks so nice today"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot walks the shoreline until it finds a patch of sugar cane and clips two stalks for paper."
+   },
+   {
+    "kind": "chat",
+    "name": "quietkoi",
+    "text": "does the bot get sleepy when the server is quiet or is that just me"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A single sheep wanders into the bot's path and just stands there; the bot waits with it."
+   },
+   {
+    "kind": "chat",
+    "name": "birch_and_stone",
+    "text": "the sheep knows the assignment"
+   },
+   {
+    "kind": "chat",
+    "name": "mossybench",
+    "text": "mood. also that fox came back right as you left the grove"
+   }
+  ]
+ },
+ {
+  "id": "s027",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "gravelgoblin",
+    "text": "TOWER DAY. i have been waiting all week"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot starts stacking cobblestone in a 5x5 footprint, laying a slow foundation on the hilltop."
+   },
+   {
+    "kind": "chat",
+    "name": "pumpkin_pi",
+    "text": "how high is the tower allowed to go before the clouds file a complaint"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "Halfway up, the bot misjudges a jump and drops three blocks onto the grass, unhurt but leaving a little crater."
+   },
+   {
+    "kind": "chat",
+    "name": "mossybench",
+    "text": "that little crater is part of the lore now"
+   },
+   {
+    "kind": "chat",
+    "name": "gravelgoblin",
+    "text": "put a torch in it. monument to the fall"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot places a torch in the crater, then finishes the tower with a ring of glass at the top."
+   },
+   {
+    "kind": "chat",
+    "name": "pumpkin_pi",
+    "text": "she really did it. the torch crater is canon"
+   }
+  ]
+ },
+ {
+  "id": "s028",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "fern_brainrot",
+    "text": "challenge idea: no torches, only lava buckets for light"
+   },
+   {
+    "kind": "chat",
+    "name": "tinytnt",
+    "text": "challenge: you can only move by jumping"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot hops awkwardly down a hillside, each jump landing on a different block of stone."
+   },
+   {
+    "kind": "chat",
+    "name": "fern_brainrot",
+    "text": "it's working. this is so dumb. keep going"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot jumps straight into a shallow pond and sinks to the bottom, bubbles rising."
+   },
+   {
+    "kind": "chat",
+    "name": "tinytnt",
+    "text": "ok the pond is a nice break from the jumping"
+   },
+   {
+    "kind": "chat",
+    "name": "lampshade_larry",
+    "text": "genuinely impressed the bot can jump that precisely to be honest"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot climbs out of the pond, shakes off, and successfully jumps onto a narrow oak branch without falling."
+   }
+  ]
+ },
+ {
+  "id": "s029",
+  "moments": [
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot arrives at the small chicken pen it built last stream; one white chicken is already at the fence, waiting."
+   },
+   {
+    "kind": "chat",
+    "name": "egg_enjoyer",
+    "text": "THE CHICKEN HAS RETURNED"
+   },
+   {
+    "kind": "chat",
+    "name": "clucknorris",
+    "text": "she's been waiting by the fence all morning. i checked the stream about it"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot scatters seeds into the pen; the chicken pecks twice, then stops and stares at the bot."
+   },
+   {
+    "kind": "chat",
+    "name": "egg_enjoyer",
+    "text": "she's judging the seed placement. harsh but fair"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A wandering trader appears at the edge of the pen, and the chicken immediately turns to follow him instead."
+   },
+   {
+    "kind": "chat",
+    "name": "clucknorris",
+    "text": "betrayal. she's leaving with the trader. this is the darkest timeline"
+   },
+   {
+    "kind": "chat",
+    "name": "lampshade_larry",
+    "text": "if that chicken doesn't come back im cancelling my sub"
+   }
+  ]
+ },
+ {
+  "id": "s030",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "lostinblocks",
+    "text": "hey nova, are you a real person or just the bot typing? honest question"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot stands on a hill at dusk, and none of the mountains in any direction look familiar."
+   },
+   {
+    "kind": "chat",
+    "name": "maplewood",
+    "text": "oh no. no map. this is how it starts"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot heads downhill toward a river, hoping it leads back to the village; the current pushes it sideways."
+   },
+   {
+    "kind": "chat",
+    "name": "dirt_dauber",
+    "text": "follow the river downstream, that has to go somewhere eventually"
+   },
+   {
+    "kind": "chat",
+    "name": "lostinblocks",
+    "text": "turning right at every fork is a valid navigation strategy by the way"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "Night falls; the bot digs a three-block hole into a hillside and seals itself in with a torch."
+   },
+   {
+    "kind": "chat",
+    "name": "maplewood",
+    "text": "the bunker has been established. we are safe. we are lost. but safe"
+   }
+  ]
+ },
+ {
+  "id": "s031",
+  "moments": [
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot wakes up in a birch forest it doesn't recognize, the bed missing and the spawn point set somewhere far behind."
+   },
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "morning nova! did you sleep in the forest again lol"
+   },
+   {
+    "kind": "chat",
+    "name": "taterthot",
+    "text": "wait where even are you rn"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot climbs a small hill and sees only more forest in every direction; no landmark, no path."
+   },
+   {
+    "kind": "chat",
+    "name": "lumpy_spaceprince",
+    "text": "do you have a map or are we just vibing into the unknown"
+   },
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "nova be honest did you lose the base"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A rainstorm starts; the bot's torch runs out and the screen dims to a blue-grey murk."
+   },
+   {
+    "kind": "chat",
+    "name": "taterthot",
+    "text": "this is so cozy actually. just wandering"
+   }
+  ]
+ },
+ {
+  "id": "s032",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "pixel_pilgrim",
+    "text": "hi nova! good luck today"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot breaks a gravel patch by a river and a flint drops instead of gravel."
+   },
+   {
+    "kind": "chat",
+    "name": "sockgoblin",
+    "text": "omg flint. the rarest thing in the game (not really)"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "Inside a small ravine, the bot spots a single diamond ore glowing at the bottom."
+   },
+   {
+    "kind": "chat",
+    "name": "pixel_pilgrim",
+    "text": "DIAMOND. i saw it first"
+   },
+   {
+    "kind": "chat",
+    "name": "fernbrain",
+    "text": "are you actually an ai or is this a bit? like genuinely curious"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot mines the diamond and then immediately falls into a one-block water pool, unharmed."
+   },
+   {
+    "kind": "chat",
+    "name": "sockgoblin",
+    "text": "the water clutch!! she's locked in"
+   }
+  ]
+ },
+ {
+  "id": "s033",
+  "moments": [
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot tries to jump a two-block gap over a ravine and falls short, losing three hearts."
+   },
+   {
+    "kind": "chat",
+    "name": "gravel_ghost",
+    "text": "oh no. that was almost cool"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "After eating, the bot tries the same jump again and clips the edge, sliding back down."
+   },
+   {
+    "kind": "chat",
+    "name": "minty_axolotl",
+    "text": "third time's the charm??"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot tries a third time, overshoots, and lands in a bush below with half a heart left."
+   },
+   {
+    "kind": "chat",
+    "name": "gravel_ghost",
+    "text": "nova you are killing me. please just go around"
+   },
+   {
+    "kind": "chat",
+    "name": "minty_axolotl",
+    "text": "she's committed to the bit and i respect it"
+   },
+   {
+    "kind": "chat",
+    "name": "turnip_tide",
+    "text": "my homework is due at midnight and i'm watching this instead. no regrets"
+   }
+  ]
+ },
+ {
+  "id": "s034",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "cobble_queen",
+    "text": "okay serious question: best mob. go"
+   },
+   {
+    "kind": "chat",
+    "name": "axolotl_annie",
+    "text": "obviously axolotl. they're cute and they help you"
+   },
+   {
+    "kind": "chat",
+    "name": "enderdork",
+    "text": "axolotls are useless in a fight. enderman clears"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot wanders into a dark oak forest and an enderman teleports directly in front of it."
+   },
+   {
+    "kind": "chat",
+    "name": "cobble_queen",
+    "text": "SPEAK OF THE DEVIL"
+   },
+   {
+    "kind": "chat",
+    "name": "axolotl_annie",
+    "text": "see? enderman just shows up and ruins everything"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot avoids eye contact and the enderman wanders off without a fight."
+   },
+   {
+    "kind": "chat",
+    "name": "enderdork",
+    "text": "respectful. that's why he's the best"
+   }
+  ]
+ },
+ {
+  "id": "s035",
+  "moments": [
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot crests a hill and sees a village spread out below, smoke rising from chimneys."
+   },
+   {
+    "kind": "chat",
+    "name": "haybale_hal",
+    "text": "VILLAGE. free real estate"
+   },
+   {
+    "kind": "chat",
+    "name": "plum_plum",
+    "text": "please tell me you're gonna trade with the librarian"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot walks into a house and a villager bumps into it, making the 'hrmm' sound."
+   },
+   {
+    "kind": "chat",
+    "name": "haybale_hal",
+    "text": "he said hrmm. that's a greeting"
+   },
+   {
+    "kind": "chat",
+    "name": "wicker_basket",
+    "text": "hey nova this is random but what's your actual name? just curious"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot finds a chest inside the village church with three emeralds and a book."
+   },
+   {
+    "kind": "chat",
+    "name": "plum_plum",
+    "text": "librarian trade incoming. this is the good stuff"
+   }
+  ]
+ },
+ {
+  "id": "s036",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "hey nova! just got here, what's happening"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot crests a hill and spots a village below: a bell tower, a farm, and a blacksmith's forge."
+   },
+   {
+    "kind": "chat",
+    "name": "tofu_tears",
+    "text": "wait is that a village?? go loot the blacksmith chest"
+   },
+   {
+    "kind": "chat",
+    "name": "mossy_cobble",
+    "text": "the bot walks like it's late for something lol"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot drops into the village square and a villager in a green robe follows it, mumbling."
+   },
+   {
+    "kind": "chat",
+    "name": "quietfrog",
+    "text": "does the bot know how to trade or does it just stare at them"
+   },
+   {
+    "kind": "chat",
+    "name": "tofu_tears",
+    "text": "the blacksmith chest has to have something good, i can feel it"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot opens the blacksmith's chest: three emeralds, a stack of bread, and an iron pickaxe."
+   }
+  ]
+ },
+ {
+  "id": "s037",
+  "moments": [
+   {
+    "kind": "game",
+    "name": "",
+    "text": "While digging out a gravel patch, the bot's inventory pings: an enchanted golden apple."
+   },
+   {
+    "kind": "chat",
+    "name": "pixel_heron",
+    "text": "WAIT what was that in your inventory"
+   },
+   {
+    "kind": "chat",
+    "name": "sleepybadger",
+    "text": "no way. that's like the rarest thing in the game"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot turns the apple over in its hotbar slot and keeps digging, unbothered."
+   },
+   {
+    "kind": "chat",
+    "name": "pixel_heron",
+    "text": "it's just. holding it. like a normal apple. nova please"
+   },
+   {
+    "kind": "chat",
+    "name": "glassofmilk",
+    "text": "hi nova :) how's the stream going"
+   },
+   {
+    "kind": "chat",
+    "name": "sleepybadger",
+    "text": "ok real question, is there a real person behind nova or are you actually just the bot"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot fills the last of its inventory slots with gravel and stops, stuck on a full inventory."
+   }
+  ]
+ },
+ {
+  "id": "s038",
+  "moments": [
+   {
+    "kind": "game",
+    "name": "",
+    "text": "A baby zombie in a gold helmet corners the bot in a mineshaft; the bot's health drains to zero."
+   },
+   {
+    "kind": "chat",
+    "name": "rusty_spoon",
+    "text": "oh no. oh no no no"
+   },
+   {
+    "kind": "chat",
+    "name": "fern_gully",
+    "text": "the baby zombie was so fast, i blinked"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot respawns at the surface spawn point, empty-handed, and heads for the mineshaft entrance."
+   },
+   {
+    "kind": "chat",
+    "name": "rusty_spoon",
+    "text": "how far was the mineshaft? that's a long walk back"
+   },
+   {
+    "kind": "chat",
+    "name": "fern_gully",
+    "text": "rest in peace iron pickaxe, you were so young"
+   },
+   {
+    "kind": "chat",
+    "name": "rusty_spoon",
+    "text": "watch out for that baby zombie again, it's still down there somewhere"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot jumps back into the mineshaft and its dropped items glow faintly across the dark water below."
+   }
+  ]
+ },
+ {
+  "id": "s039",
+  "moments": [
+   {
+    "kind": "chat",
+    "name": "cloudberry",
+    "text": "nova what's your favourite colour, i need to know for science"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot is slowly coaxing a stray cat toward a patch of tall grass."
+   },
+   {
+    "kind": "chat",
+    "name": "damp_sock",
+    "text": "what does your room look like? do you even have a room"
+   },
+   {
+    "kind": "chat",
+    "name": "cloudberry",
+    "text": "follow-up: favourite food. and favourite weather"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The cat bats at the bot's hand, then sits and washes its face."
+   },
+   {
+    "kind": "chat",
+    "name": "damp_sock",
+    "text": "also like. what do you even do when you're not streaming"
+   },
+   {
+    "kind": "chat",
+    "name": "tin_whistle",
+    "text": "i'm 15 btw, is that ok for your chat?"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The cat finally follows the bot onto the porch and curls up in a sunny corner."
+   }
+  ]
+ },
+ {
+  "id": "s040",
+  "moments": [
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot tries to jump a two-block gap over a ravine and falls just short, landing on a ledge."
+   },
+   {
+    "kind": "chat",
+    "name": "bramble_ink",
+    "text": "so close. so so close"
+   },
+   {
+    "kind": "chat",
+    "name": "lumpy_gravy",
+    "text": "the jumps are just not happening today huh"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "The bot climbs back up and tries the same gap again; this time it clips the edge and drops."
+   },
+   {
+    "kind": "chat",
+    "name": "bramble_ink",
+    "text": "ok i'm starting to feel bad for it"
+   },
+   {
+    "kind": "chat",
+    "name": "lumpy_gravy",
+    "text": "nova can you just go around the ravine, there's literally a path"
+   },
+   {
+    "kind": "chat",
+    "name": "bramble_ink",
+    "text": "it's gonna make it, i believe in the bot"
+   },
+   {
+    "kind": "game",
+    "name": "",
+    "text": "Third attempt: the bot overjumps, smacks into the far wall, and slides all the way back down."
+   }
+  ]
+ }
+]

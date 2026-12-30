@@ -82,6 +82,10 @@ case "${1:-status}" in
     if [ "$face" = 1 ]; then   # her face says each line: the face bench must be on (sudo show face start|fake)
       [ "$(face_status link)" = True ] || { echo "her face bench isn't connected: sudo show face start IP PORT first" >&2; exit 1; }
       extra+=(--face http://127.0.0.1:8001)
+      # 12 s of her video in hand (the page's slider, 2-15 s; 5 s by default): on 2026-12-30 two bursts of skip
+      # redos (6 and 10 tries, 9 and 15 s of GPU work) emptied a 5 s lead and froze her twice. A gaming line can
+      # wait a few seconds more (David: raise it if playback pauses).
+      face_post /live/buffer '{"seconds": 12}' >/dev/null || echo "note: couldn't set her video in hand to 12 s" >&2
     fi
     if [ "$record" = 1 ]; then
       [ "$face" = 1 ] || { echo "--record goes with --face" >&2; exit 2; }
@@ -117,7 +121,9 @@ case "${1:-status}" in
     rm -f /run/show-recording
     game=$(ls -td $APP/runs/minecraft_dryrun_* 2>/dev/null | head -1)
     [ -s "$game/game/frames.jsonl" ] || { echo "the run kept no game pictures: $game" >&2; exit 1; }
-    runuser -u show -- python3 -I $APP/addons/minecraft/stream_video.py "$APP/runs/$name" "$game" --ffmpeg /usr/bin/ffmpeg
+    # the game panel 20 s behind her: on 2026-12-30 her lines aired a median 22.8 s after the moment they were about
+    runuser -u show -- python3 -I $APP/addons/minecraft/stream_video.py "$APP/runs/$name" "$game" --game-delay 20 \
+      --ffmpeg /usr/bin/ffmpeg
     echo "the stream: http://10.0.0.55:8090/$name/stream_phone.mp4"
     ;;
   stop)
