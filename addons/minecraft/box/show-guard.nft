@@ -3,11 +3,14 @@
 # The bot's user (mindcraft runs third-party npm code) may reach only what it needs on this box: the Minecraft
 # server, its own MindServer and the AI relay. It may not reach the show's pages (Add a rule, ratings, the live
 # page), the face bench, its stand-in model or RCON.
+# The game camera's user (camera: the Minecraft client and its launcher) may reach the game server but not those,
+# nor the bot's MindServer (8080, which commands the bot) or its AI relay (8765, which spends).
 table inet show_guard
 delete table inet show_guard
 table inet show_guard {
   chain out {
     type filter hook output priority 0; policy accept;
     meta skuid "mindcraft" oifname "lo" tcp dport { 8001, 8002, 8090, 9000, 25575 } counter reject with tcp reset
+    meta skuid "camera" oifname "lo" tcp dport { 8001, 8002, 8080, 8090, 8765, 9000, 25575 } counter reject with tcp reset
   }
 }

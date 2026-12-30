@@ -1466,6 +1466,51 @@ personality prompts, different ai models, or model with lora." The findings, the
   box), 2.6 s a reply, after the Beelink rebooted twice running them on its CPU (`personality.md` section 7).
 - Judges' rankings and the letter key: sealed in the box until David has rated.
 
+### The game camera: the real Minecraft client as a spectator (2026-12-30 daytime; no GPU pod, API about $0.01)
+
+**Why.** David: "The bots view is very bad, it's at like 1 frame per second." Measured on the 09:11 recording: 1197
+distinct pictures in 600 s, so 2.0 a second, set by Mindcraft's 500 ms timer (`mindserver.js`, `sendViewFrames`).
+Each picture took 32 ms on the bot's own thread (26 ms of software drawing with prismarine-viewer and node-canvas-webgl,
+6 ms of JPEG). A bench at 10 a second cost 1.6 cores with stalls up to 66 ms, and the viewer only has 1.21.4 textures
+(the "?" squares). Comparison clip at 2, 10 and 20 a second: http://10.0.0.55:8090/bot_view_fps_2026-12-30/fps_compare.mp4.
+David chose the real client ("this is a much better way to do it"; "we can even do 30 fps") and got PC Game Pass
+for the licence ("we are just testing here").
+
+**What was built** (in claudebox; files in `addons/minecraft/box/camera/`, units `game-camera.service` and
+`camera-follow.service`, setup step 5 of `setup_box.sh`, details in `addons/minecraft/README.md`):
+- Prism Launcher 10.0.5, wf-recorder 0.6.0 and grim, all from Ubuntu's archive. User `camera`, signed in with David's
+  Microsoft account through Prism's device code; Java profile `novalevels`, entitlement checked (owns Minecraft).
+- The Radeon 680M was already in the box (`/dev/dri/renderD128`; VAAPI H.264 and HEVC encode, Mesa 26.2.4), so no
+  LXD change was needed. Headless sway draws a 1280x720 screen on it; Minecraft 1.21.6 runs under Xwayland,
+  hardware-rendered, at a 30 fps cap, with chat hidden, sound off and brightness Bright.
+- The camera is an invisible spectator on our server, looking through the bot's eyes (`/spectate Nova novalevels`).
+  The follow loop checks every 3 s over one RCON connection and re-spectates after the bot dies, respawns or rejoins.
+- The recording uses the GPU's H.264 encoder at a constant 30 fps into Matroska pieces with start times. The phone
+  video's game panel comes from it (`stream_video.py --camera`; the 16:9 picture filled to the 720x656 panel, middle
+  kept, 20 s behind her as before). Twice a second, 800x450 snapshots go to `frames/latest.jpg` for the pages.
+  Ubuntu's grim has no JPEG support, so it writes PPM and Pillow writes the JPEG.
+- The bot's software view is off (`render_bot_view: false`; `frame-grabber.service` no longer starts).
+- `show-guard` keeps user `camera` off the show's pages, the face bench, RCON, MindServer (8080) and the relay
+  (8765).
+
+**Measured:**
+- First clip (camera only, 32 s): 958 frames in 31.9 s, 900 of them different from the one before. The game used
+  18% of one core and the recorder 9%; under 60 °C. Clip: http://10.0.0.55:8090/game_camera_2026-12-30/camera_test.mp4.
+- Rehearsal with the stand-in face (`sudo show face fake`, then `sudo show start 3 --face --record`; 17:16 UTC):
+  - The camera joined, attached to the bot within 3 s and needed 1 re-spectate (just after the bot spawned).
+  - It recorded 6813 frames in 227 s (29.97 fps), 61 MB (about 2.1 Mb/s).
+  - `show finish` built the phone video (142 s, 3546 frames) in 56 s. Peak 74 °C during the build; 62 °C while
+    recording. The game used up to 36% of one core.
+  - Page: http://10.0.0.55:8090/live_2026-12-30_171607/stream_phone.mp4.
+- Tests: `dev/tests/test_stream_video.py` (now with two camera pieces, a gap, a game delay and colour checks; run in
+  the box) ALL PASS.
+
+**Seen:**
+- Night in the game is dark even at Bright, which matters on a phone. Options: set the time to morning at the start,
+  or give the camera night vision (only the camera sees it).
+- The camera's XP bar shows at the bottom while it spectates.
+- The game menu once opened from a key sent with wtype, so nothing types into the running game.
+
 ### License and path to market
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.

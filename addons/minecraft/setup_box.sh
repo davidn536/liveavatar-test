@@ -58,12 +58,27 @@ $BOX 'sudo -u mindcraft tee /srv/mindcraft/mindcraft/smoke_test.cjs >/dev/null' 
 $BOX 'sudo -u mindcraft tee /srv/mindcraft/mindcraft/frame_grabber.mjs >/dev/null' < "$HERE/box/frame_grabber.mjs"
 
 echo "4. the show's tools in /srv/show, and the virtual display for the bot's view"
-$BOX 'sudo mkdir -p /srv/show/frames && sudo chown mindcraft:mindcraft /srv/show/frames'
+$BOX 'sudo mkdir -p /srv/show/frames && sudo chown mindcraft:mindcraft /srv/show/frames'   # step 6 gives it to the game camera
 $BOX 'sudo tee /srv/show/events.py >/dev/null && sudo chmod 755 /srv/show/events.py' < "$HERE/box/events.py"
 $BOX 'sudo tee /srv/show/rcon.py >/dev/null && sudo chmod 755 /srv/show/rcon.py' < "$HERE/box/rcon.py"
 $BOX 'sudo tee /etc/systemd/system/xvfb-bot.service >/dev/null' < "$HERE/box/xvfb-bot.service"
 $BOX 'sudo systemctl daemon-reload && sudo systemctl enable --now xvfb-bot.service >/dev/null 2>&1; systemctl is-active xvfb-bot.service'
-echo "5. the show: user show, its keys, its code (show_box.py push), its services and pages"
+echo "5. the game camera (2026-12-30): the real Minecraft client (Prism Launcher), user camera, on the Radeon"
+# Hardware: the Beelink's Radeon 680M is already in the box (/dev/dri/renderD128); headless sway draws the screen and
+# wf-recorder records it with the GPU's H.264 encoder. The sign-in can't be scripted: once, by hand, start the screen
+# (sudo show camera on fails without an account, so run sway as in game-camera.service and prismlauncher without -l in
+# it, typing with `sudo -u camera camctl wtype -s 800 ...`, screenshots with grim), go through Prism's first-run
+# wizard, Add Microsoft account, and David enters the code it shows at microsoft.com/link with his Game Pass account.
+# His sign-in then lives in /srv/camera/.local/share/PrismLauncher/accounts.json (camera's home, chmod 700): never
+# print or copy it. Java profile: novalevels.
+$BOX 'sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends prismlauncher wf-recorder grim wtype >/dev/null && echo "   ok: prismlauncher $(dpkg-query -W -f "\${Version}" prismlauncher), wf-recorder, grim, wtype"'
+$BOX 'id camera >/dev/null 2>&1 || sudo useradd --system --create-home --home-dir /srv/camera --shell /usr/sbin/nologin camera; sudo chmod 700 /srv/camera; sudo chown camera:camera /srv/show/frames'
+CI=/srv/camera/.local/share/PrismLauncher/instances/camera
+$BOX "sudo -u camera mkdir -p $CI/minecraft /srv/camera/.config/sway"
+for f in instance.cfg mmc-pack.json minecraft/options.txt; do  # only if missing: the game rewrites them
+  $BOX "sudo -u camera sh -c '[ -f $CI/$f ] || cat > $CI/$f'" < "$HERE/box/camera/${f#minecraft/}"
+done
+echo "6. the show: user show, its keys, its code (show_box.py push), its services and pages"
 $BOX 'id show >/dev/null 2>&1 || sudo useradd --system --create-home --home-dir /home/show --shell /usr/sbin/nologin show; sudo chmod 700 /home/show'
 $BOX 'echo "show ALL=(root) NOPASSWD: /usr/bin/python3 -I /srv/show/events.py --player Nova" | sudo tee /etc/sudoers.d/show-events >/dev/null && sudo chmod 440 /etc/sudoers.d/show-events && sudo visudo -cf /etc/sudoers.d/show-events'
 $BOX 'sudo install -d -o show -g show -m 755 /srv/show/app'
@@ -79,6 +94,6 @@ for k in .ssh/runpod_ed25519 .ssh/runpod_ed25519.pub; do
   [ "$(sha256sum < "$HOME/$k" | cut -c1-64)" = "$($BOX "sudo sha256sum /home/show/$k" | cut -c1-64)" ] && echo "   $k copied" || echo "   $k: COPY FAILED"
 done
 python3 -I "$HERE/show_box.py" push
-python3 -I "$HERE/show_box.py" install   # show-relay, show-pages, the bot's two units and /usr/local/bin/show
+python3 -I "$HERE/show_box.py" install   # show-relay, show-pages, the bot's and the camera's units, /usr/local/bin/show
 $BOX "cd /srv/show/app && sudo -u show python3 -I scripts/safety_page.py >/dev/null"
 echo "done. In the box: sudo show start 20; pages at http://10.0.0.55:8090/ (addons/minecraft/README.md)."

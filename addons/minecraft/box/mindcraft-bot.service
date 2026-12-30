@@ -4,7 +4,8 @@
 Description=Mindcraft bot Nova (its AI calls go to show-relay on 127.0.0.1:8765)
 Requires=minecraft.service show-relay.service xvfb-bot.service
 After=minecraft.service show-relay.service xvfb-bot.service
-Wants=frame-grabber.service
+# Since 2026-12-30 the game camera (game-camera.service) gives the show its pictures; the bot's own software view
+# (render_bot_view, frame-grabber.service) is off.
 
 [Service]
 User=mindcraft

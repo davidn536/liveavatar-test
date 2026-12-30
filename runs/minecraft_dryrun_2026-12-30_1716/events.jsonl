@@ -1,0 +1,173 @@
+{"t": 1798650977.28, "kind": "start", "text": "event tap started", "player": "Nova", "got": 1798650977.28}
+{"t": 1798650977.34, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 14389.0, "near": {}, "pos": [153.6, 64.0, -343.5], "got": 1798650977.34}
+{"t": 1798650982.34, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": null, "near": {}, "pos": [153.6, 64.0, -343.5], "got": 1798650982.34}
+{"t": 1798650987.35, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 14590.0, "near": {}, "pos": [155.5, 64.0, -345.5], "got": 1798650987.35}
+{"t": 1798650987.35, "kind": "dusk", "text": "the sun is setting", "got": 1798650987.35}
+{"t": 1798650987.35, "kind": "night", "text": "night falls", "got": 1798650987.35}
+{"t": 1798650992.37, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 14691.0, "near": {}, "pos": [155.5, 63.0, -345.5], "got": 1798650992.37}
+{"t": 1798650997.38, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 14791.0, "near": {}, "pos": [156.6, 63.0, -345.5], "got": 1798650997.38}
+{"t": 1798651002.39, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 14891.0, "near": {}, "pos": [153.6, 63.0, -347.4], "got": 1798651002.39}
+{"t": 1798651007.0, "kind": "bot_result_start", "text": "Action output:", "command": "collectBlocks", "got": 1798651007.0}
+{"t": 1798651007.0, "kind": "bot_result", "text": "Collected 8 oak_log. Gained 8 oak_log.", "got": 1798651007.0}
+{"t": 1798651007.4, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 14991.0, "near": {}, "pos": [150.5, 63.0, -349.5], "got": 1798651007.4}
+{"t": 1798651007.9, "kind": "bot_says", "text": "Good, got 8 logs. Now planks.", "got": 1798651007.9}
+{"t": 1798651007.9, "kind": "bot_action", "text": "!craftRecipe { recipe_name: 'oak_planks', num: 8 }", "got": 1798651007.9}
+{"t": 1798651007.9, "kind": "ingame_chat", "text": "Good, got 8 logs. Now planks. *craftRecipe recipe_name=\"oak_planks\" num=8*", "who": "Nova", "got": 1798651007.9}
+{"t": 1798651008.5, "kind": "bot_result_start", "text": "Action output:", "command": "craftRecipe", "got": 1798651008.5}
+{"t": 1798651008.5, "kind": "bot_result", "text": "Successfully crafted oak_planks, you now have 57 oak_planks.", "got": 1798651008.5}
+{"t": 1798651010.6, "kind": "ingame_chat", "text": "Need a crafting table for tools. Crafting one now. *craftRecipe recipe_name=\"crafting_table\" num=1*", "who": "Nova", "got": 1798651010.6}
+{"t": 1798651010.6, "kind": "bot_says", "text": "Need a crafting table for tools. Crafting one now.", "got": 1798651010.6}
+{"t": 1798651010.6, "kind": "bot_action", "text": "!craftRecipe { recipe_name: 'crafting_table', num: 1 }", "got": 1798651010.6}
+{"t": 1798651010.9, "kind": "bot_result_start", "text": "Action output:", "command": "craftRecipe", "got": 1798651010.9}
+{"t": 1798651010.9, "kind": "bot_result", "text": "Successfully crafted crafting_table, you now have 1 crafting_table.", "got": 1798651010.9}
+{"t": 1798651012.41, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15091.0, "near": {}, "pos": [150.5, 63.0, -349.5], "got": 1798651012.41}
+{"t": 1798651013.61, "kind": "bot_says", "text": "Crafting a wooden pickaxe and axe.", "got": 1798651013.61}
+{"t": 1798651013.61, "kind": "ingame_chat", "text": "Crafting a wooden pickaxe and axe. *craftRecipe recipe_name=\"wooden_axe\" num=1*", "who": "Nova", "got": 1798651013.61}
+{"t": 1798651013.61, "kind": "bot_action", "text": "!craftRecipe { recipe_name: 'wooden_axe', num: 1 }", "got": 1798651013.61}
+{"t": 1798651016.91, "kind": "bot_result_start", "text": "Action output:", "command": "craftRecipe", "got": 1798651016.91}
+{"t": 1798651016.91, "kind": "bot_result", "text": "Placed crafting_table at (149, 63, -350).", "got": 1798651016.91}
+{"t": 1798651016.91, "kind": "bot_result", "text": "Successfully crafted wooden_axe, you now have 1 wooden_axe.", "got": 1798651016.91}
+{"t": 1798651016.91, "kind": "bot_result", "text": "Collected 1 crafting_table. Gained 1 crafting_table.", "got": 1798651016.91}
+{"t": 1798651017.42, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15192.0, "near": {}, "pos": [149.5, 63.0, -349.5], "got": 1798651017.42}
+{"t": 1798651018.11, "kind": "bot_says", "text": "Now a pickaxe and some tools.", "got": 1798651018.11}
+{"t": 1798651018.11, "kind": "ingame_chat", "text": "Now a pickaxe and some tools. *craftRecipe recipe_name=\"wooden_pickaxe\" num=1*", "who": "Nova", "got": 1798651018.11}
+{"t": 1798651018.11, "kind": "bot_action", "text": "!craftRecipe { recipe_name: 'wooden_pickaxe', num: 1 }", "got": 1798651018.11}
+{"t": 1798651022.43, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15292.0, "near": {}, "pos": [148.4, 63.0, -349.4], "got": 1798651022.43}
+{"t": 1798651022.61, "kind": "bot_result_start", "text": "Action output:", "command": "craftRecipe", "got": 1798651022.61}
+{"t": 1798651022.61, "kind": "bot_result", "text": "Placed crafting_table at (149, 63, -350).", "got": 1798651022.61}
+{"t": 1798651022.61, "kind": "bot_result", "text": "Successfully crafted wooden_pickaxe, you now have 2 wooden_pickaxe.", "got": 1798651022.61}
+{"t": 1798651022.61, "kind": "bot_result", "text": "Collected 1 crafting_table. Gained 1 crafting_table.", "got": 1798651022.61}
+{"t": 1798651023.51, "kind": "bot_says", "text": "Time to build the hut. Let me place a crafting table and grab more wood for walls.", "got": 1798651023.51}
+{"t": 1798651023.51, "kind": "bot_action", "text": "!collectBlocks { type: 'oak_log', num: 10 }", "got": 1798651023.51}
+{"t": 1798651023.51, "kind": "ingame_chat", "text": "Time to build the hut. Let me place a crafting table and grab more wood for walls. *collectBlocks type=\"oak_log\" num=10*", "who": "Nova", "got": 1798651023.51}
+{"t": 1798651027.44, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15392.0, "near": {}, "pos": [148.4, 63.0, -349.4], "got": 1798651027.44}
+{"t": 1798651032.45, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15492.0, "near": {}, "pos": [145.5, 63.0, -348.5], "got": 1798651032.45}
+{"t": 1798651037.48, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15593.0, "near": {}, "pos": [142.3, 64.3, -347.2], "got": 1798651037.48}
+{"t": 1798651042.49, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15693.0, "near": {}, "pos": [141.5, 64.0, -346.5], "got": 1798651042.49}
+{"t": 1798651044.22, "kind": "bot_result_start", "text": "Action output:", "command": "collectBlocks", "got": 1798651044.22}
+{"t": 1798651044.22, "kind": "bot_result", "text": "Collected 10 oak_log. Gained 10 oak_log.", "got": 1798651044.22}
+{"t": 1798651045.12, "kind": "bot_says", "text": "Plenty of wood. Let me check the terrain to pick a flat spot for the hut.", "got": 1798651045.12}
+{"t": 1798651045.12, "kind": "bot_action", "text": "!nearbyBlocks {}", "got": 1798651045.12}
+{"t": 1798651045.12, "kind": "ingame_chat", "text": "Plenty of wood. Let me check the terrain to pick a flat spot for the hut. *nearbyBlocks*", "who": "Nova", "got": 1798651045.12}
+{"t": 1798651045.12, "kind": "bot_result_start", "text": "", "command": "nearbyBlocks", "got": 1798651045.12}
+{"t": 1798651047.5, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15793.0, "near": {}, "pos": [141.5, 65.0, -346.5], "got": 1798651047.5}
+{"t": 1798651048.43, "kind": "bot_says", "text": "Let me scan the area around me to find a flat build spot.", "got": 1798651048.43}
+{"t": 1798651048.43, "kind": "ingame_chat", "text": "Let me scan the area around me to find a flat build spot. *scanBlocks x1=138 y1=63 z1=-350 x2=146 y2=66 z2=-342*", "who": "Nova", "got": 1798651048.43}
+{"t": 1798651048.43, "kind": "bot_action", "text": "!scanBlocks { x1: 138, y1: 63, z1: -350, x2: 146, y2: 66, z2: -342 }", "got": 1798651048.43}
+{"t": 1798651048.43, "kind": "bot_result_start", "text": "", "command": "scanBlocks", "got": 1798651048.44}
+{"t": 1798651051.73, "kind": "ingame_chat", "text": "Good flat area. Building a small hut with oak planks for walls, floor, and roof. Starting with the floor. *fillBlocks type=\"oak_planks\" x1=139 y1=63 z1=-348 x2=144 y2=63 z2=-344*", "who": "Nova", "got": 1798651051.73}
+{"t": 1798651051.73, "kind": "bot_says", "text": "Good flat area. Building a small hut with oak planks for walls, floor, and roof. Starting with the floor.", "got": 1798651051.73}
+{"t": 1798651051.73, "kind": "bot_action", "text": "!fillBlocks {", "got": 1798651051.73}
+{"t": 1798651052.5, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15893.0, "near": {}, "pos": [141.5, 65.0, -346.5], "got": 1798651052.5}
+{"t": 1798651057.52, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 15994.0, "near": {}, "pos": [141.5, 65.0, -346.5], "got": 1798651057.52}
+{"t": 1798651062.53, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16094.0, "near": {}, "pos": [141.5, 65.0, -346.5], "got": 1798651062.53}
+{"t": 1798651067.53, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16194.0, "near": {}, "pos": [141.5, 65.0, -346.5], "got": 1798651067.53}
+{"t": 1798651072.54, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16294.0, "near": {}, "pos": [141.5, 65.0, -346.5], "got": 1798651072.54}
+{"t": 1798651077.55, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16394.0, "near": {}, "pos": [141.5, 65.0, -346.5], "got": 1798651077.55}
+{"t": 1798651082.56, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16495.0, "near": {}, "pos": [141.5, 65.0, -346.5], "got": 1798651082.56}
+{"t": 1798651085.05, "kind": "bot_result_start", "text": "Action output was long (3841 chars) and has been shortened:", "command": "fillBlocks", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (139, 63, -348).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (139, 63, -347).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (139, 63, -346).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (139, 63, -345).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (142, 63, -345).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (142, 63, -344).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (143, 63, -348).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (143, 63, -347).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (143, 63, -346).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (143, 63, -345).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (143, 63, -344).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (144, 63, -348).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (144, 63, -347).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (144, 63, -346).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (144, 63, -345).", "got": 1798651085.05}
+{"t": 1798651085.05, "kind": "bot_result", "text": "Placed oak_planks at (144, 63, -344).", "got": 1798651085.05}
+{"t": 1798651086.25, "kind": "ingame_chat", "text": "Floor done. Now the walls, leaving a doorway. Building the north and south walls first. *fillBlocks type=\"oak_planks\" x1=139 y1=64 z1=-348 x2=144 y2=66 z2=-348*", "who": "Nova", "got": 1798651086.25}
+{"t": 1798651086.25, "kind": "bot_says", "text": "Floor done. Now the walls, leaving a doorway. Building the north and south walls first.", "got": 1798651086.25}
+{"t": 1798651086.25, "kind": "bot_action", "text": "!fillBlocks {", "got": 1798651086.25}
+{"t": 1798651087.57, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16595.0, "near": {}, "pos": [142.7, 64.0, -345.3], "got": 1798651087.57}
+{"t": 1798651092.58, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16695.0, "near": {}, "pos": [142.7, 64.0, -345.3], "got": 1798651092.58}
+{"t": 1798651093.45, "kind": "bot_result_start", "text": "Action output:", "command": "fillBlocks", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (139, 64, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (140, 64, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (141, 64, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (142, 64, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (143, 64, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (144, 64, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (139, 65, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (140, 65, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (141, 65, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (142, 65, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (143, 65, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (144, 65, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (139, 66, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (140, 66, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (141, 66, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (142, 66, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Placed oak_planks at (143, 66, -348).", "got": 1798651093.45}
+{"t": 1798651093.45, "kind": "bot_result", "text": "Don't have any oak_planks to place.", "got": 1798651093.45}
+{"t": 1798651093.75, "kind": "ingame_chat", "text": "Picking up item!", "who": "Nova", "got": 1798651093.75}
+{"t": 1798651094.65, "kind": "bot_says", "text": "Out of planks. Let me check inventory and craft more.", "got": 1798651094.65}
+{"t": 1798651097.59, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16795.0, "near": {}, "pos": [139.8, 64.0, -348.5], "got": 1798651097.59}
+{"t": 1798651102.6, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16895.0, "near": {}, "pos": [139.3, 65.0, -346.1], "got": 1798651102.6}
+{"t": 1798651107.26, "kind": "ingame_chat", "text": "Picking up item!", "who": "Nova", "got": 1798651107.26}
+{"t": 1798651107.56, "kind": "bot_says", "text": "Need more logs. Let me grab a few more trees.", "got": 1798651107.56}
+{"t": 1798651107.61, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 16995.0, "near": {}, "pos": [138.4, 64.0, -347.6], "got": 1798651107.61}
+{"t": 1798651112.62, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 17096.0, "near": {}, "pos": [141.5, 64.0, -345.6], "got": 1798651112.62}
+{"t": 1798651115.36, "kind": "ingame_chat", "text": "Crafting planks from the new logs. *craftRecipe recipe_name=\"oak_planks\" num=15*", "who": "Nova", "got": 1798651115.36}
+{"t": 1798651115.36, "kind": "bot_says", "text": "Crafting planks from the new logs.", "got": 1798651115.36}
+{"t": 1798651115.36, "kind": "bot_action", "text": "!craftRecipe { recipe_name: 'oak_planks', num: 15 }", "got": 1798651115.36}
+{"t": 1798651116.27, "kind": "bot_result_start", "text": "Action output:", "command": "craftRecipe", "got": 1798651116.27}
+{"t": 1798651117.63, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 17196.0, "near": {}, "pos": [141.5, 64.0, -345.6], "got": 1798651117.63}
+{"t": 1798651118.67, "kind": "ingame_chat", "text": "Now finishing the north wall. *fillBlocks type=\"oak_planks\" x1=139 y1=64 z1=-348 x2=144 y2=66 z2=-348*", "who": "Nova", "got": 1798651118.67}
+{"t": 1798651118.67, "kind": "bot_says", "text": "Now finishing the north wall.", "got": 1798651118.67}
+{"t": 1798651118.67, "kind": "bot_action", "text": "!fillBlocks {", "got": 1798651118.67}
+{"t": 1798651119.57, "kind": "bot_result_start", "text": "Action output:", "command": "fillBlocks", "got": 1798651119.57}
+{"t": 1798651119.57, "kind": "bot_result", "text": "Placed oak_planks at (144, 66, -348).", "got": 1798651119.57}
+{"t": 1798651121.37, "kind": "ingame_chat", "text": "North wall done. Building south wall with doorway gap. *fillBlocks type=\"oak_planks\" x1=139 y1=64 z1=-344 x2=144 y2=66 z2=-344*", "who": "Nova", "got": 1798651121.37}
+{"t": 1798651121.37, "kind": "bot_says", "text": "North wall done. Building south wall with doorway gap.", "got": 1798651121.37}
+{"t": 1798651121.37, "kind": "bot_action", "text": "!fillBlocks {", "got": 1798651121.37}
+{"t": 1798651122.63, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 17296.0, "near": {}, "pos": [141.5, 64.0, -345.6], "got": 1798651122.63}
+{"t": 1798651127.64, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 17396.0, "near": {}, "pos": [141.5, 64.0, -345.6], "got": 1798651127.64}
+{"t": 1798651132.65, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 17496.0, "near": {}, "pos": [141.5, 64.0, -345.6], "got": 1798651132.65}
+{"t": 1798651136.38, "kind": "bot_result_start", "text": "Action output:", "command": "fillBlocks", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (139, 64, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (140, 64, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (141, 64, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (142, 64, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (143, 64, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (144, 64, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (139, 65, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (140, 65, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (141, 65, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (142, 65, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (143, 65, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (144, 65, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (139, 66, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (140, 66, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (141, 66, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (142, 66, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (143, 66, -344).", "got": 1798651136.38}
+{"t": 1798651136.38, "kind": "bot_result", "text": "Placed oak_planks at (144, 66, -344).", "got": 1798651136.38}
+{"t": 1798651137.28, "kind": "ingame_chat", "text": "South wall done. Now east and west walls. *fillBlocks type=\"oak_planks\" x1=139 y1=64 z1=-347 x2=139 y2=66 z2=-345*", "who": "Nova", "got": 1798651137.28}
+{"t": 1798651137.28, "kind": "bot_says", "text": "South wall done. Now east and west walls.", "got": 1798651137.28}
+{"t": 1798651137.28, "kind": "bot_action", "text": "!fillBlocks {", "got": 1798651137.28}
+{"t": 1798651137.66, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 17597.0, "near": {}, "pos": [141.5, 64.0, -345.6], "got": 1798651137.66}
+{"t": 1798651142.68, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 17697.0, "near": {}, "pos": [141.5, 64.0, -345.6], "got": 1798651142.68}
+{"t": 1798651144.78, "kind": "bot_result_start", "text": "Action output:", "command": "fillBlocks", "got": 1798651144.78}
+{"t": 1798651144.78, "kind": "bot_result", "text": "Placed oak_planks at (139, 64, -347).", "got": 1798651144.78}
+{"t": 1798651144.78, "kind": "bot_result", "text": "Placed oak_planks at (139, 64, -346).", "got": 1798651144.78}
+{"t": 1798651144.78, "kind": "bot_result", "text": "Placed oak_planks at (139, 64, -345).", "got": 1798651144.78}
+{"t": 1798651144.78, "kind": "bot_result", "text": "Placed oak_planks at (139, 65, -347).", "got": 1798651144.78}
+{"t": 1798651144.78, "kind": "bot_result", "text": "Placed oak_planks at (139, 65, -346).", "got": 1798651144.78}
+{"t": 1798651144.78, "kind": "bot_result", "text": "Placed oak_planks at (139, 65, -345).", "got": 1798651144.78}
+{"t": 1798651144.78, "kind": "bot_result", "text": "Placed oak_planks at (139, 66, -347).", "got": 1798651144.78}
+{"t": 1798651144.78, "kind": "bot_result", "text": "Placed oak_planks at (139, 66, -346).", "got": 1798651144.78}
+{"t": 1798651144.78, "kind": "bot_result", "text": "Placed oak_planks at (139, 66, -345).", "got": 1798651144.78}
+{"t": 1798651145.08, "kind": "ingame_chat", "text": "Picking up item!", "who": "Nova", "got": 1798651145.08}
+{"t": 1798651145.98, "kind": "bot_says", "text": "West wall done. Now east wall with doorway gap.", "got": 1798651145.98}
+{"t": 1798651147.68, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 17797.0, "near": {}, "pos": [143.1, 66.3, -342.5], "got": 1798651147.68}
+{"t": 1798651152.69, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 17897.0, "near": {}, "pos": [138.5, 64.0, -347.6], "got": 1798651152.69}
+{"t": 1798651154.39, "kind": "bot_says", "text": "East wall done. Now the roof.", "got": 1798651154.39}
+{"t": 1798651154.39, "kind": "ingame_chat", "text": "East wall done. Now the roof. *fillBlocks type=\"oak_planks\" x1=139 y1=67 z1=-348 x2=144 y2=67 z2=-344*", "who": "Nova", "got": 1798651154.39}
+{"t": 1798651154.39, "kind": "bot_action", "text": "!fillBlocks {", "got": 1798651154.39}

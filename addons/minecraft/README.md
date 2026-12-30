@@ -22,18 +22,39 @@ only using one machine"). The OptiPlex is the workshop: the code is edited and k
     Mojang's EULA (2026-12-29).
   - `/srv/mindcraft/mindcraft`: Mindcraft v0.2.0 (MIT, commit a678dd2a), user `mindcraft`.
     - The bot is named Nova, with profile `profiles/nova_bot.json`. Its model is DeepSeek V4.1 Flash through the
-      relay. It runs as `mindcraft-bot.service` and its view grabber as `frame-grabber.service`, only during a run
-      (the bot stops when her commentary does; at most 4 hours in one go). Its log is `/srv/mindcraft/run1.log`.
+      relay. It runs as `mindcraft-bot.service`, only during a run (the bot stops when her commentary does; at most
+      4 hours in one go). Its log is `/srv/mindcraft/run1.log`. Its own software view (`render_bot_view`, with
+      `frame-grabber.service`) is off since 2026-12-30: the game camera below gives the show its pictures.
     - Local changes are in `box/mindcraft_local_changes.diff`:
       - `mineflayer` is pinned to 4.39.0 so Mindcraft's patch applies;
-      - `settings.js` is set for this server, the survival profile, a first task in `init_message`, and vision off.
+      - `settings.js` is set for this server, the survival profile, a first task in `init_message`, vision off and
+        (since 2026-12-30) `render_bot_view` off.
     - `keys.json` holds no key, and user `mindcraft` can't read the show's keys.
     - `show-guard.service` loads the box's own nft table `inet show_guard` (`box/show-guard.nft`): user
       `mindcraft` (third-party npm code) can't reach the show's pages (Add a rule, ratings, the live page), the
       face bench, its stand-in or RCON on this box; it still reaches the game, its MindServer and the relay.
     - MindServer, the bot's web page, is on box port 8080, which is http://10.0.0.55:8081 from the home network.
   - `/srv/show`: `events.py`, the event tap (JSON lines on stdout), and `rcon.py`, which sends one console command.
-    `frames/latest.jpg` holds the bot's latest view.
+    `frames/latest.jpg` holds the game camera's latest view (800x450, twice a second).
+  - **The game camera** (since 2026-12-30; David: "this is a much better way to do it"): the real Minecraft 1.21.6
+    client, an invisible spectator that looks through the bot's eyes, so the stream shows the real game at 30 fps
+    instead of the bot's 2-a-second software view. It runs as user `camera` (home `/srv/camera`, chmod 700), signed
+    in with David's Game Pass account (Java profile `novalevels`); the sign-in is in Prism Launcher's
+    `accounts.json` there: never print or copy it.
+    - The Beelink's Radeon 680M is already in the box (`/dev/dri/renderD128`), so the game is drawn on the GPU:
+      `game-camera.service` runs headless sway on it (1280x720, `box/camera/sway.config`), which starts the game
+      (`camera-game`: Prism Launcher's instance `camera`, joining 127.0.0.1:25565, chat hidden, sound off, 30 fps,
+      brightness Bright) and the snapshots (`camera-snaps`, `frames/latest.jpg`).
+    - `camera-follow.service` (user `mc`, over one RCON connection) checks every 3 s that the camera is a spectator
+      at the bot's position, and runs `/spectate Nova novalevels` again after the bot dies, respawns or rejoins.
+    - During a run, `camera-record` (`camera_record.py`) records the screen with the GPU's H.264 encoder
+      (wf-recorder, VAAPI, 30 fps) into `runs/camera_DATE/seg_NNN.mkv`, with each piece's start time in
+      `segments.jsonl`; `stream_video.py --camera` builds the phone video's game panel from it.
+    - `show start` starts the camera with the bot and `show stop` (or the run's end) stops it; a recorded run keeps
+      it on until her recording is saved. `sudo show camera on|off|shot` runs it without a run.
+    - Load measured on 2026-12-30: the game about 18-36% of one core, the recorder about 9%, under 65 °C while
+      recording. `show-guard` keeps user `camera` off the show's pages, the face bench, RCON, MindServer and the
+      relay.
   - **`/srv/show/app`, user `show`: the show itself**, a copy of the project's files it needs (`show_box.py` lists
     them; never `inputs/uploads`). The OpenRouter and Fish key files are in `/home/show` (chmod 600; David,
     2026-12-29: "I keep a low balance on these api keys... just transfer the keys over").
@@ -46,16 +67,15 @@ only using one machine"). The OptiPlex is the workshop: the code is edited and k
       director picks moments, and her brain (the funny trial's persona plus the live rules and checks) writes a line,
       which Fish voices. It writes `runs/minecraft_dryrun_DATE/`.
     - `show-pages.service` runs `show_pages.py` on 8090: **http://10.0.0.55:8090/** shows what's running, the API
-      spend, the bot's view live while it plays, every run's page, the rules page with its Add a rule box, and the
+      spend, the game camera's view live while it plays, every run's page, the rules page with its Add a rule box, and the
       funny trial (whose ratings save here). It is the gallery's server (`scripts/serve_site.py`) with uploads off.
     - **The rules' main copy is the box's** `inputs/safety_rules.json`: the show reads it, and the Add a rule box
       changes it. `show_box.py pull` brings it back to the OptiPlex for git; `push` sends the OptiPlex's copy only if
       the box's hasn't changed since the last sync (both changed: it refuses, merge by hand).
     - The box keeps its own API ledger; `push` carries the OptiPlex's spending into it and `pull` brings the box's
       back, so both machines count the same $5 cap (David's `money.budget_usd`).
-  - `xvfb-bot.service`: display :99, so Mindcraft's view renderer has a GL context. It renders in software, which
-    is enough at about 2 frames a second. Headless sway with Xwayland renders on the Radeon 680M (glxgears about
-    60 fps, 2026-12-29); use it for the real camera.
+  - `xvfb-bot.service`: display :99, so Mindcraft's view renderer has a GL context (unused while `render_bot_view`
+    is off; kept so the old view can come back).
   - **Her face bench** (the core's live bench, `scripts/live_relay.py` and the rest) runs here too, as one-off units
     `face-relay` (and `face-model` for the stand-in): `sudo show face fake` rehearses without a GPU; for a GPU session
     `sudo show face refresh IP PORT` (after each pod restart) and `sudo show face start IP PORT` (the bench on the
@@ -84,13 +104,15 @@ sudo show stop                                     # stop her and the bot (the p
 sudo show face fake                                # her face bench with the stand-in model, at http://10.0.0.55:8090/live/
 sudo show face stop
 sudo show start 10 --face --record                 # with her face (the bench running): each line goes to her face,
-                                                   # the bot's view and her video are recorded; at the end
+                                                   # the game camera and her video are recorded; at the end
                                                    # stream_phone.mp4 (phone layout, the game 20 s late) is built
+sudo show camera on | off | shot                   # the game camera on its own (shot: http://10.0.0.55:8090/camera_shot.png)
 ```
 
 With `--face`, each line goes to the relay's `/live/line` (only the show's own line mp3s are accepted), the show
 waits for it to air, and 12 s of her video are kept in hand (5 s froze her twice on 2026-12-30). `show finish` builds
-the phone video with `addons/minecraft/stream_video.py --game-delay 20`: her lines aired a median 23 s after the
+the phone video with `addons/minecraft/stream_video.py --game-delay 20 --camera runs/camera_DATE` (the game camera's
+recording, its 16:9 picture filled to the panel with the middle kept): her lines aired a median 23 s after the
 game moment they were about, so the game panel is shown 20 s late, like a streamer's delayed game feed.
 
 Watch at http://10.0.0.55:8090/. After a change on the OptiPlex: `python3 -I addons/minecraft/show_box.py push`
@@ -98,9 +120,10 @@ Watch at http://10.0.0.55:8090/. After a change on the OptiPlex: `python3 -I add
 
 ## Setting up a new box
 
-`bash addons/minecraft/setup_box.sh` repeats the steps from 2026-12-29: packages, the server (Mojang's jar, sha1
-checked), Mindcraft (tag and commit checked, then npm install), the show's tools and the display service, then the
-show user, its keys, its code and services. Each step is skipped if already done. The script as a whole hasn't
+`bash addons/minecraft/setup_box.sh` repeats the steps from 2026-12-29 and 2026-12-30: packages, the server (Mojang's
+jar, sha1 checked), Mindcraft (tag and commit checked, then npm install), the show's tools and the display service,
+the game camera (Prism Launcher, wf-recorder and grim from Ubuntu's archive, user `camera`, the instance's files;
+David's Microsoft sign-in is done once by hand, see the script), then the show user, its keys, its code and services. Each step is skipped if already done. The script as a whole hasn't
 been run on a fresh box yet.
 
 ## Known issues (2026-12-29; updated 2026-12-30)
@@ -118,7 +141,8 @@ been run on a fresh box yet.
   as its own user in the box, which can't read the show's keys.
 - The bot asks the relay for "embeddings" (about 100 refused calls at each start); the relay allows only chat, so
   Mindcraft falls back to word overlap for its examples. Harmless; turn it off in the profile if the noise matters.
-- In the bot's view some blocks show as grey "?" squares: the viewer draws Minecraft 1.21.4 textures for a 1.21.6
-  world, so newer blocks have no picture. Fine for tests; the real camera won't have it.
-- The camera: the real Minecraft client needs a Microsoft account that owns the game (David hasn't said yet). The
-  fallback is Mindcraft's view renderer, which is plainer and slower.
+- The bot's old software view (2 pictures a second, grey "?" squares for 1.21.6 blocks) is replaced by the game
+  camera (2026-12-30). The camera's own XP bar can show while it spectates; the virtual screen has no mouse or
+  keyboard, and a key sent with wtype once opened the game menu, so don't type into the running game.
+- The game camera's sign-in (Prism Launcher, Microsoft) may need renewing now and then: if the game stops joining,
+  the sign-in is the first thing to check (Prism's log, `/srv/camera/prism.log`).

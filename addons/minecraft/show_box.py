@@ -8,7 +8,8 @@
                                                    spend, the rules and prompt ratings if only the box's copies
                                                    changed, trial ratings
   python3 -I addons/minecraft/show_box.py install  install the box's services and the show command (box/*.service,
-                                                   box/show.sh as /usr/local/bin/show)
+                                                   box/show.sh as /usr/local/bin/show) and the game camera's
+                                                   scripts and screen config (box/camera/)
   python3 -I addons/minecraft/show_box.py pages    copy the show's earlier pages (dry runs, the funny trial) in
 
 Since 2026-12-29 (David: "just transfer the keys over to the beelink", then "let's move into the beelink so we are
@@ -82,8 +83,16 @@ PATCHES = "scripts/af_patches/*.patch"
 VOICES = ["inputs/s8_fish_*.mp3", "inputs/fish_script*.mp3", "inputs/uploads/Lionlisa-*.mp3", "inputs/voice_lines/*.mp3"]
 PAGES = ["runs/funny_trial_round1", "runs/minecraft_dryrun_2026-12-29_0223", "runs/minecraft_dryrun_2026-12-29_0226",
          "runs/minecraft_dryrun_2026-12-29_0250"]
-UNITS = ["show-guard.service", "show-relay.service", "show-pages.service", "mindcraft-bot.service", "frame-grabber.service"]
+UNITS = ["show-guard.service", "show-relay.service", "show-pages.service", "mindcraft-bot.service", "frame-grabber.service",
+         "game-camera.service", "camera-follow.service"]
 ENABLED = ["show-guard.service", "show-relay.service", "show-pages.service"]  # the others start only with `show start`
+# The game camera (2026-12-30): its scripts, where they go in the box, and their owner and mode. The instance's own
+# files (camera/instance.cfg, mmc-pack.json, options.txt) are set up once by setup_box.sh: the game rewrites them.
+CAMERA = [("camctl", "/usr/local/bin/camctl", "root", "755"), ("camera-game", "/usr/local/bin/camera-game", "root", "755"),
+          ("camera-snaps", "/usr/local/bin/camera-snaps", "root", "755"),
+          ("camera_record.py", "/srv/show/camera_record.py", "root", "755"),
+          ("camera_follow.py", "/srv/show/camera_follow.py", "root", "755"),
+          ("sway.config", "/srv/camera/.config/sway/config", "camera", "644")]
 
 # Runs in the box as user show: adds what the OptiPlex spent since the last push, per purpose, under the ledger lock.
 CARRY = r"""
@@ -285,6 +294,9 @@ def install() -> int:
         ssh(f"sudo tee /etc/systemd/system/{u} >/dev/null", (HERE / "box" / u).read_bytes())
     ssh("sudo tee /etc/show-guard.nft >/dev/null && sudo nft -c -f /etc/show-guard.nft", (HERE / "box" / "show-guard.nft").read_bytes())
     ssh("sudo tee /usr/local/bin/show >/dev/null && sudo chmod 755 /usr/local/bin/show", (HERE / "box" / "show.sh").read_bytes())
+    for name, dest, owner, mode in CAMERA:
+        ssh(f"sudo install -d -o {owner} -g {owner} {dest.rsplit('/', 1)[0]} && sudo tee {dest} >/dev/null && "
+            f"sudo chown {owner}:{owner} {dest} && sudo chmod {mode} {dest}", (HERE / "box" / "camera" / name).read_bytes())
     ssh("sudo systemctl daemon-reload && sudo systemctl enable " + " ".join(ENABLED) + " >/dev/null 2>&1 && "
         "sudo systemctl restart " + " ".join(ENABLED))
     print(ssh("systemctl is-active " + " ".join(ENABLED) + " | paste -sd' '", check=False).decode().strip(),

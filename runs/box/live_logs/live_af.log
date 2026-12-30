@@ -455,3 +455,23 @@
 2026-12-30 09:22:15,115 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 391, try 2 (up to 3 a pass) is clean
 2026-12-30 09:23:32,791 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 442 (565.48-566.76 s), try 1 (up to 3 a pass): jump at 565.48 s (6.7 vs 0.6)
 2026-12-30 09:23:34,284 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 442, try 2 (up to 3 a pass) is clean
+2026-12-30 17:15:59,197 | INFO | live | live bench (fake): 938 chunks a session (20.0 min), port 127.0.0.1:9000
+2026-12-30 17:15:59,198 | INFO | live | bench ready: listening, loading the model
+2026-12-30 17:15:59,552 | INFO | live | session 1 starts (seed 420)
+2026-12-30 17:16:02,240 | INFO | live | relay connected from ('127.0.0.1', 57836)
+2026-12-30 17:16:28,792 | INFO | live | fake back-up: chunk 11 -> 10
+2026-12-30 17:16:30,706 | INFO | live | line #1 (6.4 s): game: Night falls; monsters will come out. Also just now: The sun / she says: "Forget diamonds, my real enemy is sunset. Here come the zombies and my terrible sense of direction.".
+2026-12-30 17:16:32,074 | INFO | live | fake: line #1 placed at token 385 (6.4 s)
+2026-12-30 17:16:58,578 | INFO | live | fake back-up: chunk 26 -> 25
+2026-12-30 17:17:00,287 | INFO | live | line #2 (7.2 s): game: Your bot (your hands) reports: Placed crafting_table at (149 / she says: "Ooh, a wooden axe. My hands actually did three things in a row without dropping the table. I'm suspicious.".
+2026-12-30 17:17:01,857 | INFO | live | fake: line #2 placed at token 865 (7.2 s)
+2026-12-30 17:17:30,069 | INFO | live | line #3 (6.2 s): game: Your bot (your hands) reports: Collected 10 oak_log. Gained / she says: "The bot just announced a hut like it's a government project. Ten logs, and it's already drafting blueprints.".
+2026-12-30 17:17:34,930 | INFO | live | fake: line #3 placed at token 1505 (6.2 s)
+2026-12-30 17:18:07,014 | INFO | live | line #4 (6.2 s): game: Your bot (your hands) reports: Placed oak_planks at (139, 63 / she says: "Three planks in a neat little row. This is either the start of a hut or the world's smallest dance floor.".
+2026-12-30 17:18:08,169 | INFO | live | fake: line #4 placed at token 2049 (6.2 s)
+2026-12-30 17:18:37,330 | INFO | live | line #5 (5.4 s): game: Your bot (your hands) reports: Don't have any oak_planks to / she says: "Ran out of planks, then found more? My hands are rationing materials like a stingy contractor.".
+2026-12-30 17:18:37,896 | INFO | live | fake: line #5 placed at token 2561 (5.4 s)
+2026-12-30 17:19:06,055 | INFO | live | fake back-up: chunk 95 -> 94
+2026-12-30 17:19:06,287 | INFO | live | line #6 (5.9 s): game: Your bot (your hands) reports: Placed oak_planks at (139, 64 / she says: "Slowly but surely, a wall appears. At this pace the hut will be finished sometime next fiscal year.".
+2026-12-30 17:19:14,284 | INFO | live | fake: line #6 placed at token 3105 (5.9 s)
+2026-12-30 17:20:20,587 | INFO | live | fake back-up: chunk 136 -> 135

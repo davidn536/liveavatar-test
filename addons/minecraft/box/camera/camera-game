@@ -1,0 +1,12 @@
+#!/bin/sh
+# Starts the real Minecraft client (Prism Launcher's instance "camera", Java profile novalevels, signed in with David's
+# Game Pass account) and joins our server; started by the virtual screen (sway.config). If the game closes, it is
+# started again, at most 5 times. Its log: /srv/camera/prism.log and the instance's minecraft/logs/latest.log.
+export QT_QPA_PLATFORM=wayland
+n=0
+while [ $n -lt 5 ]; do
+  echo "$(date -u +%FT%TZ) starting the game" >> /srv/camera/prism.log
+  prismlauncher -l camera -s 127.0.0.1:25565 >> /srv/camera/prism.log 2>&1
+  n=$((n + 1))
+  sleep 15
+done

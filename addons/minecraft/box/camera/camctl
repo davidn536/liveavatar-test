@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs a command as the game camera inside its virtual screen (sway on the Radeon 680M): sudo -u camera camctl CMD...
+# e.g. sudo -u camera camctl grim /srv/camera/shot.png   (a screenshot)
+export XDG_RUNTIME_DIR=/run/camera-sway WAYLAND_DISPLAY=wayland-1 HOME=/srv/camera
+SWAYSOCK=$(ls /run/camera-sway/sway-ipc.*.sock 2>/dev/null | head -1); export SWAYSOCK
+exec "$@"

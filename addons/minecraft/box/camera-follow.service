@@ -1,0 +1,14 @@
+# Keeps the game camera (player novalevels) spectating the bot Nova, over RCON (camera/camera_follow.py); runs as mc,
+# the only user that can read the RCON password. Starts and stops with game-camera.service.
+[Unit]
+Description=Game camera follows the bot (RCON /spectate)
+BindsTo=game-camera.service
+After=game-camera.service minecraft.service
+
+[Service]
+User=mc
+Group=mc
+ExecStart=/usr/bin/python3 -I /srv/show/camera_follow.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes

@@ -26,7 +26,7 @@ index cbd3b50..879bb76 100644
      "scripts": {
          "postinstall": "patch-package",
 diff --git a/settings.js b/settings.js
-index 71b8ee5..5699194 100644
+index 71b8ee5..ef8b7fd 100644
 --- a/settings.js
 +++ b/settings.js
 @@ -1,15 +1,15 @@
@@ -58,8 +58,12 @@ index 71b8ee5..5699194 100644
      "only_chat_with": [], // users that the bots listen to and send general messages to. if empty it will chat publicly
  
      "speak": false,
-@@ -42,7 +42,7 @@ const settings = {
-     "render_bot_view": true, // show what each bot sees on the mindserver page
+@@ -39,10 +39,10 @@ const settings = {
+     "chat_ingame": true, // bot responses are shown in minecraft chat
+     "language": "en", // translate to/from this language. Supports these language names: https://cloud.google.com/translate/docs/languages
+     "max_ingame_chat_chars": 1000, // max number of characters allowed in a single in-game chat message (avoids being kicked for spam)
+-    "render_bot_view": true, // show what each bot sees on the mindserver page
++    "render_bot_view": false, // show what each bot sees on the mindserver page (off since 2026-12-30: the game camera gives the show its pictures)
  
      "allow_insecure_coding": false, // allows newAction command and model can write/run code on your computer. enable at own risk
 -    "allow_vision": true, // allows vision model to interpret screenshots as inputs

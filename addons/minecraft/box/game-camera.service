@@ -1,0 +1,23 @@
+# The game camera (2026-12-30): the real Minecraft client (Prism Launcher, Java profile novalevels, David's Game Pass
+# account) on a virtual screen (headless sway on the Beelink's Radeon 680M, 1280x720), joined to our server as an
+# invisible spectator that looks through the bot's eyes. camera-follow.service keeps it on the bot; show.sh starts it
+# with a run, records it (camera_record.py, unit camera-record) and stops it after. Not started at boot.
+[Unit]
+Description=Game camera: the Minecraft client spectating the bot, on a virtual screen (camera/sway.config)
+Requires=minecraft.service
+After=minecraft.service
+Wants=camera-follow.service
+
+[Service]
+User=camera
+Group=camera
+RuntimeDirectory=camera-sway
+RuntimeDirectoryMode=0700
+Environment=HOME=/srv/camera XDG_RUNTIME_DIR=/run/camera-sway WLR_BACKENDS=headless WLR_RENDERER=gles2
+Environment=WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128 WLR_LIBINPUT_NO_DEVICES=1
+ExecStart=/usr/bin/sway -c /srv/camera/.config/sway/config
+StandardOutput=append:/srv/camera/sway.log
+StandardError=append:/srv/camera/sway.log
+# a backstop: never more than 5 hours in one go
+RuntimeMaxSec=5h
+Restart=no

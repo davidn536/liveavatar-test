@@ -10,6 +10,8 @@
 #   sudo show goal "collect wood"     give the bot a new goal
 #   sudo show cmd "time set 1000"     a Minecraft console command (RCON)
 #   sudo show logs      follow her lines as they come
+#   sudo show camera on|off|shot    the game camera without a run (on: the game joins and follows the bot; shot: a
+#                       screenshot to the status page's runs/camera_shot.png); a run starts and stops it by itself
 #   sudo show face fake                 her face bench with the stand-in model (no GPU): rehearse the live page
 #   sudo show face refresh IP PORT      a GPU session from the box (the pod running; IP and PORT from its "SSH over
 #   sudo show face start IP PORT        exposed TCP" address): refresh after every pod restart, then start (the bench
@@ -19,10 +21,12 @@
 #   sudo show face pod IP PORT          the relay only, for a bench already running;  face logs IP PORT: its logs
 #   sudo show face stop
 #
-# Pages: http://10.0.0.55:8090/ (status, the bot's view, every run's page, the rules). Everything runs in this box:
-# minecraft.service, show-relay.service (the bot's AI, with the key), mindcraft-bot.service + frame-grabber.service
-# (while a run is on), show-run (her commentary, one run at a time) and show-pages.service. Paid calls are capped
-# by the relay (the bot's $1) and the project's money.budget_usd in inputs/safety_rules.json.
+# Pages: http://10.0.0.55:8090/ (status, the game camera's view, every run's page, the rules). Everything runs in
+# this box: minecraft.service, show-relay.service (the bot's AI, with the key), mindcraft-bot.service (while a run is
+# on), the game camera (game-camera.service with camera-follow.service, and camera-record while a run is on: the real
+# Minecraft client on the Radeon, recorded into runs/camera_DATE/), show-run (her commentary, one run at a time) and
+# show-pages.service. Paid calls are capped by the relay (the bot's $1) and the project's money.budget_usd in
+# inputs/safety_rules.json.
 set -euo pipefail
 APP=/srv/show/app
 MC=/srv/mindcraft/mindcraft
@@ -47,6 +51,12 @@ import sys; sys.path.insert(0, "/srv/show/app/scripts"); import live_chat as C
 b = C.Budget(); rows = b.entries()
 bot = C.Budget._total([e for e in rows if e.get("purpose") == "bot"])
 print(f"API spend: ${b.spent():.4f} of the project cap; the bot ${bot:.4f} of its own $1")'
+}
+
+camera_off() {  # the recording closes cleanly (SIGINT), then the game and its screen stop
+  systemctl stop camera-record.service 2>/dev/null || true
+  systemctl stop game-camera.service 2>/dev/null || true
+  systemctl reset-failed camera-record.service 2>/dev/null || true
 }
 
 face_post() {  # face_post PATH JSON: a call to her face bench's relay, as its own page makes it
@@ -98,11 +108,26 @@ case "${1:-status}" in
     systemctl reset-failed show-run show-finish 2>/dev/null || true
     systemctl start minecraft.service show-relay.service xvfb-bot.service
     systemctl start mindcraft-bot.service
-    echo "bot starting (its view and the game take about 20 s)"
-    if [ -n "$goal" ]; then say_goal "$goal" || true; fi
+    echo "bot starting (about 20 s)"
+    # the game camera: the real client joins as a spectator and follows the bot (camera-follow); its screen is recorded
+    # into runs/camera_DATE/ (camera_record.py waits until the game is in the world)
     limit=$(python3 -c "print(int(float('$minutes') * 60 + 180))")
+    camdir=$APP/runs/camera_$(date +%Y-%m-%d_%H%M%S)
+    install -d -o camera -g camera -m 755 "$camdir"
+    echo "$camdir" > /run/show-camera
+    systemctl stop camera-record.service 2>/dev/null || true
+    systemctl reset-failed camera-record.service 2>/dev/null || true
+    systemctl start game-camera.service
+    systemd-run --quiet --unit camera-record --uid camera --gid camera -p KillMode=mixed -p KillSignal=SIGINT \
+      -p TimeoutStopSec=30 -p RuntimeMaxSec=$((limit + 900)) -p BindsTo=game-camera.service -p After=game-camera.service \
+      /usr/bin/python3 -I /srv/show/camera_record.py "$camdir"
+    echo "game camera starting (about 30 s), recording into $camdir"
+    if [ -n "$goal" ]; then say_goal "$goal" || true; fi
+    stoppost="ExecStopPost=+/usr/bin/systemctl --no-block stop mindcraft-bot.service camera-record.service game-camera.service"
+    # a recorded run keeps the camera on until her recording has stopped (show finish stops it)
+    [ "$record" = 1 ] && stoppost="ExecStopPost=+/usr/bin/systemctl --no-block stop mindcraft-bot.service"
     systemd-run --quiet --unit show-run --uid show --gid show -p WorkingDirectory=$APP \
-      -p RuntimeMaxSec="$limit" -p "ExecStopPost=+/usr/bin/systemctl --no-block stop mindcraft-bot.service" "${post[@]}" \
+      -p RuntimeMaxSec="$limit" -p "$stoppost" "${post[@]}" \
       /usr/bin/python3 -I $APP/addons/minecraft/commentator.py --minutes "$minutes" --gap "$gap" "${extra[@]}"
     echo "she's on for $minutes minutes (gap $gap s); follow: sudo show logs; page: http://10.0.0.55:8090/"
     ;;
@@ -110,6 +135,7 @@ case "${1:-status}" in
     # after a --face --record run (show-run starts this as unit show-finish): her last line airs (the commentator
     # already waited for the face's delay; this covers the last one), the recording stops and saves, then the phone
     # video (stream_video.py: her face on top, the bot's view below) goes into the recording's folder.
+    trap camera_off EXIT
     name=$(cat /run/show-recording 2>/dev/null || true)
     [[ "$name" =~ ^live_[0-9_-]+$ ]] || { echo "no recording to finish" >&2; exit 1; }
     sleep 35
@@ -119,20 +145,32 @@ case "${1:-status}" in
       sleep 2
     done
     rm -f /run/show-recording
+    camera_off
     game=$(ls -td $APP/runs/minecraft_dryrun_* 2>/dev/null | head -1)
-    [ -s "$game/game/frames.jsonl" ] || { echo "the run kept no game pictures: $game" >&2; exit 1; }
+    cam=$(cat /run/show-camera 2>/dev/null || true)
+    camopt=()
+    if [[ "$cam" == $APP/runs/camera_* ]] && grep -q '"t0"' "$cam/segments.jsonl" 2>/dev/null; then
+      camopt=(--camera "$cam")   # the game camera's recording (else the run's 2-a-second pictures)
+    elif [ ! -s "$game/game/frames.jsonl" ]; then
+      echo "the run kept no game pictures and no camera recording: $game" >&2; exit 1
+    fi
     # the game panel 20 s behind her: on 2026-12-30 her lines aired a median 22.8 s after the moment they were about
     runuser -u show -- python3 -I $APP/addons/minecraft/stream_video.py "$APP/runs/$name" "$game" --game-delay 20 \
-      --ffmpeg /usr/bin/ffmpeg
+      "${camopt[@]}" --ffmpeg /usr/bin/ffmpeg
     echo "the stream: http://10.0.0.55:8090/$name/stream_phone.mp4"
     ;;
   stop)
     if systemctl is-active -q show-run; then systemctl stop show-run; echo "stopped her (the page is written)"; fi
     systemctl stop mindcraft-bot.service frame-grabber.service
     echo "bot stopped"
+    if [ -f /run/show-recording ]; then
+      echo "the game camera stops when her recording is saved (show finish)"
+    else
+      camera_off; echo "game camera stopped"
+    fi
     ;;
   status)
-    for u in minecraft show-relay show-pages xvfb-bot mindcraft-bot frame-grabber show-run face-relay face-model; do
+    for u in minecraft show-relay show-pages xvfb-bot mindcraft-bot game-camera camera-follow camera-record show-run face-relay face-model; do
       printf '%-15s %s\n' "$u" "$(systemctl is-active $u 2>/dev/null || true)"
     done
     echo; journalctl -u show-run --no-pager -o cat -n 200 2>/dev/null | grep -E '^ +[0-9.]+s ' | tail -n 5 || true
@@ -181,8 +219,22 @@ case "${1:-status}" in
       *) echo "sudo show face fake | refresh IP PORT | start IP PORT [options] | pod IP PORT | logs IP PORT | stop" >&2; exit 2 ;;
     esac
     ;;
+  camera)
+    case "${2:-}" in
+      on) systemctl start minecraft.service game-camera.service; echo "game camera on (it joins in about 30 s and follows the bot when the bot is in the game)" ;;
+      off)
+        if systemctl is-active -q show-run || [ -f /run/show-recording ]; then echo "a run is on: it stops the camera itself" >&2; exit 1; fi
+        camera_off; echo "game camera off" ;;
+      shot)
+        systemctl is-active -q game-camera.service || { echo "the game camera is off: sudo show camera on" >&2; exit 1; }
+        runuser -u camera -- /usr/local/bin/camctl grim /srv/show/frames/camera_shot.png
+        install -o show -g show -m 644 /srv/show/frames/camera_shot.png $APP/runs/camera_shot.png
+        echo "http://10.0.0.55:8090/camera_shot.png" ;;
+      *) echo "sudo show camera on | off | shot" >&2; exit 2 ;;
+    esac
+    ;;
   goal) shift; say_goal "${1:?say the goal}" ;;
   cmd) shift; runuser -u mc -- python3 -I /srv/show/rcon.py "${1:?say the command}" ;;
   logs) journalctl -u show-run -f -o cat ;;
-  *) sed -n '2,19p' "$0"; exit 2 ;;
+  *) sed -n '2,22p' "$0"; exit 2 ;;
 esac

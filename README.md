@@ -23,6 +23,17 @@ isn't talking she must look natural, and different each time. This phase is rese
 
 ## 2. Where we are now (2026-12-30)
 
+- **Daytime 2026-12-30: the real game camera** (`results.md`, "The game camera"; setup in
+  `addons/minecraft/README.md`). David found the bot's view "very bad, it's at like 1 frame per second" (measured: 2
+  a second, Mindcraft's 500 ms timer and a software renderer). David chose the real Minecraft Java client as an
+  invisible spectator looking through the bot's eyes, signed in with his Game Pass account (Java profile
+  `novalevels`). It runs in the box on the Beelink's Radeon 680M (already passed in), at 30 fps, recorded with the
+  GPU's H.264 encoder, and it puts itself back on the bot after the bot dies or rejoins. `sudo show start` runs it;
+  the phone video's game panel comes from its recording (`stream_video.py --camera`). The bot's software view is
+  off. Also diagnosed that day: only her first line of 18 missed its mouth (a warm-up line is the likely fix, to
+  test on the GPU); the freezes were two skip-redo bursts on the laugh prompt (redos 5.0% of chunks, against 1.9% on
+  12-28; softening that prompt was offered).
+
 - **Overnight 2026-12-30 (David asleep; "Up to $5" of GPU, stretched to "like 1.5 hours"; about 64 min and $5.45
   used, balance $10.23):**
   - **First recorded stream with her face, run entirely from the Beelink box** (`results.md`, "First recorded stream
@@ -263,10 +274,11 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
       2026-12-29, and the whole show moved into the Beelink box the same day (`sudo show start`). Next: David listens to a run and picks the gap; the trial's winner writes her lines; the bot's
       in-game chat goes quiet.
    3. The director (giving the bot goals), memory and real chat, in recorded dry runs.
-   4. The real game picture with OBS and the 20 s hold, then a private test stream with her face.
+   4. The real game picture (the game camera, done 2026-12-30: real client, 30 fps, in the phone video) and the 20 s
+      hold, then a private test stream with her face.
    5. Go-live prep: a licensed voice, her own picture, and the rules reviewed for teen viewers.
 
-   Before step 4, David has to say whether he owns Minecraft Java Edition.
+   David has Minecraft Java through PC Game Pass (2026-12-30); the camera's sign-in is his.
 4. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,
    and a model whose license allows commercial use (the LTX AUP bans explicit content and training on outputs).
 

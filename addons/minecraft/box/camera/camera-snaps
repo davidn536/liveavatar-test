@@ -1,0 +1,23 @@
+#!/usr/bin/python3 -I
+"""Two snapshots a second of the game camera's screen, 800x450 JPEG, as /srv/show/frames/latest.jpg: the show's
+status page and the commentator's run pages use it (it replaced the bot's own software view, 2026-12-30). Started by
+the virtual screen (sway.config). Ubuntu's grim has no JPEG support, so grim hands over a plain bitmap (PPM) and
+Pillow (python3-pil) writes the JPEG."""
+import io
+import os
+import subprocess
+import time
+
+from PIL import Image
+
+D = "/srv/show/frames"
+while True:
+    t = time.monotonic()
+    try:
+        r = subprocess.run(["grim", "-t", "ppm", "-s", "0.625", "-"], capture_output=True, timeout=5)
+        if r.returncode == 0 and r.stdout:
+            Image.open(io.BytesIO(r.stdout)).save(f"{D}/.next.jpg", "JPEG", quality=70)
+            os.replace(f"{D}/.next.jpg", f"{D}/latest.jpg")
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        pass
+    time.sleep(max(0.05, 0.5 - (time.monotonic() - t)))

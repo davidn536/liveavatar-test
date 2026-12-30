@@ -1,4 +1,6 @@
-# Keeps the bot's view in /srv/show/frames/latest.jpg (frame_grabber.mjs); runs only while the bot does.
+# Kept the bot's view in /srv/show/frames/latest.jpg (frame_grabber.mjs) while the bot ran. Unused since 2026-12-30:
+# the game camera (game-camera.service, camera/camera-snaps) writes that picture now and Mindcraft's render_bot_view
+# is off. To bring the old view back: render_bot_view true, then start this unit with the bot.
 [Unit]
 Description=Bot view grabber (/srv/show/frames/latest.jpg)
 BindsTo=mindcraft-bot.service

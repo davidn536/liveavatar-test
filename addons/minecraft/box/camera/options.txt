@@ -1,0 +1,17 @@
+maxFps:30
+enableVsync:false
+renderDistance:8
+simulationDistance:6
+graphicsMode:1
+guiScale:2
+fullscreen:false
+pauseOnLostFocus:false
+onboardAccessibility:false
+narrator:0
+tutorialStep:none
+skipMultiplayerWarning:true
+joinedFirstServer:true
+realmsNotifications:false
+chatVisibility:2
+soundCategory_master:0.0
+gamma:1.0
