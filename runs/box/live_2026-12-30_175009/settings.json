@@ -1,0 +1,189 @@
+{
+  "run": "live_2026-12-30_175009",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798653009.935563,
+  "recorded_to": 1798653655.3041477,
+  "frames": 12662,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "real",
+  "prompts_sent": [],
+  "prompts_rated": [],
+  "lines_spoken": [
+    {
+      "text": "game: Your bot (your hands) reports: Collected 8 oak_log. Gained 1 / she says: \"We got logs, and also one singular leaf litter, which my hands apparently thought was essential.\"",
+      "seconds": 6.06,
+      "action": "She laughs softly and leans back a little in her chair, then settles.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/001.mp3",
+        "say": "We got logs, and also one singular leaf litter, which my hands apparently thought was essential.",
+        "moment": "Your bot (your hands) reports: Collected 8 oak_log. Gained 1 leaf_litter, 8 oak_log, 1 dirt."
+      },
+      "at_s": 21.08
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed crafting_table at (133 / she says: \"What's the over-under on me crafting a fourth pickaxe tonight? My hands have real ambition and no memory.\"",
+      "seconds": 6.71,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/002.mp3",
+        "say": "What's the over-under on me crafting a fourth pickaxe tonight? My hands have real ambition and no memory.",
+        "moment": "Your bot (your hands) reports: Placed crafting_table at (133, 68, -351). Also just now: Your bot (your hands) reports: S"
+      },
+      "at_s": 47.2
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully crafted oak_plan / she says: \"So my hands announced a five by five house in the chat and then trailed off. Confidence, zero plan, same as ever.\"",
+      "seconds": 7.31,
+      "action": "She laughs softly and leans back a little in her chair, then settles.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/003.mp3",
+        "say": "So my hands announced a five by five house in the chat and then trailed off. Confidence, zero plan, same as ever.",
+        "moment": "Your bot (your hands) reports: Successfully crafted oak_planks, you now have 64 oak_planks. Also just now: Your bot (you"
+      },
+      "at_s": 73.32
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (121, 71 / she says: \"He's actually building it. Two blocks at a time, like a very determined beaver with a spreadschedule.\"",
+      "seconds": 6.71,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/004.mp3",
+        "say": "He's actually building it. Two blocks at a time, like a very determined beaver with a spreadschedule.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (121, 71, -348). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 102.72
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (121, 71 / she says: \"Incredible. He placed the same block in a row like he's filling in a spreadsheet. Wall's coming along, though.\"",
+      "seconds": 6.37,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/005.mp3",
+        "say": "Incredible. He placed the same block in a row like he's filling in a spreadsheet. Wall's coming along, though.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (121, 71, -351). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 129.12
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (121, 72 / she says: \"Oh, second row, he's going upward. This is the most organized my hands have ever been, I don't trust it.\"",
+      "seconds": 5.64,
+      "action": "She looks up toward the ceiling for a moment, thinking, then looks back at the camera.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/006.mp3",
+        "say": "Oh, second row, he's going upward. This is the most organized my hands have ever been, I don't trust it.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (121, 72, -350). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 156.4
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Don't have any oak_door to pl / she says: \"Oh good, the door situation. He mourned a missing door and then placed it anyway. I need to sit down and think about that one.\"",
+      "seconds": 7.16,
+      "action": "She laughs softly and leans back a little in her chair, then settles.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/007.mp3",
+        "say": "Oh good, the door situation. He mourned a missing door and then placed it anyway. I need to sit down and think about that one.",
+        "moment": "Your bot (your hands) reports: Don't have any oak_door to place. Also just now: Your bot (your hands) reports: Placed oa"
+      },
+      "at_s": 183.52
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Don't have any oak_planks to  / she says: \"And that's the wall funding crisis. Sixty-four planks, gone in one house. Very relatable budget.\"",
+      "seconds": 6.43,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/008.mp3",
+        "say": "And that's the wall funding crisis. Sixty-four planks, gone in one house. Very relatable budget.",
+        "moment": "Your bot (your hands) reports: Don't have any oak_planks to place. Also just now: Your bot (your hands) reports: Don't h"
+      },
+      "at_s": 212.96
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Failed to collect oak_log at  / she says: \"He timed out deciding how to reach a tree, then just got the wood anyway. My hands contain multitudes.\"",
+      "seconds": 6.24,
+      "action": "She laughs softly and leans back a little in her chair, then settles.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/009.mp3",
+        "say": "He timed out deciding how to reach a tree, then just got the wood anyway. My hands contain multitudes.",
+        "moment": "Your bot (your hands) reports: Failed to collect oak_log at (126, 71, -351): Timeout: Took to long to decide path to goa"
+      },
+      "at_s": 239.6
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (121, 75 / she says: \"The house is happening. He's stacked the wall all the way to row four with the wood he just panicked about. Growth mindset.\"",
+      "seconds": 6.74,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/010.mp3",
+        "say": "The house is happening. He's stacked the wall all the way to row four with the wood he just panicked about. Growth mindset.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (121, 75, -350). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 266.48
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !e / she says: \"Well, that's my favorite kind of moment \u2014 health full, food full, and my hands doing something called end goal, which sounds ominous. Tea br\"",
+      "seconds": 10.08,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/011.mp3",
+        "say": "Well, that's my favorite kind of moment \u2014 health full, food full, and my hands doing something called end goal, which sounds ominous. Tea break for me, mystery for him.",
+        "moment": "Nothing big is happening right now: your bot is busy with !endGoal {}; health 20 of 20, food 19 of 20. Fill the quiet li"
+      },
+      "at_s": 324.72
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !e / she says: \"He's just standing there. Full health, full food, and my hands have achieved the ultimate gamer state: buffering.\"",
+      "seconds": 7.99,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/012.mp3",
+        "say": "He's just standing there. Full health, full food, and my hands have achieved the ultimate gamer state: buffering.",
+        "moment": "Nothing big is happening right now: your bot is busy with !endGoal {}; health 20 of 20, food 19 of 20. Fill the quiet li"
+      },
+      "at_s": 384.0
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !e / she says: \"I'm starting to think endGoal is just a fancy word for standing very still and contemplating the void. Honestly? Fair.\"",
+      "seconds": 8.33,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/013.mp3",
+        "say": "I'm starting to think endGoal is just a fancy word for standing very still and contemplating the void. Honestly? Fair.",
+        "moment": "Nothing big is happening right now: your bot is busy with !endGoal {}; health 20 of 20, food 19 of 20. Fill the quiet li"
+      },
+      "at_s": 440.0
+    },
+    {
+      "text": "game: The sun is setting. / she says: \"And the sun's going down on a house with no roof and one confused door. Perfect timing, classic us.\"",
+      "seconds": 6.11,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "game": {
+        "audio": "runs/minecraft_dryrun_2026-12-30_1750/audio/014.mp3",
+        "say": "And the sun's going down on a house with no roof and one confused door. Perfect timing, classic us.",
+        "moment": "The sun is setting."
+      },
+      "at_s": 468.32
+    }
+  ],
+  "frame_times": "frame_times.json: [frame, wall time] every 25 frames (it played live slower than 25 fps)",
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 506 s, 0 prompt(s) typed live, 14 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}

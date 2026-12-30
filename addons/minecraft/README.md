@@ -105,15 +105,16 @@ sudo show face fake                                # her face bench with the sta
 sudo show face stop
 sudo show start 10 --face --record                 # with her face (the bench running): each line goes to her face,
                                                    # the game camera and her video are recorded; at the end
-                                                   # stream_phone.mp4 (phone layout, the game 20 s late) is built
+                                                   # stream_phone.mp4 (phone layout, the game 30 s late) is built
 sudo show camera on | off | shot                   # the game camera on its own (shot: http://10.0.0.55:8090/camera_shot.png)
 ```
 
 With `--face`, each line goes to the relay's `/live/line` (only the show's own line mp3s are accepted), the show
 waits for it to air, and 12 s of her video are kept in hand (5 s froze her twice on 2026-12-30). `show finish` builds
-the phone video with `addons/minecraft/stream_video.py --game-delay 20 --camera runs/camera_DATE` (the game camera's
-recording, its 16:9 picture filled to the panel with the middle kept): her lines aired a median 23 s after the
-game moment they were about, so the game panel is shown 20 s late, like a streamer's delayed game feed.
+the phone video with `addons/minecraft/stream_video.py --game-delay 30 --camera runs/camera_DATE --vaapi ...` (the
+game camera's recording, its 16:9 picture filled to the panel with the middle kept, encoded on the Radeon): with 12 s
+in hand her lines aired a median 33 s after the game moment they were about, so the game panel is shown 30 s late,
+like a streamer's delayed game feed.
 
 Watch at http://10.0.0.55:8090/. After a change on the OptiPlex: `python3 -I addons/minecraft/show_box.py push`
 (and `install` if a service or `box/show.sh` changed); after runs, `pull` before committing.
@@ -133,8 +134,12 @@ been run on a fresh box yet.
   CPU language models in the box. The show itself is a lighter load.
 - On 2026-12-30 her first line with her face played with her mouth shut (the first speech after 25 s of silence);
   every later line was fine. To try: a short hello while the model warms up, before the recording starts.
-- She reacts slowly (a median 23 s from a game moment to her voice). The recording hides it with the 20 s game
-  delay; the lag itself still needs shortening (don't wait for a mannerism to end before a game line).
+- She reacts slowly: a median 19 s from a game moment to her voice with 5 s of video in hand, and 33 s with 12 s
+  (2026-12-30; the 12 s stopped the freezes). The recording hides it with the game delay (`show finish`: 30 s); the
+  lag itself still needs shortening (don't wait for a mannerism to end before a game line).
+- Building the phone video in the box trips the 85 °C watch: the CPU sensor jumps 40 to 83 °C in seconds under
+  boost. `show finish` encodes on the Radeon (`--vaapi`) on 2 CPU threads; if that still trips it, build on the
+  OptiPlex (`stream_video.py` runs there too, with `~/.local/bin/ffmpeg`).
 - The bot's in-game chat narrates everything. On stream it should be off, so every word is hers.
 - With no goal, the bot waits out the night in a hole. The director should give it goals (planned).
 - Mindcraft has no lockfile upstream. npm wrote one here, but the bot runs third-party npm code; it's sandboxed

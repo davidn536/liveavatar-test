@@ -30,7 +30,11 @@ isn't talking she must look natural, and different each time. This phase is rese
   `novalevels`). It runs in the box on the Beelink's Radeon 680M (already passed in), at 30 fps, recorded with the
   GPU's H.264 encoder, and it puts itself back on the bot after the bot dies or rejoins. `sudo show start` runs it;
   the phone video's game panel comes from its recording (`stream_video.py --camera`). The bot's software view is
-  off. Also diagnosed that day: only her first line of 18 missed its mouth (a warm-up line is the likely fix, to
+  off. **Second recorded stream with her face** (17:50 UTC, $2.23; `results.md`, "Second recorded stream"): the real
+  game in the phone video, 0 freezes, 0 skips left, 0 missed words, but her lag grew to a median 33 s with 12 s in
+  hand (watch http://10.0.0.55:8090/live_2026-12-30_175009/stream_phone_game33s.mp4); building the phone video in the
+  box trips the 85 °C watch (CPU-sensor spikes), so `show finish` now encodes on the Radeon on 2 CPUs. Also diagnosed
+  that day: only her first line of 18 missed its mouth (a warm-up line is the likely fix, to
   test on the GPU); the freezes were two skip-redo bursts on the laugh prompt (redos 5.0% of chunks, against 1.9% on
   12-28; softening that prompt was offered).
 

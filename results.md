@@ -1511,6 +1511,58 @@ for the licence ("we are just testing here").
 - The camera's XP bar shows at the bottom while it spectates.
 - The game menu once opened from a key sent with wtype, so nothing types into the running game.
 
+### Second recorded stream with her face, now with the game camera (2026-12-30, 17:50-18:00 UTC; pod $2.23)
+
+**Setup.** David: "yes, start the pod". Pod `yfwl4xlmdj7wty` (Secure H200, EUR-IS-5, $5.29/h) started on the first
+try at 17:36:56 UTC and was stopped at about 18:02 (read back EXITED). Balance went from $9.76 to $7.53. Run from the
+box: `sudo show face refresh` (9 min), `sudo show face start` (the model was ready in about 2 min), then
+`sudo show cmd "time set 1000"` (morning, so the picture isn't night-dark) and
+`sudo show start 10 --face --record --goal "chop some trees, then build a small wooden house with a door"`.
+Same settings as the morning run except 12 s of video in hand (was 5 s) and the game camera.
+
+**Watch:**
+- http://10.0.0.55:8090/live_2026-12-30_175009/stream_phone_game33s.mp4 (the game 33 s behind her, matching her
+  measured lag);
+- `stream_phone.mp4` in the same folder (20 s behind, as `show finish` built it);
+- `video_captioned.mp4` (her alone, with the bench's panel).
+
+**Measured:**
+
+| | Morning, 09:11 (bot view, 5 s in hand) | Now, 17:50 (game camera, 12 s in hand) |
+|---|---|---|
+| Lines to her face | 18 | 14 |
+| Chunks redone for skips | 22/452 (4.9%), 2 back-ups | 22/437 (5.0%), 0 back-ups |
+| Worst piece | 6 tries, then a back-up | 3 tries |
+| Freezes (stalls) | 2 | 0 |
+| Skips left (`seam_check`) | 0 | 0 |
+| Missed words (`mouth_check scan`) | 1 (her first line) | 0 (her first line checked by eye too) |
+| Game moment to her voice, median (min-max) | 19.0 s (5.5-41.8) | 33.4 s (22.5-52.1) |
+| Game picture | 2 a second, software | 30 fps, the real client |
+
+Notes:
+- The delays in both columns are measured the same way: each line's first loud frame after the relay queued it,
+  turned into wall time with `frame_times.json`. The morning's 22.8 s in the section above came from a different
+  method.
+- Speed: she was made at 19-21 fps and played at 20-22 fps. The camera re-spectated the bot 2 times. It recorded
+  674 s (423 MB, about 5 Mb/s in daylight leaves).
+- Her first line aired about 90 s into the bench session, against 25 s this morning. Its mouth moved, which fits the
+  warm-up idea (an early line after a long silence stays shut).
+
+**Seen:**
+- **The 12 s lead ended the freezes but added about 14 s of lag.** The phone video's 20 s game delay is now too
+  short. `show finish` uses 30 s from now on, and the 33 s version was rebuilt by hand. The real fix is shortening
+  the queue: a game line shouldn't wait for the mannerism to end, or the lead could shrink back once redo bursts
+  are rarer.
+- **Heat while building the phone video.** In the box, `show finish`'s libx264 build peaked at 81.8 °C (about 3 cores
+  for 2 min). Two rebuilds tripped the 85 °C watch within seconds: the CPU sensor jumped from 40 to 83 °C in 5 s and
+  fell back as fast, so these were boost spikes, not heat soak. Even on 2 CPUs with the Radeon encoding
+  (`stream_video.py --vaapi`) it read 85 °C. The 33 s version was built on the OptiPlex instead (80 s).
+  - `show finish` now encodes on the Radeon and runs on 2 CPU threads (`taskset -c 0-1`). It is untested on a full
+    run; the GPU path passes on the test clip.
+  - Whether 85 °C on this sensor is the right stop line is David's call, along with the Beelink's cooling check.
+- The camera follows the bot's head exactly, so fast turns while chopping are jumpy to watch; a smoothed follow
+  camera is a later option.
+
 ### License and path to market
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.

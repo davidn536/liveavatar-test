@@ -150,12 +150,14 @@ case "${1:-status}" in
     cam=$(cat /run/show-camera 2>/dev/null || true)
     camopt=()
     if [[ "$cam" == $APP/runs/camera_* ]] && grep -q '"t0"' "$cam/segments.jsonl" 2>/dev/null; then
-      camopt=(--camera "$cam")   # the game camera's recording (else the run's 2-a-second pictures)
+      camopt=(--camera "$cam" --vaapi /dev/dri/renderD128)   # the game camera's recording, encoded on the Radeon
     elif [ ! -s "$game/game/frames.jsonl" ]; then
       echo "the run kept no game pictures and no camera recording: $game" >&2; exit 1
     fi
-    # the game panel 20 s behind her: on 2026-12-30 her lines aired a median 22.8 s after the moment they were about
-    runuser -u show -- python3 -I $APP/addons/minecraft/stream_video.py "$APP/runs/$name" "$game" --game-delay 20 \
+    # the game panel 30 s behind her: with 12 s of video in hand her lines aired a median 33 s after the moment they
+    # were about (2026-12-30 17:50; 19-23 s with 5 s in hand)
+    # on 2 of the 16 CPU threads: the Beelink rebooted under all-core load (2026-12-30), and the build reached 82-86 C
+    taskset -c 0-1 runuser -u show -- python3 -I $APP/addons/minecraft/stream_video.py "$APP/runs/$name" "$game" --game-delay 30 \
       "${camopt[@]}" --ffmpeg /usr/bin/ffmpeg
     echo "the stream: http://10.0.0.55:8090/$name/stream_phone.mp4"
     ;;

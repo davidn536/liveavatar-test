@@ -117,7 +117,7 @@ class CameraFrames:
     def _open(self, i: int):
         self.close()
         self.proc = subprocess.Popen(
-            [self.ff, "-hide_banner", "-loglevel", "error", "-threads", "2", "-i", str(self.segs[i][1]),
+            [self.ff, "-hide_banner", "-loglevel", "error", "-threads", "1", "-i", str(self.segs[i][1]),
              "-vf", f"fps={CAM_FPS},scale=-2:{GAME_H},crop={W}:{GAME_H}", "-pix_fmt", "yuv420p", "-f", "rawvideo", "-"],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         self.piece, self.k, self.eof = i, -1, False
@@ -150,15 +150,22 @@ def camera_video(a, times: list[float], out: Path) -> int:
     with tempfile.TemporaryDirectory() as tmp:
         label = Path(tmp) / "label.txt"
         label.write_text(LABEL)
+        # --vaapi: the GPU's H.264 encoder does the encoding (the CPU only decodes and stacks): on 2026-12-30 the
+        # libx264 build took the Beelink to 82-86 C even on 4 threads
+        up = ",format=nv12,hwupload" if a.vaapi else ""
         graph = (f"[0:v]scale={W}:-2,crop={W}:{CAM_H}:0:{CROP_Y},pad={W}:{CAM_H + GAP}:0:0:color=0xff5fa2[cam];"
                  f"[1:v]setsar=1[game];"
                  f"[cam][game]vstack=inputs=2,drawtext=fontfile={FONT}:textfile={label}:x=14:y=14:fontsize=20:"
-                 "fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=6[v]")
-        cmd = [a.ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(a.live / "video.mp4"),
-               "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{W}x{GAME_H}", "-r", str(FPS), "-i", "-",
-               "-filter_complex", graph, "-map", "[v]", "-map", "0:a?", "-r", str(FPS), "-frames:v", str(len(times)),
-               "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-threads", "4", "-pix_fmt", "yuv420p",
-               "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out)]
+                 f"fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=6{up}[v]")
+        enc_v = (["-c:v", "h264_vaapi", "-qp", "24"] if a.vaapi else
+                 ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-threads", str(a.threads), "-pix_fmt", "yuv420p"])
+        cmd = [a.ffmpeg, "-hide_banner", "-loglevel", "error", "-y"]
+        if a.vaapi:
+            cmd += ["-vaapi_device", a.vaapi]
+        cmd += ["-threads", "1", "-i", str(a.live / "video.mp4"),
+                "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{W}x{GAME_H}", "-r", str(FPS), "-i", "-",
+                "-filter_complex_threads", "1", "-filter_complex", graph, "-map", "[v]", "-map", "0:a?", "-r", str(FPS),
+                "-frames:v", str(len(times)), *enc_v, "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out)]
         enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         cams = CameraFrames(segs, a.ffmpeg)
         try:
@@ -188,6 +195,10 @@ def main() -> int:
     ap.add_argument("--camera", type=Path, metavar="DIR",
                     help="the game camera's recording (runs/camera_DATE) for the game panel, in place of the run's "
                          "pictures")
+    ap.add_argument("--threads", type=int, default=2,
+                    help="encoder threads (default 2: on 2026-12-30 four threads took the Beelink to 82 C)")
+    ap.add_argument("--vaapi", metavar="DEVICE",
+                    help="with --camera: encode on the GPU (e.g. /dev/dri/renderD128, the Beelink's Radeon)")
     ap.add_argument("--ffmpeg", default="ffmpeg")
     a = ap.parse_args()
     out = a.out or a.live / "stream_phone.mp4"
@@ -216,7 +227,8 @@ def main() -> int:
         cmd = [a.ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(a.live / "video.mp4"),
                "-f", "concat", "-safe", "0", "-i", str(lst), "-filter_complex", graph, "-map", "[v]", "-map", "0:a?",
                "-r", str(FPS), "-frames:v", str(len(times)), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out)]
+               "-threads", str(a.threads), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+               str(out)]
         r = subprocess.run(cmd, check=False)
     if r.returncode != 0:
         return r.returncode

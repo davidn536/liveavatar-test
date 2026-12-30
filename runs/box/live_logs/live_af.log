@@ -455,23 +455,212 @@
 2026-12-30 09:22:15,115 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 391, try 2 (up to 3 a pass) is clean
 2026-12-30 09:23:32,791 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 442 (565.48-566.76 s), try 1 (up to 3 a pass): jump at 565.48 s (6.7 vs 0.6)
 2026-12-30 09:23:34,284 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 442, try 2 (up to 3 a pass) is clean
-2026-12-30 17:15:59,197 | INFO | live | live bench (fake): 938 chunks a session (20.0 min), port 127.0.0.1:9000
-2026-12-30 17:15:59,198 | INFO | live | bench ready: listening, loading the model
-2026-12-30 17:15:59,552 | INFO | live | session 1 starts (seed 420)
-2026-12-30 17:16:02,240 | INFO | live | relay connected from ('127.0.0.1', 57836)
-2026-12-30 17:16:28,792 | INFO | live | fake back-up: chunk 11 -> 10
-2026-12-30 17:16:30,706 | INFO | live | line #1 (6.4 s): game: Night falls; monsters will come out. Also just now: The sun / she says: "Forget diamonds, my real enemy is sunset. Here come the zombies and my terrible sense of direction.".
-2026-12-30 17:16:32,074 | INFO | live | fake: line #1 placed at token 385 (6.4 s)
-2026-12-30 17:16:58,578 | INFO | live | fake back-up: chunk 26 -> 25
-2026-12-30 17:17:00,287 | INFO | live | line #2 (7.2 s): game: Your bot (your hands) reports: Placed crafting_table at (149 / she says: "Ooh, a wooden axe. My hands actually did three things in a row without dropping the table. I'm suspicious.".
-2026-12-30 17:17:01,857 | INFO | live | fake: line #2 placed at token 865 (7.2 s)
-2026-12-30 17:17:30,069 | INFO | live | line #3 (6.2 s): game: Your bot (your hands) reports: Collected 10 oak_log. Gained / she says: "The bot just announced a hut like it's a government project. Ten logs, and it's already drafting blueprints.".
-2026-12-30 17:17:34,930 | INFO | live | fake: line #3 placed at token 1505 (6.2 s)
-2026-12-30 17:18:07,014 | INFO | live | line #4 (6.2 s): game: Your bot (your hands) reports: Placed oak_planks at (139, 63 / she says: "Three planks in a neat little row. This is either the start of a hut or the world's smallest dance floor.".
-2026-12-30 17:18:08,169 | INFO | live | fake: line #4 placed at token 2049 (6.2 s)
-2026-12-30 17:18:37,330 | INFO | live | line #5 (5.4 s): game: Your bot (your hands) reports: Don't have any oak_planks to / she says: "Ran out of planks, then found more? My hands are rationing materials like a stingy contractor.".
-2026-12-30 17:18:37,896 | INFO | live | fake: line #5 placed at token 2561 (5.4 s)
-2026-12-30 17:19:06,055 | INFO | live | fake back-up: chunk 95 -> 94
-2026-12-30 17:19:06,287 | INFO | live | line #6 (5.9 s): game: Your bot (your hands) reports: Placed oak_planks at (139, 64 / she says: "Slowly but surely, a wall appears. At this pace the hut will be finished sometime next fiscal year.".
-2026-12-30 17:19:14,284 | INFO | live | fake: line #6 placed at token 3105 (5.9 s)
-2026-12-30 17:20:20,587 | INFO | live | fake back-up: chunk 136 -> 135
+2026-12-30 09:23:48,462 | WARNING | live | stop requested: Stop button on the page (stop the pod: True, restart: False)
+2026-12-30 09:23:49,642 | INFO | live | session 1 ended: Stop button on the page
+2026-12-30 09:23:51,145 | WARNING | live | switching the pod off: Stop button on the page
+2026-12-30 09:23:52,051 | WARNING | live | runpodctl stop pod -> exit 0: pod "yfwl4xlmdj7wty" stopped
+2026-12-30 17:47:15,685 | INFO | live | live bench (AvatarForever): 938 chunks a session (20.0 min), port 127.0.0.1:9000
+2026-12-30 17:47:15,696 | INFO | live | bench ready: listening, loading the model
+2026-12-30 17:47:18,549 | INFO | live | relay connected from ('127.0.0.1', 39440)
+2026-12-30 17:48:24,166 | INFO | live | built video_encoder in 3.4 s (kept for the whole bench)
+2026-12-30 17:48:57,584 | INFO | live | built text_encoder in 32.8 s (kept for the whole bench)
+2026-12-30 17:49:06,638 | INFO | live | built gemma_embeddings_processor in 7.7 s (kept for the whole bench)
+2026-12-30 17:49:07,693 | INFO | live | encoded a prompt in 42.87 s
+2026-12-30 17:49:07,898 | INFO | live | encoded a prompt in 0.20 s
+2026-12-30 17:49:08,102 | INFO | live | encoded a prompt in 0.20 s
+2026-12-30 17:49:08,320 | INFO | live | encoded a prompt in 0.21 s
+2026-12-30 17:49:08,529 | INFO | live | encoded a prompt in 0.21 s
+2026-12-30 17:49:08,744 | INFO | live | encoded a prompt in 0.21 s
+2026-12-30 17:49:08,747 | INFO | live | text encoder ready, 6 idle prompts encoded in 43.9 s
+2026-12-30 17:49:08,760 | INFO | live | session 1 starts (seed 420)
+2026-12-30 17:49:09,390 | INFO | live | built audio_encoder in 0.2 s (kept for the whole bench)
+2026-12-30 17:49:55,561 | INFO | live | built transformer in 45.7 s (kept for the whole bench)
+2026-12-30 17:49:59,838 | INFO | live | built video_decoder in 1.1 s (kept for the whole bench)
+2026-12-30 17:50:09,630 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 7 (8.68-9.96 s), try 1 (up to 3 a pass): jump at 9.24 s (14.8 vs 1.9)
+2026-12-30 17:50:11,110 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 7, try 2 (up to 3 a pass) is clean
+2026-12-30 17:50:12,632 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 8 (9.96-11.24 s), try 1 (up to 3 a pass): jump at 10.68 s (9.7 vs 0.3)
+2026-12-30 17:50:14,110 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 8, try 2 (up to 3 a pass) is clean
+2026-12-30 17:50:41,925 | INFO | live | line #1 (6.1 s): game: Your bot (your hands) reports: Collected 8 oak_log. Gained 1 / she says: "We got logs, and also one singular leaf litter, which my hands apparently thought was essential.".
+2026-12-30 17:50:43,311 | INFO | live | encoded a prompt in 0.33 s
+2026-12-30 17:50:43,314 | INFO | live | line #1 placed at token 897 (chunk 28)
+2026-12-30 17:50:43,344 | INFO | live | chunk 28: new audio tokens (30 ms)
+2026-12-30 17:50:44,838 | INFO | live | chunk 29: new audio tokens (0 ms)
+2026-12-30 17:50:46,374 | INFO | live | chunk 30: new audio tokens (0 ms)
+2026-12-30 17:50:47,941 | INFO | live | chunk 31: new audio tokens (0 ms)
+2026-12-30 17:50:49,479 | INFO | live | chunk 32: new audio tokens (0 ms)
+2026-12-30 17:50:50,996 | INFO | live | chunk 33: new audio tokens (0 ms)
+2026-12-30 17:50:52,545 | INFO | live | chunk 34: new audio tokens (0 ms)
+2026-12-30 17:51:14,997 | INFO | live | line #2 (6.7 s): game: Your bot (your hands) reports: Placed crafting_table at (133 / she says: "What's the over-under on me crafting a fourth pickaxe tonight? My hands have real ambition and no memory.".
+2026-12-30 17:51:15,718 | INFO | live | encoded a prompt in 0.30 s
+2026-12-30 17:51:15,729 | INFO | live | line #2 placed at token 1569 (chunk 49)
+2026-12-30 17:51:15,737 | INFO | live | chunk 49: new audio tokens (6 ms)
+2026-12-30 17:51:17,244 | INFO | live | chunk 50: new audio tokens (0 ms)
+2026-12-30 17:51:18,766 | INFO | live | chunk 51: new audio tokens (0 ms)
+2026-12-30 17:51:20,295 | INFO | live | chunk 52: new audio tokens (0 ms)
+2026-12-30 17:51:21,819 | INFO | live | chunk 53: new audio tokens (0 ms)
+2026-12-30 17:51:23,363 | INFO | live | chunk 54: new audio tokens (0 ms)
+2026-12-30 17:51:24,881 | INFO | live | chunk 55: new audio tokens (0 ms)
+2026-12-30 17:51:38,608 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 63 (80.36-81.64 s), try 1 (up to 3 a pass): jump at 80.72 s (15.4 vs 0.3)
+2026-12-30 17:51:40,106 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 63, try 2 (up to 3 a pass) is clean
+2026-12-30 17:51:50,358 | INFO | live | line #3 (7.3 s): game: Your bot (your hands) reports: Successfully crafted oak_plan / she says: "So my hands announced a five by five house in the chat and then trailed off. Confidence, zero plan, same as ever.".
+2026-12-30 17:51:50,807 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 70 (89.32-90.60 s), try 1 (up to 3 a pass): jump at 90.00 s (15.8 vs 3.0)
+2026-12-30 17:51:52,306 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 70, try 2 (up to 3 a pass) is clean
+2026-12-30 17:51:56,890 | INFO | live | line #3 placed at token 2369 (chunk 74)
+2026-12-30 17:51:56,934 | INFO | live | chunk 74: new audio tokens (41 ms)
+2026-12-30 17:51:58,430 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 74 (94.44-95.72 s), try 1 (up to 3 a pass): jump at 94.76 s (7.8 vs 0.5)
+2026-12-30 17:51:59,923 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 74, try 2 (up to 3 a pass) is clean
+2026-12-30 17:51:59,934 | INFO | live | chunk 75: new audio tokens (0 ms)
+2026-12-30 17:52:01,467 | INFO | live | chunk 76: new audio tokens (0 ms)
+2026-12-30 17:52:02,984 | INFO | live | chunk 77: new audio tokens (0 ms)
+2026-12-30 17:52:04,514 | INFO | live | chunk 78: new audio tokens (0 ms)
+2026-12-30 17:52:06,032 | INFO | live | chunk 79: new audio tokens (0 ms)
+2026-12-30 17:52:07,568 | INFO | live | chunk 80: new audio tokens (0 ms)
+2026-12-30 17:52:09,088 | INFO | live | chunk 81: new audio tokens (0 ms)
+2026-12-30 17:52:16,703 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 85 (108.52-109.80 s), try 1 (up to 3 a pass): jump at 109.40 s (7.5 vs 1.7)
+2026-12-30 17:52:18,201 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 85, try 2 (up to 3 a pass) is clean
+2026-12-30 17:52:28,326 | INFO | live | line #4 (6.7 s): game: Your bot (your hands) reports: Placed oak_planks at (121, 71 / she says: "He's actually building it. Two blocks at a time, like a very determined beaver with a spreadschedule.".
+2026-12-30 17:52:29,219 | INFO | live | encoded a prompt in 0.31 s
+2026-12-30 17:52:32,266 | INFO | live | line #4 placed at token 3041 (chunk 95)
+2026-12-30 17:52:32,351 | INFO | live | chunk 95: new audio tokens (82 ms)
+2026-12-30 17:52:33,858 | INFO | live | chunk 96: new audio tokens (0 ms)
+2026-12-30 17:52:35,379 | INFO | live | chunk 97: new audio tokens (0 ms)
+2026-12-30 17:52:36,915 | INFO | live | chunk 98: new audio tokens (0 ms)
+2026-12-30 17:52:38,436 | INFO | live | chunk 99: new audio tokens (0 ms)
+2026-12-30 17:52:39,971 | INFO | live | chunk 100: new audio tokens (0 ms)
+2026-12-30 17:52:41,487 | INFO | live | chunk 101: new audio tokens (0 ms)
+2026-12-30 17:53:02,515 | INFO | live | line #5 (6.4 s): game: Your bot (your hands) reports: Placed oak_planks at (121, 71 / she says: "Incredible. He placed the same block in a row like he's filling in a spreadsheet. Wall's coming along, though.".
+2026-12-30 17:53:03,114 | INFO | live | encoded a prompt in 0.30 s
+2026-12-30 17:53:03,118 | INFO | live | line #5 placed at token 3681 (chunk 115)
+2026-12-30 17:53:03,125 | INFO | live | chunk 115: new audio tokens (6 ms)
+2026-12-30 17:53:04,638 | INFO | live | chunk 116: new audio tokens (0 ms)
+2026-12-30 17:53:06,158 | INFO | live | chunk 117: new audio tokens (0 ms)
+2026-12-30 17:53:07,693 | INFO | live | chunk 118: new audio tokens (0 ms)
+2026-12-30 17:53:09,214 | INFO | live | chunk 119: new audio tokens (0 ms)
+2026-12-30 17:53:10,745 | INFO | live | chunk 120: new audio tokens (0 ms)
+2026-12-30 17:53:12,259 | INFO | live | chunk 121: new audio tokens (0 ms)
+2026-12-30 17:53:32,792 | INFO | live | line #6 (5.6 s): game: Your bot (your hands) reports: Placed oak_planks at (121, 72 / she says: "Oh, second row, he's going upward. This is the most organized my hands have ever been, I don't trust it.".
+2026-12-30 17:53:34,029 | INFO | live | encoded a prompt in 0.30 s
+2026-12-30 17:53:34,033 | INFO | live | line #6 placed at token 4320 (chunk 135)
+2026-12-30 17:53:34,041 | INFO | live | chunk 135: new audio tokens (6 ms)
+2026-12-30 17:53:35,533 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 135 (172.52-173.80 s), try 1 (up to 3 a pass): jump at 172.84 s (10.6 vs 0.5)
+2026-12-30 17:53:37,025 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 135, try 2 (up to 3 a pass) is clean
+2026-12-30 17:53:37,049 | INFO | live | chunk 136: new audio tokens (0 ms)
+2026-12-30 17:53:38,568 | INFO | live | chunk 137: new audio tokens (0 ms)
+2026-12-30 17:53:40,097 | INFO | live | chunk 138: new audio tokens (0 ms)
+2026-12-30 17:53:41,615 | INFO | live | chunk 139: new audio tokens (0 ms)
+2026-12-30 17:53:43,147 | INFO | live | chunk 140: new audio tokens (0 ms)
+2026-12-30 17:53:44,660 | INFO | live | chunk 141: new audio tokens (0 ms)
+2026-12-30 17:54:11,810 | INFO | live | line #7 (7.2 s): game: Your bot (your hands) reports: Don't have any oak_door to pl / she says: "Oh good, the door situation. He mourned a missing door and then placed it anyway. I need to sit down and think about tha.
+2026-12-30 17:54:12,147 | INFO | live | line #7 placed at token 5088 (chunk 159)
+2026-12-30 17:54:12,244 | INFO | live | chunk 159: new audio tokens (95 ms)
+2026-12-30 17:54:13,756 | INFO | live | chunk 160: new audio tokens (0 ms)
+2026-12-30 17:54:15,266 | INFO | live | chunk 161: new audio tokens (0 ms)
+2026-12-30 17:54:16,798 | INFO | live | chunk 162: new audio tokens (0 ms)
+2026-12-30 17:54:18,317 | INFO | live | chunk 163: new audio tokens (0 ms)
+2026-12-30 17:54:19,848 | INFO | live | chunk 164: new audio tokens (0 ms)
+2026-12-30 17:54:21,357 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 164 (209.64-210.92 s), try 1 (up to 3 a pass): jump at 210.32 s (8.7 vs 2.7), jump at 210.36 s (10.7 vs 2.7)
+2026-12-30 17:54:22,850 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 164, try 2 (up to 3 a pass) is clean
+2026-12-30 17:54:22,858 | INFO | live | chunk 165: new audio tokens (0 ms)
+2026-12-30 17:54:24,394 | INFO | live | chunk 166: new audio tokens (0 ms)
+2026-12-30 17:54:46,019 | INFO | live | line #8 (6.4 s): game: Your bot (your hands) reports: Don't have any oak_planks to / she says: "And that's the wall funding crisis. Sixty-four planks, gone in one house. Very relatable budget.".
+2026-12-30 17:54:50,291 | INFO | live | line #8 placed at token 5856 (chunk 183)
+2026-12-30 17:54:50,341 | INFO | live | chunk 183: new audio tokens (49 ms)
+2026-12-30 17:54:51,841 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 183 (233.96-235.24 s), try 1 (up to 3 a pass): jump at 234.32 s (10.9 vs 0.5)
+2026-12-30 17:54:53,336 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 183 (233.96-235.24 s), try 2 (up to 3 a pass): jump at 234.32 s (7.6 vs 0.6)
+2026-12-30 17:54:54,831 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 183, try 3 (up to 3 a pass) is clean
+2026-12-30 17:54:54,855 | INFO | live | chunk 184: new audio tokens (0 ms)
+2026-12-30 17:54:56,371 | INFO | live | chunk 185: new audio tokens (0 ms)
+2026-12-30 17:54:57,914 | INFO | live | chunk 186: new audio tokens (0 ms)
+2026-12-30 17:54:59,437 | INFO | live | chunk 187: new audio tokens (0 ms)
+2026-12-30 17:55:00,972 | INFO | live | chunk 188: new audio tokens (0 ms)
+2026-12-30 17:55:02,491 | INFO | live | chunk 189: new audio tokens (0 ms)
+2026-12-30 17:55:11,623 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 194 (248.04-249.32 s), try 1 (up to 3 a pass): jump at 248.68 s (18.2 vs 1.2)
+2026-12-30 17:55:13,115 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 194, try 2 (up to 3 a pass) is clean
+2026-12-30 17:55:19,235 | INFO | live | line #9 (6.2 s): game: Your bot (your hands) reports: Failed to collect oak_log at / she says: "He timed out deciding how to reach a tree, then just got the wood anyway. My hands contain multitudes.".
+2026-12-30 17:55:20,757 | INFO | live | line #9 placed at token 6400 (chunk 200)
+2026-12-30 17:55:20,789 | INFO | live | chunk 200: new audio tokens (30 ms)
+2026-12-30 17:55:22,289 | INFO | live | chunk 201: new audio tokens (0 ms)
+2026-12-30 17:55:23,823 | INFO | live | chunk 202: new audio tokens (0 ms)
+2026-12-30 17:55:25,348 | INFO | live | chunk 203: new audio tokens (0 ms)
+2026-12-30 17:55:26,889 | INFO | live | chunk 204: new audio tokens (0 ms)
+2026-12-30 17:55:28,413 | INFO | live | chunk 205: new audio tokens (0 ms)
+2026-12-30 17:55:29,948 | INFO | live | chunk 206: new audio tokens (0 ms)
+2026-12-30 17:55:45,158 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 215 (274.92-276.20 s), try 1 (up to 3 a pass): jump at 276.12 s (10.8 vs 1.7), jump at 276.16 s (14.4 vs 1.5)
+2026-12-30 17:55:46,649 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 215, try 2 (up to 3 a pass) is clean
+2026-12-30 17:56:00,490 | INFO | live | line #10 (6.7 s): game: Your bot (your hands) reports: Placed oak_planks at (121, 75 / she says: "The house is happening. He's stacked the wall all the way to row four with the wood he just panicked about. Growth minds.
+2026-12-30 17:56:01,902 | INFO | live | line #10 placed at token 7232 (chunk 226)
+2026-12-30 17:56:01,940 | INFO | live | chunk 226: new audio tokens (25 ms)
+2026-12-30 17:56:03,439 | INFO | live | chunk 227: new audio tokens (0 ms)
+2026-12-30 17:56:04,972 | INFO | live | chunk 228: new audio tokens (0 ms)
+2026-12-30 17:56:06,490 | INFO | live | chunk 229: new audio tokens (0 ms)
+2026-12-30 17:56:08,026 | INFO | live | chunk 230: new audio tokens (0 ms)
+2026-12-30 17:56:09,540 | INFO | live | chunk 231: new audio tokens (0 ms)
+2026-12-30 17:56:11,074 | INFO | live | chunk 232: new audio tokens (0 ms)
+2026-12-30 17:56:55,267 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 260 (332.52-333.80 s), try 1 (up to 3 a pass): jump at 333.16 s (7.8 vs 1.3)
+2026-12-30 17:56:56,765 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 260 (332.52-333.80 s), try 2 (up to 3 a pass): jump at 333.20 s (14.0 vs 0.6)
+2026-12-30 17:56:58,260 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 260, try 3 (up to 3 a pass) is clean
+2026-12-30 17:57:13,850 | INFO | live | line #11 (10.1 s): game: Nothing big is happening right now: your bot is busy with !e / she says: "Well, that's my favorite kind of moment — health full, food full, and my hands doing something called end goal, which so.
+2026-12-30 17:57:15,031 | INFO | live | line #11 placed at token 8703 (chunk 272)
+2026-12-30 17:57:15,074 | INFO | live | chunk 272: new audio tokens (42 ms)
+2026-12-30 17:57:16,572 | INFO | live | chunk 273: new audio tokens (0 ms)
+2026-12-30 17:57:18,124 | INFO | live | chunk 274: new audio tokens (0 ms)
+2026-12-30 17:57:19,632 | INFO | live | chunk 275: new audio tokens (0 ms)
+2026-12-30 17:57:21,162 | INFO | live | chunk 276: new audio tokens (0 ms)
+2026-12-30 17:57:22,681 | INFO | live | chunk 277: new audio tokens (0 ms)
+2026-12-30 17:57:24,215 | INFO | live | chunk 278: new audio tokens (0 ms)
+2026-12-30 17:57:25,726 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 278 (355.56-356.84 s), try 1 (up to 3 a pass): jump at 355.88 s (17.3 vs 0.4)
+2026-12-30 17:57:27,219 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 278, try 2 (up to 3 a pass) is clean
+2026-12-30 17:57:27,230 | INFO | live | chunk 279: new audio tokens (0 ms)
+2026-12-30 17:57:28,759 | INFO | live | chunk 280: new audio tokens (0 ms)
+2026-12-30 17:57:30,269 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 280 (358.12-359.40 s), try 1 (up to 3 a pass): jump at 358.28 s (13.8 vs 0.6)
+2026-12-30 17:57:31,761 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 280 (358.12-359.40 s), try 2 (up to 3 a pass): jump at 358.12 s (8.9 vs 0.5), jump at 358.16 s (8.7 vs 0.5)
+2026-12-30 17:57:33,248 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 280, try 3 (up to 3 a pass) is clean
+2026-12-30 17:57:33,255 | INFO | live | chunk 281: new audio tokens (0 ms)
+2026-12-30 17:57:57,643 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 296 (378.60-379.88 s), try 1 (up to 3 a pass): jump at 379.64 s (8.2 vs 2.2)
+2026-12-30 17:57:59,135 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 296, try 2 (up to 3 a pass) is clean
+2026-12-30 17:58:23,867 | INFO | live | line #12 (8.0 s): game: Nothing big is happening right now: your bot is busy with !e / she says: "He's just standing there. Full health, full food, and my hands have achieved the ultimate gamer state: buffering.".
+2026-12-30 17:58:25,076 | INFO | live | line #12 placed at token 10047 (chunk 314)
+2026-12-30 17:58:25,101 | INFO | live | chunk 314: new audio tokens (23 ms)
+2026-12-30 17:58:26,614 | INFO | live | chunk 315: new audio tokens (0 ms)
+2026-12-30 17:58:28,153 | INFO | live | chunk 316: new audio tokens (0 ms)
+2026-12-30 17:58:29,664 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 316 (404.20-405.48 s), try 1 (up to 3 a pass): jump at 405.00 s (7.5 vs 1.3)
+2026-12-30 17:58:31,155 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 316, try 2 (up to 3 a pass) is clean
+2026-12-30 17:58:31,162 | INFO | live | chunk 317: new audio tokens (0 ms)
+2026-12-30 17:58:32,694 | INFO | live | chunk 318: new audio tokens (0 ms)
+2026-12-30 17:58:34,214 | INFO | live | chunk 319: new audio tokens (0 ms)
+2026-12-30 17:58:35,745 | INFO | live | chunk 320: new audio tokens (0 ms)
+2026-12-30 17:58:37,267 | INFO | live | chunk 321: new audio tokens (0 ms)
+2026-12-30 17:58:46,400 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 326 (417.00-418.28 s), try 1 (up to 3 a pass): jump at 417.72 s (6.8 vs 1.6)
+2026-12-30 17:58:47,905 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 326, try 2 (up to 3 a pass) is clean
+2026-12-30 17:59:24,546 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 350 (447.72-449.00 s), try 1 (up to 3 a pass): jump at 448.36 s (16.6 vs 1.3)
+2026-12-30 17:59:26,042 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 350, try 2 (up to 3 a pass) is clean
+2026-12-30 17:59:37,480 | INFO | live | line #13 (8.3 s): game: Nothing big is happening right now: your bot is busy with !e / she says: "I'm starting to think endGoal is just a fancy word for standing very still and contemplating the void. Honestly? Fair.".
+2026-12-30 17:59:38,267 | INFO | live | line #13 placed at token 11487 (chunk 359)
+2026-12-30 17:59:38,344 | INFO | live | chunk 359: new audio tokens (75 ms)
+2026-12-30 17:59:39,857 | INFO | live | chunk 360: new audio tokens (0 ms)
+2026-12-30 17:59:41,370 | INFO | live | chunk 361: new audio tokens (0 ms)
+2026-12-30 17:59:42,900 | INFO | live | chunk 362: new audio tokens (0 ms)
+2026-12-30 17:59:44,427 | INFO | live | chunk 363: new audio tokens (0 ms)
+2026-12-30 17:59:45,957 | INFO | live | chunk 364: new audio tokens (0 ms)
+2026-12-30 17:59:47,475 | INFO | live | chunk 365: new audio tokens (0 ms)
+2026-12-30 17:59:49,020 | INFO | live | chunk 366: new audio tokens (0 ms)
+2026-12-30 17:59:50,537 | INFO | live | chunk 367: new audio tokens (0 ms)
+2026-12-30 17:59:55,104 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 369 (472.04-473.32 s), try 1 (up to 3 a pass): jump at 472.36 s (12.7 vs 0.3)
+2026-12-30 17:59:56,623 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 369, try 2 (up to 3 a pass) is clean
+2026-12-30 18:00:10,749 | INFO | live | line #14 (6.1 s): game: The sun is setting. / she says: "And the sun's going down on a house with no roof and one confused door. Perfect timing, classic us.".
+2026-12-30 18:00:14,999 | INFO | live | line #14 placed at token 12223 (chunk 382)
+2026-12-30 18:00:15,035 | INFO | live | chunk 382: new audio tokens (20 ms)
+2026-12-30 18:00:16,533 | INFO | live | chunk 383: new audio tokens (0 ms)
+2026-12-30 18:00:18,069 | INFO | live | chunk 384: new audio tokens (0 ms)
+2026-12-30 18:00:19,583 | INFO | live | chunk 385: new audio tokens (0 ms)
+2026-12-30 18:00:21,125 | INFO | live | chunk 386: new audio tokens (0 ms)
+2026-12-30 18:00:22,644 | INFO | live | chunk 387: new audio tokens (0 ms)
+2026-12-30 18:00:24,180 | INFO | live | chunk 388: new audio tokens (0 ms)
+2026-12-30 18:01:09,894 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 417 (533.48-534.76 s), try 1 (up to 3 a pass): jump at 533.80 s (19.2 vs 0.3)
+2026-12-30 18:01:11,387 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 417, try 2 (up to 3 a pass) is clean
+2026-12-30 18:01:32,754 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 431 (551.40-552.68 s), try 1 (up to 3 a pass): jump at 552.48 s (15.0 vs 4.2)
+2026-12-30 18:01:34,248 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 431, try 2 (up to 3 a pass) is clean
+2026-12-30 18:01:41,876 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 436 (557.80-559.08 s), try 1 (up to 3 a pass): jump at 558.00 s (11.6 vs 0.4)
+2026-12-30 18:01:43,368 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 436, try 2 (up to 3 a pass) is clean
+2026-12-30 18:01:44,884 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 437 (559.08-560.36 s), try 1 (up to 3 a pass): jump at 559.72 s (15.1 vs 0.5)
+2026-12-30 18:01:46,379 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 437, try 2 (up to 3 a pass) is clean
