@@ -410,11 +410,32 @@ def finish_reply(cfg: dict, content: str, finish_reason=None, refusal=None,
     return say, action, flags
 
 
+def plain_words(text: str) -> str:
+    """A plain-text answer -> just her words: no "Nova:" in front, no quotes around it, and nothing after a line where
+    the model starts writing someone else's turn ("sunny: ...") or a blank line."""
+    t = str(text or "").strip()
+    t = re.split(r"\n\s*\n|\n\s*[A-Za-z0-9_ ]{1,24}:", t, maxsplit=1)[0].strip()
+    t = re.sub(r"^(nova|you|me|streamer)\s*(\([^)]{0,20}\))?\s*:\s*", "", t, flags=re.I)
+    if len(t) >= 2 and t[0] in "\"\u201c'" and t[-1] in "\"\u201d'":
+        t = t[1:-1].strip()
+    return t
+
+
 # ---- the brain ----------------------------------------------------------------------------------------------------
+# Extra request settings a model or a trial column may add (OpenRouter passes the common samplers to the providers
+# that take them; llama.cpp's server takes all of these). Nothing else: not the URL, the key, the provider rules.
+REQUEST_PARAMS = ("top_p", "top_k", "min_p", "repetition_penalty", "frequency_penalty", "presence_penalty",
+                  "dry_multiplier", "dry_base", "dry_allowed_length", "dry_penalty_last_n", "xtc_probability",
+                  "xtc_threshold", "reasoning_effort", "chat_template_kwargs")
+
 class Brain:
     def __init__(self, cfg: dict, budget: Budget, model: str | None = None, key_path: Path | None = None,
-                 url: str | None = None):
+                 url: str | None = None, params: dict | None = None, plain: bool = False):
         self.cfg = cfg
+        # extra request settings (samplers such as min_p or DRY, a thinking switch), from the model's "params" in the
+        # config and then these; only names in REQUEST_PARAMS go out. plain: no JSON shape, she answers in words only
+        self.params = dict(params or {})
+        self.plain = bool(plain)
         self.b = cfg["brain"]
         self.budget = budget
         self.model = model or self.b["default_model"]
@@ -426,10 +447,19 @@ class Brain:
 
     def system_prompt(self) -> str:
         p = self.cfg["persona"]
+        if self.plain:      # words only: no action list, no rule about picking one, no JSON
+            rules = [r for r in self.cfg["rules"] if not r.startswith("Pick the one action")]
+            return ("\n".join(p["facts"]) + "\n\nRules:\n" + "\n".join(f"- {r}" for r in rules)
+                    + "\n\nAnswer with only the words you say out loud, as plain text: no quotes, no name in front, "
+                      "no notes, no actions.")
         acts = "\n".join(f"- {k}: {v['when']}" for k, v in self.actions.items())
         return ("\n".join(p["facts"]) + "\n\nRules:\n" + "\n".join(f"- {r}" for r in self.cfg["rules"])
                 + "\n\nActions you can pick from:\n" + acts
                 + '\n\nAnswer only with JSON: {"say": "what you say out loud", "action": "one action key"}.')
+
+    def said(self, h: dict) -> str:
+        """An earlier reply as the model wrote it: JSON, or just the words in plain mode."""
+        return h["say"] if self.plain else json.dumps({"say": h["say"], "action": h["action"]})
 
     def schema(self) -> dict:
         return {"type": "json_schema", "json_schema": {"name": "stream_reply", "strict": True, "schema": {
@@ -444,7 +474,7 @@ class Brain:
         msgs = [{"role": "system", "content": self.system_prompt()}]
         for h in history[-int(self.cfg.get("history_turns", 6)):]:
             msgs.append({"role": "user", "content": self.viewer_turn(h["name"], h["text"])})
-            msgs.append({"role": "assistant", "content": json.dumps({"say": h["say"], "action": h["action"]})})
+            msgs.append({"role": "assistant", "content": self.said(h)})
         msgs.append({"role": "user", "content": self.viewer_turn(name, text)})
         return msgs
 
@@ -463,10 +493,16 @@ class Brain:
         m = self.b["models"][self.model]
         body = {"model": self.model, "messages": msgs, "max_tokens": self._max_tokens(),
                 "response_format": self.schema(), "provider": dict(self.b.get("provider") or {})}
+        if self.plain:
+            del body["response_format"]
         if m.get("temperature") is not None:     # some models take no sampling settings (Claude 5.x, GPT-5.x)
             body["temperature"] = float(m["temperature"])
         if m.get("reasoning") is not None:
             body["reasoning"] = m["reasoning"]
+        for k, v in {**(m.get("params") or {}), **self.params}.items():
+            if k not in REQUEST_PARAMS:
+                raise ChatError(f"request setting {k!r} isn't allowed (allowed: {', '.join(REQUEST_PARAMS)})")
+            body[k] = v
         data = json.dumps(body).encode()
         headers = {"Authorization": "Bearer " + read_key(self.key_path), "Content-Type": "application/json"}
         est = self._estimate(msgs)
@@ -529,8 +565,15 @@ class Brain:
         choice = choices[0] if choices and isinstance(choices[0], dict) else {}
         msg = choice.get("message") if isinstance(choice.get("message"), dict) else {}
         content = msg.get("content") if isinstance(msg.get("content"), str) else ""
+        raw = content
+        if self.plain:     # words only: tidy them, then the same checks as every other reply (action: calm)
+            words = plain_words(content)
+            content = json.dumps({"say": words, "action": "calm"}) if words else ""
         say, action, flags = finish_reply(self.cfg, content, choice.get("finish_reason"), msg.get("refusal"),
                                           question=text)
+        if self.plain:
+            flags.append("plain")
+        content = raw
         return {"name": name, "text": text, "say": say, "action": action, "action_text": self.actions[action]["text"],
                 "model": self.model, "provider": j.get("provider"), "usd": round(cost, 8), "seconds": round(secs, 2),
                 "flags": flags, "raw": content[:2000],

@@ -2,7 +2,8 @@
 
 Checks: a column's persona (the plan's, "live", a named one and one borrowed with same_as) reaches the system prompt;
 example exchanges go in as earlier turns before the stream's own history; best-of-N asks N times and keeps the picker's
-choice; a column with its own url and key file goes there with that key; the blind page hides models and personas.
+choice; a column with its own url and key file goes there with that key; the blind page hides models and personas;
+request settings (a model's "params", a column's on top, an allowlist) and plain-text columns (round 3).
 
 Run: python3 -I -W ignore dev/tests/test_funny_trial.py SCRATCH_DIR
 """
@@ -42,6 +43,8 @@ class Fake(BaseHTTPRequestHandler):
         sysmsg = body["messages"][0]["content"]
         if "candidate lines" in sysmsg:          # the picker
             content = json.dumps({"pick": 3, "why": "the third is funniest"})
+        elif "response_format" not in body:       # a plain-text column: an RP model's untidy answer
+            content = f'Nova: "Plain line number {n}."\n\nsunny: hi again'
         else:
             content = json.dumps({"say": f"Line number {n}.", "action": "smile"})
         out = {"choices": [{"message": {"content": content}, "finish_reason": "stop"}],
@@ -82,11 +85,16 @@ def main() -> int:
     plan = json.loads((ROOT / "inputs" / "funny_trials" / "round2.json").read_text())
     plan["name"] = "testround"
     plan["moments"] = plan["moments"][:3]
-    plan["models"]["fake/local"] = {"label": "local", "in_per_m": 0.0, "out_per_m": 0.0}
+    plan["models"]["fake/local"] = {"label": "local", "in_per_m": 0.0, "out_per_m": 0.0,
+                                    "params": {"reasoning_effort": "none"}}
+    plan["models"]["fake/plain"] = {"label": "plain", "in_per_m": 0.0, "out_per_m": 0.0, "params": {"top_k": 40}}
     cols = {c["id"]: c for c in plan["columns"]}
     plan["columns"] = [cols["live"], cols["ds_r1"], cols["ds_strong"], cols["ds_ex"], cols["ds_best5"],
                        {"id": "local_ex", "label": "local", "model": "fake/local", "persona": "strong_examples",
-                        "url": url, "key_file": str(key_b)}]
+                        "url": url, "key_file": str(key_b)},
+                       {"id": "plain_col", "label": "plain", "model": "fake/plain", "persona": "strong_examples",
+                        "url": url, "key_file": str(key_b), "plain": True,
+                        "params": {"min_p": 0.05, "dry_multiplier": 0.8, "top_k": 20}}]
 
     # personas
     live = F.trial_cfg(plan, "live")
@@ -145,7 +153,7 @@ def main() -> int:
     loc = by.get("fake/local", [])
     check("the local column was asked", len(loc) == 3, str(len(loc)))
     check("the local column sends only its own key", loc and all(a == "Bearer local-no-key" for a, _ in loc))
-    others = [a for m, v in by.items() if m != "fake/local" for a, _ in v]
+    others = [a for m, v in by.items() if m not in ("fake/local", "fake/plain") for a, _ in v]
     check("other columns send the main key", others and all(a == "Bearer fake-openrouter-key" for a in others))
 
     # history: a column's third moment sees its own first two lines, not another column's
@@ -159,7 +167,45 @@ def main() -> int:
     leaks = [w for w in ("deepseek", "mistral", "strong_examples", "haiku", "fake/local") if w in blind.lower() or w in page.lower()]
     check("the blind copy hides models and personas", not leaks, str(leaks))
     check("the page uses the plan's intro", "16 setups" in page)
-    check("full.json keeps each persona's system prompt", set(full["personas"]) == {"live", "plan", "strong", "strong_examples"})
+    check("full.json keeps each persona's system prompt",
+          set(full["personas"]) == {"live", "plan", "strong", "strong_examples", "strong_examples (plain)"},
+          str(sorted(full["personas"])))
+
+    # request settings: the model's, then the column's on top; JSON columns keep their shape
+    lb = [b for _, b in loc]
+    check("a model's params go out", lb and all(b.get("reasoning_effort") == "none" for b in lb))
+    check("a column without params sends no sampler", lb and all("min_p" not in b for b in lb))
+    pl = [b for _, b in by.get("fake/plain", [])]
+    check("the plain column was asked", len(pl) == 3, str(len(pl)))
+    check("column params go out, over the model's", pl and all(b.get("min_p") == 0.05 and b.get("dry_multiplier") == 0.8
+                                                               and b.get("top_k") == 20 for b in pl))
+    check("plain sends no JSON shape", pl and all("response_format" not in b for b in pl))
+    check("JSON columns keep the JSON shape", lb and all("response_format" in b for b in lb))
+    psys = pl[0]["messages"][0]["content"] if pl else ""
+    check("the plain prompt asks for words only", "plain text" in psys and "Actions you can pick from" not in psys
+          and "Answer only with JSON" not in psys and "Pick the one action" not in psys)
+    check("the plain prompt keeps the safety rules", "Never say or imply that you are human" in psys)
+    pr = full["columns"]["plain_col"]["replies"]
+    check("plain answers are tidied to her words", [r["say"] for r in pr] ==
+          [f"Plain line number {n}." for n in [int(r["say"].split()[-1].rstrip(".")) for r in pr]]
+          and all(r["say"].startswith("Plain line") for r in pr), str([r["say"] for r in pr]))
+    check("plain answers are flagged plain, not as broken JSON", all("plain" in r["flags"] and "not_json" not in r["flags"]
+                                                                    for r in pr), str([r["flags"] for r in pr]))
+    check("the raw answer is kept", all(r["raw"].startswith("Nova:") for r in pr))
+    hist = [m["content"] for m in pl[2]["messages"] if m["role"] == "assistant"] if len(pl) == 3 else []
+    check("plain history is words, not JSON", hist and not any(h.lstrip().startswith("{") for h in hist)
+          and pr[0]["say"] in hist)
+    check("full.json records params and plain", full["columns"]["plain_col"]["plain"] is True
+          and full["columns"]["plain_col"]["params"] == {"top_k": 20, "min_p": 0.05, "dry_multiplier": 0.8}
+          and full["columns"]["local_ex"]["params"] == {"reasoning_effort": "none"})
+    try:
+        C.Brain(C.load_config(), C.Budget(cap_usd=1.0), "mistralai/mistral-5-nano",
+                params={"url": "http://elsewhere/"})._call([{"role": "user", "content": "hi"}])
+        check("a setting outside the allowlist is refused", False)
+    except C.ChatError as exc:
+        check("a setting outside the allowlist is refused", "isn't allowed" in str(exc))
+    check("plain_words drops a speaker tag and quotes", C.plain_words('Nova (you): \u201cHi there.\u201d') == "Hi there.")
+    check("plain_words stops at the next speaker", C.plain_words("Okay fine.\nkev: lol") == "Okay fine.")
 
     # columns added later keep the earlier columns' letters (a run with --only adds them to full.json)
     old = F.letters(plan)

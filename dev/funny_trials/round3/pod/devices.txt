@@ -1,0 +1,2 @@
+Available devices:
+  CUDA0: NVIDIA A100 80GB PCIe (81152 MiB, 80727 MiB free)

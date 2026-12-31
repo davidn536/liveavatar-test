@@ -1,0 +1,138 @@
+{
+ "about": "Round 3 of the funny trial (2026-12-31): the open models served on a GPU pod by llama.cpp's server in router mode. Revisions, sizes and sha256 read from Hugging Face's API (blobs=true) and GitHub's release API on 2026-12-31. Served in this order (the downloads run in this order too).",
+ "llama_cpp": {
+  "tag": "b13852",
+  "files": [
+   {
+    "name": "llama-b13852-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "size": 245026410,
+    "sha256": "5d131e9ef4618f0e8334c305fc9ea32943e5b6d5959710a86186b27a1c148a90"
+   },
+   {
+    "name": "cudart-llama-b13852-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "size": 594379728,
+    "sha256": "3bf04dfe667a33d22ac579fb8292cb13f0b6c9064034b7c9bec57e720855e236"
+   }
+  ]
+ },
+ "server": {
+  "ctx": 8192,
+  "models_max": 1
+ },
+ "models": [
+  {
+   "id": "local/nemo-instruct-2407-q4",
+   "repo": "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+   "revision": "a2dd64a0a76ea1bdb2bb6ab6fa5496b003c7c908",
+   "file": "Mistral-Nemo-Instruct-2407-Q4_K_M.gguf",
+   "size": 7477208192,
+   "sha256": "7c1a10d202d8788dbe5628dc962254d10654c853cae6aaeca0618f05490d4a46",
+   "preset": {}
+  },
+  {
+   "id": "local/muse-12b-q4",
+   "repo": "LatitudeGames/Muse-12B-GGUF",
+   "revision": "cea2eeeb2d82406d23acef066b52312198fc8ba6",
+   "file": "Muse-12B-Q4_K_M.gguf",
+   "size": 7477218112,
+   "sha256": "7cc265ff16fd8d1d8f56abd7bf2ae4ee7ca4d787605db092b61f95a57949d6c6",
+   "preset": {}
+  },
+  {
+   "id": "local/wayfarer-2-12b-q4",
+   "repo": "LatitudeGames/Wayfarer-2-12B-GGUF",
+   "revision": "63a5cee127f9fe66cb4ff9dbff309bf15d31069b",
+   "file": "Wayfarer-2-12B-Q4_K_M.gguf",
+   "size": 7477218176,
+   "sha256": "52a2da3518a85d96bb993e2235bff24196d86c33c8cb1baa105f7a5530f46e37",
+   "preset": {}
+  },
+  {
+   "id": "local/dans-pe-1.3-12b-q4",
+   "repo": "bartowski/PocketDoc_Dans-PersonalityEngine-V1.3.0-12b-GGUF",
+   "revision": "e7ecd1a5d158d4e919e8c5365b1772838eda6332",
+   "file": "PocketDoc_Dans-PersonalityEngine-V1.3.0-12b-Q4_K_M.gguf",
+   "size": 7477217888,
+   "sha256": "d98dd14df72987aadba6e4117cd715d4db801381dc4a5cb61c8d79285b5ed5d9",
+   "preset": {}
+  },
+  {
+   "id": "local/rocinante-x-12b-q4",
+   "repo": "TheDrummer/Rocinante-X-12B-v1-GGUF",
+   "revision": "249c9df0204fb7a245669f0ce5a1613eacb7a027",
+   "file": "Rocinante-X-12B-v1b-Q4_K_M.gguf",
+   "size": 7477207328,
+   "sha256": "ab75c5bc0da7c7d447a8385af86c7499a13aac30882ec7a47e4e01d9d8730ef7",
+   "preset": {}
+  },
+  {
+   "id": "local/luna-sanguinea-12b-q4",
+   "repo": "SicariusSicariiStuff/Luna_Sanguinea_12B_GGUF",
+   "revision": "860b7984d33f8a78899796d63109ae86ec4f1cc8",
+   "file": "Luna_Sanguinea_12B-Q4_K_M.gguf",
+   "size": 7477217920,
+   "sha256": "38a9adaba89ca94a0892d9dd68490260b2ef7a6a76fd350693e151da34946cc8",
+   "preset": {}
+  },
+  {
+   "id": "local/mag-mell-r1-12b-q4",
+   "repo": "bartowski/MN-12B-Mag-Mell-R1-GGUF",
+   "revision": "1b0b5de55382d9b718c1f3c845d5c75b6da9389a",
+   "file": "MN-12B-Mag-Mell-R1-Q4_K_M.gguf",
+   "size": 7477205984,
+   "sha256": "4e1588065eff8c310c8f2d7292da9ceef1d7fc58ecb6c455f994cf2e1b160e9d",
+   "preset": {}
+  },
+  {
+   "id": "local/magnum-v2.5-kto-12b-q4",
+   "repo": "bartowski/magnum-12b-v2.5-kto-GGUF",
+   "revision": "257981239785936710a670e874698994230d1a4f",
+   "file": "magnum-12b-v2.5-kto-Q4_K_M.gguf",
+   "size": 7477204288,
+   "sha256": "3ac209687465d82279ee1815ab6184d2855140db5cf7e9ce7d2a0f18a495bc59",
+   "preset": {}
+  },
+  {
+   "id": "local/artemis-31b-q4",
+   "repo": "bartowski/TheDrummer_Artemis-31B-v1.2-GGUF",
+   "revision": "72c9a54c1b6080093616d4d510a46b20c76b8a24",
+   "file": "TheDrummer_Artemis-31B-v1.2-Q4_K_M.gguf",
+   "size": 19517721024,
+   "sha256": "fb47af4c9b7262e99378b9e1808bdcc15dd124790019b9bd36c0ce1774d36a1f",
+   "preset": {
+    "reasoning-budget": "0"
+   }
+  },
+  {
+   "id": "local/shimmer-pro-31b-q4",
+   "repo": "LatitudeGames/Shimmer-Pro-31B-GGUF",
+   "revision": "3b8c13b510b89d2637ed2db6e1c90a001049a05e",
+   "file": "Shimmer-Pro-31B-Q4_K_M.gguf",
+   "size": 19479803104,
+   "sha256": "64d4c97138e42a6b53f395dca7a9b8cc432f6c278634542afa357543aee755b6",
+   "preset": {
+    "reasoning-budget": "0"
+   }
+  },
+  {
+   "id": "local/amuse-glummer-30b-q4",
+   "repo": "bartowski/TheDrummer_Amuse-Glummer-30B-v1-GGUF",
+   "revision": "c20906cdf15b622f80157344c99a38199dd31364",
+   "file": "TheDrummer_Amuse-Glummer-30B-v1-Q4_K_M.gguf",
+   "size": 17306348384,
+   "sha256": "8e2a20643cd9e0c183fa8084b0f97650daeea2a335069fbbe80ea507bfb46f37",
+   "preset": {
+    "reasoning-budget": "0"
+   }
+  },
+  {
+   "id": "local/anubis-70b-iq4xs",
+   "repo": "bartowski/TheDrummer_Anubis-70B-v1.1-GGUF",
+   "revision": "61ff3338fcef45babb9d73dd62b8051ad13e36e7",
+   "file": "TheDrummer_Anubis-70B-v1.1-IQ4_XS.gguf",
+   "size": 37902666528,
+   "sha256": "e30ad3e17ce2c9f27f34491dab392d9f0dacf6550f70f13768659922110113eb",
+   "preset": {}
+  }
+ ]
+}

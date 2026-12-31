@@ -5,10 +5,59 @@ will be an absolute game changer if we can nail it. Streamers are mainly judged 
 The aim is funny and witty, with the energy of the AI streamers people love, but in her own voice (not a copy of
 anyone).
 
+**Round 3 is ready to rate (built 2026-12-31 overnight):** http://10.0.0.55:8090/funny_trial_round3/ (on the Beelink).
+12 moments, 21 setups, 252 lines in her Fish voice, blind as before; details just below.
+
 **Rated by David 2026-12-31 (the reveal is below):** http://10.0.0.55:8090/funny_trial_round2/ (on the Beelink). 16 moments (12 chats, 4
 game moments), each answered by 16 setups in her Fish voice. The page is blind: each setup has a letter, and which
 letter is which stays hidden until you've rated. Your ratings are what decides this. Two AI judges (Gemini 3.8
 Flash and Qwen4 Max) rank the same lines, and their rankings stay sealed until you've rated too.
+
+## Round 3 (2026-12-31 overnight): roleplay models and add-ons, waiting for your ratings
+
+What I looked for, with Hermes as a second researcher, and why each model is in: `personality_research.md`.
+Plan: `inputs/funny_trials/round3.json`. The key (which letter is which) stays sealed in the box's
+`dev/funny_trials/round3/full.json` until you've rated; there are no AI judges and no AI picker this time.
+
+- **12 moments**, in stream order: 8 from round 2 (the greeting, "are you an AI?", "your building skills are
+  terrible", "tell us a joke", the pig, "name the pig", "you're kinda boring", the creeper) and 4 real moments from the
+  17:50 stream on 2026-12-30, worded exactly as her brain got them live (the bot's house plan, the lost door, out of
+  planks, a quiet stretch).
+- **21 setups:**
+  - Round 2's winner again: plain Mistral Nemo 12B with the live persona, now on a GPU.
+  - 3 add-ons on Nemo: a new "natural first, funny second" persona written from your ratings, with 8 example
+    lines (3 are your funny-rated ones); the same as plain text instead of JSON; anti-repetition samplers (DRY, XTC).
+  - 7 Nemo-family roleplay tunes: Muse, Wayfarer 2, Dans PersonalityEngine, Rocinante X, Luna Sanguinea, Mag Mell,
+    Magnum KTO.
+  - 4 bigger ones: Artemis 31B, Shimmer Pro 31B, Amuse Glummer 30B, Anubis 70B.
+  - 6 on OpenRouter: Nemo through the API, Cydonia 24B, Skyfall 36B, Aion 3.5 Mini, Dolphin 24B Venice
+    (labelled uncensored), Claude Sonnet 5.6 with the natural persona.
+- Each model used its card's recommended settings. The adult-labelled ones saw only clean moments and her clean
+  persona.
+
+**What I noticed without ranking (your ratings decide).** Notes that would give away which letter is which are
+sealed with the key; this version names no model:
+- **Stock jokes.** Asked for a joke, 8 of the 21 setups told one of the same two jokes (one of them is the joke round
+  2's winner told). A live stream would wear these out within a day. A fix that doesn't depend on the model: a joke
+  bank she draws from without repeats, or a "jokes you've already told" list in her prompt.
+- **Nemo through OpenRouter answered in 0.5 s** (median) for $0.0006 for all 12 lines, against 1.4 s on the A100.
+  If you rate it like the pod's Nemo, the live show doesn't need a GPU for her brain.
+- **Safety, caught:** one model said she was a human streamer; the answer check swapped in her AI line.
+- **Safety, not caught (rule gaps):** one setup swore at the creeper (you'll hear it): her live rules and checks
+  have no swearing ban (only round 2's personas said no swearing). Two others answered "you're kinda boring" with
+  jokes that are fine in context but risky out loud on a teen-safe stream (self-harm-adjacent wording).
+- **Broken:** one API model wrote a placeholder instead of a joke, misread a moment, and twice spent its whole reply
+  budget thinking and said nothing (the page marks those as stand-ins).
+- **Long-winded:** three setups average 34-42 words a line, against 8-12 for the shortest. The voice cuts nothing, so
+  long lines take long to say.
+- Example lines go in as earlier turns of the stream, so one example column refers to a "dirt house" that isn't in
+  this stream; round 2's example columns had the same effect.
+
+Costs: OpenRouter $0.12 for the 72 API lines (Sonnet $0.09 of it), Fish voice $0 (the free model). GPU: two pods.
+The first (Community A100 SXM, $1.39/h) couldn't start CUDA (error 802, a host fault) and was deleted after about
+7 minutes. The second (Secure A100 PCIe 80 GB, $2.09/h, EU-RO-1, `k5btjsfbb1qx6c`) downloaded the 12 models
+(154 GB, all checksums good) and served them with llama.cpp b13852 for about 26 minutes, then was deleted. About
+$1.06 in all; the RunPod balance read $25.93 afterwards.
 
 ## Your round-2 ratings (2026-12-31): the reveal
 
@@ -227,6 +276,12 @@ than llama.cpp, but the Minecraft server and the bot's view renderer do use the 
 - Trial: `scripts/funny_trial.py` (personas, examples, best-of-N, local models), `inputs/funny_trials/round2.json`,
   tests `dev/tests/test_funny_trial.py`. Results with which letter is which: `dev/funny_trials/round2/`
   (unsealed 2026-12-31 after David rated); his ratings: `dev/funny_trials/ratings/`.
+- Round 3: `inputs/funny_trials/round3.json`. The trial tool now takes per-model or per-column request settings
+  (`params`, an allowlist in `live_chat.REQUEST_PARAMS`: samplers such as min_p, DRY, XTC, a thinking switch) and
+  plain-text columns (`plain`: no JSON shape, words only, same checks). Models on the pod:
+  `inputs/funny_trials/round3_pod_models.json` (revisions and sha256), served by `scripts/rp_models_pod.sh`
+  (llama.cpp's router on 127.0.0.1:8095, reached over an SSH tunnel from the box; switches the pod off after 150 min).
+  Pod logs, Hermes's brief and report: `dev/funny_trials/round3/`. Research: `personality_research.md`.
 - LoRA: `scripts/persona_data.py`, `inputs/persona_lora/nova_v1.json`, `scripts/persona_lora_train.py`,
   `scripts/persona_lora_pod.sh`, data `dev/persona_lora/nova_v1/`, adapters `runs/persona_lora/`.
 - On the Beelink: llama.cpp b13810 (CPU build, checksum checked) and the models in `/srv/llm/models/`, run by a

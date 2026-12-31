@@ -1,0 +1,12 @@
+Research task (read-only web research; today is 2026-12-31). Do NOT send messages to any platform (no WhatsApp), do not sign up for anything, do not download models or run code beyond reading web pages and APIs.
+
+Context: we are testing which language models (and add-ons) make an AI live-streamer character sound natural, funny and like a real personality instead of a robotic assistant, in the spirit of Neuro-sama (we will not copy her). The character reacts out loud, in one or two short sentences, to Minecraft game moments and to viewer chat. Our blind test so far: plain Mistral Nemo 12B Instruct sounded most natural; UnslopNemo 12B and Claude Sonnet were next; stacked "clever" absurd bits flopped. We want new candidates, including roleplay fine-tunes and models labeled adult/NSFW/uncensored (we only test them on clean, non-explicit stream moments).
+
+Find, with sources (URLs) and dates:
+1. Roleplay / creative-writing fine-tunes from 2025-2026 (8B to 123B), including NSFW-labeled ones: repo name, base model, license, release date, whether it is on OpenRouter (exact model id) or only on Hugging Face (GGUF available?), and what the community says about how natural, funny or "less sloppy" its dialogue is. Check TheDrummer, Sao10K, anthracite-org (Magnum), NousResearch (Hermes 4 and newer), NeverSleep, Gryphe, inflatebot, Latitude (Wayfarer, Muse), Mistral's creative models, and newer names you find.
+2. Companion / character-chat models and APIs: Inflection Pi, MiniMax roleplay models, Pygmalion, Chai, Nomi, Kindroid, Character-style models, anything with a public API: availability, price, content terms.
+3. Open-source AI VTuber / Neuro-sama-like projects (for example Open-LLM-VTuber, AIRI by moeru-ai, others): what they do for personality (memory, prompts, interruptions, a co-host, game integrations such as Minecraft).
+4. Add-ons and techniques that make dialogue less robotic: samplers (min-p, DRY, XTC, anti-slop / banned-phrase sampling), character cards with example dialogue, preference tuning (DPO, KTO) on human ratings for humor, humor datasets, roleplay or humor benchmarks (EQ-Bench creative writing, others) and what they rank highest.
+5. What Vedal has said publicly about how Neuro-sama works and what makes her funny (comedic devices, not her lines).
+
+Answer as a markdown report: one table per section (name, what it is, where to get it, license, date, source URL, notes), then your top 10 picks to test next for our use, with one line each on why. Mark anything you could not verify.

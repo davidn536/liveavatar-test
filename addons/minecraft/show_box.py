@@ -64,6 +64,7 @@ FILES = [  # only these go to the box: never the screenshots in inputs/uploads (
     "scripts/live_af.py", "scripts/live_voice.py", "scripts/live_probe.py", "scripts/make_gallery.py",
     "scripts/caption_prompts.py",
     "inputs/live_chat.json", "inputs/funny_trials/round1.json", "inputs/funny_trials/round2.json",
+    "inputs/funny_trials/round3.json", "inputs/funny_trials/round3_pod_models.json", "scripts/rp_models_pod.sh",
     "inputs/funny_trials/local_no_key.txt", "inputs/s8_prompts.json", "inputs/persona_lora/nova_v1.json",
     "addons/minecraft/brain_relay.py", "addons/minecraft/bot_brain.json", "addons/minecraft/commentator.py",
     "addons/minecraft/show_pages.py", "addons/minecraft/show_box.py", "addons/minecraft/stream_video.py",

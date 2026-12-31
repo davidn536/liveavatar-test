@@ -1581,6 +1581,26 @@ He likes:
 He doesn't like stacked absurd bits. Mistral Nemo as an API costs $0.029/$0.03 per million tokens. Next: round 3
 on his taste, then a LoRA trained on his own choices.
 
+### Funny trial round 3: roleplay models and add-ons (2026-12-31 overnight; waiting for David's ratings)
+
+Blind page http://10.0.0.55:8090/funny_trial_round3/: 12 moments (8 from round 2, 4 real ones from the 2026-12-30
+stream), 21 setups, 252 lines, all voiced (Fish free model). The setups and the reasoning are in `personality.md`
+("Round 3") and `personality_research.md`. No AI judges.
+
+- **Pods:** `gz5vgcz849005w` (Community A100 SXM 80 GB, $1.39/h) failed CUDA init (error 802) and was deleted after about
+  7 min. `k5btjsfbb1qx6c` (Secure A100 80 GB PCIe, EU-RO-1, $2.09/h, 10:12-10:38 UTC) ran llama.cpp b13852 (CUDA 12.8
+  build, sha256 checked) in router mode with 12 GGUF models (154 GB, every sha256 checked against Hugging Face's API):
+  Nemo at about 105 tok/s, median 1.0-2.6 s a line for 12B-70B. Both pods deleted and read back gone; RunPod balance
+  $25.93 after. About $1.06 of GPU in all.
+- **OpenRouter:** $0.12 for 72 lines (Sonnet 5.6 $0.09). Ledger $2.67 of the $5 cap. Nemo via OpenRouter: median 0.5 s.
+- **Licenses:** Apache 2.0: Nemo, Muse 12B, Wayfarer 2 12B, Dans PersonalityEngine 1.3, Luna Sanguinea, Magnum v2.5 KTO,
+  Shimmer Pro 31B (plus Gemma 4's terms). No license on the card (ask the author): Rocinante X, Artemis, Anubis
+  (Llama 3.3 base), Cydonia, Skyfall, Mag Mell (a merge). Amuse Glummer: "contact me for commercial use". Aion 3.5 Mini:
+  proprietary API. Adult-labelled: Luna ("uncensored", "shitposting"), Dolphin Venice ("uncensored").
+- **Found** (model names sealed with the key until David rates): 8 of 21 told the same two stock jokes; one swore
+  (the live checks have no swearing rule); one claimed to be human (caught by the answer check); one API model is
+  broken for this; Aion 3.5 Mini and Dolphin Venice refuse JSON output under our provider rules.
+
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.
   - Free commercial use below $10M annual revenue (affiliates counted).

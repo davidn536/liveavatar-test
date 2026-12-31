@@ -115,7 +115,7 @@ class ShowBrain(C.Brain):
                "action": e["action"]} for e in self.cfg.get("examples") or []]
         for h in ex + history[-int(self.cfg.get("history_turns", 6)):]:
             msgs.append({"role": "user", "content": self.turn(h["name"], h["text"])})
-            msgs.append({"role": "assistant", "content": json.dumps({"say": h["say"], "action": h["action"]})})
+            msgs.append({"role": "assistant", "content": self.said(h)})
         msgs.append({"role": "user", "content": self.turn(name, text)})
         return msgs
 
@@ -212,8 +212,9 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
                  "system_prompt_example": ShowBrain(cfg, budget, plan["columns"][0]["model"]).system_prompt()})
     for col in plan["columns"]:   # each persona's whole system prompt, for the record
         ccfg = trial_cfg(plan, col.get("persona"))
-        configs[col.get("persona") or "plan"] = {
-            "system_prompt": ShowBrain(ccfg, budget, plan["columns"][0]["model"]).system_prompt(),
+        configs[(col.get("persona") or "plan") + (" (plain)" if col.get("plain") else "")] = {
+            "system_prompt": ShowBrain(ccfg, budget, plan["columns"][0]["model"],
+                                       plain=bool(col.get("plain"))).system_prompt(),
             "examples": ccfg["examples"]}
     full["personas"] = configs
     vo = C.Voice(cfg, budget) if voice else None
@@ -223,7 +224,7 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
         ccfg = trial_cfg(plan, col.get("persona"))
         # a model on this machine (an open model in llama.cpp's server): no OpenRouter key goes to it
         brain = ShowBrain(ccfg, budget, col["model"], key_path=ROOT / col["key_file"] if col.get("key_file") else None,
-                          url=col.get("url"))
+                          url=col.get("url"), params=col.get("params"), plain=bool(col.get("plain")))
         picker = (Judge(ccfg, budget, col["picker"], PICK_SCHEMA) if col.get("best_of") else None)
         history: list[dict] = []
         recs = []
@@ -269,6 +270,8 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
         full["columns"][col["id"]] = {
             "label": col["label"], "model": col["model"], "letter": lt[col["id"]], "replies": recs,
             "persona": col.get("persona") or "plan", "best_of": col.get("best_of"),
+            "params": {**(ccfg["brain"]["models"][col["model"]].get("params") or {}), **(col.get("params") or {})},
+            "plain": bool(col.get("plain")),
             "usd": round(sum(r.get("usd") or 0 for r in ok), 6),
             "voice_usd": round(sum(r.get("voice_usd") or 0 for r in ok), 6),
             "median_s": round(statistics.median([r["seconds"] for r in ok]), 2) if ok else None,

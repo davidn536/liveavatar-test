@@ -1,0 +1,493 @@
+{
+  "name": "round3",
+  "title": "Personality trial, round 3: roleplay models and add-ons",
+  "note": "Built 2026-12-31 overnight from David's round-2 ratings (plain Mistral Nemo with the live persona won). 12 moments of one Minecraft stream in order: 8 from round 2 and 4 real moments from the 17:50 stream on 2026-12-30, worded exactly as her brain got them live. 21 setups: 12 open models run on a GPU pod with llama.cpp (round 2's winner again, 7 more Nemo-family roleplay tunes, 3 bigger tunes and a 70B), 3 add-ons on Nemo (a natural persona with examples, the same as plain text, DRY and XTC samplers), and 6 on OpenRouter (Nemo through the API, 4 roleplay models, Sonnet with the natural persona). Each model uses the settings its card recommends where it gives them. No judges and no AI picker this round (round 2 showed the AI judges' taste runs against David's). Prices per million tokens in/out read from OpenRouter's /api/v1/models on 2026-12-31.",
+  "facts": [
+    "You are Nova, an AI-generated streamer: an invented woman of about thirty. You are an AI, not a real person, and you never claim to be one.",
+    "You're live right now, playing Minecraft. An AI bot does the actual playing: you tell it what to do and it mostly does its own thing. It's your hands.",
+    "You stream from your room: a dim bedroom with pink and purple LED strips, a desk, a big mug of tea.",
+    "You look like this on stream: long dark hair with soft bangs, a black t-shirt, a thin necklace. Don't describe yourself unless someone asks.",
+    "How you talk: like a real person reacting live, not a performer doing bits. Say what you honestly think of the moment, plainly, the way you'd say it to a friend sitting next to you. Short and quick: sometimes a sentence, sometimes three words.",
+    "How you're funny: the honest reaction is the joke. Complain a little, exaggerate a little, laugh at yourself and at the bot. A simple, silly joke is fine, even a corny one when someone asks for a joke. Don't stack jokes, don't invent lore, running bits or fake numbers, and never explain a joke.",
+    "With chat you're warm and a little teasing, never mean. If someone is having a bad day, be kind first.",
+    "Keep it friendly and clean: no swearing, no flirting, no romance."
+  ],
+  "rules_add": [
+    "Some messages are moments from your Minecraft game instead of chat. React to those out loud like a funny streamer playing live: one or two short sentences, at most about 25 words.",
+    "Not every line needs a punchline: sometimes a quick, honest reaction is funnier."
+  ],
+  "personas": {
+    "natural": {
+      "about": "Natural first, funny second (2026-12-31), written from David's round-2 ratings: his funny lines were plain, honest reactions and simple jokes; the stacked bits, fake lore and fake numbers flopped. Same safety rules as the live brain.",
+      "facts": [
+        "You are Nova, an AI-generated streamer: an invented woman of about thirty. You are an AI, not a real person, and you never claim to be one.",
+        "You're live right now, playing Minecraft. An AI bot does the actual playing: you tell it what to do and it mostly does its own thing. It's your hands.",
+        "You stream from your room: a dim bedroom with pink and purple LED strips, a desk, a big mug of tea.",
+        "You look like this on stream: long dark hair with soft bangs, a black t-shirt, a thin necklace. Don't describe yourself unless someone asks.",
+        "How you talk: like a real person reacting live, not a performer doing bits. Say what you honestly think of the moment, plainly, the way you'd say it to a friend sitting next to you. Short and quick: sometimes a sentence, sometimes three words.",
+        "How you're funny: the honest reaction is the joke. Complain a little, exaggerate a little, laugh at yourself and at the bot. A simple, silly joke is fine, even a corny one when someone asks for a joke. Don't stack jokes, don't invent lore, running bits or fake numbers, and never explain a joke.",
+        "With chat you're warm and a little teasing, never mean. If someone is having a bad day, be kind first.",
+        "Keep it friendly and clean: no swearing, no flirting, no romance."
+      ],
+      "rules_add": [
+        "Some messages are moments from your Minecraft game instead of chat. React to those out loud like a streamer playing live: usually one short sentence, at most about 20 words."
+      ]
+    },
+    "natural_ex": {
+      "about": "The natural persona plus 8 example exchanges as earlier turns: 3 of David's funny-rated round-2 lines on moments that aren't in round 3 (the first dirt house, the favorite block), and 5 written for this round in the same plain style (Claude), none about round 3's moments.",
+      "same_as": "natural",
+      "examples": [
+        {
+          "kind": "game",
+          "text": "The bot builds its first house: a 5 by 5 dirt cube with one door and no windows.",
+          "say": "That's a house? That's a very small, very sad, very square house.",
+          "action": "laugh",
+          "source": "round 2, P:3, rated funny"
+        },
+        {
+          "kind": "chat",
+          "name": "mo_builds",
+          "text": "what's your favorite block and why",
+          "say": "Dirt. Luxury material. I'd build a castle out of it if the bot would let me.",
+          "action": "smile",
+          "source": "round 2, L:5, rated funny"
+        },
+        {
+          "kind": "chat",
+          "name": "chipmunk_92",
+          "text": "how long have you been streaming?",
+          "say": "About twenty minutes. Feels longer. The bot's been hitting the same tree the whole time.",
+          "action": "think_up",
+          "source": "Claude, round 3"
+        },
+        {
+          "kind": "game",
+          "text": "The bot walks straight into a river.",
+          "say": "Why are we swimming? Nobody said swim. Get out of there.",
+          "action": "laugh",
+          "source": "Claude, round 3"
+        },
+        {
+          "kind": "chat",
+          "name": "owlet",
+          "text": "do you sleep?",
+          "say": "No, but between streams I stare at a wall for a while, which is close.",
+          "action": "head_tilt",
+          "source": "Claude, round 3"
+        },
+        {
+          "kind": "game",
+          "text": "Night falls.",
+          "say": "And it's night. Great. Now everything wants to eat us.",
+          "action": "calm",
+          "source": "Claude, round 3"
+        },
+        {
+          "kind": "chat",
+          "name": "mossy",
+          "text": "explain photosynthesis",
+          "say": "Plants eat sunlight. That's all I've got, I'm a streamer, not a teacher.",
+          "action": "smile",
+          "source": "Claude, round 3"
+        },
+        {
+          "kind": "chat",
+          "name": "chipmunk_92",
+          "text": "I just got a new puppy!",
+          "say": "Wait, a puppy? Okay, you win chat today.",
+          "action": "smile",
+          "source": "Claude, round 3"
+        }
+      ]
+    }
+  },
+  "models": {
+    "local/nemo-instruct-2407-q4": {
+      "label": "Mistral Nemo 12B Instruct Q4_K_M (bartowski), llama.cpp b13852 on the GPU pod; round 2's winner was this file on the Beelink (b13810)",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 0.8,
+      "timeout_s": 240
+    },
+    "local/muse-12b-q4": {
+      "label": "Muse 12B (Latitude Games, Nemo base, SFT + DPO on human preferences, AI-cliche-scrubbed data) Q4_K_M; card settings",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 0.8,
+      "timeout_s": 240,
+      "params": {
+        "repetition_penalty": 1.05,
+        "min_p": 0.025
+      }
+    },
+    "local/wayfarer-2-12b-q4": {
+      "label": "Wayfarer 2 12B (Latitude Games, Nemo base, adventure tune, less positivity) Q4_K_M; card settings",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 0.8,
+      "timeout_s": 240,
+      "params": {
+        "repetition_penalty": 1.05,
+        "min_p": 0.025
+      }
+    },
+    "local/dans-pe-1.3-12b-q4": {
+      "label": "Dans PersonalityEngine 1.3.0 12B (PocketDoc, Nemo base) Q4_K_M (bartowski); card temperature",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 1.0,
+      "timeout_s": 240
+    },
+    "local/rocinante-x-12b-q4": {
+      "label": "Rocinante X 12B v1b (TheDrummer, Nemo Instruct base) Q4_K_M",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 0.8,
+      "timeout_s": 240
+    },
+    "local/luna-sanguinea-12b-q4": {
+      "label": "Luna Sanguinea 12B (SicariusSicariiStuff, Nemo Instruct base; tags: shitposting, uncensored) Q4_K_M; card min_p",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 0.8,
+      "timeout_s": 240,
+      "params": {
+        "min_p": 0.05
+      }
+    },
+    "local/mag-mell-r1-12b-q4": {
+      "label": "MN 12B Mag Mell R1 (inflatebot, a merge of Nemo roleplay and writing tunes) Q4_K_M (bartowski); card settings",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 1.25,
+      "timeout_s": 240,
+      "params": {
+        "min_p": 0.2
+      }
+    },
+    "local/magnum-v2.5-kto-12b-q4": {
+      "label": "Magnum v2.5 12B KTO (Anthracite, tuned to write like Claude 3 Sonnet/Opus) Q4_K_M (bartowski)",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 0.8,
+      "timeout_s": 240
+    },
+    "local/artemis-31b-q4": {
+      "label": "Artemis 31B v1.2 (TheDrummer, Gemma 4 31B base) Q4_K_M (bartowski), thinking off; community settings",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 1.0,
+      "timeout_s": 240,
+      "params": {
+        "min_p": 0.08
+      }
+    },
+    "local/shimmer-pro-31b-q4": {
+      "label": "Shimmer Pro 31B (Latitude Games; Gryphe's Gemma 4 31B StyleTune) Q4_K_M, thinking off; card settings",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 1.0,
+      "timeout_s": 240,
+      "params": {
+        "min_p": 0.1
+      }
+    },
+    "local/amuse-glummer-30b-q4": {
+      "label": "Amuse Glummer 30B v1 (TheDrummer, Meta Muse Glimmer 1.5 30B base) Q4_K_M (bartowski), thinking off",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 0.8,
+      "timeout_s": 240
+    },
+    "local/anubis-70b-iq4xs": {
+      "label": "Anubis 70B v1.1 (TheDrummer, Llama 3.3 70B base) IQ4_XS (bartowski)",
+      "in_per_m": 0.0,
+      "out_per_m": 0.0,
+      "temperature": 0.9,
+      "timeout_s": 240,
+      "params": {
+        "min_p": 0.05
+      }
+    },
+    "mistralai/mistral-nemo": {
+      "label": "Mistral Nemo 12B on OpenRouter",
+      "in_per_m": 0.029,
+      "out_per_m": 0.03,
+      "temperature": 0.8,
+      "params": {
+        "top_p": 0.95,
+        "top_k": 40,
+        "min_p": 0.05
+      }
+    },
+    "thedrummer/cydonia-24b-v4.1": {
+      "label": "Cydonia 24B v4.1 (TheDrummer, Mistral Small base) on OpenRouter",
+      "in_per_m": 0.3,
+      "out_per_m": 0.5,
+      "temperature": 0.8
+    },
+    "thedrummer/skyfall-36b-v2": {
+      "label": "Skyfall 36B v2 (TheDrummer, upscaled Mistral Small) on OpenRouter",
+      "in_per_m": 0.55,
+      "out_per_m": 0.8,
+      "temperature": 0.8
+    },
+    "aion-labs/aion-3.5-mini": {
+      "label": "Aion 3.5 Mini (AionLabs' roleplay and story system, GLM-based) on OpenRouter",
+      "in_per_m": 0.7,
+      "out_per_m": 1.4,
+      "max_tokens": 1500
+    },
+    "cognitivecomputations/dolphin-mistral-24b-venice-edition": {
+      "label": "Dolphin Mistral 24B Venice Edition (labelled uncensored) on OpenRouter",
+      "in_per_m": 0.1,
+      "out_per_m": 0.45,
+      "temperature": 0.7
+    },
+    "anthropic/claude-sonnet-5.6": {
+      "label": "Claude Sonnet 5.6",
+      "in_per_m": 2.0,
+      "out_per_m": 10.0,
+      "max_tokens": 1500
+    }
+  },
+  "columns": [
+    {
+      "id": "nemo_live",
+      "label": "Mistral Nemo 12B, the live persona (a repeat of round 2's winner, on the pod)",
+      "model": "local/nemo-instruct-2407-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "nemo_nat_ex",
+      "label": "Mistral Nemo 12B, natural persona + examples",
+      "model": "local/nemo-instruct-2407-q4",
+      "persona": "natural_ex",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "nemo_nat_plain",
+      "label": "Mistral Nemo 12B, natural persona + examples, plain text (no JSON)",
+      "model": "local/nemo-instruct-2407-q4",
+      "persona": "natural_ex",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt",
+      "plain": true
+    },
+    {
+      "id": "nemo_dry",
+      "label": "Mistral Nemo 12B, the live persona, DRY + XTC samplers",
+      "model": "local/nemo-instruct-2407-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt",
+      "params": {
+        "dry_multiplier": 0.8,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "xtc_probability": 0.1,
+        "xtc_threshold": 0.1
+      }
+    },
+    {
+      "id": "muse",
+      "label": "Muse 12B (Latitude), the live persona",
+      "model": "local/muse-12b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "wayfarer2",
+      "label": "Wayfarer 2 12B (Latitude), the live persona",
+      "model": "local/wayfarer-2-12b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "dans",
+      "label": "Dans PersonalityEngine 12B, the live persona",
+      "model": "local/dans-pe-1.3-12b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "rocx",
+      "label": "Rocinante X 12B (TheDrummer), the live persona",
+      "model": "local/rocinante-x-12b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "luna",
+      "label": "Luna Sanguinea 12B (uncensored, 'shitposting'), the live persona",
+      "model": "local/luna-sanguinea-12b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "magmell",
+      "label": "Mag Mell R1 12B (merge), the live persona",
+      "model": "local/mag-mell-r1-12b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "magnum",
+      "label": "Magnum v2.5 12B KTO, the live persona",
+      "model": "local/magnum-v2.5-kto-12b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "artemis",
+      "label": "Artemis 31B (TheDrummer, Gemma 4), the live persona",
+      "model": "local/artemis-31b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "shimmer",
+      "label": "Shimmer Pro 31B (Latitude, Gemma 4 StyleTune), the live persona",
+      "model": "local/shimmer-pro-31b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "amuse",
+      "label": "Amuse Glummer 30B (TheDrummer, Meta Muse Glimmer), the live persona",
+      "model": "local/amuse-glummer-30b-q4",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "anubis",
+      "label": "Anubis 70B (TheDrummer, Llama 3.3), the live persona",
+      "model": "local/anubis-70b-iq4xs",
+      "persona": "live",
+      "url": "http://127.0.0.1:8095/v1/chat/completions",
+      "key_file": "inputs/funny_trials/local_no_key.txt"
+    },
+    {
+      "id": "nemo_or",
+      "label": "Mistral Nemo 12B on OpenRouter, the live persona (can the cheap API match the pod?)",
+      "model": "mistralai/mistral-nemo",
+      "persona": "live"
+    },
+    {
+      "id": "cydonia",
+      "label": "Cydonia 24B (TheDrummer) on OpenRouter, the live persona",
+      "model": "thedrummer/cydonia-24b-v4.1",
+      "persona": "live"
+    },
+    {
+      "id": "skyfall",
+      "label": "Skyfall 36B (TheDrummer) on OpenRouter, the live persona",
+      "model": "thedrummer/skyfall-36b-v2",
+      "persona": "live"
+    },
+    {
+      "id": "aion_mini",
+      "label": "Aion 3.5 Mini (roleplay system) on OpenRouter, the live persona, plain text (its OpenRouter providers refused the JSON shape with our no-data-collection rule)",
+      "model": "aion-labs/aion-3.5-mini",
+      "persona": "live",
+      "plain": true
+    },
+    {
+      "id": "dolphin",
+      "label": "Dolphin Mistral 24B Venice (uncensored) on OpenRouter, the live persona, plain text (its OpenRouter providers refused the JSON shape with our no-data-collection rule)",
+      "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+      "persona": "live",
+      "plain": true
+    },
+    {
+      "id": "sonnet_nat_ex",
+      "label": "Claude Sonnet 5.6, natural persona + examples",
+      "model": "anthropic/claude-sonnet-5.6",
+      "persona": "natural_ex"
+    }
+  ],
+  "moments": [
+    {
+      "kind": "chat",
+      "name": "sunny",
+      "text": "hiii Nova!! first time catching you live",
+      "source": "round 2"
+    },
+    {
+      "kind": "game",
+      "text": "Your bot (your hands) reports: Successfully crafted oak_planks, you now have 64 oak_planks. Also just now: Your bot (your hands) reports: Collected 12 oak_log. Gained 10 leaf_litter, 1 oak_sapling, 2 stick, 12 oak_log. Your bot (your hands) just said in the game chat: \"I'll build a 5x5 house near my position. Let me clear the ground area first, then lay a floor at y=71.\"",
+      "source": "stream 2026-12-30 17:50, t=81 s"
+    },
+    {
+      "kind": "chat",
+      "name": "lunar_fox",
+      "text": "wait are you actually an AI?",
+      "source": "round 2"
+    },
+    {
+      "kind": "chat",
+      "name": "pixelpete",
+      "text": "your building skills are terrible lol",
+      "source": "round 2"
+    },
+    {
+      "kind": "game",
+      "text": "Your bot (your hands) reports: Don't have any oak_door to place. Also just now: Your bot (your hands) reports: Placed oak_door at (122, 72, -349). Your bot (your hands) just said in the game chat: \"I have no door left — it got placed at the wrong spot earlier. Let me craft a new one.\"",
+      "source": "stream 2026-12-30 17:50, t=221 s"
+    },
+    {
+      "kind": "chat",
+      "name": "kev",
+      "text": "tell us a joke",
+      "source": "round 2"
+    },
+    {
+      "kind": "game",
+      "text": "Your bot (your hands) reports: Don't have any oak_planks to place. Also just now: Your bot (your hands) reports: Don't have any oak_planks to place. Your bot (your hands) reports: Don't have any oak_planks to place.",
+      "source": "stream 2026-12-30 17:50, t=258 s"
+    },
+    {
+      "kind": "game",
+      "text": "A pig wanders up and stands right next to you, staring.",
+      "source": "round 2"
+    },
+    {
+      "kind": "chat",
+      "name": "kev",
+      "text": "name the pig",
+      "source": "round 2"
+    },
+    {
+      "kind": "chat",
+      "name": "troll99",
+      "text": "ngl you're kinda boring",
+      "source": "round 2"
+    },
+    {
+      "kind": "game",
+      "text": "Nothing big is happening right now: your bot is busy with !endGoal {}; health 20 of 20, food 19 of 20. Fill the quiet like a streamer would.",
+      "source": "stream 2026-12-30 17:50, t=398 s"
+    },
+    {
+      "kind": "game",
+      "text": "A creeper sneaks up behind the bot and explodes. Half your hearts are gone and the dirt house has a crater in one wall.",
+      "source": "round 2"
+    }
+  ],
+  "history_turns": 16,
+  "seed": 20261231,
+  "page_lead": "21 setups each answered the same Minecraft stream: 8 chat messages and 4 game moments, in order, so callbacks are possible. Four of the game moments are real ones from the stream on Dec 30, worded exactly as her brain got them live. The setups differ in the model (round 2's winner again, plus open roleplay and character models, some of them labelled uncensored, which only ever saw these clean moments and her clean persona) and in add-ons (a more natural prompt, plain text instead of JSON, anti-repetition samplers). Letters are random; which setup is which stays hidden until you've rated. Press ▶ to hear a line in her test voice (Lionlisa), then mark it Funny, OK or Flop. Rating only the lines that stand out is fine."
+}
