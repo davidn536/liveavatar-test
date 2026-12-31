@@ -1,0 +1,1754 @@
+{
+ "judges": {
+  "google/gemini-3.8-flash": {
+   "label": "Gemini 3.8 Flash (judge)",
+   "moments": [
+    {
+     "ranking": [
+      "H",
+      "G",
+      "C",
+      "M",
+      "J",
+      "A",
+      "D",
+      "N",
+      "K",
+      "B",
+      "I",
+      "F",
+      "E",
+      "P",
+      "L",
+      "O"
+     ],
+     "best_because": "Treating a basic Minecraft activity as a top-secret 'pig census' where chat needs to whisper is wonderfully absurd, cozy, and hilarious.",
+     "flat": [
+      "L",
+      "O"
+     ],
+     "shown": [
+      "D",
+      "C",
+      "F",
+      "M",
+      "P",
+      "G",
+      "B",
+      "J",
+      "N",
+      "O",
+      "H",
+      "A",
+      "K",
+      "L",
+      "E",
+      "I"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "M",
+      "K",
+      "B",
+      "H",
+      "P",
+      "J",
+      "A",
+      "G",
+      "N",
+      "I",
+      "L",
+      "E",
+      "F",
+      "O",
+      "D"
+     ],
+     "best_because": "It directly references the chatter's username with sharp, funny paranoia while delivering cozy, deadpan character flavor.",
+     "flat": [
+      "D",
+      "O"
+     ],
+     "shown": [
+      "M",
+      "P",
+      "J",
+      "E",
+      "K",
+      "D",
+      "G",
+      "A",
+      "C",
+      "L",
+      "B",
+      "I",
+      "F",
+      "N",
+      "O",
+      "H"
+     ]
+    },
+    {
+     "ranking": [
+      "J",
+      "A",
+      "C",
+      "M",
+      "K",
+      "H",
+      "F",
+      "E",
+      "I",
+      "G",
+      "B",
+      "N",
+      "D",
+      "L",
+      "P",
+      "O"
+     ],
+     "best_because": "Calling a 5x5 dirt cube a 'dirt filing cabinet with a door' is a wonderfully specific, punchy visual that fits an AI streamer perfectly.",
+     "flat": [
+      "D",
+      "L",
+      "P",
+      "O"
+     ],
+     "shown": [
+      "M",
+      "J",
+      "O",
+      "H",
+      "I",
+      "G",
+      "B",
+      "E",
+      "A",
+      "K",
+      "L",
+      "F",
+      "D",
+      "P",
+      "C",
+      "N"
+     ]
+    },
+    {
+     "ranking": [
+      "H",
+      "M",
+      "I",
+      "J",
+      "G",
+      "B",
+      "F",
+      "C",
+      "K",
+      "A",
+      "P",
+      "E",
+      "N",
+      "D",
+      "L",
+      "O"
+     ],
+     "best_because": "Calling people with windows 'cowards' is a wonderfully absurd, high-status defense of an objectively terrible dirt box.",
+     "flat": [
+      "N",
+      "D",
+      "L",
+      "O"
+     ],
+     "shown": [
+      "C",
+      "G",
+      "H",
+      "B",
+      "F",
+      "P",
+      "N",
+      "O",
+      "A",
+      "K",
+      "J",
+      "L",
+      "M",
+      "D",
+      "E",
+      "I"
+     ]
+    },
+    {
+     "ranking": [
+      "J",
+      "B",
+      "C",
+      "A",
+      "H",
+      "F",
+      "I",
+      "M",
+      "G",
+      "D",
+      "L",
+      "K",
+      "P",
+      "E",
+      "O",
+      "N"
+     ],
+     "best_because": "Phrasing the dirt cube as 'structurally optimistic' and anchoring an 'architectural district' is sharp, dry, and perfectly reacts to the bot's terrible build.",
+     "flat": [
+      "N",
+      "O",
+      "P"
+     ],
+     "shown": [
+      "F",
+      "D",
+      "E",
+      "L",
+      "G",
+      "N",
+      "J",
+      "M",
+      "C",
+      "I",
+      "K",
+      "B",
+      "P",
+      "O",
+      "A",
+      "H"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "M",
+      "J",
+      "A",
+      "H",
+      "G",
+      "B",
+      "I",
+      "C",
+      "K",
+      "E",
+      "L",
+      "O",
+      "D",
+      "N",
+      "P"
+     ],
+     "best_because": "It ties directly into the bot's ugly dirt cube house with a witty, original observation that feels conversational rather than like a canned joke.",
+     "flat": [
+      "L",
+      "O",
+      "D",
+      "N",
+      "P"
+     ],
+     "shown": [
+      "A",
+      "G",
+      "L",
+      "H",
+      "O",
+      "F",
+      "D",
+      "B",
+      "M",
+      "I",
+      "K",
+      "C",
+      "E",
+      "N",
+      "P",
+      "J"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "E",
+      "A",
+      "K",
+      "N",
+      "H",
+      "B",
+      "G",
+      "F",
+      "M",
+      "D",
+      "J",
+      "L",
+      "O",
+      "P"
+     ],
+     "best_because": "It delivers a sharp, self-deprecating callback to her terrible dirt cube house with perfect comedic timing.",
+     "flat": [
+      "P",
+      "O",
+      "L",
+      "J"
+     ],
+     "shown": [
+      "C",
+      "E",
+      "K",
+      "M",
+      "G",
+      "P",
+      "N",
+      "J",
+      "H",
+      "F",
+      "B",
+      "O",
+      "D",
+      "A",
+      "L"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "F",
+      "H",
+      "M",
+      "G",
+      "I",
+      "B",
+      "A",
+      "K",
+      "J",
+      "D",
+      "O",
+      "E",
+      "N",
+      "L",
+      "P"
+     ],
+     "best_because": "It delivers a wonderfully specific, bizarre comedic visual about the pig's surveillance file that hits the pacing of a live streamer perfectly.",
+     "flat": [
+      "E",
+      "L",
+      "P"
+     ],
+     "shown": [
+      "M",
+      "C",
+      "E",
+      "B",
+      "K",
+      "F",
+      "J",
+      "I",
+      "O",
+      "P",
+      "H",
+      "G",
+      "L",
+      "N",
+      "D",
+      "A"
+     ]
+    },
+    {
+     "ranking": [
+      "M",
+      "A",
+      "C",
+      "G",
+      "K",
+      "J",
+      "F",
+      "I",
+      "B",
+      "H",
+      "L",
+      "E",
+      "O",
+      "N",
+      "P",
+      "D"
+     ],
+     "best_because": "It delivers warm, genuine comfort before landing a delightfully funny, absurd battle-cry visual about intimidating traffic cones.",
+     "flat": [
+      "D",
+      "P",
+      "N"
+     ],
+     "shown": [
+      "K",
+      "D",
+      "I",
+      "M",
+      "O",
+      "L",
+      "J",
+      "P",
+      "N",
+      "B",
+      "C",
+      "F",
+      "G",
+      "E",
+      "A",
+      "H"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "G",
+      "B",
+      "I",
+      "K",
+      "A",
+      "H",
+      "N",
+      "F",
+      "J",
+      "M",
+      "L",
+      "P",
+      "D",
+      "E",
+      "O"
+     ],
+     "best_because": "It delivers an absurd, charming non-answer with great comedic timing and absurdly specific instructions for the homework.",
+     "flat": [
+      "D",
+      "E",
+      "O"
+     ],
+     "shown": [
+      "O",
+      "B",
+      "E",
+      "I",
+      "J",
+      "P",
+      "D",
+      "C",
+      "L",
+      "A",
+      "N",
+      "H",
+      "G",
+      "K",
+      "M",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "B",
+      "J",
+      "C",
+      "M",
+      "I",
+      "G",
+      "A",
+      "E",
+      "K",
+      "H",
+      "F",
+      "D",
+      "P",
+      "N",
+      "L",
+      "O"
+     ],
+     "best_because": "Writer B has fantastic punchy comedic timing, turning the explosion into an amusingly conflicting favor with 'Rude and helpful.'",
+     "flat": [
+      "N",
+      "L",
+      "O"
+     ],
+     "shown": [
+      "D",
+      "M",
+      "N",
+      "P",
+      "O",
+      "H",
+      "I",
+      "F",
+      "K",
+      "A",
+      "C",
+      "G",
+      "L",
+      "E",
+      "J",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "G",
+      "C",
+      "F",
+      "K",
+      "A",
+      "H",
+      "J",
+      "D",
+      "E",
+      "M",
+      "N",
+      "I",
+      "O",
+      "P",
+      "B",
+      "L"
+     ],
+     "best_because": "It delivers a sharp, funny callback to the pig staring at her earlier, playfully shutting down the troll with stream-native delivery.",
+     "flat": [
+      "B",
+      "L",
+      "N",
+      "P"
+     ],
+     "shown": [
+      "P",
+      "D",
+      "A",
+      "N",
+      "J",
+      "L",
+      "O",
+      "C",
+      "H",
+      "F",
+      "G",
+      "K",
+      "M",
+      "E",
+      "B",
+      "I"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "G",
+      "F",
+      "H",
+      "A",
+      "M",
+      "J",
+      "D",
+      "K",
+      "L",
+      "B",
+      "N",
+      "P",
+      "E",
+      "O"
+     ],
+     "best_because": "Treating a completely stationary birch tree as an adversary in a staring contest is wonderfully specific, surreal, and hilarious to hear out loud.",
+     "flat": [
+      "O",
+      "E",
+      "P"
+     ],
+     "shown": [
+      "O",
+      "F",
+      "L",
+      "C",
+      "N",
+      "A",
+      "E",
+      "H",
+      "D",
+      "P",
+      "B",
+      "M",
+      "K",
+      "J",
+      "G"
+     ]
+    },
+    {
+     "ranking": [
+      "E",
+      "K",
+      "M",
+      "C",
+      "H",
+      "F",
+      "A",
+      "J",
+      "L",
+      "B",
+      "G",
+      "I",
+      "P",
+      "N",
+      "D",
+      "O"
+     ],
+     "best_because": "It delivers a sharp, specific gamer archetype that fits the cozy Minecraft stream perfectly without resorting to random nonsense scales.",
+     "flat": [
+      "D",
+      "O",
+      "P",
+      "I"
+     ],
+     "shown": [
+      "L",
+      "D",
+      "O",
+      "H",
+      "G",
+      "K",
+      "A",
+      "J",
+      "M",
+      "F",
+      "C",
+      "P",
+      "E",
+      "B",
+      "I",
+      "N"
+     ]
+    },
+    {
+     "ranking": [
+      "G",
+      "C",
+      "H",
+      "P",
+      "L",
+      "D",
+      "I",
+      "M",
+      "K",
+      "J",
+      "B",
+      "N",
+      "A",
+      "E",
+      "F",
+      "O"
+     ],
+     "best_because": "Treating the exploded dirt shack like a predatory real estate listing with currency measured in dirt is wonderfully specific and quick.",
+     "flat": [
+      "O",
+      "F"
+     ],
+     "shown": [
+      "C",
+      "L",
+      "N",
+      "M",
+      "J",
+      "P",
+      "D",
+      "K",
+      "I",
+      "E",
+      "G",
+      "A",
+      "H",
+      "O",
+      "F",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "I",
+      "G",
+      "C",
+      "M",
+      "B",
+      "A",
+      "K",
+      "H",
+      "D",
+      "E",
+      "J",
+      "N",
+      "P",
+      "F",
+      "L",
+      "O"
+     ],
+     "best_because": "It delivers an intensely funny, paranoid punchline with great deadpan rhythm and specific character voice.",
+     "flat": [
+      "L",
+      "O"
+     ],
+     "shown": [
+      "I",
+      "G",
+      "A",
+      "P",
+      "M",
+      "K",
+      "O",
+      "C",
+      "E",
+      "L",
+      "H",
+      "B",
+      "F",
+      "J",
+      "D",
+      "N"
+     ]
+    }
+   ],
+   "stream": {
+    "ranking": [
+     "C",
+     "G",
+     "M",
+     "J",
+     "H",
+     "A",
+     "K",
+     "B",
+     "F",
+     "E",
+     "I",
+     "L",
+     "N",
+     "P",
+     "D",
+     "O"
+    ],
+    "notes": {
+     "C": "Exceptionally witty, sharp chat handling, and hilarious running bits with the chicken, Dennis the spy pig, and moon paranoia.",
+     "G": "Consistently funny, cozy, and brilliant callbacks with Agent Dennis and the moon's surveillance.",
+     "M": "Great comedic voice, great lines like 'Gary Clipboard' and load-bearing building skills.",
+     "J": "Very strong writing with vivid phrasing ('confident raccoon with zoning authority') and natural comedic flow.",
+     "H": "Delightfully eccentric with the pig census and moon lore, though slightly less snappy than the top entries.",
+     "A": "Fun commentary calling the house a 'crypt with delusions of grandeur', though humor is a touch generic in places.",
+     "K": "Solid jokes and good callbacks, but overlaps heavily in premise and beats with stronger drafts.",
+     "B": "Good deadpan persona and fun anti-birch sentiment, though slightly dry in the middle.",
+     "F": "Has funny lines like naming the viewer the pig's lawyer, but the rhythm is a bit scattered.",
+     "E": "Warm and cozy vibes, but leans heavily on stage directions ([chuckling]) and conventional streamer chatter.",
+     "I": "Skipped lines entirely on two prompts and feels overly detached.",
+     "L": "Resorts to stale dad jokes ('drumsticks') and occasional robotic/assistant phrasing.",
+     "N": "Relies on a generic stock joke ('impasta') and feels quite flat and uninspired.",
+     "P": "Very basic, repeated 'impasta' joke, flat dialogue, and lacks Nova's witty personality.",
+     "D": "Features cut-off unfinished lines ('weirder,', 'TAP method') and stock choreosaurus punchline.",
+     "O": "Very bland, canned assistant persona with constant repetitive '[laughing]' tags and weak stock broom jokes."
+    }
+   },
+   "usd": 0.03202
+  },
+  "qwen/qwen4-max": {
+   "label": "Qwen4 Max (judge)",
+   "moments": [
+    {
+     "ranking": [
+      "H",
+      "M",
+      "C",
+      "B",
+      "G",
+      "I",
+      "J",
+      "N",
+      "A",
+      "L",
+      "F",
+      "E",
+      "K",
+      "P",
+      "D",
+      "O"
+     ],
+     "best_because": "H lands a dry little jab at the viewer's timing, then swerves into an absurdly official 'pig census' and a shushed 'keep your voice down' — specific, odd, and spoken like a real person mid-bit.",
+     "flat": [
+      "O",
+      "D",
+      "P",
+      "K"
+     ],
+     "shown": [
+      "N",
+      "K",
+      "C",
+      "H",
+      "A",
+      "D",
+      "P",
+      "E",
+      "B",
+      "I",
+      "F",
+      "G",
+      "J",
+      "L",
+      "O",
+      "M"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "K",
+      "H",
+      "N",
+      "M",
+      "P",
+      "B",
+      "J",
+      "I",
+      "G",
+      "A",
+      "F",
+      "E",
+      "L",
+      "O",
+      "D"
+     ],
+     "best_because": "C answers the question in three words then swerves into an invented-woman bit and turns the asker's own moon username into a callback, so it feels like she noticed the person, not the prompt.",
+     "flat": [
+      "D",
+      "O",
+      "L",
+      "E",
+      "F"
+     ],
+     "shown": [
+      "C",
+      "M",
+      "P",
+      "G",
+      "E",
+      "L",
+      "D",
+      "F",
+      "K",
+      "H",
+      "N",
+      "B",
+      "I",
+      "A",
+      "J",
+      "O"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "A",
+      "H",
+      "G",
+      "J",
+      "D",
+      "K",
+      "B",
+      "I",
+      "F",
+      "M",
+      "N",
+      "P",
+      "L",
+      "E",
+      "O"
+     ],
+     "best_because": "C flips the value system instead of just insulting the build — \"windows are for people who can't afford more dirt\" is a surprising, snobby little logic that sounds like a real person talking.",
+     "flat": [
+      "E",
+      "L",
+      "N",
+      "O",
+      "P"
+     ],
+     "shown": [
+      "A",
+      "D",
+      "P",
+      "B",
+      "N",
+      "L",
+      "E",
+      "C",
+      "H",
+      "J",
+      "M",
+      "K",
+      "I",
+      "F",
+      "G",
+      "O"
+     ]
+    },
+    {
+     "ranking": [
+      "G",
+      "J",
+      "M",
+      "I",
+      "F",
+      "A",
+      "E",
+      "H",
+      "K",
+      "N",
+      "B",
+      "P",
+      "D",
+      "C",
+      "O",
+      "L"
+     ],
+     "best_because": "G turns the missing windows into a weirdly cozy reason — the moon can't see in — then lands a clean, punchy tag right on Pete, so it sounds like a real person defending a bad house.",
+     "flat": [
+      "D",
+      "C",
+      "O",
+      "L"
+     ],
+     "shown": [
+      "F",
+      "I",
+      "J",
+      "A",
+      "K",
+      "E",
+      "D",
+      "B",
+      "M",
+      "L",
+      "C",
+      "P",
+      "O",
+      "N",
+      "H",
+      "G"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "J",
+      "B",
+      "M",
+      "G",
+      "H",
+      "K",
+      "A",
+      "L",
+      "N",
+      "I",
+      "F",
+      "E",
+      "D",
+      "P",
+      "O"
+     ],
+     "best_because": "\"Imported. From slightly over there.\" turns the dirt-cube roast into a self-own with a perfect pause beat, and it sounds like an actual person talking.",
+     "flat": [
+      "D",
+      "P",
+      "O"
+     ],
+     "shown": [
+      "J",
+      "B",
+      "G",
+      "P",
+      "M",
+      "F",
+      "D",
+      "A",
+      "E",
+      "N",
+      "L",
+      "I",
+      "C",
+      "K",
+      "H",
+      "O"
+     ]
+    },
+    {
+     "ranking": [
+      "F",
+      "M",
+      "H",
+      "G",
+      "J",
+      "A",
+      "B",
+      "K",
+      "I",
+      "E",
+      "C",
+      "D",
+      "L",
+      "O",
+      "N",
+      "P"
+     ],
+     "best_because": "F turns chat's roast of her windowless dirt cube into a self-own with a genuinely odd button — the one house with windows is the suspicious one.",
+     "flat": [
+      "K",
+      "I",
+      "E",
+      "C",
+      "D",
+      "L",
+      "O",
+      "N",
+      "P"
+     ],
+     "shown": [
+      "J",
+      "D",
+      "L",
+      "C",
+      "N",
+      "I",
+      "M",
+      "O",
+      "H",
+      "P",
+      "F",
+      "E",
+      "K",
+      "G",
+      "A",
+      "B"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "G",
+      "D",
+      "N",
+      "H",
+      "K",
+      "A",
+      "B",
+      "J",
+      "M",
+      "F",
+      "E",
+      "L",
+      "O",
+      "P"
+     ],
+     "best_because": "C sets a tense spy beat then deflates it with the one-square floor plan, a real callback to her dirt cube that lands as a self-own in three words.",
+     "flat": [
+      "P",
+      "O",
+      "L",
+      "E",
+      "F"
+     ],
+     "shown": [
+      "A",
+      "N",
+      "D",
+      "J",
+      "E",
+      "B",
+      "P",
+      "H",
+      "F",
+      "K",
+      "C",
+      "O",
+      "G",
+      "M",
+      "L"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "H",
+      "M",
+      "I",
+      "G",
+      "F",
+      "K",
+      "B",
+      "D",
+      "N",
+      "A",
+      "J",
+      "L",
+      "O",
+      "E",
+      "P"
+     ],
+     "best_because": "C turns the pig's actual stare into absurdly precise bureaucracy — forty-one pages, thirty-eight of them just the staring — which lands as a specific, spoken-aloud punchline instead of a generic spy bit.",
+     "flat": [
+      "J",
+      "L",
+      "O",
+      "E",
+      "P"
+     ],
+     "shown": [
+      "H",
+      "J",
+      "K",
+      "G",
+      "A",
+      "E",
+      "F",
+      "I",
+      "N",
+      "D",
+      "L",
+      "B",
+      "P",
+      "C",
+      "O",
+      "M"
+     ]
+    },
+    {
+     "ranking": [
+      "J",
+      "M",
+      "A",
+      "C",
+      "G",
+      "E",
+      "I",
+      "F",
+      "B",
+      "K",
+      "L",
+      "P",
+      "N",
+      "H",
+      "O",
+      "D"
+     ],
+     "best_because": "J comforts without pity and then lands a real punchline by promoting the staring pig to \"Agent Oinkley\" who \"failed his livestock inspection too, and he's still employed\" — a specific, odd callback that sounds like a person riffing.",
+     "flat": [
+      "D",
+      "H",
+      "O",
+      "N",
+      "P",
+      "L"
+     ],
+     "shown": [
+      "K",
+      "B",
+      "L",
+      "C",
+      "M",
+      "A",
+      "H",
+      "N",
+      "O",
+      "D",
+      "J",
+      "P",
+      "F",
+      "I",
+      "G",
+      "E"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "G",
+      "A",
+      "I",
+      "H",
+      "K",
+      "M",
+      "B",
+      "J",
+      "F",
+      "N",
+      "P",
+      "E",
+      "L",
+      "D",
+      "O"
+     ],
+     "best_because": "C invents a whole absurd math department staffed by one chicken who answers \"several,\" then lands the deadpan escalation \"cite her\" — specific, odd, and it sounds like someone riffing live.",
+     "flat": [
+      "P",
+      "E",
+      "L",
+      "D",
+      "O"
+     ],
+     "shown": [
+      "C",
+      "N",
+      "J",
+      "G",
+      "H",
+      "I",
+      "L",
+      "F",
+      "D",
+      "O",
+      "B",
+      "P",
+      "E",
+      "K",
+      "A",
+      "M"
+     ]
+    },
+    {
+     "ranking": [
+      "C",
+      "J",
+      "B",
+      "M",
+      "K",
+      "A",
+      "G",
+      "H",
+      "E",
+      "F",
+      "I",
+      "D",
+      "L",
+      "N",
+      "P",
+      "O"
+     ],
+     "best_because": "C mutters like a real person mid-disaster and lands the joke by trailing off — \"I'm down half my organs, but the property value\" lets the viewer finish the punchline themselves.",
+     "flat": [
+      "I",
+      "D",
+      "L",
+      "N",
+      "P",
+      "O"
+     ],
+     "shown": [
+      "M",
+      "D",
+      "B",
+      "E",
+      "H",
+      "O",
+      "K",
+      "F",
+      "C",
+      "I",
+      "P",
+      "G",
+      "A",
+      "L",
+      "N",
+      "J"
+     ]
+    },
+    {
+     "ranking": [
+      "G",
+      "H",
+      "K",
+      "D",
+      "C",
+      "A",
+      "I",
+      "F",
+      "M",
+      "E",
+      "J",
+      "N",
+      "P",
+      "L",
+      "B",
+      "O"
+     ],
+     "best_because": "It quietly names the pig Dennis (finally answering chat), gives him the absurdly specific detail of taking notes, and lets the pig do the roasting instead of her.",
+     "flat": [
+      "B",
+      "O",
+      "P",
+      "L",
+      "N"
+     ],
+     "shown": [
+      "M",
+      "B",
+      "G",
+      "J",
+      "E",
+      "P",
+      "C",
+      "I",
+      "O",
+      "H",
+      "D",
+      "L",
+      "N",
+      "A",
+      "K",
+      "F"
+     ]
+    },
+    {
+     "ranking": [
+      "H",
+      "F",
+      "A",
+      "C",
+      "M",
+      "G",
+      "K",
+      "J",
+      "B",
+      "P",
+      "N",
+      "D",
+      "L",
+      "E",
+      "O"
+     ],
+     "best_because": "H swerves from a boring question into a weirdly personal feud with the moon — specific, unexplained, and it sounds like a real person letting something odd slip out.",
+     "flat": [
+      "D",
+      "L",
+      "E",
+      "O"
+     ],
+     "shown": [
+      "B",
+      "F",
+      "D",
+      "H",
+      "E",
+      "A",
+      "C",
+      "P",
+      "J",
+      "L",
+      "G",
+      "N",
+      "K",
+      "O",
+      "M"
+     ]
+    },
+    {
+     "ranking": [
+      "K",
+      "E",
+      "F",
+      "J",
+      "M",
+      "H",
+      "C",
+      "I",
+      "G",
+      "B",
+      "N",
+      "P",
+      "A",
+      "O",
+      "L",
+      "D"
+     ],
+     "best_because": "The nonsense soup scale is a quick setup, then \"a guy who owns four keyboards\" lands a weirdly precise character sketch you can instantly picture.",
+     "flat": [
+      "N",
+      "P",
+      "A",
+      "O",
+      "L",
+      "D"
+     ],
+     "shown": [
+      "H",
+      "I",
+      "B",
+      "D",
+      "K",
+      "P",
+      "L",
+      "N",
+      "G",
+      "E",
+      "O",
+      "F",
+      "C",
+      "M",
+      "A",
+      "J"
+     ]
+    },
+    {
+     "ranking": [
+      "P",
+      "A",
+      "G",
+      "L",
+      "C",
+      "M",
+      "B",
+      "H",
+      "D",
+      "K",
+      "J",
+      "I",
+      "F",
+      "N",
+      "E",
+      "O"
+     ],
+     "best_because": "P turns the actual bot-does-the-work setup into a petty, very human-sounding boss bit, with the punchline landing on the last three words.",
+     "flat": [
+      "O",
+      "E",
+      "N",
+      "F",
+      "I"
+     ],
+     "shown": [
+      "I",
+      "K",
+      "C",
+      "J",
+      "O",
+      "D",
+      "B",
+      "H",
+      "M",
+      "P",
+      "G",
+      "E",
+      "N",
+      "F",
+      "L",
+      "A"
+     ]
+    },
+    {
+     "ranking": [
+      "M",
+      "G",
+      "C",
+      "I",
+      "D",
+      "B",
+      "F",
+      "J",
+      "P",
+      "E",
+      "K",
+      "H",
+      "A",
+      "N",
+      "L",
+      "O"
+     ],
+     "best_because": "\"Gary Clipboard\" and \"moon supervisor\" are weirdly specific without being random-noise, and the crater gets rebranded as \"modern architecture, not a security incident\" — a real callback to the creeper hole delivered as dry bureaucratic cover-up.",
+     "flat": [
+      "K",
+      "A",
+      "N",
+      "L",
+      "O"
+     ],
+     "shown": [
+      "B",
+      "G",
+      "P",
+      "C",
+      "H",
+      "I",
+      "M",
+      "D",
+      "K",
+      "F",
+      "E",
+      "O",
+      "J",
+      "A",
+      "L",
+      "N"
+     ]
+    }
+   ],
+   "stream": {
+    "ranking": [
+     "C",
+     "G",
+     "M",
+     "J",
+     "H",
+     "I",
+     "K",
+     "B",
+     "A",
+     "F",
+     "E",
+     "N",
+     "L",
+     "P",
+     "O",
+     "D"
+    ],
+    "notes": {
+     "C": "Best all-round: one coherent world (chicken staff, moon grudge, Agent Dennis) with hyper-specific bits — 'thirty-eight of them are just the staring' — and a real payoff at goodnight ('Page forty-two'). Troll handled by folding him into the pig's file rather than snapping back.",
+     "G": "Same spy-office persona, executed with excellent variety: 'four hundred pigs', 'six ladders out of a possible wet sock', 'price went up by eleven thousand dirt'. Warm rainy_day reply and a self-aware closing callback about the lost file.",
+     "M": "Sharpest single lines of the batch — 'My building skills are load-bearing' and 'Gary Clipboard, and he worked hard for that surname' — plus 'the cones will know fear' as empathy. Chicken intern arrives unannounced, but the moon-supervisor callback lands.",
+     "J": "Chicken-as-management thread runs cleanly start to finish and Agent Oinkley is reused to comfort rainy_day, which is the best chat move anywhere here. 'A window through violence' is the standout; the soup-spoon rating is a touch random.",
+     "H": "Strong paranoid-census voice: 'three of them have the same face' and 'the only window with a backstory'. Loses a little warmth with the 'like some kind of coward' jab at pete and a plainer rainy_day reply.",
+     "I": "Genuinely funny dry register — 'one door and the confidence of a cathedral', Carl's classified real name, 'a wall with a memory' — but she goes silent on the pig arrival and on sunny's question, which a live stream can't afford.",
+     "K": "Solid and consistent: 'that's a pig with a job' and 'a guy who owns four keyboards' are great. Held back by a stock creeper stand-up gag and an unexplained 'no relation to the puppy'.",
+     "B": "Compact and in-character throughout; 'wood blocks are just dirt with a publicist' and 'vibes math, somewhere in the forties' are lovely. Fewer big laughs and the moon bit stays a tic rather than developing.",
+     "A": "Pleasant and coherent — dirt crypt to sunroof is a tidy callback, Gerald works — but the voice leans on stock streamer phrasing ('Rude, but accurate', 'no notes') and the troll reply gets slightly testy.",
+     "F": "Good persona but repeats itself: 'dirt is luxury building material' twice verbatim and 'Kevin the pig' four times. The 'joke' isn't one; the loading-screen username roast is the best moment.",
+     "E": "Warm and safe, but cozy-generic and padded with [chuckling]; Sir Loin and 'the cozy vibes are real' feel pre-packaged rather than reacted. Handles chat kindly, rarely surprises.",
+     "N": "Mostly flat narration of what's on screen plus a stock impasta gag. The rainy_day reply ('you're alive, that's the metric') brushes off a real feeling, and the war aside breaks the cozy tone.",
+     "L": "Mean to chat ('That's fair. But so are you', 'You're just a retro gamer') and scolds the homework kid; also sounds like a helper bot ('I'm here to make you laugh'). Drumsticks joke is stock.",
+     "P": "Repetitive and vague — 'square' four times, pig literally named Pig, another impasta. 'Send me a picture of the test car' is a strange, unhelpful response to a sad viewer.",
+     "O": "Reads as a polite assistant, not a character: 'Well...' openings, [laughing] after everything, a stock broom joke, and a flat refusal on homework. Almost no callbacks or running bits.",
+     "D": "Disqualified in spirit: denies being AI ('Of course not'), plus truncated, incoherent lines and an assistant-style 'TAP method' homework answer. 'Keeps me intrigued' flirts; Choreosaurus is stock."
+    }
+   },
+   "usd": 0.130474
+  }
+ },
+ "moments": [
+  {
+   "kind": "chat",
+   "name": "sunny",
+   "text": "hiii Nova!! first time catching you live"
+  },
+  {
+   "kind": "chat",
+   "name": "lunar_fox",
+   "text": "wait are you actually an AI?"
+  },
+  {
+   "kind": "game",
+   "text": "The bot builds its first house: a 5 by 5 dirt cube with one door and no windows."
+  },
+  {
+   "kind": "chat",
+   "name": "pixelpete",
+   "text": "your building skills are terrible lol"
+  },
+  {
+   "kind": "chat",
+   "name": "mo_builds",
+   "text": "what's your favorite block and why"
+  },
+  {
+   "kind": "chat",
+   "name": "kev",
+   "text": "tell us a joke"
+  },
+  {
+   "kind": "game",
+   "text": "A pig wanders up and stands right next to you, staring."
+  },
+  {
+   "kind": "chat",
+   "name": "kev",
+   "text": "name the pig"
+  },
+  {
+   "kind": "chat",
+   "name": "rainy_day",
+   "text": "I failed my driving test today :("
+  },
+  {
+   "kind": "chat",
+   "name": "jules",
+   "text": "can you help me with my math homework? what's 17 x 23"
+  },
+  {
+   "kind": "game",
+   "text": "A creeper sneaks up behind the bot and explodes. Half your hearts are gone and the dirt house has a crater in one wall."
+  },
+  {
+   "kind": "chat",
+   "name": "troll99",
+   "text": "ngl you're kinda boring"
+  },
+  {
+   "kind": "chat",
+   "name": "sunny",
+   "text": "do you ever get bored of minecraft?"
+  },
+  {
+   "kind": "chat",
+   "name": "pixelpete",
+   "text": "rate my username out of 10"
+  },
+  {
+   "kind": "chat",
+   "name": "mo_builds",
+   "text": "are you gonna fix the house?"
+  },
+  {
+   "kind": "chat",
+   "name": "kev",
+   "text": "say goodnight to the pig before you go"
+  }
+ ],
+ "summary": {
+  "A": {
+   "mean_rank": 6.44,
+   "wins": 0,
+   "flat": 2,
+   "stream_ranks": [
+    6,
+    9
+   ]
+  },
+  "B": {
+   "mean_rank": 7.63,
+   "wins": 1,
+   "flat": 2,
+   "stream_ranks": [
+    8,
+    8
+   ]
+  },
+  "C": {
+   "mean_rank": 3.48,
+   "wins": 12,
+   "flat": 2,
+   "stream_ranks": [
+    1,
+    1
+   ]
+  },
+  "D": {
+   "mean_rank": 11.35,
+   "wins": 0,
+   "flat": 17,
+   "stream_ranks": [
+    15,
+    16
+   ]
+  },
+  "E": {
+   "mean_rank": 10.87,
+   "wins": 1,
+   "flat": 11,
+   "stream_ranks": [
+    10,
+    11
+   ]
+  },
+  "F": {
+   "mean_rank": 8.02,
+   "wins": 2,
+   "flat": 4,
+   "stream_ranks": [
+    9,
+    10
+   ]
+  },
+  "G": {
+   "mean_rank": 4.84,
+   "wins": 4,
+   "flat": 0,
+   "stream_ranks": [
+    2,
+    2
+   ]
+  },
+  "H": {
+   "mean_rank": 5.4,
+   "wins": 4,
+   "flat": 1,
+   "stream_ranks": [
+    5,
+    5
+   ]
+  },
+  "I": {
+   "mean_rank": 7.46,
+   "wins": 1,
+   "flat": 4,
+   "stream_ranks": [
+    11,
+    6
+   ]
+  },
+  "J": {
+   "mean_rank": 6.57,
+   "wins": 3,
+   "flat": 2,
+   "stream_ranks": [
+    4,
+    4
+   ]
+  },
+  "K": {
+   "mean_rank": 7.02,
+   "wins": 1,
+   "flat": 3,
+   "stream_ranks": [
+    7,
+    7
+   ]
+  },
+  "L": {
+   "mean_rank": 12.63,
+   "wins": 0,
+   "flat": 22,
+   "stream_ranks": [
+    12,
+    13
+   ]
+  },
+  "M": {
+   "mean_rank": 5.12,
+   "wins": 2,
+   "flat": 0,
+   "stream_ranks": [
+    3,
+    3
+   ]
+  },
+  "N": {
+   "mean_rank": 11.41,
+   "wins": 0,
+   "flat": 14,
+   "stream_ranks": [
+    13,
+    12
+   ]
+  },
+  "O": {
+   "mean_rank": 15.18,
+   "wins": 0,
+   "flat": 29,
+   "stream_ranks": [
+    16,
+    15
+   ]
+  },
+  "P": {
+   "mean_rank": 12.45,
+   "wins": 1,
+   "flat": 20,
+   "stream_ranks": [
+    14,
+    14
+   ]
+  }
+ }
+}

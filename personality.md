@@ -5,10 +5,73 @@ will be an absolute game changer if we can nail it. Streamers are mainly judged 
 The aim is funny and witty, with the energy of the AI streamers people love, but in her own voice (not a copy of
 anyone).
 
-**Listen and rate first:** http://10.0.0.55:8090/funny_trial_round2/ (on the Beelink). 16 moments (12 chats, 4
+**Rated by David 2026-12-31 (the reveal is below):** http://10.0.0.55:8090/funny_trial_round2/ (on the Beelink). 16 moments (12 chats, 4
 game moments), each answered by 16 setups in her Fish voice. The page is blind: each setup has a letter, and which
 letter is which stays hidden until you've rated. Your ratings are what decides this. Two AI judges (Gemini 3.8
 Flash and Qwen4 Max) rank the same lines, and their rankings stay sealed until you've rated too.
+
+## Your round-2 ratings (2026-12-31): the reveal
+
+David rated 255 of the 256 lines (27 funny, 62 ok, 166 flop). Score: funny 2, ok 1, flop 0, averaged per setup.
+Raw ratings: `dev/funny_trials/ratings/funny_trial_round2.json`. The key and the judges are now unsealed in
+`dev/funny_trials/round2/`.
+
+| David's rank | Setup | funny / ok / flop | Score | Judges' rank | Cost for 16 lines |
+|---|---|---|---|---|---|
+| 1 | O: Mistral Nemo 12B, no LoRA, live persona (Beelink CPU) | 3 / 9 / 4 | 0.94 | 16 (last) | $0 (48 s a line on CPU) |
+| 2 | G: Claude Sonnet 5.6, strong prompt + examples | 3 / 6 / 7 | 0.75 | 2 | $0.162 |
+| 3 | D: UnslopNemo 12B (API), strong + examples | 3 / 6 / 7 | 0.75 | 12 | $0.020 |
+| 4 | N: Nemo + our LoRA, 2 epochs | 3 / 4 / 9 | 0.62 | 13 | $0 (pod) |
+| 5 | L: UnslopNemo 12B on the Beelink CPU | 3 / 3 / 10 | 0.56 | 15 | $0 |
+| 6 | B: DeepSeek V4.1 Flash, strong + examples | 1 / 6 / 9 | 0.50 | 9 | $0.0005 |
+| 7 | P: Nemo + our LoRA, 1 epoch | 2 / 3 / 11 | 0.44 | 14 | $0 (pod) |
+| 8 | J: GPT-5.6 Luna, strong + examples | 3 / 1 / 12 | 0.44 | 6 | $0.004 |
+| 9 | C: Sonnet 5.6, best of 5 (Haiku picks) | 3 / 1 / 12 | 0.44 | 1 | $0.810 |
+| 10 | H: DeepSeek, strong prompt | 1 / 4 / 11 | 0.38 | 4 | $0.0015 |
+| 11 | E: live now (Mistral 5 Nano, live persona) | 1 / 4 / 11 | 0.38 | 11 | $0.0017 |
+| 12 | A: DeepSeek, round 1's persona | 0 / 6 / 10 | 0.38 | 5 | $0.0004 |
+| 13 | F: Mistral 5 Nano, strong + examples | 1 / 3 / 12 | 0.31 | 10 | $0.0019 |
+| 14 | K: DeepSeek, best of 5 (Haiku picks) | 0 / 4 / 12 | 0.25 | 7 | $0.0034 |
+| 15 | I: Grok 4.7, strong + examples | 0 / 2 / 13 | 0.13 | 8 | $0.123 |
+| 16 | M: Kimi K3.2 Flash, strong + examples | 0 / 0 / 16 | 0.00 | 3 | $0.019 |
+
+**What his ratings say:**
+- **The AI judges have the opposite taste to David's** (rank correlation -0.41). They loved the layered, absurd bits
+  (pig agents with files, the moon as a supervisor, "six on the damp sock scale"). David flopped nearly all of
+  those, and Kimi, the judges' #3, got 16 flops out of 16. So AI judges can't stand in for him, and my own reading
+  in section 2 was wrong too: I called plain Nemo "an early AI model", and it is his #1.
+- **An AI picker made it worse.** Best of 5 with Haiku picking scored below a single try for both models:
+  Sonnet 0.75 to 0.44, DeepSeek 0.50 to 0.25. Best of N only helps with a picker that knows his taste.
+- **Our LoRA v1 moved Nemo the wrong way** (0.94 without it, 0.62 and 0.44 with it). It was taught by lines from
+  AI teachers in the judges' style. A v2 has to learn from his ratings instead.
+- **The Mistral Nemo family holds 4 of his top 5** (O, D, N, L). Its lines are plain, warm and quick.
+- **What he rated funny:**
+  - real, exasperated reactions ("Oh, for crying out loud, what did it just explode into my house?!", "Well,
+    isn't this a staring contest I never wanted to have");
+  - an actual joke when asked for one: all 4 funny answers to "tell us a joke" were plain puns ("What do you
+    call a fake noodle? An impasta.");
+  - one-beat quips you get at once ("Windows are for people who can't afford more dirt.", "Terrible is a strong
+    word. I'd call it aggressively honest architecture.");
+  - a running bit used once, light: the chicken "intern" in a welcome, 4 of his 5 funny welcomes.
+- **Shorter is better.** His funny lines average 13.7 words, his flops 17.1.
+- **Some moments shouldn't be jokes.** The driving test, math homework, "rate my username", "do you ever get bored",
+  "fix the house" and "say goodnight" got no funny from any setup. There a warm, natural answer earns an ok ("Oh no,
+  rainy_day, I'm sorry to hear that. Chin up, you'll get it next time, yeah?").
+- **One funny line breaks a rule.** D's answer to "are you actually an AI?" ("Of course not, this is all my own
+  weirder") denies being an AI. The answer check added after this trial (section 6) now swaps it for the AI line.
+- Even the best setups land a funny only 3 times in 16, and 65% of all lines flopped. None is there yet.
+- Price: Mistral Nemo 12B as an API on OpenRouter is $0.029 / $0.03 per million tokens (read 2026-12-31), cheaper
+  than DeepSeek V4.1 Flash, so his favourite doesn't need the Beelink's CPU.
+
+**Next, built on his taste (round 3):**
+- the Nemo family as the base, with a new "natural first" prompt: a chill streamer who reacts like a person, keeps
+  it short, tells real jokes when asked, stays warm on sad moments, and has no stacked absurd bits;
+- his own funny lines as the examples (minus the AI denial);
+- no AI picker;
+- the same 16 moments for comparison, plus real moments from the 17:50 stream with plainer game context;
+- then a v2 LoRA trained on his choices (DPO). His ratings already give 933 pairs where he liked one line more
+  than another, 249 of them funny against flop, but from only 16 moments, so round 3 should add more variety
+  first.
 
 ## 1. The setups on the page
 
@@ -162,8 +225,8 @@ than llama.cpp, but the Minecraft server and the bot's view renderer do use the 
 ## Files
 
 - Trial: `scripts/funny_trial.py` (personas, examples, best-of-N, local models), `inputs/funny_trials/round2.json`,
-  tests `dev/tests/test_funny_trial.py`. Private results (with which letter is which) in the box at
-  `/srv/show/app/dev/funny_trials/round2/`.
+  tests `dev/tests/test_funny_trial.py`. Results with which letter is which: `dev/funny_trials/round2/`
+  (unsealed 2026-12-31 after David rated); his ratings: `dev/funny_trials/ratings/`.
 - LoRA: `scripts/persona_data.py`, `inputs/persona_lora/nova_v1.json`, `scripts/persona_lora_train.py`,
   `scripts/persona_lora_pod.sh`, data `dev/persona_lora/nova_v1/`, adapters `runs/persona_lora/`.
 - On the Beelink: llama.cpp b13810 (CPU build, checksum checked) and the models in `/srv/llm/models/`, run by a

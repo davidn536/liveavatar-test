@@ -1563,7 +1563,24 @@ Notes:
 - The camera follows the bot's head exactly, so fast turns while chopping are jumpy to watch; a smoothed follow
   camera is a later option.
 
-### License and path to market
+### Funny trial round 2: David's ratings (2026-12-31)
+
+David rated 255 of the 256 lines blind (27 funny, 62 ok, 166 flop); full table and reading in `personality.md`,
+"Your round-2 ratings". His top three:
+1. plain Mistral Nemo 12B with the live persona (0.94 on a 0-2 scale);
+2. Claude Sonnet 5.6 with the strong prompt and examples (0.75);
+3. UnslopNemo 12B (0.75).
+
+The two AI judges' ranking runs against his (rank correlation -0.41): their #1 is his #9 and their #3 got 16 flops
+from him. Best of 5 with an AI picker lowered both models' scores, and LoRA v1 lowered Nemo's (0.94 to 0.62 / 0.44).
+He likes:
+- short, natural reactions;
+- plain jokes when asked for one;
+- one-beat quips.
+
+He doesn't like stacked absurd bits. Mistral Nemo as an API costs $0.029/$0.03 per million tokens. Next: round 3
+on his taste, then a LoRA trained on his own choices.
+
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.
   - Free commercial use below $10M annual revenue (affiliates counted).

@@ -28,6 +28,10 @@ isn't talking she must look natural, and different each time. This phase is rese
   and will fix or diagnose it soon. Until then the box keeps a temperature log (`temp-log.service`, always on: CPU
   and Radeon every 2 s, a row every 10 s). Its page is http://10.0.0.55:8090/temps/ and `sudo show temps` prints the
   summary. Compare the quiet median, the show peak and the biggest 2-s rise before and after the repaste.
+- **2026-12-31: David rated funny trial round 2** (`personality.md`, "Your round-2 ratings"). His #1 is plain
+  Mistral Nemo 12B (natural, warm, quick), then Sonnet 5.6 and UnslopNemo. The AI judges' taste runs against his
+  (-0.41), an AI picker made lines worse, and LoRA v1 made Nemo worse. From now on his ratings, not AI judges,
+  decide. Next: round 3 built on his taste.
 - **Daytime 2026-12-30: the real game camera** (`results.md`, "The game camera"; setup in
   `addons/minecraft/README.md`). David found the bot's view "very bad, it's at like 1 frame per second" (measured: 2
   a second, Mindcraft's 500 ms timer and a software renderer). David chose the real Minecraft Java client as an
@@ -242,7 +246,7 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 
 ## 6. Open questions waiting on David
 
-- **New 2026-12-30:** rate the round-2 funny trial (blind); watch the recorded stream; why the Beelink reboots under
+- **New 2026-12-30:** rate the round-2 funny trial (blind; done 2026-12-31); watch the recorded stream; why the Beelink reboots under
   load (David, 2026-12-31: probably dry thermal paste; the temperature log is for the before and after); whether to
   train a v2 personality LoRA from his ratings.
 - The 9 stricter-skip timestamps in s9_stream10: real skips or not?
