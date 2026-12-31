@@ -21,8 +21,13 @@ relaxed streamer. Delay isn't a problem (about 7 s was the first target; streame
 comments), about 20 fps is fine, and a low-light phone look is fine. When she
 isn't talking she must look natural, and different each time. This phase is research and testing, not going live.
 
-## 2. Where we are now (2026-12-30)
+## 2. Where we are now (2026-12-31)
 
+- **2026-12-31: priorities set by David.** Her personality and quirkiness come first ("This will be a huge lift on
+  our model if we can dial it in"); the lag is lower on the list. He thinks the Beelink CPU's thermal paste is dry
+  and will fix or diagnose it soon. Until then the box keeps a temperature log (`temp-log.service`, always on: CPU
+  and Radeon every 2 s, a row every 10 s). Its page is http://10.0.0.55:8090/temps/ and `sudo show temps` prints the
+  summary. Compare the quiet median, the show peak and the biggest 2-s rise before and after the repaste.
 - **Daytime 2026-12-30: the real game camera** (`results.md`, "The game camera"; setup in
   `addons/minecraft/README.md`). David found the bot's view "very bad, it's at like 1 frame per second" (measured: 2
   a second, Mindcraft's 500 ms timer and a software renderer). David chose the real Minecraft Java client as an
@@ -238,7 +243,8 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 ## 6. Open questions waiting on David
 
 - **New 2026-12-30:** rate the round-2 funny trial (blind); watch the recorded stream; why the Beelink reboots under
-  load (fan, vents, power brick, BIOS power limit); whether to train a v2 personality LoRA from his ratings.
+  load (David, 2026-12-31: probably dry thermal paste; the temperature log is for the before and after); whether to
+  train a v2 personality LoRA from his ratings.
 - The 9 stricter-skip timestamps in s9_stream10: real skips or not?
 - Which missed-word idea to try next.
 - Watching the other Session 9 and Session 10 clips (he has seen s9_idle_loop and s9_stream10).
@@ -281,6 +287,9 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
    4. The real game picture (the game camera, done 2026-12-30: real client, 30 fps, in the phone video) and the 20 s
       hold, then a private test stream with her face.
    5. Go-live prep: a licensed voice, her own picture, and the rules reviewed for teen viewers.
+
+   Order since 2026-12-31 (David): her personality first; the lag (a median 33 s from a game moment to her voice)
+   later.
 
    David has Minecraft Java through PC Game Pass (2026-12-30); the camera's sign-in is his.
 4. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,

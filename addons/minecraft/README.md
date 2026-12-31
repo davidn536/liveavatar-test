@@ -100,6 +100,7 @@ sudo show status                                   # what's running, her last li
 sudo show goal "collect wood"                      # a new goal for the bot
 sudo show cmd "time set 1000"                      # a Minecraft console command
 sudo show logs                                     # follow her lines
+sudo show temps                                    # the CPU temperature log (page: http://10.0.0.55:8090/temps/)
 sudo show stop                                     # stop her and the bot (the page is still written)
 sudo show face fake                                # her face bench with the stand-in model, at http://10.0.0.55:8090/live/
 sudo show face stop
@@ -137,6 +138,8 @@ been run on a fresh box yet.
 - She reacts slowly: a median 19 s from a game moment to her voice with 5 s of video in hand, and 33 s with 12 s
   (2026-12-30; the 12 s stopped the freezes). The recording hides it with the game delay (`show finish`: 30 s); the
   lag itself still needs shortening (don't wait for a mannerism to end before a game line).
+- The Beelink runs hot (David, 2026-12-31: probably dry thermal paste). `temp-log.service` logs the CPU and Radeon
+  temperatures all the time, for a before and after.
 - Building the phone video in the box trips the 85 °C watch: the CPU sensor jumps 40 to 83 °C in seconds under
   boost. `show finish` encodes on the Radeon (`--vaapi`) on 2 CPU threads; if that still trips it, build on the
   OptiPlex (`stream_video.py` runs there too, with `~/.local/bin/ffmpeg`).

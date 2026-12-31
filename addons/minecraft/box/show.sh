@@ -10,6 +10,7 @@
 #   sudo show goal "collect wood"     give the bot a new goal
 #   sudo show cmd "time set 1000"     a Minecraft console command (RCON)
 #   sudo show logs      follow her lines as they come
+#   sudo show temps     the CPU temperature log's summary (page: http://10.0.0.55:8090/temps/)
 #   sudo show camera on|off|shot    the game camera without a run (on: the game joins and follows the bot; shot: a
 #                       screenshot to the status page's runs/camera_shot.png); a run starts and stops it by itself
 #   sudo show face fake                 her face bench with the stand-in model (no GPU): rehearse the live page
@@ -238,5 +239,6 @@ case "${1:-status}" in
   goal) shift; say_goal "${1:?say the goal}" ;;
   cmd) shift; runuser -u mc -- python3 -I /srv/show/rcon.py "${1:?say the command}" ;;
   logs) journalctl -u show-run -f -o cat ;;
-  *) sed -n '2,22p' "$0"; exit 2 ;;
+  temps) runuser -u show -- python3 -I /srv/show/temp_log.py --summary --dir "$APP/runs/temps" ;;
+  *) sed -n '2,23p' "$0"; exit 2 ;;
 esac

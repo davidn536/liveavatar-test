@@ -1,0 +1,18 @@
+# The Beelink's CPU temperature log (David, 2026-12-31: its thermal paste may be dry). Always on, read-only: every 2 s
+# it reads the CPU and Radeon sensors and every 10 s writes a row to /srv/show/app/runs/temps/DATE.csv; its page is
+# http://10.0.0.55:8090/temps/. `sudo show temps` prints the summary. Source: addons/minecraft/box/temp_log.py.
+[Unit]
+Description=CPU temperature log (http://10.0.0.55:8090/temps/)
+
+[Service]
+User=show
+Group=show
+ExecStart=/usr/bin/python3 -I /srv/show/temp_log.py --dir /srv/show/app/runs/temps
+Restart=always
+RestartSec=10
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

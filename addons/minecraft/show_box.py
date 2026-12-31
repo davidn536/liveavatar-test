@@ -84,8 +84,11 @@ VOICES = ["inputs/s8_fish_*.mp3", "inputs/fish_script*.mp3", "inputs/uploads/Lio
 PAGES = ["runs/funny_trial_round1", "runs/minecraft_dryrun_2026-12-29_0223", "runs/minecraft_dryrun_2026-12-29_0226",
          "runs/minecraft_dryrun_2026-12-29_0250"]
 UNITS = ["show-guard.service", "show-relay.service", "show-pages.service", "mindcraft-bot.service", "frame-grabber.service",
-         "game-camera.service", "camera-follow.service"]
-ENABLED = ["show-guard.service", "show-relay.service", "show-pages.service"]  # the others start only with `show start`
+         "game-camera.service", "camera-follow.service", "temp-log.service"]
+ENABLED = ["show-guard.service", "show-relay.service", "show-pages.service",
+           "temp-log.service"]  # the others start only with `show start`
+# Other scripts that run from outside the app folder: (file in box/, where it goes, owner, mode).
+BOX_FILES = [("temp_log.py", "/srv/show/temp_log.py", "root", "755")]
 # The game camera (2026-12-30): its scripts, where they go in the box, and their owner and mode. The instance's own
 # files (camera/instance.cfg, mmc-pack.json, options.txt) are set up once by setup_box.sh: the game rewrites them.
 CAMERA = [("camctl", "/usr/local/bin/camctl", "root", "755"), ("camera-game", "/usr/local/bin/camera-game", "root", "755"),
@@ -297,6 +300,10 @@ def install() -> int:
     for name, dest, owner, mode in CAMERA:
         ssh(f"sudo install -d -o {owner} -g {owner} {dest.rsplit('/', 1)[0]} && sudo tee {dest} >/dev/null && "
             f"sudo chown {owner}:{owner} {dest} && sudo chmod {mode} {dest}", (HERE / "box" / "camera" / name).read_bytes())
+    for name, dest, owner, mode in BOX_FILES:
+        ssh(f"sudo tee {dest} >/dev/null && sudo chown {owner}:{owner} {dest} && sudo chmod {mode} {dest}",
+            (HERE / "box" / name).read_bytes())
+    ssh(f"sudo install -d -o show -g show -m 755 {APP}/runs/temps")  # the temperature log's folder
     ssh("sudo systemctl daemon-reload && sudo systemctl enable " + " ".join(ENABLED) + " >/dev/null 2>&1 && "
         "sudo systemctl restart " + " ".join(ENABLED))
     print(ssh("systemctl is-active " + " ".join(ENABLED) + " | paste -sd' '", check=False).decode().strip(),

@@ -109,6 +109,7 @@ root@IP PORT</code> for a GPU session, or <code>sudo show face fake</code> to re
 <ul>{recs or '<li>no recordings here yet</li>'}</ul>
 <h2>Also here</h2><ul><li><a href="/safety_rules.html">The rules</a> (with the Add a rule box)</li>
 <li><a href="/prompt_ratings.html">Prompt ratings</a></li>{trials}
+<li><a href="/temps/">CPU temperatures</a> (the Beelink's log, every 10 s)</li>
 <li><a href="http://10.0.0.55:8081/">MindServer</a> (the bot's own page)</li></ul>
 <p class=note>Start or stop a run in the box: <code>sudo show start 20 --goal "build a small house"</code>,
 <code>sudo show stop</code>, <code>sudo show status</code>.</p>
