@@ -21,8 +21,19 @@ relaxed streamer. Delay isn't a problem (about 7 s was the first target; streame
 comments), about 20 fps is fine, and a low-light phone look is fine. When she
 isn't talking she must look natural, and different each time. This phase is research and testing, not going live.
 
-## 2. Where we are now (2026-12-31)
+## 2. Where we are now (2027-01-01)
 
+- **2027-01-01: five fixes from the last GPU stream, built and rehearsed (stand-in face, no GPU; `results.md`, "Lag
+  fix, laugh limit, warm-up line, heat pauser, smooth camera"):**
+  - Lag: lines no longer wait for a mannerism, for the face's delay or for the pod's answer. There is 8 s of video
+    in hand (was 12), and a line starts only when all of it is in hand. Rehearsals: a median 17-25 s from game
+    moment to her voice, against 36 s on 2026-12-30.
+  - The laugh: used at most once every 3 minutes, with no lean back.
+  - A warm-up greeting before the recording starts.
+  - The phone-video build pauses itself at 80 C.
+  - A smooth third-person game camera.
+  - Next: a GPU test, recorded, to measure the real lag (`addons/minecraft/lag_report.py`) and the redos
+    (`scripts/redo_report.py`).
 - **2027-01-01: her live brain is Mistral Nemo 12B with the natural persona** (David: "its not perfect but let's
   continue"). It powers the Minecraft show's lines (`commentator.py`, before: DeepSeek V4.1 Flash with round 1's
   persona) and the bench's chat replies (before: Mistral 5 Nano). It goes through OpenRouter: about 0.4 s and
@@ -317,7 +328,7 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
    5. Go-live prep: a licensed voice, her own picture, and the rules reviewed for teen viewers.
 
    Order since 2026-12-31 (David): her personality first; the lag (a median 33 s from a game moment to her voice)
-   later.
+   later. 2027-01-01: the lag fix and four other fixes are built (section 2); a GPU test measures them next.
 
    David has Minecraft Java through PC Game Pass (2026-12-30); the camera's sign-in is his.
 4. Longer term (from `CLAUDE.md`): a motion add-on trained on real footage from performers with signed releases,

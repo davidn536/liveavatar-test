@@ -138,6 +138,7 @@ def cmd_answer(a) -> int:
 
     def one(s: dict) -> str:
         brain = F.ShowBrain(cfg, budget, t["model"])
+        brain.ration = False     # many moments a minute: keep the model's own action picks
         picker = F.Judge(cfg, budget, t["picker"], F.PICK_SCHEMA) if t.get("best_of") else None
         history, turns = [], []
         for m in s["moments"]:

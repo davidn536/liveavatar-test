@@ -88,28 +88,67 @@ def test_director():
     check("1k a redo asks again: same answer", again is first or again.as_dict() == first.as_dict())
     check("1l as_dict has speech", first.as_dict().get("speech", {}).get("start_token") == sp["start_token"])
 
-    # waits for a mannerism to end, like a typed prompt
+    # since 2027-01-01 a line doesn't wait for a mannerism: it starts at the next chunk, finishing the mannerism while
+    # talking for the chunks it had left, then takes its own action
     d2 = D.Director(seed=5)
     d2.audio_ranges = ranges
     k = 0
     while d2.assign(k).kind != "mannerism":
         k += 1
     m = d2.plan[k]
-    it2 = d2.add_speech("later", 2.0)
+    left = d2.cur.planned - d2.cur.done
+    it2 = d2.add_speech("later", 4.0, action="She smiles warmly at the camera.")
     w = d2.waits()
-    check("1m waits() lists the line, waiting for the mannerism", len(w) == 1 and w[0]["kind"] == "say"
-          and w[0]["id"] == it2.id and m.label.removeprefix("idle: ")[:12] in w[0]["waits_for"], str(w)[:200])
-    k += 1
-    while d2.assign(k).kind == "mannerism" and d2.plan[k].key == m.key:
-        k += 1
-    kinds = []
+    check("1m waits() lists the line, starting at the next chunk", len(w) == 1 and w[0]["kind"] == "say"
+          and w[0]["id"] == it2.id and w[0]["starts_in_chunks"] == 0, str(w)[:200])
+    line = []
     while True:
-        e = d2.assign(k)
-        kinds.append(e.kind)
-        if e.kind == "say":
-            break
         k += 1
-    check("1n line waits for calm after a mannerism", kinds[0] == "calm" and kinds[-1] == "say", str(kinds))
+        e = d2.assign(k)
+        if e.kind != "say":
+            break
+        line.append(e)
+    mtext = d2.lib["actions"][m.key]["text"]
+    check("1n a line sent during a mannerism starts at once, finishing the mannerism while talking",
+          len(line) > left and line[0].chunk == m.chunk + 1
+          and all(e.action == mtext for e in line[:left]) and all(e.action != mtext for e in line[left:])
+          and all(d2.lib["speaking"] in e.prompt for e in line),
+          f"{left} left; " + str([(e.chunk, e.action[:20]) for e in line]))
+    prompts = d2.idle_prompts()
+    check("1n2 each mannerism's talking prompt is encoded up front (calm first)",
+          prompts[0] == d2.prompt_for_action(d2.lib["actions"]["calm"]["text"])
+          and d2.prompt_for_action(mtext, speaking=True) in prompts)
+    # a line sent right after a mannerism ends starts with no calm chunk first
+    d4 = D.Director(seed=5)
+    d4.audio_ranges = ranges
+    k = 0
+    while d4.assign(k).kind != "mannerism":
+        k += 1
+    while d4.cur.done < d4.cur.planned:
+        k += 1
+        d4.assign(k)
+    d4.add_speech("right after", 2.0)
+    e = d4.assign(k + 1)
+    check("1n3 a line right after a mannerism needs no calm chunk", e.kind == "say", e.kind)
+    # two lines in a row: one calm chunk between them (calm_after_say)
+    d5 = D.Director(seed=5)
+    d5.audio_ranges = ranges
+    for j in range(3):
+        d5.assign(j)
+    d5.add_speech("one", 2.0)
+    d5.add_speech("two", 2.0)
+    kinds = [d5.assign(j).kind for j in range(3, 30)]
+    first_end = kinds.index("say") + kinds[kinds.index("say"):].index("calm")
+    gap = kinds[first_end:].index("say")
+    check("1n4 one calm chunk between two lines", gap == d5.calm_after_say == 1, str(kinds))
+    # a typed prompt still waits for the mannerism to end plus calm (test_live.py 3a checks the count)
+    d6 = D.Director(seed=5)
+    k = 0
+    while d6.assign(k).kind != "mannerism":
+        k += 1
+    d6.add_user("She waves at the camera", 3)
+    check("1n5 a typed prompt still waits for a mannerism", d6.assign(k + 1).kind == "mannerism"
+          or d6.plan[k + 1].kind == "calm")
 
     for bad in (0.1, 61.0):
         try:
@@ -279,6 +318,16 @@ def test_review_fixes():
     check("5f a hold never lasts past MAX_HOLD_S", ok_capped)
     st.last_gen = 18.5
     check("5g the last measured GPU rate is used while the pod pauses", st.gen_rate() == 18.5)
+    st.line_lead = "rate"
+    by_rate = st.lead_needed(160, 20.0)
+    st.line_lead = "whole"
+    check("5g2 a line starts only once all of it is in hand (whole, the default), capped at max_lead_s",
+          st.lead_needed(160, 20.0) == 160 and by_rate < 160 and st.lead_needed(10_000, 20.0) == 18.0 * 25
+          and RL.build_parser().parse_args([]).line_lead == "whole", f"rate rule {by_rate:.0f}")
+    st.arrivals.clear()
+    st.last_gen = 12.0
+    check("5g3 while the GPU pauses, idle plays at most its last rate, not full speed", st.rate() <= 12.0 * 1.15,
+          f"{st.rate():.1f} fps")
     # (3) a line no longer coming stops slowing the idle
     st.buffer.clear()
     st.lines["c1"] = {"pcm": b"", "frames_est": 300, "t": time.time(), "seen": time.time(), "started": False}
@@ -301,6 +350,25 @@ def test_review_fixes():
     left = set(st.lines)
     check("5k trimming drops played lines first and keeps the ones on their way",
           len(left) <= RL.MAX_LINES and all(f"x{i}" in left for i in range(10, RL.MAX_LINES + 5)), f"{len(left)} kept")
+    # (lag fix, 2027-01-01) a game line doesn't wait for the pod's answer; the recording keeps each line's timings
+    st.link = SimpleNamespace(send=lambda h, p=b"": True, connected=True)      # a pod that never answers
+    rec = st.recorder
+    rec.on, rec.n, rec.lines, rec.sent = True, 0, [], []
+    t0 = time.time()
+    code, res = st.send_line(b"\0\0" * 16000, b"\0\0" * 48000, "game: test", "calm", {"game": {"say": "hi"}},
+                             ack_wait=0.3)
+    quick = time.time() - t0
+    cid = res.get("client_id")
+    check("5k2 a game line returns without waiting for the pod's answer", code == 200 and quick < 1.0, f"{quick:.2f} s")
+    st.on_pod({"t": "ack", "client_id": cid, "id": 7, "kind": "say"}, b"")
+    with st.cv:
+        st.frame_audio({"frame0": 0, "entry": {"speech": {"client_id": cid, "start_token": 0}}}, 0)
+    ln = rec.lines[-1]
+    check("5k3 the recording keeps when the line was sent, answered and first heard",
+          ln.get("client_id") == cid and ln.get("sent_wall") and ln.get("ack_after_s") is not None
+          and ln.get("aired_wall") and ln.get("aired_s") == 0.0, str(ln)[:200])
+    rec.on = False
+    st.link = None
     # (7) clip lengths come from ffprobe; the list only offers clips of 60 s or less
     v = RL.Voices(FFMPEG)
     cat = {c["id"]: c for c in v.catalog()}

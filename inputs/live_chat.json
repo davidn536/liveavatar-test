@@ -100,8 +100,12 @@
       "text": "She smiles warmly at the camera while she talks, relaxed and friendly."
     },
     "laugh": {
-      "when": "something genuinely funny (use with a [laughing] or [chuckling] tag)",
-      "text": "She laughs softly and leans back a little in her chair, then settles."
+      "when": "only something really funny, at most once every few minutes (use with a [laughing] or [chuckling] tag)",
+      "text": "She chuckles quietly with a wide smile, staying still in her chair and facing the camera.",
+      "text_before_2027_01_01": "She laughs softly and leans back a little in her chair, then settles.",
+      "min_gap_s": 180,
+      "instead": "smile",
+      "note": "2027-01-01: the laugh set off about twice the skip redos of other lines (11.3% of its chunks against 5.7%; tools: scripts/redo_report.py), so it no longer leans back and is used at most once every 3 minutes (sooner, she smiles instead; the brain flags it rationed:laugh). David: if it still doesn't work well, take it out or use it very sparingly."
     },
     "read_chat": {
       "when": "you are reading out or thinking about what someone wrote",

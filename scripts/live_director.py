@@ -10,10 +10,16 @@ the model is never switched mid-motion. It then runs for the chunks his chosen d
 The director is only asked for chunk k when the generator reaches chunk k, and its answer for a chunk never changes
 (a redo or a back-up asks again for a chunk it has already planned). Standard library only.
 
-Live voice (2026-12-28): a line she speaks (a voice clip, add_speech) waits its turn like a typed prompt. Its block
-starts one audio token into its first chunk (so no audio of a chunk already made changes) and runs until the chunk
-whose audio reaches the line's end plus SAY_TAIL_S; those chunks use the "speaking" line instead of "silent". The
-bench writes the voice into the session's audio when the block starts (scripts/live_voice.py).
+Live voice (2026-12-28): a line she speaks (a voice clip, add_speech) waits its turn. Its block starts one audio token
+into its first chunk (so no audio of a chunk already made changes) and runs until the chunk whose audio reaches the
+line's end plus SAY_TAIL_S; those chunks use the "speaking" line instead of "silent". The bench writes the voice into
+the session's audio when the block starts (scripts/live_voice.py).
+
+Since 2027-01-01 (to cut her lag) a line doesn't wait for a mannerism: one sent during a mannerism starts at the next
+chunk and she keeps doing the mannerism, now talking, for the chunks it had left, then takes the line's own action
+(the same kind of switch as a mannerism's end into calm, so never mid-motion). A line sent after a mannerism starts
+with no calm chunk first, and one after another line after calm_after_say calm chunks (1). Typed prompts keep the old
+rule (they wait for a mannerism to end, then calm_after_mannerism or calm_after_user calm chunks).
 """
 from __future__ import annotations
 
@@ -110,11 +116,15 @@ class Block:
     key: str = "calm"
     user: UserPrompt | None = None
     done: int = 0
+    after: str | None = None   # the kind of block before this one
+    carry_key: str | None = None   # a line started during a mannerism: that mannerism, for its first carry chunks
+    carry: int = 0
 
 
 class Director:
     def __init__(self, lib: dict | None = None, keys: list[str] | None = None, seed: int = 0, lead: int = 2,
-                 lengths=(2, 3), gaps=(3, 4, 5), calm_after_mannerism: int = 1, calm_after_user: int = 2):
+                 lengths=(2, 3), gaps=(3, 4, 5), calm_after_mannerism: int = 1, calm_after_user: int = 2,
+                 calm_after_say: int = 1, say_in_mannerism: bool = True):
         self.lib = lib if lib is not None else json.loads(LIB_PATH.read_text())
         self.keys = list(keys if keys is not None else self.lib["idle_sets"]["LOOP"])
         for k in ["calm", *self.keys]:
@@ -123,6 +133,7 @@ class Director:
         self.rng = random.Random(seed)
         self.lead, self.lengths, self.gaps = lead, tuple(lengths), tuple(gaps)
         self.calm_after_mannerism, self.calm_after_user = calm_after_mannerism, calm_after_user
+        self.calm_after_say, self.say_in_mannerism = calm_after_say, bool(say_in_mannerism)
         self.plan: list[Entry] = []
         self.queue: collections.deque[UserPrompt] = collections.deque()
         self.cur: Block | None = None
@@ -138,8 +149,11 @@ class Director:
                               self.lib["speaking" if speaking else "silent"], self.lib["steady"]])
 
     def idle_prompts(self) -> list[str]:
-        """Every prompt the idle rotation can use (to encode them up front)."""
-        return [self.prompt_for_action(self.lib["actions"][k]["text"]) for k in ["calm", *self.keys]]
+        """Every prompt the idle rotation can use (to encode them up front; calm first), and each mannerism while
+        talking (a line can start during one)."""
+        keys = ["calm", *self.keys]
+        return ([self.prompt_for_action(self.lib["actions"][k]["text"]) for k in keys]
+                + [self.prompt_for_action(self.lib["actions"][k]["text"], speaking=True) for k in self.keys])
 
     def add_user(self, text: str, seconds: int, full: bool = False) -> UserPrompt:
         text = clean_text(text)
@@ -183,9 +197,21 @@ class Director:
             return Block("calm", planned=max(self.lead, self.rng.choice(self.gaps)), min_calm=self.lead)
         if prev.kind == "calm":
             key = self._next_mannerism()
-            return Block("mannerism", planned=self.rng.choice(self.lengths), key=key)
-        min_calm = self.calm_after_user if prev.kind in ("user", "say") else self.calm_after_mannerism
-        return Block("calm", planned=max(min_calm, self.rng.choice(self.gaps)), min_calm=min_calm)
+            return Block("mannerism", planned=self.rng.choice(self.lengths), key=key, after="calm")
+        min_calm = {"user": self.calm_after_user, "say": self.calm_after_say}.get(prev.kind, self.calm_after_mannerism)
+        return Block("calm", planned=max(min_calm, self.rng.choice(self.gaps)), min_calm=min_calm, after=prev.kind)
+
+    def _head_is_say(self) -> bool:
+        return bool(self.queue) and self.queue[0].say_s is not None
+
+    def _min_calm(self, cur: Block) -> int:
+        """Calm chunks this calm block needs before the waiting item may start: a line right after a mannerism
+        needs none (see the module's note)."""
+        if self._head_is_say() and self.say_in_mannerism and cur.after == "mannerism":
+            return 0
+        if cur.after == "say" and self.queue and not self._head_is_say():
+            return max(cur.min_calm, self.calm_after_user)      # a typed prompt after a line: as before
+        return cur.min_calm
 
     def _say_span(self, item: UserPrompt, k: int) -> tuple[int, int]:
         """A line started at chunk k: (its start token, its last chunk)."""
@@ -224,11 +250,16 @@ class Director:
         if k != len(self.plan):
             raise ValueError(f"chunk {k} asked for before chunk {len(self.plan)}")
         cur = self.cur
-        if cur is not None and cur.kind == "calm" and self._can_start(k) and cur.done >= cur.min_calm:
+        if cur is not None and cur.kind == "calm" and self._can_start(k) and cur.done >= self._min_calm(cur):
             cur = self._user_block(k)
+        elif (cur is not None and cur.kind == "mannerism" and cur.done < cur.planned and self.say_in_mannerism
+              and self._head_is_say() and self._can_start(k)):
+            key, left = cur.key, cur.planned - cur.done
+            cur = self._user_block(k)
+            cur.carry_key, cur.carry = key, min(left, cur.planned)
         elif cur is None or cur.done >= cur.planned:
             cur = self._after(cur)
-            if cur.kind == "calm" and cur.min_calm == 0 and self._can_start(k):
+            if cur.kind == "calm" and self._min_calm(cur) == 0 and self._can_start(k):
                 cur = self._user_block(k)
         self.cur = cur
         cur.done += 1
@@ -243,6 +274,8 @@ class Director:
         elif cur.kind == "say":
             u = cur.user
             action = u.action or self.lib["actions"]["calm"]["text"]
+            if cur.carry_key is not None and cur.done <= cur.carry:   # still finishing the mannerism, now talking
+                action = self.lib["actions"][cur.carry_key]["text"]
             label = f'YOUR LINE #{u.id} ({u.say_s:.1f} s): "{u.text}"'
             if cur.done == 1:
                 self.done_user.append({"id": u.id, "chunk": k})
@@ -267,19 +300,24 @@ class Director:
         cur = self.cur
         if cur is None:
             ahead, why = self.lead, "the start (calm)"
+        elif cur.kind == "mannerism" and self.say_in_mannerism and self._head_is_say():
+            ahead, why = 0, "the next chunk (during the mannerism)"
         elif cur.kind == "mannerism":
             ahead = (cur.planned - cur.done) + self.calm_after_mannerism
             why = f"{self.lib['actions'][cur.key]['label'].removeprefix('v2: ')} to finish, then calm"
         elif cur.kind in ("user", "say"):
-            ahead = (cur.planned - cur.done) + self.calm_after_user
+            gap = self.calm_after_say if cur.kind == "say" and self._head_is_say() else self.calm_after_user
+            ahead = (cur.planned - cur.done) + gap
             why = f"your {'line' if cur.kind == 'say' else 'prompt'} #{cur.user.id} to finish, then calm"
         else:
-            ahead = max(0, cur.min_calm - cur.done)
+            ahead = max(0, self._min_calm(cur) - cur.done)
             why = "a calm moment" if ahead else "the next chunk"
-        for item in self.queue:
+        for n, item in enumerate(self.queue):
             out.append({**item.as_dict(), "starts_in_chunks": ahead, "waits_for": why,
                         "start_s": round(chunk_start_s(len(self.plan) + ahead), 2)})
-            ahead += item.chunks + self.calm_after_user
+            nxt = self.queue[n + 1] if n + 1 < len(self.queue) else None
+            both_say = item.say_s is not None and nxt is not None and nxt.say_s is not None
+            ahead += item.chunks + (self.calm_after_say if both_say else self.calm_after_user)
             why = f"your {'line' if item.say_s is not None else 'prompt'} #{item.id} to finish, then calm"
         return out
 

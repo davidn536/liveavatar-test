@@ -1,9 +1,28 @@
 #!/usr/bin/env python3
-"""Keeps the game camera on the bot (2026-12-30). The real Minecraft client (player novalevels, game-camera.service) is
-an invisible spectator looking through the bot Nova's eyes (/spectate). It loses the bot when the bot dies, respawns
-or rejoins, and when the camera itself rejoins. Every 3 s this checks, over one RCON connection, that the camera is a
-spectator and sits where the bot is, and spectates the bot again if not. It only reads positions and sets the
-camera's own game mode and view: it never changes the world or the bot.
+"""Keeps the game camera on the bot. The real Minecraft client (player novalevels, game-camera.service) is an invisible
+spectator. It only reads positions and moves the camera's own player (its game mode, place and view), and turns off
+the locator bar (the display-only game rule locatorBar, new in Minecraft 1.21.6: a spectator not looking through
+another player's eyes sees a bar of names and dots at the bottom of the screen; pressing F1 only toggles the whole
+display, so it is unreliable). It never changes the blocks, the mobs or the bot.
+
+Two ways to follow (--mode):
+
+  follow (the default since 2027-01-01): a smooth third-person camera behind and above the bot, looking just over its
+    head, so viewers see the bot and what's in front of it. The bot's head snaps from block to block as it works,
+    which made the old view jump (David, 2026-12-30: "the bot's view is very bad"); here the camera eases after it
+    (its place over about half a second, its side of the bot over about a second and a half, ignoring head turns
+    under 40 degrees, and the bot's walking direction when it walks). Twenty times a second it reads the bot's place
+    and view and moves the camera there with /tp. Four times a second it checks over one RCON command per distance
+    that the line from the bot's head to the camera is clear (air, water, grass and the like: #minecraft:replaceable)
+    and pulls the camera in when a wall or a tree is in the way; when nothing behind the bot is clear (inside a tree,
+    a tunnel, a small house) it goes to the bot's eyes and looks where the bot looks, eased (no head snaps). It goes
+    back out only after the farther place has been clear for 1.5 s, so it doesn't pump in and out. Moving a player
+    20 times a second looks like 20 fps motion, which the stream is anyway (the recording is 30 fps, her video
+    20-25). First try (2027-01-01 rehearsal): in a tree the pulled-in view was a wall of leaves, hence the eyes.
+  eyes (the first version, 2026-12-30): through the bot's eyes with /spectate, checked every 3 s.
+
+The server shares one RCON answer buffer between connections, so an answer can come back mixed with another
+connection's (events.py's status reads): every answer is checked to name what was asked, and an odd one is skipped.
 
 Runs as user mc (the RCON password is in /srv/minecraft/server.properties, readable by mc only), as
 camera-follow.service, which starts and stops with game-camera.service. Its log is the unit's journal:
@@ -11,6 +30,7 @@ camera-follow.service, which starts and stops with game-camera.service. Its log 
 """
 from __future__ import annotations
 
+import argparse
 import math
 import re
 import socket
@@ -19,14 +39,30 @@ import sys
 import time
 
 sys.path.insert(0, "/srv/show")
-import rcon as R  # noqa: E402  (the box's /srv/show/rcon.py: props, packet, read)
 
 CAMERA, BOT = "novalevels", "Nova"
-EVERY = 3.0           # seconds between checks
-FAR = 2.0             # blocks: further than this from the bot means the camera isn't following it
-RETRY = 5.0           # seconds between two /spectate tries
-NUM = r"(-?[0-9.]+(?:E-?[0-9]+)?)d"
-POS = re.compile(r"\[" + NUM + r", " + NUM + r", " + NUM + r"\]")
+EVERY = 3.0           # eyes: seconds between checks
+FAR = 2.0             # eyes: blocks; further than this from the bot means the camera isn't following it
+RETRY = 5.0           # eyes: seconds between two /spectate tries
+NUM = r"(-?[0-9.]+(?:E-?[0-9]+)?)[dfDF]?"
+VEC = re.compile(r"\[" + NUM + r", " + NUM + r"(?:, " + NUM + r")?\]")
+
+# follow mode
+TICK = 0.05           # seconds between camera moves (20 a second)
+CLEAR_EVERY = 0.25    # seconds between line-of-sight checks
+SLOW_EVERY = 1.0      # seconds between game-mode, world and health checks
+EYE = 1.62            # the bot's eye height (blocks above its feet)
+DISTANCES = (4.5, 3.5, 2.5, 1.6)   # behind the bot, tried farthest first; none clear: the bot's eyes (0)
+RISE = 1.4            # the camera sits this much above the bot's eyes at the full distance (less when pulled in)
+AIM_UP = 0.6          # it looks this far above the bot's eyes: the bot sits low in the picture and the crosshair
+                      # (shown to a spectator only when it looks at an entity) stays off the bot
+TAU_POS = 0.5         # seconds: how fast the camera's place eases to where it should be
+TAU_YAW = 1.5         # seconds: how fast it swings round to the bot's other side
+DEAD_YAW = 40.0       # degrees: head turns smaller than this don't swing the camera
+WALK = 1.0            # blocks a second: faster than this, the camera goes behind the walking direction
+SNAP = 16.0           # blocks: further than this (a respawn, a teleport), the camera jumps instead of easing
+TAU_VIEW = 0.35       # seconds: at the bot's eyes, how fast the camera's view eases to where the bot looks
+OUT_AFTER = 1.5       # seconds a farther place must stay clear before the camera moves back out to it
 
 
 class Rcon:
@@ -36,6 +72,7 @@ class Rcon:
         self.s: socket.socket | None = None
 
     def __call__(self, cmd: str) -> str:
+        import rcon as R  # noqa: E402  (the box's /srv/show/rcon.py: props, packet, read)
         if self.s is None:
             p = R.props()
             s = socket.create_connection(("127.0.0.1", int(p.get("rcon.port", 25575))), timeout=10)
@@ -60,17 +97,32 @@ class Rcon:
         self.s = None
 
 
-def pos(rc: Rcon, name: str):
-    m = POS.search(rc(f"data get entity {name} Pos"))
-    return tuple(float(v) for v in m.groups()) if m else None
-
-
-def field(rc: Rcon, name: str, key: str) -> str | None:
+def vec(rc, name: str, key: str):
     out = rc(f"data get entity {name} {key}")
-    return out.split("entity data: ", 1)[1].strip() if "entity data: " in out else None
+    m = re.search(re.escape(name) + r" has the following entity data: " + VEC.pattern, out)
+    return tuple(float(v) for v in m.groups() if v is not None) if m else None
 
 
-def check(rc: Rcon, st: dict) -> str:
+def pos(rc, name: str):
+    return vec(rc, name, "Pos")
+
+
+def field(rc, name: str, key: str) -> str | None:
+    out = rc(f"data get entity {name} {key}")
+    m = re.search(re.escape(name) + r' has the following entity data: ("[^"]*"|-?[0-9.]+[a-zA-Z]?)', out)
+    return m.group(1) if m else None
+
+
+def bot_alive(rc) -> bool:
+    health = field(rc, BOT, "Health")
+    try:
+        return health is None or float(health.rstrip("fF")) > 0
+    except ValueError:
+        return True
+
+
+# ---- eyes: through the bot's eyes ----------------------------------------------------------------------------------
+def check(rc, st: dict) -> str:
     """One look: what the camera is doing now (a short state name), spectating the bot again if needed."""
     cam = pos(rc, CAMERA)
     if cam is None:
@@ -81,12 +133,8 @@ def check(rc: Rcon, st: dict) -> str:
     bot = pos(rc, BOT)
     if bot is None:
         return "bot not in the game"
-    health = field(rc, BOT, "Health")
-    try:
-        if health is not None and float(health.rstrip("fF")) <= 0:
-            return "bot is dead (waiting for it to respawn)"
-    except ValueError:
-        pass
+    if not bot_alive(rc):
+        return "bot is dead (waiting for it to respawn)"
     same_world = field(rc, CAMERA, "Dimension") == field(rc, BOT, "Dimension")
     if same_world and math.dist(cam, bot) <= FAR:
         return "following the bot"
@@ -99,8 +147,8 @@ def check(rc: Rcon, st: dict) -> str:
     return "catching up with the bot"
 
 
-def main() -> int:
-    rc, st, last = Rcon(), {}, None
+def run_eyes(rc) -> int:
+    st, last = {}, None
     while True:
         try:
             state = check(rc, st)
@@ -111,6 +159,170 @@ def main() -> int:
             print(state, flush=True)
             last = state
         time.sleep(EVERY)
+
+
+# ---- follow: a smooth camera behind the bot ------------------------------------------------------------------------
+def wrap(deg: float) -> float:
+    """An angle difference in (-180, 180]."""
+    return (deg + 180.0) % 360.0 - 180.0
+
+
+def ease(dt: float, tau: float) -> float:
+    return 1.0 - math.exp(-dt / tau)
+
+
+def behind(look: tuple, yaw: float, dist: float) -> tuple:
+    """The point dist blocks behind look for a camera facing yaw (Minecraft: yaw 0 faces +z, 90 faces -x), raised in
+    step with the distance."""
+    r = math.radians(yaw)
+    return (look[0] + math.sin(r) * dist, look[1] + RISE * dist / DISTANCES[0], look[2] - math.cos(r) * dist)
+
+
+def facing(cam: tuple, target: tuple) -> tuple[float, float]:
+    """(yaw, pitch) for a camera at cam looking at target (pitch positive looks down)."""
+    dx, dy, dz = target[0] - cam[0], target[1] - cam[1], target[2] - cam[2]
+    yaw = math.degrees(math.atan2(-dx, dz))
+    pitch = -math.degrees(math.atan2(dy, math.hypot(dx, dz)))
+    return yaw, max(-89.0, min(89.0, pitch))
+
+
+def clear_cmd(a: tuple, b: tuple, step: float = 0.5) -> str:
+    """One command that passes only if every block on the line from a to b (from half a block out) lets the view
+    through."""
+    n = max(1, int(math.dist(a, b) / step))
+    parts = []
+    for i in range(1, n + 1):
+        t = i / n
+        x, y, z = (a[j] + (b[j] - a[j]) * t for j in range(3))
+        parts.append(f"if block {math.floor(x)} {math.floor(y)} {math.floor(z)} #minecraft:replaceable")
+    return "execute " + " ".join(parts)
+
+
+class Follow:
+    """The camera's state between ticks: where it is, which side of the bot, how far back (0: at its eyes)."""
+
+    def __init__(self):
+        self.cam: tuple | None = None
+        self.side: float | None = None       # the yaw the camera looks along (it sits behind the bot on this line)
+        self.dist = DISTANCES[0]
+        self.prev_bot: tuple | None = None
+        self.walk_yaw: float | None = None
+        self.view: tuple[float, float] | None = None    # the camera's last (yaw, pitch)
+        self.out_to: float | None = None                # a farther distance seen clear, and since when
+        self.out_since = 0.0
+
+    def step(self, bot: tuple, bot_yaw: float, dt: float, bot_pitch: float = 0.0) -> tuple[tuple, float, float]:
+        """One tick: the camera's new place and view, from the bot's feet and head yaw and pitch."""
+        look = (bot[0], bot[1] + EYE, bot[2])
+        speed = math.dist(bot[::2], self.prev_bot[::2]) / dt if self.prev_bot is not None and dt > 0 else 0.0
+        if self.prev_bot is not None and speed > WALK:
+            self.walk_yaw = math.degrees(math.atan2(-(bot[0] - self.prev_bot[0]), bot[2] - self.prev_bot[2]))
+        self.prev_bot = bot
+        want = self.walk_yaw if speed > WALK and self.walk_yaw is not None else bot_yaw
+        if self.side is None:
+            self.side = want
+        d = wrap(want - self.side)
+        if speed <= WALK:     # standing and working: ignore small head turns
+            d = math.copysign(max(0.0, abs(d) - DEAD_YAW), d)
+        self.side = wrap(self.side + d * ease(dt, TAU_YAW))
+        target = behind(look, self.side, self.dist) if self.dist > 0 else look
+        if self.cam is None or math.dist(self.cam, target) > SNAP:
+            self.cam = target
+        else:
+            k = ease(dt, TAU_POS)
+            self.cam = tuple(c + (t - c) * k for c, t in zip(self.cam, target))
+        if self.dist > 0 and math.dist(self.cam[::2], look[::2]) > 0.8:
+            aim = (look[0], look[1] + AIM_UP, look[2])
+            yaw, pitch = facing(self.cam, aim)
+        else:                 # at (or nearly at) the bot's eyes: look where it looks, eased
+            yaw, pitch = bot_yaw, bot_pitch
+            if self.view is not None:
+                k = ease(dt, TAU_VIEW)
+                yaw = wrap(self.view[0] + wrap(bot_yaw - self.view[0]) * k)
+                pitch = self.view[1] + (bot_pitch - self.view[1]) * k
+        self.view = (yaw, max(-89.0, min(89.0, pitch)))
+        return self.cam, self.view[0], self.view[1]
+
+    def clear_distance(self, rc, bot: tuple) -> float:
+        """The farthest distance behind the bot with a clear view, or 0 (its eyes) when none is."""
+        look = (bot[0], bot[1] + EYE, bot[2])
+        side = self.side if self.side is not None else 0.0
+        for d in DISTANCES:
+            if rc(clear_cmd(look, behind(look, side, d))).strip() == "Test passed":
+                return d
+        return 0.0
+
+    def update_distance(self, found: float, now: float) -> None:
+        """In at once; out only after the farther place has stayed clear for OUT_AFTER s."""
+        if found <= self.dist:
+            self.dist, self.out_to = found, None
+        elif self.out_to is None or found < self.out_to:
+            self.out_to, self.out_since = found, now
+        elif now - self.out_since >= OUT_AFTER:
+            self.dist, self.out_to = self.out_to, None
+
+    def pick_distance(self, rc, bot: tuple) -> float:
+        self.update_distance(self.clear_distance(rc, bot), time.monotonic())
+        return self.dist
+
+
+def run_follow(rc) -> int:
+    f, last, t_prev = Follow(), None, time.monotonic()
+    t_clear = t_slow = 0.0
+    dim = alive = None
+    bar_off = False
+    while True:
+        t0 = time.monotonic()
+        try:
+            if t0 - t_slow >= SLOW_EVERY:
+                t_slow = t0
+                if not bar_off and "locatorBar" in rc("gamerule locatorBar false"):
+                    bar_off = True
+                    print("locator bar off", flush=True)
+                if pos(rc, CAMERA) is None:
+                    state = "camera not in the game"
+                    raise LookupError
+                if field(rc, CAMERA, "playerGameType") != "3":
+                    rc(f"gamemode spectator {CAMERA}")
+                    print(f"{CAMERA} set to spectator", flush=True)
+                dim = field(rc, BOT, "Dimension")
+                alive = bot_alive(rc)
+            bot = pos(rc, BOT)
+            rot = vec(rc, BOT, "Rotation")
+            if bot is None or rot is None:
+                state = "bot not in the game"
+                raise LookupError
+            if alive is False:
+                state = "bot is dead (waiting for it to respawn)"
+                f.cam = None          # it comes back somewhere else: jump there
+                raise LookupError
+            if t0 - t_clear >= CLEAR_EVERY:
+                t_clear = t0
+                f.pick_distance(rc, bot)
+            cam, yaw, pitch = f.step(bot, rot[0], max(1e-3, t0 - t_prev), rot[1] if len(rot) > 1 else 0.0)
+            where = f"execute in {dim.strip(chr(34))} run " if dim and dim.strip('"').startswith("minecraft:") else ""
+            rc(f"{where}tp {CAMERA} {cam[0]:.3f} {cam[1]:.3f} {cam[2]:.3f} {yaw:.1f} {pitch:.1f}")
+            state = "following the bot" + ("" if f.dist == DISTANCES[0] else " (pulled in: something in the way)"
+                                           if f.dist > 0 else " (at its eyes: nothing behind it is clear)")
+        except LookupError:
+            pass
+        except OSError as e:
+            state = f"no RCON ({e})"
+            rc.close()
+            time.sleep(1.0)
+        if state != last:
+            print(state, flush=True)
+            last = state
+        t_prev = t0
+        time.sleep(max(0.0, TICK - (time.monotonic() - t0)))
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--mode", choices=["follow", "eyes"], default="follow")
+    a = p.parse_args()
+    rc = Rcon()
+    return run_follow(rc) if a.mode == "follow" else run_eyes(rc)
 
 
 if __name__ == "__main__":

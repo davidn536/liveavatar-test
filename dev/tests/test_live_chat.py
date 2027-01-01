@@ -336,6 +336,20 @@ def test_brain(fake: Fake, scratch: Path):
     check("3h3 a game moment from code is framed as one; a viewer named like it is not",
           gm[-1]["content"].startswith("Moment in your Minecraft game")
           and C.clean_viewer(C.GAME, "hi")[0] == "viewer" and C.clean_viewer("__GAME__", "hi")[0] == "viewer")
+    # the laugh is rationed (min_gap_s in inputs/live_chat.json): sooner, its "instead" action, flagged
+    real = C.load_config()
+    lg = real["actions"]["laugh"]
+    b = C.Brain({**cfg, "actions": real["actions"]}, budget)
+    f1, f2, f3, f4 = [], [], [], []
+    a1 = b.ration_action("laugh", f1, now=1000.0)
+    a2 = b.ration_action("laugh", f2, now=1000.0 + lg["min_gap_s"] - 1)
+    a3 = b.ration_action("laugh", f3, now=1000.0 + lg["min_gap_s"] + 1)
+    b.ration = False
+    a4 = b.ration_action("laugh", f4, now=1000.0 + lg["min_gap_s"] + 2)
+    check("3h4 the laugh at most once every min_gap_s (else its instead action, flagged); trials turn it off",
+          lg.get("min_gap_s", 0) >= 60 and (a1, a2, a3, a4) == ("laugh", lg["instead"], "laugh", "laugh")
+          and f2 == ["rationed:laugh"] and not f1 and not f3 and not f4 and "lean" not in lg["text"],
+          str((a1, a2, a3, a4, f2)))
     fish = fake.fish_requests()[-1]
     fb = json.loads(fish["body"])
     check("3i Fish request: voice id, model header, key, text as written",

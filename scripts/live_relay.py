@@ -510,7 +510,22 @@ class Recorder:
 
     def note_line(self, item: dict) -> None:
         if self.on:
-            self.lines.append({**item, "at_s": round(self.n / FPS, 2)})
+            self.lines.append({**item, "at_s": round(self.n / FPS, 2), "sent_wall": round(time.time(), 3)})
+
+    def update_line(self, client_id: str | None, **fields) -> None:
+        """Add timings to a line already noted (the pod's answer, her first word on screen), so the lag from a game
+        moment to her voice can be measured from the recording alone (addons/minecraft/lag_report.py)."""
+        if self.on and client_id:
+            with self.lock:
+                for ln in reversed(self.lines):
+                    if ln.get("client_id") == client_id:
+                        for k, v in fields.items():
+                            ln.setdefault(k, v)
+                        break
+
+    def note_line_aired(self, client_id: str | None) -> None:
+        """Her first word of a line plays now (wall time and the recording's time)."""
+        self.update_line(client_id, aired_wall=round(time.time(), 3), aired_s=round(self.n / FPS, 2))
 
     def note_rated(self, item: dict) -> None:
         if self.on:
@@ -686,6 +701,10 @@ class State:
         self.holding: str | None = None        # a line waiting for its lead (shown on the page)
         self.hold_since: float | None = None
         self.max_lead_s = float(getattr(a, "max_lead_s", 18.0))
+        # "whole" (since 2027-01-01): a line starts only once all of it is in hand (up to max_lead_s), so a redo
+        # burst can't freeze her mid-sentence; the wait falls before she speaks, where it reads as a pause.
+        # "rate": the older rule (enough that the GPU's recent rate covers the rest)
+        self.line_lead = str(getattr(a, "line_lead", "whole"))
         self.recorder = Recorder(self, a)
         self.link: PodLink | None = None
         self.desk = ChatDesk(self, a) if not getattr(a, "no_chat", False) else None
@@ -729,14 +748,21 @@ class State:
             if h.get("seed") is not None:      # a relay that joins mid-session missed the session message
                 self.seeds.setdefault(h.get("session"), h.get("seed"))
         elif t == "ack":
+            ack_after = None
             with self.cv:
                 self.acks[h.get("client_id")] = h
+                line = self.lines.get(h.get("client_id"))
+                if line is not None:
+                    ack_after = line["ack_after_s"] = round(time.time() - line["t"], 2)
                 while len(self.acks) > 200:          # keep it small
                     self.acks.pop(next(iter(self.acks)))
                 if h.get("error"):
                     self.lines.pop(h.get("client_id"), None)    # a refused line (even if the answer came late)
                 self.cv.notify_all()
+            if ack_after is not None:     # outside the lock (the recorder has its own)
+                self.recorder.update_line(h.get("client_id"), ack_after_s=ack_after)
             if h.get("error"):
+                self.recorder.update_line(h.get("client_id"), refused=str(h["error"])[:200])
                 self.add_log("error", f"prompt refused: {h['error']}")
         elif t == "log":
             self.add_log(h.get("level", "info"), h.get("text", ""))
@@ -772,6 +798,8 @@ class State:
         if cur is not None and (cur[1].get("entry") or {}).get("kind") == "say":
             return float(FPS)          # she is talking: real speed, or her lips leave the voice behind
         arr = self.arrival_fps()
+        if arr is None:                # the GPU has paused (a long redo burst): go by its last rate, not full speed
+            arr = getattr(self, "last_gen", None)
         base = self.max_fps if arr is None else min(self.max_fps, arr)
         target = self.target_buffer
         adj = 1.0 + 0.3 * (self.buffer_seconds() - target) / target
@@ -793,6 +821,7 @@ class State:
         if not line.get("started"):
             line["started"] = True
             line["started_at"] = time.time()
+            self.recorder.note_line_aired(sp.get("client_id"))
         off = (h.get("frame0", 0) + i - int(sp["start_token"])) * PLAY_BYTES
         pcm = line["pcm"]
         if off < 0 or off >= len(pcm):
@@ -801,9 +830,12 @@ class State:
         return part + SILENCE[len(part):]
 
     def lead_needed(self, frames: int, g: float | None) -> float:
-        """Frames to hold before a line of this many frames starts, so it plays through at 25 fps while the GPU makes
-        the rest at 85% of its recent rate, with half a second to spare (at most --max-lead-s)."""
+        """Frames to hold before a line of this many frames starts (at most --max-lead-s): all of them (--line-lead
+        whole), or enough that it plays through at 25 fps while the GPU makes the rest at 85% of its recent rate,
+        with half a second to spare (--line-lead rate)."""
         need = frames * max(0.0, 1.0 - 0.85 * (g or 0.0) / FPS) + FPS / 2
+        if self.line_lead == "whole":
+            need = max(need, frames)
         return min(need, self.max_lead_s * FPS)
 
     def _pending_short(self, g: float | None) -> bool:
@@ -1071,8 +1103,10 @@ class State:
         return (head, text[:220], "WAITING PROMPTS" if queue else "", queue, "TEXT BOX",
                 (self.draft[:240] or "(empty)"), sent, self.stats_text)
 
-    def send_line(self, pcm16: bytes, pcm48: bytes, label: str, action: str, note: dict) -> tuple[int, dict]:
-        """Send a line for her to speak (a clip or a chat reply): its audio as it is, resampled only."""
+    def send_line(self, pcm16: bytes, pcm48: bytes, label: str, action: str, note: dict,
+                  ack_wait: float = 3.0) -> tuple[int, dict]:
+        """Send a line for her to speak (a clip or a chat reply): its audio as it is, resampled only. ack_wait: how
+        long to wait for the pod's answer (a refusal that comes later still drops the line; see on_pod)."""
         cid = uuid.uuid4().hex[:12]
         seconds = round(len(pcm16) / 2 / MODEL_RATE, 2)
         frames_est = int((seconds + 0.5) * FPS) + 32    # her speaking block, roughly (whole chunks)
@@ -1085,13 +1119,14 @@ class State:
             with self.cv:
                 self.lines.pop(cid, None)
             return 503, {"error": "not connected to the GPU"}
-        ack = self.wait_ack(cid, 3.0)
+        self.recorder.note_line({"text": label, "seconds": seconds, "action": action, "line": True, "client_id": cid,
+                                 **note})
+        ack = self.wait_ack(cid, ack_wait)
         if ack and ack.get("error"):
             with self.cv:
                 self.lines.pop(cid, None)
             return 400, {"error": ack["error"]}
         self.last_sent = {"text": "SAY: " + label, "seconds": round(seconds), "t": time.time()}
-        self.recorder.note_line({"text": label, "seconds": seconds, "action": action, "line": True, **note})
         return 200, {"ok": True, "client_id": cid, "id": ack.get("id") if ack else None, "seconds": seconds}
 
     def status(self) -> dict:
@@ -1109,6 +1144,10 @@ class State:
             "bye": self.bye, "relay_started": self.started, "aired": self.aired_view(),
             "holding": self.holding, "listeners": len(self.listeners),
             "chat": self.chat_view(),
+            # each line still kept: seconds since her first word played, or None while it waits (show.sh's warm-up
+            # line waits on this)
+            "lines": {cid: (round(time.time() - ln["started_at"], 1) if ln.get("started_at") else None)
+                      for cid, ln in list(self.lines.items())},
         }
 
     def chat_view(self) -> dict | None:
@@ -1229,7 +1268,10 @@ class Handler(BaseHTTPRequestHandler):
         if len(pcm16) / 2 / MODEL_RATE > MAX_LINE_S:
             return self._json(400, {"error": f"the line is longer than {MAX_LINE_S:g} s"})
         label = f'game: {moment[:60]} / she says: "{say[:140]}"'
-        code, res = st.send_line(pcm16, pcm48, label, action, {"game": {"audio": rel, "say": say, "moment": moment}})
+        # the commentator doesn't need the pod's answer: on 2026-12-30 waiting for it took the full 3 s every line
+        # (it never came sooner), and a refusal that comes later still drops the line
+        code, res = st.send_line(pcm16, pcm48, label, action, {"game": {"audio": rel, "say": say, "moment": moment}},
+                                 ack_wait=0.3)
         return self._json(code, res)
 
     def _chat(self, body: dict):
@@ -1668,7 +1710,7 @@ $('sound').onclick = async () => {
 """
 
 
-def main() -> int:
+def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--pod", help="user@host of the pod (opens an SSH tunnel)")
     p.add_argument("--ssh-port", type=int, default=22)
@@ -1679,6 +1721,8 @@ def main() -> int:
     p.add_argument("--listen-port", type=int, default=8001)
     p.add_argument("--target-buffer", type=float, default=5.0, help="seconds of video to keep in hand (covers a redo of 2-3 tries)")
     p.add_argument("--max-fps", type=float, default=25.0)
+    p.add_argument("--line-lead", choices=["whole", "rate"], default="whole",
+                   help="before a line: hold until all of it is in hand (whole, default) or enough for the GPU's rate")
     p.add_argument("--max-lead-s", type=float, default=18.0,
                    help="most video to hold back before a line (keep it below live_af.py's --max-buffer-s, 20)")
     p.add_argument("--ffmpeg", default=str(Path.home() / ".local/bin/ffmpeg"))
@@ -1688,6 +1732,11 @@ def main() -> int:
     p.add_argument("--chat-config", default=str(LC.CONFIG), help="persona, rules and voice (inputs/live_chat.json)")
     p.add_argument("--chat-ledger", default=str(LC.LEDGER), help="the paid-call log the budget is counted from")
     p.add_argument("--no-chat", action="store_true", help="no chat box (no OpenRouter or Fish calls)")
+    return p
+
+
+def main() -> int:
+    p = build_parser()
     a = p.parse_args()
     if bool(a.pod) == bool(a.connect):
         p.error("give --pod or --connect")

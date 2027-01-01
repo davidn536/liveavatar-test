@@ -1,0 +1,52 @@
+{"t": 1798794545.36, "kind": "start", "text": "event tap started", "player": "Nova", "got": 1798794545.37}
+{"t": 1798794545.37, "kind": "status", "text": "", "health": null, "food": null, "daytime": 5901.0, "near": {}, "got": 1798794545.37}
+{"t": 1798794547.77, "kind": "presence", "text": "Nova joined the game", "who": "Nova", "got": 1798794547.77}
+{"t": 1798794549.87, "kind": "ingame_chat", "text": "On it \u2014 grabbing some wood first. *collectBlocks type=\"oak_log\" num=8*", "who": "Nova", "got": 1798794549.87}
+{"t": 1798794549.87, "kind": "bot_says", "text": "On it \u2014 grabbing some wood first.", "got": 1798794549.87}
+{"t": 1798794549.87, "kind": "bot_action", "text": "!collectBlocks { type: 'oak_log', num: 8 }", "got": 1798794549.87}
+{"t": 1798794550.38, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 5959.0, "near": {}, "pos": [115.4, 68.0, -343.5], "got": 1798794550.38}
+{"t": 1798794555.39, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6059.0, "near": {}, "pos": [115.4, 65.0, -343.5], "got": 1798794555.39}
+{"t": 1798794560.39, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6159.0, "near": {}, "pos": [114.5, 66.0, -340.5], "got": 1798794560.39}
+{"t": 1798794565.4, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6259.0, "near": {}, "pos": [114.5, 67.0, -340.5], "got": 1798794565.4}
+{"t": 1798794566.98, "kind": "bot_result_start", "text": "Action output:", "command": "collectBlocks", "got": 1798794566.98}
+{"t": 1798794566.98, "kind": "bot_result", "text": "Collected 8 oak_log. Gained 8 oak_log.", "got": 1798794566.98}
+{"t": 1798794568.18, "kind": "bot_says", "text": "Got 8 logs. Making a crafting table and tools.", "got": 1798794568.18}
+{"t": 1798794568.18, "kind": "ingame_chat", "text": "Got 8 logs. Making a crafting table and tools. *craftRecipe recipe_name=\"crafting_table\" num=1*", "who": "Nova", "got": 1798794568.18}
+{"t": 1798794568.18, "kind": "bot_action", "text": "!craftRecipe { recipe_name: 'crafting_table', num: 1 }", "got": 1798794568.18}
+{"t": 1798794568.18, "kind": "bot_result_start", "text": "Action output:", "command": "craftRecipe", "got": 1798794568.18}
+{"t": 1798794568.18, "kind": "bot_result", "text": "Successfully crafted crafting_table, you now have 2 crafting_table.", "got": 1798794568.18}
+{"t": 1798794570.41, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6360.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794570.41}
+{"t": 1798794575.42, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6460.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794575.42}
+{"t": 1798794580.42, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6560.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794580.42}
+{"t": 1798794585.43, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6660.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794585.43}
+{"t": 1798794590.43, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6760.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794590.43}
+{"t": 1798794595.44, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6860.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794595.44}
+{"t": 1798794600.45, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 6960.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794600.45}
+{"t": 1798794605.46, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7061.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794605.46}
+{"t": 1798794610.47, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7161.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794610.47}
+{"t": 1798794615.47, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7261.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794615.47}
+{"t": 1798794620.48, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7361.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794620.48}
+{"t": 1798794625.49, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7461.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794625.49}
+{"t": 1798794630.49, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7561.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794630.49}
+{"t": 1798794635.5, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7661.0, "near": {}, "got": 1798794635.5}
+{"t": 1798794640.51, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7761.0, "near": {}, "pos": [114.5, 68.0, -340.5], "got": 1798794640.51}
+{"t": 1798794640.52, "kind": "ingame_chat", "text": "Picking up item!", "who": "Nova", "got": 1798794640.52}
+{"t": 1798794645.51, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7862.0, "near": {}, "pos": [115.6, 66.0, -345.3], "got": 1798794645.51}
+{"t": 1798794650.52, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 7962.0, "near": {}, "pos": [118.7, 68.9, -341.5], "got": 1798794650.52}
+{"t": 1798794655.52, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8062.0, "near": {}, "pos": [116.5, 66.0, -340.5], "got": 1798794655.52}
+{"t": 1798794660.53, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8162.0, "near": {}, "pos": [116.5, 66.0, -340.5], "got": 1798794660.53}
+{"t": 1798794663.33, "kind": "ingame_chat", "text": "Picking up item!", "who": "Nova", "got": 1798794663.33}
+{"t": 1798794665.54, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8262.0, "near": {}, "pos": [118.4, 66.0, -342.4], "got": 1798794665.54}
+{"t": 1798794670.54, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8362.0, "near": {}, "pos": [118.4, 66.0, -342.4], "got": 1798794670.54}
+{"t": 1798794675.55, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8462.0, "near": {}, "pos": [118.4, 66.0, -342.4], "got": 1798794675.55}
+{"t": 1798794680.56, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8563.0, "near": {}, "pos": [118.4, 66.0, -342.4], "got": 1798794680.56}
+{"t": 1798794685.56, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8663.0, "near": {}, "pos": [118.4, 66.0, -342.4], "got": 1798794685.56}
+{"t": 1798794690.57, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8763.0, "near": {}, "pos": [118.4, 66.0, -342.4], "got": 1798794690.57}
+{"t": 1798794691.84, "kind": "ingame_chat", "text": "Picking up item!", "who": "Nova", "got": 1798794691.84}
+{"t": 1798794695.58, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8863.0, "near": {}, "pos": [113.6, 67.0, -341.3], "got": 1798794695.58}
+{"t": 1798794700.58, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 8963.0, "near": {}, "pos": [113.6, 67.0, -341.3], "got": 1798794700.58}
+{"t": 1798794705.59, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 9063.0, "near": {}, "pos": [113.6, 67.0, -341.3], "got": 1798794705.59}
+{"t": 1798794710.6, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 9163.0, "near": {}, "pos": [113.6, 67.0, -341.3], "got": 1798794710.6}
+{"t": 1798794715.61, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 9263.0, "near": {}, "pos": [113.6, 67.0, -341.3], "got": 1798794715.61}
+{"t": 1798794720.61, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 9364.0, "near": {}, "pos": [113.6, 67.0, -341.3], "got": 1798794720.61}
+{"t": 1798794725.62, "kind": "status", "text": "", "health": 20.0, "food": 18.0, "daytime": 9464.0, "near": {}, "pos": [113.6, 67.0, -341.3], "got": 1798794725.62}

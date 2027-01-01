@@ -73,11 +73,17 @@ def poll(player):
     hostiles = ["zombie", "skeleton", "spider", "creeper", "enderman", "witch", "drowned", "husk"]
     while True:
         try:
-            def num(cmd):
-                m = re.search(r"(-?\d+(?:\.\d+)?)", rcon.command(cmd).split(":")[-1])
+            # each answer must name what was asked: the server shares one RCON answer buffer between connections, so
+            # an answer can come back mixed with the game camera's (camera_follow.py reads 40 times a second since
+            # 2027-01-01)
+            ent = re.escape(player) + r" has the following entity data: "
+
+            def num(cmd, pattern):
+                m = re.search(pattern, rcon.command(cmd))
                 return float(m.group(1)) if m else None
-            st = {"health": num(f"data get entity {player} Health"), "food": num(f"data get entity {player} foodLevel"),
-                  "daytime": num("time query daytime")}
+            st = {"health": num(f"data get entity {player} Health", ent + r"(-?\d+(?:\.\d+)?)[fFdD]?(?![\d.])"),
+                  "food": num(f"data get entity {player} foodLevel", ent + r"(-?\d+)(?![\d.])"),
+                  "daytime": num("time query daytime", r"The time is (\d+)")}
             near = {}
             for h in hostiles:
                 r = rcon.command(f"execute at {player} if entity @e[type=minecraft:{h},distance=..12]")
@@ -85,10 +91,10 @@ def poll(player):
                 if m:
                     near[h] = int(m.group(1))
             st["near"] = near
-            pos = rcon.command(f"data get entity {player} Pos")
-            m = re.findall(r"(-?\d+\.\d+)d", pos)
-            if len(m) == 3:
-                st["pos"] = [round(float(x), 1) for x in m]
+            pos = re.search(ent + r"\[(-?[\d.]+(?:E-?\d+)?)d, (-?[\d.]+(?:E-?\d+)?)d, (-?[\d.]+(?:E-?\d+)?)d\]",
+                            rcon.command(f"data get entity {player} Pos"))
+            if pos:
+                st["pos"] = [round(float(x), 1) for x in pos.groups()]
             emit("status", "", **st)
             if last:
                 if st["health"] is not None and last.get("health") is not None and st["health"] < last["health"] - 0.5:

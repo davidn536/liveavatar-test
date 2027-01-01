@@ -275,6 +275,7 @@ def run_chats(cfg: dict, columns: list[dict], chats: list[dict], out: Path, voic
             continue
         ccfg = column_cfg(cfg, col)
         chat = C.Chat(ccfg, budget, col["model"])
+        chat.brain.ration = False     # a trial sends many chats a minute: keep the model's own action picks
         no_route = errors_in_row = 0
         prev_group = None
         for i, c in enumerate(chats):

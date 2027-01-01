@@ -72,6 +72,24 @@ for k in sys.argv[1].split('.'):
 print(d)" "$1"
 }
 
+warm_up() {  # one short line through her face before the show (and its recording) starts: on 2026-12-30 her mouth
+  # stayed shut through her first line, the first after a long silence. Her greeting clip (David's Fish mp3), then
+  # wait until it has played (at most 2 min)
+  local clip="inputs/uploads/Lionlisa-2026-12-24-00-42-_excited_-Hiii_-Welcome-in_-I_m-so-happy-you_re.mp3" cid ago
+  cid=$(face_post /live/say "{\"clip\": \"$clip\", \"action\": \"\"}" |
+        python3 -I -c "import json,sys; print(json.load(sys.stdin).get('client_id',''))" 2>/dev/null) || cid=""
+  [[ "$cid" =~ ^[0-9a-f]{6,40}$ ]] || { echo "note: her warm-up line didn't go out; starting anyway" >&2; return 0; }
+  echo "her warm-up line is on its way (her greeting, about 4 s; it airs in 20-40 s)"
+  for _ in $(seq 1 60); do
+    ago=$(face_status "lines.$cid")
+    if [[ "$ago" =~ ^[0-9.]+$ ]] && python3 -I -c "import sys; sys.exit(0 if float(sys.argv[1]) > 5 else 1)" "$ago"; then
+      echo "warm-up line said"; return 0
+    fi
+    sleep 2
+  done
+  echo "note: her warm-up line hasn't played after 2 min; starting anyway" >&2
+}
+
 case "${1:-status}" in
   start)
     shift
@@ -93,10 +111,13 @@ case "${1:-status}" in
     if [ "$face" = 1 ]; then   # her face says each line: the face bench must be on (sudo show face start|fake)
       [ "$(face_status link)" = True ] || { echo "her face bench isn't connected: sudo show face start IP PORT first" >&2; exit 1; }
       extra+=(--face http://127.0.0.1:8001)
-      # 12 s of her video in hand (the page's slider, 2-15 s; 5 s by default): on 2026-12-30 two bursts of skip
-      # redos (6 and 10 tries, 9 and 15 s of GPU work) emptied a 5 s lead and froze her twice. A gaming line can
-      # wait a few seconds more (David: raise it if playback pauses).
-      face_post /live/buffer '{"seconds": 12}' >/dev/null || echo "note: couldn't set her video in hand to 12 s" >&2
+      # 8 s of her video in hand (the page's slider, 2-15 s; 5 s by default). On 2026-12-30 it was 12 s, after two
+      # bursts of skip redos (6 and 10 tries, 9 and 15 s of GPU work) emptied a 5 s lead and froze her twice; but
+      # her lines then aired 36 s after the moment. Since 2027-01-01 a line starts only once all of it is in hand
+      # (the relay's --line-lead whole), so a burst can't freeze her mid-sentence, and 8 s cuts the lag (David:
+      # raise it if playback pauses).
+      face_post /live/buffer '{"seconds": 8}' >/dev/null || echo "note: couldn't set her video in hand to 8 s" >&2
+      warm_up
     fi
     if [ "$record" = 1 ]; then
       [ "$face" = 1 ] || { echo "--record goes with --face" >&2; exit 2; }
@@ -133,13 +154,13 @@ case "${1:-status}" in
     echo "she's on for $minutes minutes (gap $gap s); follow: sudo show logs; page: http://10.0.0.55:8090/"
     ;;
   finish)
-    # after a --face --record run (show-run starts this as unit show-finish): her last line airs (the commentator
-    # already waited for the face's delay; this covers the last one), the recording stops and saves, then the phone
+    # after a --face --record run (show-run starts this as unit show-finish): her last line airs (45 s covers her lag,
+    # a median 36 s on 2026-12-30 before the lag fix), the recording stops and saves, then the phone
     # video (stream_video.py: her face on top, the bot's view below) goes into the recording's folder.
     trap camera_off EXIT
     name=$(cat /run/show-recording 2>/dev/null || true)
     [[ "$name" =~ ^live_[0-9_-]+$ ]] || { echo "no recording to finish" >&2; exit 1; }
-    sleep 35
+    sleep 45
     face_post /live/record '{"on": false}' >/dev/null
     for _ in $(seq 1 150); do
       [ "$(face_status recording.on)" = False ] && [ -z "$(face_status recording.saving)" ] && break
@@ -155,10 +176,16 @@ case "${1:-status}" in
     elif [ ! -s "$game/game/frames.jsonl" ]; then
       echo "the run kept no game pictures and no camera recording: $game" >&2; exit 1
     fi
-    # the game panel 30 s behind her: with 12 s of video in hand her lines aired a median 33 s after the moment they
-    # were about (2026-12-30 17:50; 19-23 s with 5 s in hand)
-    # on 2 of the 16 CPU threads: the Beelink rebooted under all-core load (2026-12-30), and the build reached 82-86 C
-    taskset -c 0-1 runuser -u show -- python3 -I $APP/addons/minecraft/stream_video.py "$APP/runs/$name" "$game" --game-delay 30 \
+    # the game panel behind her by her measured lag (the median from game moment to her first word,
+    # addons/minecraft/lag_report.py), so she talks about what's on screen; 30 s when the recording can't tell
+    # (with 12 s of video in hand her lines aired a median 33 s after the moment on 2026-12-30 17:50)
+    delay=$(runuser -u show -- python3 -I $APP/addons/minecraft/lag_report.py "$APP/runs/$name" "$game" --median-total \
+      2>/dev/null) || delay=30
+    echo "the game panel runs ${delay} s behind her (her median lag)"
+    # on 2 of the 16 CPU threads: the Beelink rebooted under all-core load (2026-12-30), and the build reached 82-86 C.
+    # Since 2027-01-01 cool_run.py also pauses it while the CPU is at 80 C or more, until it is back to 70 C
+    taskset -c 0-1 runuser -u show -- python3 -I $APP/addons/minecraft/cool_run.py --pause-at 80 --resume-at 70 -- \
+      python3 -I $APP/addons/minecraft/stream_video.py "$APP/runs/$name" "$game" --game-delay "$delay" \
       "${camopt[@]}" --ffmpeg /usr/bin/ffmpeg
     echo "the stream: http://10.0.0.55:8090/$name/stream_phone.mp4"
     ;;

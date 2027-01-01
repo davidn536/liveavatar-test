@@ -1,0 +1,89 @@
+{
+  "run": "live_2027-01-01_090905",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798794545.1032298,
+  "recorded_to": 1798794770.8083372,
+  "frames": 4056,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "fake",
+  "prompts_sent": [],
+  "prompts_rated": [],
+  "lines_spoken": [
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"On it \u2014 g / she says: \"Finally, some progress. But 'grabbing' wood? What are we, bears?\"",
+      "seconds": 4.7,
+      "action": "She smiles warmly at the camera while she talks, relaxed and friendly.",
+      "line": true,
+      "client_id": "b882df8bcec3",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0909/audio/001.mp3",
+        "say": "Finally, some progress. But 'grabbing' wood? What are we, bears?",
+        "moment": "Your bot (your hands) just said in the game chat: \"On it \u2014 grabbing some wood first.\""
+      },
+      "at_s": 13.0,
+      "sent_wall": 1798794565.451,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794581.118,
+      "aired_s": 23.64
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully crafted crafting / she says: \"Finally, some actual progress. Crafting table and tools, now we're cooking with gas.\"",
+      "seconds": 5.28,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "662db5638176",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0909/audio/002.mp3",
+        "say": "Finally, some actual progress. Crafting table and tools, now we're cooking with gas.",
+        "moment": "Your bot (your hands) reports: Successfully crafted crafting_table, you now have 2 crafting_table. Also just now: Your b"
+      },
+      "at_s": 23.28,
+      "sent_wall": 1798794580.635,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794595.157,
+      "aired_s": 35.16
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"Crafting tables are the building blocks of civilization. And here we are, building nothing.\"",
+      "seconds": 5.9,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "6b4d5c420480",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0909/audio/003.mp3",
+        "say": "Crafting tables are the building blocks of civilization. And here we are, building nothing.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'crafting_table', num: 1 }; health"
+      },
+      "at_s": 64.52,
+      "sent_wall": 1798794633.136,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794652.605,
+      "aired_s": 73.56
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"I swear, the bot's been staring at that crafting table recipe for an hour.\"",
+      "seconds": 4.05,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "63c2ae8d062b",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0909/audio/004.mp3",
+        "say": "I swear, the bot's been staring at that crafting table recipe for an hour.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'crafting_table', num: 1 }; health"
+      },
+      "at_s": 100.12,
+      "sent_wall": 1798794685.705,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794702.129,
+      "aired_s": 110.68
+    }
+  ],
+  "frame_times": "frame_times.json: [frame, wall time] every 25 frames (it played live slower than 25 fps)",
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 162 s, 0 prompt(s) typed live, 4 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}

@@ -212,6 +212,7 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
         # a model on this machine (an open model in llama.cpp's server): no OpenRouter key goes to it
         brain = ShowBrain(ccfg, budget, col["model"], key_path=ROOT / col["key_file"] if col.get("key_file") else None,
                           url=col.get("url"), params=col.get("params"), plain=bool(col.get("plain")))
+        brain.ration = False     # a trial sends many moments a minute: keep the model's own action picks
         picker = (Judge(ccfg, budget, col["picker"], PICK_SCHEMA) if col.get("best_of") else None)
         history: list[dict] = []
         recs = []

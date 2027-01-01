@@ -64,7 +64,7 @@ def main() -> int:
         return 0
     print("the game is in the world" if in_world() else f"the game didn't join in {JOIN_WAIT} s: recording anyway",
           flush=True)
-    time.sleep(3)   # the follow loop (camera-follow) spectates the bot within about 3 s
+    time.sleep(3)   # the follow loop (camera-follow) finds the bot within about 3 s
     global child
     for n in range(PIECES):
         if stop:

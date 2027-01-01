@@ -1618,6 +1618,77 @@ stream), 21 setups, 252 lines, all voiced (Fish free model). The setups and the 
   - Fine-tuning it on our persona would be an LTX derivative under the same license.
   - For an explicit product, the fallback stays a Wan-based model (Apache 2.0).
 
+### Lag fix, laugh limit, warm-up line, heat pauser, smooth camera (2027-01-01, in the box; no GPU; API about $0.002)
+
+David (2027-01-01): "let's do your lag fix and see if it helps at least. If laughing doesn't work well, maybe we take
+it out or use it very sparingly. Keep an eye on when it happens ... I like your idea for 3. For 4, give that a shot
+... I like your camera fix for 5." All five built, tested (every suite ALL PASS, new: `test_camera_follow.py`) and
+rehearsed twice in the box with the stand-in face (4 and 3 min, the real game, bot, camera and commentator).
+
+- **1. Lag.** The 2026-12-30 17:50 stream's 14 lines took a median 36 s from the game moment to her first word:
+  - the commentator held moments while it waited 12 s more for her face (up to 23 s on 6 lines);
+  - the relay waited the full 3 s for the pod's answer on every line (it never came sooner: `id` null in every
+    line);
+  - the director waited for a mannerism to end plus a calm chunk (3-13 s);
+  - 12 s of video in hand became 16-19.5 s before her lines.
+
+  Changes:
+  - The commentator's timers no longer add her face's delay. Lines still air in order, a calm chunk apart.
+  - A line sent during a mannerism starts at the next chunk. She finishes the mannerism while talking, then takes
+    the line's own action. After a mannerism no calm chunk is needed, and after a line one (`calm_after_say`).
+    Typed prompts keep the old rule.
+  - Game lines don't wait for the pod's answer (0.3 s; a late refusal still drops the line).
+  - Video in hand: 8 s (was 12). A line now starts only once all of it is in hand (the relay's `--line-lead whole`,
+    at most 18 s), so a redo burst can't freeze her mid-sentence. While the GPU pauses, idle plays at its last
+    rate instead of full speed.
+  - Each recording now keeps, per line, when it was sent, answered and first heard. `addons/minecraft/lag_report.py
+    REC GAME_RUN` splits the lag into its parts. `show finish` sets the game panel's delay from the measured median
+    (30 s when it can't tell).
+  - Rehearsals (stand-in model, so the GPU's part is not yet measured):
+
+    | Rehearsal | Hand-over | Sent to first word (median) | Moment to first word (median) |
+    |---|---|---|---|
+    | 1 | 0.1 s (was 3.1) | 15.6 s | 17.4 s |
+    | 2 | 0.1 s | 16.0 s | 24.9 s |
+
+    The first lines of a run wait up to 13 s for the commentator's 18 s quiet rule.
+- **2. Laugh.** `scripts/redo_report.py LOGS` gives redo rates by what she was doing, and the bursts. Over the six
+  GPU sessions, spoken lines redid 11.3% of their chunks while laughing, against 3.4% while smiling and 5.2% in
+  calm idle. The two biggest bursts (6 extra tries and a back-up each, 091043) were laugh lines.
+  - Many smaller bursts fall on the same chunk numbers in sessions with the same seed, whatever she was doing
+    (chunks 4-5, 10-11, 25-26, 94-96, 135-136). Those come from the seed's noise, not the prompt.
+  - The laugh no longer leans back ("She chuckles quietly with a wide smile, staying still in her chair and facing
+    the camera"). The brain uses it at most once every 3 minutes (`min_gap_s` 180 in `inputs/live_chat.json`);
+    sooner, she smiles and the reply is flagged `rationed:laugh`. Trials turn this off to keep the model's own
+    picks.
+- **3. Warm-up line.** `show start --face` sends her greeting clip ("Hiii! Welcome in!") and waits until it has
+  played (the relay's status now lists each line's time since it started), then starts the recording. Both
+  rehearsals: "warm-up line said" in 20-40 s.
+- **4. Heat.** `addons/minecraft/cool_run.py` pauses the phone-video build (SIGSTOP on its process group) at 80 C
+  and lets it go on at 70 C.
+  - Rebuilding the 17:50 video took 130 s with 49 s of pauses. Checking once a second, it peaked at 84 C;
+    checking 4 times a second, at 81 C.
+  - At only 7-9% CPU use the chip climbs from 64 to over 80 C within a second of going on, and cools as fast. That
+    points to poor contact with the cooler (David's dry-paste theory) rather than the load.
+  - Show rehearsals: 81 C at most, 55 C on average.
+- **5. Camera.** `camera_follow.py` now defaults to `--mode follow`: a third-person camera 4.5 blocks behind and
+  1.4 above the bot's eyes, looking just over its head, moved 20 times a second by `/tp`.
+  - Its place eases over about 0.5 s. It swings to the bot's other side over about 1.5 s, ignoring head turns
+    under 40 degrees, and follows the walking direction when the bot walks.
+  - It pulls in (3.5, 2.5, 1.6) when the line of sight is blocked. When nothing behind the bot is clear (in a tree,
+    a tunnel, the house) it goes to the bot's eyes and looks where the bot looks, eased. It moves back out only
+    after 1.5 s clear.
+  - Minecraft 1.21.6's locator bar (names and dots at the bottom) is turned off by its display-only game rule.
+    F1 only toggles the display, which made its state unreliable.
+  - `--mode eyes` keeps the old view.
+  - Found on the way: the server shares one RCON answer buffer between connections. An answer was seen mixed with
+    the camera's teleport message. The camera and `events.py` now accept only answers that name what they asked
+    (a position read as health would have made a false "hurt" moment). `events.py` and `rcon.py` are now kept
+    current by `show_box.py install`.
+- **Seen, not changed (personality):** Nemo picked "calm" for all 7 lines of rehearsal 1 (it copies its own recent
+  choices) and 3 of 4 in rehearsal 2. One line came twice word for word ("At least it's crafting. Still no house
+  though."). David asked (2026-12-30) to leave repetition for the personality work.
+
 ### Tracking-sheet row
 
 | Model | Date | GPU | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | RTF (1 GPU) | Peak VRAM | Cost | Pass? |

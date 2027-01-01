@@ -191,7 +191,7 @@ class Show:
 
     def speak(self, text: str, used: list[dict]):
         t_start = time.time()
-        rec = {"t": round(t_start - self.t0, 1), "moment": text,
+        rec = {"t": round(t_start - self.t0, 1), "wall": round(t_start, 3), "moment": text,
                "event_age_s": round(t_start - min(e["got"] for e in used), 1) if used else None,
                "events": [e["kind"] for e in used]}
         grab = None
@@ -229,10 +229,12 @@ class Show:
         with (self.out / "lines.jsonl").open("a") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"{rec['t']:7.1f}s  [{', '.join(rec['events']) or 'quiet'}]  {r['say']}", flush=True)
-        # with her face on, wait for the face to say it (it airs FACE_DELAY s after it is sent) before the next line
-        wait = FACE_DELAY if rec.get("face", {}).get("ok") else 0.0
-        self.last_line_t = time.time() + wait + dur
-        self.next_free = time.time() + wait + dur + self.a.gap
+        # With her face on, the line airs about FACE_DELAY s after it is sent, and every line about that much later,
+        # so the gaps between her lines on screen are the gaps here: the timers count from the line's end as if it
+        # aired now (since 2027-01-01; before, they also waited FACE_DELAY s, which made moments sit up to 23 s and
+        # was the largest part of her lag on 2026-12-30). Her face bench plays lines in order, a calm chunk apart.
+        self.last_line_t = time.time() + dur
+        self.next_free = time.time() + dur + self.a.gap
 
     def record_game(self, stop: threading.Event):
         """Keep the bot's view (the frame grabber's latest.jpg, about 2 a second) with wall times, for the stream

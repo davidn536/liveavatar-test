@@ -1,0 +1,140 @@
+{
+  "run": "live_2027-01-01_090204",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798794124.9916344,
+  "recorded_to": 1798794410.7806425,
+  "frames": 4839,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "fake",
+  "prompts_sent": [],
+  "prompts_rated": [],
+  "lines_spoken": [
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"On it. St / she says: \"Finally. I've been asking for wood for hours.\"",
+      "seconds": 3.03,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "c29323d757b3",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0902/audio/001.mp3",
+        "say": "Finally. I've been asking for wood for hours.",
+        "moment": "Your bot (your hands) just said in the game chat: \"On it. Starting with wood.\""
+      },
+      "at_s": 13.32,
+      "sent_wall": 1798794144.7,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794161.57,
+      "aired_s": 23.24
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Failed to collect oak_log at  / she says: \"Well, that's... efficient? I guess?\"",
+      "seconds": 2.43,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "35ecf3eb7889",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0902/audio/002.mp3",
+        "say": "Well, that's... efficient? I guess?",
+        "moment": "Your bot (your hands) reports: Failed to collect oak_log at (118, 70, -342): Timeout: Took to long to decide path to goa"
+      },
+      "at_s": 23.48,
+      "sent_wall": 1798794161.795,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794176.134,
+      "aired_s": 34.76
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully crafted oak_plan / she says: \"Finally, some progress. Now let's see if it can stay on task.\"",
+      "seconds": 3.97,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "63c78ae962ca",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0902/audio/003.mp3",
+        "say": "Finally, some progress. Now let's see if it can stay on task.",
+        "moment": "Your bot (your hands) reports: Successfully crafted oak_planks, you now have 32 oak_planks. Also just now: Your bot (you"
+      },
+      "at_s": 32.76,
+      "sent_wall": 1798794173.653,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794189.292,
+      "aired_s": 45.0
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"At least it's working on something useful. Still not a house though.\"",
+      "seconds": 4.15,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "cb8679fca651",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0902/audio/004.mp3",
+        "say": "At least it's working on something useful. Still not a house though.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'oak_planks', num: 2 }; health 20 "
+      },
+      "at_s": 70.12,
+      "sent_wall": 1798794225.073,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794241.064,
+      "aired_s": 80.84
+    },
+    {
+      "text": "game: Morning comes; you made it through the night. / she says: \"Well, that's something. Let's hope the bot doesn't nap all day.\"",
+      "seconds": 3.5,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "aa2df23cea95",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0902/audio/005.mp3",
+        "say": "Well, that's something. Let's hope the bot doesn't nap all day.",
+        "moment": "Morning comes; you made it through the night."
+      },
+      "at_s": 86.4,
+      "sent_wall": 1798794246.86,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794262.459,
+      "aired_s": 94.92
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"At least it's crafting. Still no house though.\"",
+      "seconds": 3.08,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "69988e639f4d",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0902/audio/006.mp3",
+        "say": "At least it's crafting. Still no house though.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'oak_planks', num: 2 }; health 20 "
+      },
+      "at_s": 117.56,
+      "sent_wall": 1798794297.567,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794312.461,
+      "aired_s": 128.2
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"At least it's crafting. Still no house though.\"",
+      "seconds": 3.19,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "58388cb5252d",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0902/audio/007.mp3",
+        "say": "At least it's crafting. Still no house though.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'oak_planks', num: 2 }; health 20 "
+      },
+      "at_s": 155.72,
+      "sent_wall": 1798794347.176,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798794363.656,
+      "aired_s": 164.04
+    }
+  ],
+  "frame_times": "frame_times.json: [frame, wall time] every 25 frames (it played live slower than 25 fps)",
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 194 s, 0 prompt(s) typed live, 7 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}

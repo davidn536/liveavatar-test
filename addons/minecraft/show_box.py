@@ -68,6 +68,7 @@ FILES = [  # only these go to the box: never the screenshots in inputs/uploads (
     "inputs/funny_trials/local_no_key.txt", "inputs/s8_prompts.json", "inputs/persona_lora/nova_v1.json",
     "addons/minecraft/brain_relay.py", "addons/minecraft/bot_brain.json", "addons/minecraft/commentator.py",
     "addons/minecraft/show_pages.py", "addons/minecraft/show_box.py", "addons/minecraft/stream_video.py",
+    "addons/minecraft/lag_report.py", "addons/minecraft/cool_run.py", "scripts/redo_report.py",
     "dev/tests/test_commentator.py", "dev/tests/test_brain_relay.py", "dev/tests/test_show_pages.py",
     "dev/tests/test_stream_video.py",
 ]
@@ -89,7 +90,9 @@ UNITS = ["show-guard.service", "show-relay.service", "show-pages.service", "mind
 ENABLED = ["show-guard.service", "show-relay.service", "show-pages.service",
            "temp-log.service"]  # the others start only with `show start`
 # Other scripts that run from outside the app folder: (file in box/, where it goes, owner, mode).
-BOX_FILES = [("temp_log.py", "/srv/show/temp_log.py", "root", "755")]
+BOX_FILES = [("temp_log.py", "/srv/show/temp_log.py", "root", "755"),
+             # the show's event tap and its RCON helper (first put there by setup_box.sh; kept current since 2027-01-01)
+             ("events.py", "/srv/show/events.py", "root", "755"), ("rcon.py", "/srv/show/rcon.py", "root", "755")]
 # The game camera (2026-12-30): its scripts, where they go in the box, and their owner and mode. The instance's own
 # files (camera/instance.cfg, mmc-pack.json, options.txt) are set up once by setup_box.sh: the game rewrites them.
 CAMERA = [("camctl", "/usr/local/bin/camctl", "root", "755"), ("camera-game", "/usr/local/bin/camera-game", "root", "755"),

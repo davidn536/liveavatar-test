@@ -451,6 +451,21 @@ class Brain:
         self.key_path = Path(key_path or self.b.get("key_file") or OPENROUTER_KEY).expanduser()
         self.url = checked_url(url or self.b.get("url") or OPENROUTER_URL, OPENROUTER_URL)
         self.actions = cfg["actions"]
+        # an action with "min_gap_s" (the laugh, since 2027-01-01: it set off most of the skip redos) is used at most
+        # that often; sooner, its "instead" action (default calm) goes out and the reply is flagged. Trials that send
+        # many messages in a minute turn this off to see the model's own picks
+        self.ration = True
+        self.last_used: dict[str, float] = {}
+
+    def ration_action(self, action: str, flags: list[str], now: float | None = None) -> str:
+        now = time.time() if now is None else now
+        a = self.actions.get(action) or {}
+        gap = a.get("min_gap_s")
+        if self.ration and gap and now - self.last_used.get(action, -1e12) < float(gap):
+            flags.append(f"rationed:{action}")
+            action = a.get("instead") if a.get("instead") in self.actions else "calm"
+        self.last_used[action] = now
+        return action
 
     def system_prompt(self) -> str:
         p = self.cfg["persona"]
@@ -594,6 +609,7 @@ class Brain:
                                           question=text)
         if self.plain:
             flags.append("plain")
+        action = self.ration_action(action, flags)
         content = raw
         return {"name": name, "text": text, "say": say, "action": action, "action_text": self.actions[action]["text"],
                 "model": self.model, "provider": j.get("provider"), "usd": round(cost, 8), "seconds": round(secs, 2),
