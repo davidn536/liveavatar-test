@@ -1605,6 +1605,9 @@ stream), 21 setups, 252 lines, all voiced (Fish free model). The setups and the 
   persona scored 0.96 over 24 lines against 0.49 over 35 with the live persona, so the prompt mattered more than the
   model. Round 2's winner setup fell from 0.94 to 0.42. Short lines scored best (8 words or fewer: 0.97). Vague and
   log-worded moments got no funny lines. Details: `personality.md`, "Your round-3 ratings".
+- **Live since 2027-01-01:** Nemo 12B (OpenRouter `mistralai/mistral-nemo`, T 0.8, top_p 0.95, top_k 40, min_p 0.05)
+  with the natural persona and examples, for chat and the Minecraft show. 4 real calls in the box: 0.36-0.44 s,
+  about $0.00006 a line, no flags.
 
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.

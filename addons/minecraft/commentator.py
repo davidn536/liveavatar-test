@@ -9,8 +9,8 @@ reaches the same two over ssh beelink-box.
 
 It reads game events from the box (sudo python3 -I /srv/show/events.py), picks what is worth a
 line (a small director: deaths and damage first, then creepers, achievements, nightfall, the bot's successes and
-failures, what the bot says; a quiet line when nothing happens), writes her line with her brain (the funny trial's
-persona and the live safety rules, through live_chat's checks) and voices it (Fish, free model). Everything lands in
+failures, what the bot says; a quiet line when nothing happens), writes her line with her live brain (her persona and
+model from inputs/live_chat.json, the rules from inputs/safety_rules.json, through live_chat's checks) and voices it (Fish, free model). Everything lands in
 runs/minecraft_dryrun_DATE/: events.jsonl, lines.jsonl, audio/, frames/ and index.html, a timeline to read and
 listen to. frames/ holds what the bot saw as she picked each moment (the box's /srv/show/frames/latest.jpg, written by
 frame_grabber.mjs; skipped when that picture is more than 12 s old or the grabber isn't running).
@@ -39,7 +39,6 @@ import funny_trial as F  # noqa: E402
 import live_chat as C  # noqa: E402
 from chat_trial import audio_seconds  # noqa: E402
 
-PERSONA_PLAN = ROOT / "inputs" / "funny_trials" / "round1.json"
 EVENTS = "/srv/show/events.py"
 FRAME = Path("/srv/show/frames/latest.jpg")
 IN_BOX = Path(EVENTS).exists()  # running inside the Beelink box: no ssh needed
@@ -106,8 +105,7 @@ def classify(e: dict) -> dict | None:
 class Show:
     def __init__(self, a):
         self.a = a
-        plan = F.load_plan(PERSONA_PLAN)
-        self.cfg = F.trial_cfg(plan)
+        self.cfg = C.load_config()   # her live persona, examples, model and rules (since 2027-01-01; round 1's before)
         self.budget = C.Budget(cap_usd=float(self.cfg.get("budget_usd", 5.0)), purpose="commentary")
         self.brain = F.ShowBrain(self.cfg, self.budget, a.model)
         self.voice = None if a.no_voice else C.Voice(self.cfg, self.budget)
@@ -342,7 +340,7 @@ border-radius:10px;padding:8px 12px;margin:8px 0}} .t{{color:#ffd479;display:inl
 img{{max-width:100%;height:auto;border-radius:6px;margin-top:6px}}</style></head><body>
 <h1>Minecraft dry run: the bot plays, she commentates</h1>
 <p>{mins:.0f} minutes on the private test world (Beelink box). The bot is Mindcraft
-({html.escape(self.a.bot_model)}); her lines come from {html.escape(self.a.model)} with the funny trial's persona and the
+({html.escape(self.a.bot_model)}); her lines come from {html.escape(self.brain.model)} with her live persona and the
 live safety rules, voiced by Fish (Lionlisa, testing only). {face} Grey lines are game events; the boxes are what she said, with what the bot saw when
 she picked the moment (its plain built-in view, not the real game picture).</p>
 {''.join(rows)}
@@ -353,7 +351,7 @@ she picked the moment (its plain built-in view, not the real game picture).</p>
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--minutes", type=float, default=15)
-    ap.add_argument("--model", default="deepseek/deepseek-v4.1-flash-1017")
+    ap.add_argument("--model", help="her brain model (default: brain.default_model in inputs/live_chat.json)")
     ap.add_argument("--bot-model", default="deepseek/deepseek-v4.1-flash-1017", help="for the page only")
     ap.add_argument("--player", default="Nova")
     ap.add_argument("--no-voice", action="store_true")

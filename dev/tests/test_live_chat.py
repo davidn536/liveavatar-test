@@ -323,8 +323,19 @@ def test_brain(fake: Fake, scratch: Path):
     chat.answer("retro_dave", "which level is best?")
     body2 = json.loads(fake.or_requests()[-1]["body"])
     roles = [m["role"] for m in body2["messages"]]
-    check("3h follow-ups carry the last turn", roles == ["system", "user", "assistant", "user"]
-          and json.loads(body2["messages"][2]["content"])["say"].startswith("Katamari"), str(roles))
+    ex = cfg["examples"]
+    check("3h follow-ups carry the last turn, after her example lines",
+          roles == ["system"] + ["user", "assistant"] * (len(ex) + 1) + ["user"]
+          and json.loads(body2["messages"][-2]["content"])["say"].startswith("Katamari"), str(roles))
+    check("3h2 her example lines go first, in order, as earlier turns (a game one framed as a game moment)",
+          len(ex) >= 1 and all(json.loads(body2["messages"][2 + 2 * i]["content"])["say"] == e["say"]
+                               for i, e in enumerate(ex))
+          and all(("Moment in your Minecraft game" in body2["messages"][1 + 2 * i]["content"]) == (e.get("kind") == "game")
+                  for i, e in enumerate(ex)), f"{len(ex)} examples")
+    gm = chat.brain.messages(C.GAME, "A pig stares at you.", [])
+    check("3h3 a game moment from code is framed as one; a viewer named like it is not",
+          gm[-1]["content"].startswith("Moment in your Minecraft game")
+          and C.clean_viewer(C.GAME, "hi")[0] == "viewer" and C.clean_viewer("__GAME__", "hi")[0] == "viewer")
     fish = fake.fish_requests()[-1]
     fb = json.loads(fish["body"])
     check("3i Fish request: voice id, model header, key, text as written",

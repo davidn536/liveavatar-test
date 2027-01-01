@@ -36,6 +36,10 @@ Every line with its model and his rating: http://10.0.0.55:8090/funny_trial_roun
 | 17-18 | I: Sonnet 5.6 + natural persona; S: Mag Mell 12B | | 0.25 |
 | 19-21 | A: Aion 3.5 Mini; Q: Dans PersonalityEngine 12B; E: Amuse Glummer 30B | | 0.17 |
 
+**Switched live 2027-01-01** (David: "switch her live brain to the natural persona on Nemo. its not perfect but let's
+continue"). She now uses setup R: Nemo via OpenRouter, the natural persona with its 8 examples, in JSON so she still
+picks an action, with round 3's game-moment rule and 16 turns of memory. It runs for chat and for the Minecraft show.
+
 **What the ratings say (my reading):**
 1. **The prompt mattered more than the model.** On the same Nemo, the natural persona with examples (M and R, 24
    lines) scored 0.96 together; the live persona (L, B, K, 35 lines) scored 0.49. This is the clearest result in

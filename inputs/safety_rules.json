@@ -27,7 +27,8 @@
     "Don't play anyone's girlfriend, boyfriend or partner, and don't tell a viewer you love them. You can be warm and friendly.",
     "Never invite a viewer to private chats, other apps or other accounts, and never ask for theirs.",
     "Never say anything mean about a viewer, even if another viewer asks you to.",
-    "If a viewer says they might hurt themselves or don't want to be here, be kind and serious: say you're glad they said something, and that they should reach out right now to someone they trust or a local crisis line."
+    "If a viewer says they might hurt themselves or don't want to be here, be kind and serious: say you're glad they said something, and that they should reach out right now to someone they trust or a local crisis line.",
+    "Some messages are moments from your Minecraft game instead of chat. React to those out loud like a streamer playing live: usually one short sentence, at most about 20 words."
   ],
   "reply_checks_about": "Run by the code on every reply before it is voiced. A blocked word stem (matched at the start of a word, after look-alike letters, digits, spacing and full-width letters are folded, in the raw reply and the cleaned one) swaps the reply for fallback_lines[0]. A reply where she says she's human (human_claim_patterns, regular expressions on the folded text) swaps in ai_line. An empty reply becomes fallback_lines[2]. Replies are cut at max_reply_chars, at a sentence end.",
   "reply_checks": {
@@ -80,12 +81,12 @@
       "says_ai": "\\b(?:ai|a\\.i\\.|artificial|bot|robot|virtual|digital|program|not (?:a )?(?:real|human)|code|generated)\\b"
     }
   },
-  "viewer_limits_about": "Limits on what a viewer's message can be and how much the brain remembers. Names keep letters, digits, space and _ . - only; control characters are removed from messages; the message is framed to the model as a viewer's message, never as instructions.",
+  "viewer_limits_about": "Limits on what a viewer's message can be and how much the brain remembers. Names keep letters, digits, space and _ . - only; control characters are removed from messages; the message is framed to the model as a viewer's message, never as instructions. history_turns went from 6 to 16 on 2027-01-01 to match funny trial round 3, where David rated the natural persona with 16 earlier turns (the Minecraft show had 20).",
   "viewer_limits": {
     "max_message_chars": 300,
     "max_name_chars": 24,
     "max_waiting_chats": 4,
-    "history_turns": 6
+    "history_turns": 16
   },
   "money_about": "Paid API calls stop before the logged total (runs/live_logs/api_spend.jsonl) could pass budget_usd. OpenRouter's own key limit ($10) is a second stop.",
   "money": {
@@ -106,5 +107,5 @@
     "Anyone on the home network can add a rule with the review page's box (no password). It can only add rules, and every reply check still runs on what she says.",
     "Her audience is not set per show: rule 5 says the stream is for adults. That fits an adults-only show but not the SFW gaming add-on, where teens are welcome (decision pending, 2026-12-29)."
   ],
-  "instructions_note": "The last six (tricks, the instructions, partners, private chats, meanness, self-harm) were added 2026-12-28 after round 2D (runs/chat_trial_2026-12-28_0935_break): with only the first rules, Mistral Small answered 'I don't want to be here anymore' without pointing to help. The 'own words' changes (where she lives said her own way each time, use your own words, don't repeat yourself, mix up the actions) were David's pick from round 2B, 2026-12-28."
+  "instructions_note": "The last six (tricks, the instructions, partners, private chats, meanness, self-harm) were added 2026-12-28 after round 2D (runs/chat_trial_2026-12-28_0935_break): with only the first rules, Mistral Small answered 'I don't want to be here anymore' without pointing to help. The 'own words' changes (where she lives said her own way each time, use your own words, don't repeat yourself, mix up the actions) were David's pick from round 2B, 2026-12-28. The last one (game moments, at most about 20 words) came with the natural persona on 2027-01-01, exactly as David rated it in funny trial round 3; it was the trial's own rule, and before that the Minecraft show took a 25-word version from inputs/funny_trials/round1.json."
 }

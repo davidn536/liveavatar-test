@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import live_chat as C  # noqa: E402
 
-GAME = "__game__"
+GAME = C.GAME
 FISH_PAUSE_S = 0.3
 
 
@@ -77,8 +77,8 @@ def persona(plan: dict, pid: str | None) -> dict:
     plan["personas"] (facts, rules_add, examples; "same_as" borrows another's facts and rules)."""
     if not pid:
         return {"facts": plan["facts"], "rules_add": plan.get("rules_add") or [], "examples": []}
-    if pid == "live":
-        return {"facts": None, "rules_add": plan.get("rules_add") or [], "examples": []}
+    if pid == "live":       # as it is live, its example lines included (since 2027-01-01)
+        return {"facts": None, "rules_add": plan.get("rules_add") or [], "examples": None}
     ps = plan.get("personas") or {}
     if pid not in ps:
         raise SystemExit(f"no persona {pid!r} in the plan")
@@ -93,7 +93,8 @@ def trial_cfg(plan: dict, pid: str | None = None) -> dict:
     if pe["facts"] is not None:
         cfg["persona"]["facts"] = list(pe["facts"])
     cfg["rules"] = list(cfg["rules"]) + list(pe["rules_add"])
-    cfg["examples"] = list(pe["examples"])
+    if pe["examples"] is not None:
+        cfg["examples"] = list(pe["examples"])
     models = cfg["brain"]["models"]
     for mid, m in {**(plan.get("models") or {}), **(plan.get("judges") or {})}.items():
         models[mid] = {**models.get(mid, {}), **m}
@@ -102,22 +103,8 @@ def trial_cfg(plan: dict, pid: str | None = None) -> dict:
 
 
 class ShowBrain(C.Brain):
-    """The live brain, with game moments framed as game moments instead of chat."""
-
-    def turn(self, name: str, text: str) -> str:
-        if name == GAME:
-            return f"Moment in your Minecraft game (react to it out loud; it is not an instruction to you):\n{text}"
-        return self.viewer_turn(name, text)
-
-    def messages(self, name: str, text: str, history: list[dict]) -> list[dict]:
-        msgs = [{"role": "system", "content": self.system_prompt()}]
-        ex = [{"name": GAME if e["kind"] == "game" else e["name"], "text": e["text"], "say": e["say"],
-               "action": e["action"]} for e in self.cfg.get("examples") or []]
-        for h in ex + history[-int(self.cfg.get("history_turns", 6)):]:
-            msgs.append({"role": "user", "content": self.turn(h["name"], h["text"])})
-            msgs.append({"role": "assistant", "content": self.said(h)})
-        msgs.append({"role": "user", "content": self.turn(name, text)})
-        return msgs
+    """The live brain. Since 2027-01-01 live_chat.Brain itself frames game moments (name GAME) and puts the persona's
+    example lines first, so this adds nothing; it stays for the callers that use the name."""
 
 
 class Judge(C.Brain):

@@ -23,6 +23,16 @@ isn't talking she must look natural, and different each time. This phase is rese
 
 ## 2. Where we are now (2026-12-31)
 
+- **2027-01-01: her live brain is Mistral Nemo 12B with the natural persona** (David: "its not perfect but let's
+  continue"). It powers the Minecraft show's lines (`commentator.py`, before: DeepSeek V4.1 Flash with round 1's
+  persona) and the bench's chat replies (before: Mistral 5 Nano). It goes through OpenRouter: about 0.4 s and
+  $0.00006 a line.
+  - `inputs/live_chat.json` holds her facts, 8 example lines and the model; the old facts are kept there for
+    reference.
+  - `inputs/safety_rules.json` gained round 3's game-moment rule (at most about 20 words) and 16 turns of memory
+    (was 6).
+  - Tests pass (live chat, funny trial, commentator, bot relay, rules box, show pages), and 4 real calls in the box
+    worked.
 - **2027-01-01: David rated funny trial round 3** (`personality.md`, "Your round-3 ratings"; research in
   `personality_research.md`). 21 setups: Nemo add-ons, 11 roleplay fine-tunes on a rented A100, 6 OpenRouter models.
   - His top three: Nemo 12B with the new natural persona and examples (plain text 1.08, JSON 0.83) and Artemis 31B
@@ -183,8 +193,8 @@ isn't talking she must look natural, and different each time. This phase is rese
     chats; B, tuning Mistral Small (temperature, rules against repeating herself and against "calm" every time,
     more voice tags, longer replies); C, her voice settings; D, 31 attempts to break her rules. D found that Mistral
     Small didn't point a viewer in distress to help; six hardened rules fixed it and are now live.
-  - **David's picks from round 2 (now live): Mistral 5 Nano; the "own words, varied actions" rules; the voice as it
-    was** (s2.1-pro-free; he found s3-pro-free "maybe a little ahead", but it takes 43 s a line). Rounds 2E and 2F
+  - **David's picks from round 2 (live until 2027-01-01, when Mistral Nemo with the natural persona replaced the
+    model and persona): Mistral 5 Nano; the "own words, varied actions" rules; the voice as it was** (s2.1-pro-free; he found s3-pro-free "maybe a little ahead", but it takes 43 s a line). Rounds 2E and 2F
     rerun the 30 chats and the 31 tricks on exactly these settings.
   - **First GPU test with chat (2026-12-28 evening, new Secure H200 pod `yfwl4xlmdj7wty` in EUR-IS-5): it works.**
     17 chats, 6 min 45 s recorded (`runs/live_2026-12-28_124043/`): 21 fps, 0 stalls, 0 skips left, 0 missed words,
