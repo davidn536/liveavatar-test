@@ -39,7 +39,8 @@ def action_names() -> dict[str, str]:
         for k, v in acts.items():
             for field, val in (v.items() if isinstance(v, dict) else []):
                 if field.startswith("text") and isinstance(val, str):
-                    names[val] = prefix + k
+                    # her calm looks (since 2027-01-01) are not mannerisms
+                    names[val] = ("calm look:" if prefix and k.startswith("calm") else prefix) + k
     return names
 
 

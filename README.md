@@ -23,6 +23,18 @@ isn't talking she must look natural, and different each time. This phase is rese
 
 ## 2. Where we are now (2027-01-01)
 
+- **2027-01-01, later: two GPU streams and a second round of fixes (`results.md`, "Two GPU streams with the
+  fixes...").** The lag fix works on the GPU (a median 20-25 s from game moment to her voice; 36 s before).
+  Fixes after David watched stream 1, all in stream 2 (`live_2027-01-01_103120`):
+  - five calm looks instead of a constant smile, plus new idle expressions;
+  - a stricter skip check: small jumps went from 10 to 4 in 8 minutes;
+  - the game beside her on the live page (20 s behind);
+  - night vision for the game camera (night stays night);
+  - side and overhead camera places;
+  - the bot always gets a goal, and a watchdog repeats it if the bot stands still.
+
+  Next: David's verdict on stream 2 and ratings for the new idle looks. Voice-start jumps that redos can't fix
+  remain (idea: fade in each clip's first 0.1-0.2 s).
 - **2027-01-01: five fixes from the last GPU stream, built and rehearsed (stand-in face, no GPU; `results.md`, "Lag
   fix, laugh limit, warm-up line, heat pauser, smooth camera"):**
   - Lag: lines no longer wait for a mannerism, for the face's delay or for the pod's answer. There is 8 s of video

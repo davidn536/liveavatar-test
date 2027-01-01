@@ -1689,6 +1689,77 @@ rehearsed twice in the box with the stand-in face (4 and 3 min, the real game, b
   choices) and 3 of 4 in rehearsal 2. One line came twice word for word ("At least it's crafting. Still no house
   though."). David asked (2026-12-30) to leave repetition for the personality work.
 
+### Two GPU streams with the fixes, then idle variety, a stricter skip check, the game on the live page, night vision and a bot watchdog (2027-01-01; H200 `yfwl4xlmdj7wty`; balance $24.83 -> $20.82 with storage)
+
+**Stream 1** (`live_2027-01-01_093644`, 09:27:57-09:46:30 UTC, David watching; he pressed Stop at 7.8 min):
+- The lag fix works on the GPU: a median **20.5 s** from game moment to her first word (36 s on 2026-12-30), the
+  hand-over 0.4 s (was 3.1 s), the pod's answer 0.7 s. 21 fps made, 22 played, 0 stalls, 12 redos, 0 left.
+- Warm-up line: played before recording. Heat: phone video 138 s with 68 s of pauses, peak 82 C.
+- David's ratings from the live page: shocked face and head turn Good; hands above head and sad face Acceptable;
+  fake cry Bad.
+- **Problems:**
+  - "I don't see any gameplay": the live page showed only her (the game was on the status page). The game was
+    black at night and the camera often sat in leaves or the dark house.
+  - The bot stopped thinking 40 s after joining (started without a goal) and stood still for 4 minutes. She said
+    "Just crafting away, no excitement here." four times. A goal got it going again.
+  - All 21 of her lines used the calm action, and she smiles in calm: David, "We should not have her constantly
+    smiling. It looks a little fake after awhile."
+  - Skips: David "saw a couple". The bench's check (a jump of 6 or more) found none.
+    - A scan of the recording with the stricter Session 9 rule found 10 small one-frame jumps (3-5.6) in 7.8 min.
+      7 of them fall exactly on the frame where her voice starts: her mouth opens and her head shifts at once.
+    - 2026-12-30's stream has the same rate (6 of 26 voice starts against 6 of 29), so the lag changes didn't
+      cause them.
+    - The relay plays every frame in order (none dropped), so the model makes them.
+
+**Fixes (built, tested, rehearsed with the stand-in):**
+- **Idle variety.**
+  - `inputs/s8_prompts.json` `idle_sets.CALM` holds five calm looks: watching her screen (neutral), resting face,
+    concentrating, curious, and the old soft smile. Each calm stretch after a mannerism takes the next one,
+    shuffled, never the same twice running.
+  - A line whose action is calm keeps the look she is in (`Director.line_action`).
+  - New idle mannerisms from his ratings: think_up (look up at the ceiling), surprised, pout.
+  - All 26 idle prompts (silent and talking) are encoded up front.
+- **Skip check.** `live_af.py --redo-min-change`, default **3.5** (was a fixed 6). At 3.5 the pod flags the same
+  ~10 spots per 8 min the stricter scan found.
+- **Game on the live page.**
+  - The relay's new `--side-view PATH --side-label --side-delay-s` shows a picture beside her, fetched twice a
+    second and shown N s late, with a slider on the page.
+  - The show passes the game camera (`/frame.jpg`), 20 s behind to match her lag. It's generic: the core knows
+    nothing about games.
+- **Camera.**
+  - Night vision for the camera's own player, renewed every 30 s. The sky still shows night (stars, moon) and the
+    world's time is untouched (David: "don't do permanent daytime for now, I need to see what night looks
+    like"). `sudo show camera night natural|vision` switches it.
+  - When nothing behind the bot is clear, it now tries the bot's sides (70 and 130 degrees round), in front, and
+    above before going to its eyes.
+- **Bot watchdog.** `show start` always gives a goal (default "build a small wooden house near here, then keep
+  improving it"). `addons/minecraft/box/bot_watch.py` (unit `bot-watch`, user mindcraft) gives it again when the
+  bot has neither moved 1.5 blocks nor said or done anything for 75 s, at most every 120 s.
+- Tests: `test_live_voice.py` 1n2, 1n6-1n8, 5k4; `test_camera_follow.py` 3e, 4e-4h; new `test_bot_watch.py` (ALL
+  PASS, also in the box with node). Rehearsal `live_2027-01-01_101556`: night vision on, side views used, goal
+  given, lag 21.3 s.
+
+**Stream 2** (`live_2027-01-01_103120`, 10:23:36-10:44:30 UTC, the fixes live, David asleep):
+- **Skips:** the bench's rule found 1 (92.6 s, 7.1: a voice start that survived 3 tries and a back-up). The
+  stricter scan found 3 more, all under 3.5, two barely visible: 10 small jumps in stream 1 against 4 here, in 8.5
+  min.
+- Redos: 6.6% of pieces (stream 1: 4.2%), 40 extra tries, 2 back-ups, 1 left. Still 0 stalls at 19.5-21 fps made.
+  VRAM 69.0 GiB peak with 26 prompts pinned.
+- Lag: median 25.3 s (brain 1.3, hand-over 0.4, pod answer 0.6, sent to first word 14.4 s; the rest is the
+  commentator's pick and quiet rule).
+- Calm looks: curious 54 pieces, smile 52, resting 48, concentrating 44, watching 43. 30 of her 31 lines were
+  calm, so they took the current look. Her face in stills: neutral, thoughtful, talking happily.
+- Camera: in 3 of 4 stills of the phone video the game shows the bot from behind or the side. One is dark: at
+  the bot's eyes inside a tree canopy.
+- The bot worked on its house all show; the watchdog never had to act.
+- Heat: phone video 211 s with 102 s of pauses, peak 82 C.
+- **Still open:**
+  - Voice-start jumps that redos can't fix (1 in this stream). An idea not tried: fade in the first 0.1-0.2 s of
+    each clip so the audio doesn't switch from silence to speech within one latent.
+  - The camera inside canopies.
+  - Her brain picks calm for nearly every line (the personality work).
+  - Ratings for the new idle looks and mannerisms: David to watch.
+
 ### Tracking-sheet row
 
 | Model | Date | GPU | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | RTF (1 GPU) | Peak VRAM | Cost | Pass? |

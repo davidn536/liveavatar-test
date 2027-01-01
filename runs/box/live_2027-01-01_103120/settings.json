@@ -1,0 +1,548 @@
+{
+  "run": "live_2027-01-01_103120",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798799480.1783128,
+  "recorded_to": 1798800135.2623644,
+  "frames": 12710,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "real",
+  "prompts_sent": [],
+  "prompts_rated": [],
+  "lines_spoken": [
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"Still at  / she says: \"Oh great, now we're being dramatic. Let's find some food.\"",
+      "seconds": 3.32,
+      "action": "She lowers her eyes and looks down at her screen below the camera, clearly reading, then lifts her eyes back to the camera.",
+      "line": true,
+      "client_id": "21c7f837a95b",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/001.mp3",
+        "say": "Oh great, now we're being dramatic. Let's find some food.",
+        "moment": "Your bot (your hands) just said in the game chat: \"Still at 2 health. I need food and to get out of the skeleton's range"
+      },
+      "at_s": 25.48,
+      "sent_wall": 1798799511.673,
+      "ack_after_s": 0.84,
+      "aired_wall": 1798799525.151,
+      "aired_s": 35.92
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"Health no / she says: \"Okay, health's ticking up. Let's check those stats.\"",
+      "seconds": 4.1,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "ec0ecef05da1",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/002.mp3",
+        "say": "Okay, health's ticking up. Let's check those stats.",
+        "moment": "Your bot (your hands) just said in the game chat: \"Health not regening yet, hunger's full though so it should tick up. L"
+      },
+      "at_s": 44.6,
+      "sent_wall": 1798799535.638,
+      "ack_after_s": 0.63,
+      "aired_wall": 1798799549.636,
+      "aired_s": 53.84
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"Recoverin / she says: \"Okay, let's check those stats. Here's hoping we're not still in skeleton range.\"",
+      "seconds": 4.52,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "4830d608fb75",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/003.mp3",
+        "say": "Okay, let's check those stats. Here's hoping we're not still in skeleton range.",
+        "moment": "Your bot (your hands) just said in the game chat: \"Recovering. Let me wait a bit more to get to a safer health level.\" A"
+      },
+      "at_s": 63.72,
+      "sent_wall": 1798799560.226,
+      "ack_after_s": 0.79,
+      "aired_wall": 1798799579.121,
+      "aired_s": 75.6
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"On the su / she says: \"Oh, now we're spelunking? Let's get back to building that house.\"",
+      "seconds": 3.55,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "90eb881583b0",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/004.mp3",
+        "say": "Oh, now we're spelunking? Let's get back to building that house.",
+        "moment": "Your bot (your hands) just said in the game chat: \"On the surface now. Gathering oak logs for the house.\" Also just now:"
+      },
+      "at_s": 81.44,
+      "sent_wall": 1798799585.115,
+      "ack_after_s": 0.59,
+      "aired_wall": 1798799606.315,
+      "aired_s": 92.24
+    },
+    {
+      "text": "game: Morning comes; you made it through the night. / she says: \"Well, that's one night survived. Let's get back to building.\"",
+      "seconds": 3.92,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "5e4fe78159eb",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/005.mp3",
+        "say": "Well, that's one night survived. Let's get back to building.",
+        "moment": "Morning comes; you made it through the night."
+      },
+      "at_s": 90.44,
+      "sent_wall": 1798799601.968,
+      "ack_after_s": 0.78,
+      "aired_wall": 1798799614.546,
+      "aired_s": 99.92
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Collected 12 oak_log. Gained  / she says: \"Look at that, we're logging like a champ.\"",
+      "seconds": 2.01,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "a0d3b39115fa",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/006.mp3",
+        "say": "Look at that, we're logging like a champ.",
+        "moment": "Your bot (your hands) reports: Collected 12 oak_log. Gained 6 leaf_litter, 1 oak_sapling, 12 oak_log."
+      },
+      "at_s": 115.68,
+      "sent_wall": 1798799632.802,
+      "ack_after_s": 0.61,
+      "aired_wall": 1798799646.248,
+      "aired_s": 125.52
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully crafted oak_plan / she says: \"Okay, let's get this house built.\"",
+      "seconds": 2.01,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "4c0fa2126397",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/007.mp3",
+        "say": "Okay, let's get this house built.",
+        "moment": "Your bot (your hands) reports: Successfully crafted oak_planks, you now have 56 oak_planks. Also just now: Your bot (you"
+      },
+      "at_s": 125.12,
+      "sent_wall": 1798799645.715,
+      "ack_after_s": 0.59,
+      "aired_wall": 1798799660.912,
+      "aired_s": 135.76
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Failed to place oak_planks at / she says: \"Oh, we're too far away. Let's move in closer.\"",
+      "seconds": 2.48,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "79ff643c2a59",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/008.mp3",
+        "say": "Oh, we're too far away. Let's move in closer.",
+        "moment": "Your bot (your hands) reports: Failed to place oak_planks at (99, 66, -328): Server refused to place oak_planks at (99, "
+      },
+      "at_s": 133.6,
+      "sent_wall": 1798799657.638,
+      "ack_after_s": 0.74,
+      "aired_wall": 1798799671.906,
+      "aired_s": 143.44
+    },
+    {
+      "text": "game: Monsters nearby: skeleton within 12 blocks. Also just now: Y / she says: \"Oh great, skeletons. And we're building the floor where we're standing? Sure.\"",
+      "seconds": 5.36,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "014b4d9c5f72",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/009.mp3",
+        "say": "Oh great, skeletons. And we're building the floor where we're standing? Sure.",
+        "moment": "Monsters nearby: skeleton within 12 blocks. Also just now: Your bot (your hands) just said in the game chat: \"Now build "
+      },
+      "at_s": 143.8,
+      "sent_wall": 1798799672.231,
+      "ack_after_s": 0.8,
+      "aired_wall": 1798799692.321,
+      "aired_s": 154.96
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"Skeleton' / she says: \"Oh, here we go again. Run, bot, run!\"",
+      "seconds": 2.95,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "3fad96dab29f",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/010.mp3",
+        "say": "Oh, here we go again. Run, bot, run!",
+        "moment": "Your bot (your hands) just said in the game chat: \"Skeleton's after me again. Let me put some distance then heal up.\""
+      },
+      "at_s": 160.0,
+      "sent_wall": 1798799697.338,
+      "ack_after_s": 0.59,
+      "aired_wall": 1798799710.509,
+      "aired_s": 170.32
+    },
+    {
+      "text": "game: Your bot (your hands) reports: You do not have any chicken t / she says: \"Oh great, now we're starving. Let's find some food.\"",
+      "seconds": 2.85,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "1d21208ea57e",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/011.mp3",
+        "say": "Oh great, now we're starving. Let's find some food.",
+        "moment": "Your bot (your hands) reports: You do not have any chicken to eat. Also just now: Your bot (your hands) just said in the"
+      },
+      "at_s": 173.08,
+      "sent_wall": 1798799713.236,
+      "ack_after_s": 0.59,
+      "aired_wall": 1798799727.122,
+      "aired_s": 183.12
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"Let me ch / she says: \"Here we go again. Let's check those stats.\"",
+      "seconds": 2.35,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "68f158433ec0",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/012.mp3",
+        "say": "Here we go again. Let's check those stats.",
+        "moment": "Your bot (your hands) just said in the game chat: \"Let me check my health and the surroundings now.\""
+      },
+      "at_s": 191.24,
+      "sent_wall": 1798799736.171,
+      "ack_after_s": 0.8,
+      "aired_wall": 1798799750.12,
+      "aired_s": 202.32
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"The skele / she says: \"Oh, now we're fishing? Great, just what we need.\"",
+      "seconds": 3.32,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "fef4fb4069da",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/013.mp3",
+        "say": "Oh, now we're fishing? Great, just what we need.",
+        "moment": "Your bot (your hands) just said in the game chat: \"The skeleton keeps interrupting. Let me check what's nearby first.\" A"
+      },
+      "at_s": 210.84,
+      "sent_wall": 1798799759.443,
+      "ack_after_s": 0.67,
+      "aired_wall": 1798799772.638,
+      "aired_s": 220.24
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Could not get 24 away from th / she says: \"Okay, let's get back to building that house.\"",
+      "seconds": 2.25,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "59e3c86f968d",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/014.mp3",
+        "say": "Okay, let's get back to building that house.",
+        "moment": "Your bot (your hands) reports: Could not get 24 away from the skeleton in 15 seconds. Also just now: Your bot (your hand"
+      },
+      "at_s": 226.16,
+      "sent_wall": 1798799778.947,
+      "ack_after_s": 0.58,
+      "aired_wall": 1798799793.514,
+      "aired_s": 236.88
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Could not get 24 away from th / she says: \"Oh, come on! The bot's got two legs, use them!\"",
+      "seconds": 3.63,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "277242a39cf7",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/015.mp3",
+        "say": "Oh, come on! The bot's got two legs, use them!",
+        "moment": "Your bot (your hands) reports: Could not get 24 away from the skeleton in 15 seconds."
+      },
+      "at_s": 237.96,
+      "sent_wall": 1798799794.573,
+      "ack_after_s": 0.77,
+      "aired_wall": 1798799808.938,
+      "aired_s": 248.4
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"I'm in th / she says: \"Oh great, now we're fishing again. Let's just catch one already.\"",
+      "seconds": 3.55,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "2afdfc5fde08",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/016.mp3",
+        "say": "Oh great, now we're fishing again. Let's just catch one already.",
+        "moment": "Your bot (your hands) just said in the game chat: \"I'm in the water near a salmon. Let me attack it for food.\" Also just"
+      },
+      "at_s": 257.2,
+      "sent_wall": 1798799818.368,
+      "ack_after_s": 0.78,
+      "aired_wall": 1798799834.455,
+      "aired_s": 268.88
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully killed salmon. A / she says: \"Finally, some food. Now let's check those stats.\"",
+      "seconds": 3.4,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "b1fe2c6cbbe5",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/017.mp3",
+        "say": "Finally, some food. Now let's check those stats.",
+        "moment": "Your bot (your hands) reports: Successfully killed salmon. Also just now: Your bot (your hands) reports: Successfully ki"
+      },
+      "at_s": 267.36,
+      "sent_wall": 1798799832.559,
+      "ack_after_s": 0.6,
+      "aired_wall": 1798799847.335,
+      "aired_s": 279.12
+    },
+    {
+      "text": "game: Your bot (your hands) reports: You do not have any salmon to / she says: \"Oh, it's fine. Let's just build the house already.\"",
+      "seconds": 2.53,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "a212f4a26212",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/018.mp3",
+        "say": "Oh, it's fine. Let's just build the house already.",
+        "moment": "Your bot (your hands) reports: You do not have any salmon to eat. Also just now: Your bot (your hands) just said in the "
+      },
+      "at_s": 277.8,
+      "sent_wall": 1798799845.636,
+      "ack_after_s": 0.71,
+      "aired_wall": 1798799860.083,
+      "aired_s": 289.36
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"Skeleton  / she says: \"Oh, here we go again. Let's find a safer spot.\"",
+      "seconds": 3.03,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "3acd83e13b6c",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/019.mp3",
+        "say": "Oh, here we go again. Let's find a safer spot.",
+        "moment": "Your bot (your hands) just said in the game chat: \"Skeleton threat is preventing building. Let me move away from it firs"
+      },
+      "at_s": 296.96,
+      "sent_wall": 1798799868.735,
+      "ack_after_s": 0.59,
+      "aired_wall": 1798799881.98,
+      "aired_s": 307.28
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Moved away from (87, 65, -307 / she says: \"Oh, we're fishing again? I thought we were building a house.\"",
+      "seconds": 3.45,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "239ede54d984",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/020.mp3",
+        "say": "Oh, we're fishing again? I thought we were building a house.",
+        "moment": "Your bot (your hands) reports: Moved away from (87, 65, -307) to (58, 62, -298). Also just now: Your bot (your hands) ju"
+      },
+      "at_s": 307.72,
+      "sent_wall": 1798799882.407,
+      "ack_after_s": 0.76,
+      "aired_wall": 1798799896.223,
+      "aired_s": 318.8
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully killed salmon. A / she says: \"Finally caught some food. Let's get out of here.\"",
+      "seconds": 2.9,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "f41c25ba03e9",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/021.mp3",
+        "say": "Finally caught some food. Let's get out of here.",
+        "moment": "Your bot (your hands) reports: Successfully killed salmon. Also just now: Your bot (your hands) reports: Moved 16 away f"
+      },
+      "at_s": 325.72,
+      "sent_wall": 1798799903.441,
+      "ack_after_s": 0.62,
+      "aired_wall": 1798799917.722,
+      "aired_s": 336.72
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"Floor's d / she says: \"Okay, let's check for that skeleton first.\"",
+      "seconds": 2.35,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "62a5668e468f",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/022.mp3",
+        "say": "Okay, let's check for that skeleton first.",
+        "moment": "Your bot (your hands) just said in the game chat: \"Floor's down. Now let me build the walls up.\" Also just now: Your bot"
+      },
+      "at_s": 344.32,
+      "sent_wall": 1798799926.405,
+      "ack_after_s": 0.62,
+      "aired_wall": 1798799941.181,
+      "aired_s": 355.92
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (102, 66 / she says: \"There we go, one plank at a time.\"",
+      "seconds": 2.35,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "8868ad7002d4",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/023.mp3",
+        "say": "There we go, one plank at a time.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (102, 66, -328). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 357.56,
+      "sent_wall": 1798799942.807,
+      "ack_after_s": 0.57,
+      "aired_wall": 1798799958.01,
+      "aired_s": 370.0
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"One wall  / she says: \"One wall's up, let's get the other one done.\"",
+      "seconds": 2.12,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "c614acfb602d",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/024.mp3",
+        "say": "One wall's up, let's get the other one done.",
+        "moment": "Your bot (your hands) just said in the game chat: \"One wall up. Now the opposite wall.\""
+      },
+      "at_s": 376.84,
+      "sent_wall": 1798799965.708,
+      "ack_after_s": 0.81,
+      "aired_wall": 1798799981.424,
+      "aired_s": 387.92
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (101, 66 / she says: \"Okay, we're getting there.\"",
+      "seconds": 1.36,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "ea9656f9c4ff",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/025.mp3",
+        "say": "Okay, we're getting there.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (101, 66, -323). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 387.8,
+      "sent_wall": 1798799981.256,
+      "ack_after_s": 0.39,
+      "aired_wall": 1798799995.681,
+      "aired_s": 399.44
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (104, 66 / she says: \"There we go, just a few more.\"",
+      "seconds": 1.72,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "28552de16203",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/026.mp3",
+        "say": "There we go, just a few more.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (104, 66, -327). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 399.36,
+      "sent_wall": 1798799995.57,
+      "ack_after_s": 0.57,
+      "aired_wall": 1798800010.431,
+      "aired_s": 409.68
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Don't have any oak_planks to  / she says: \"Oh great, now we're out of wood. Back to chopping.\"",
+      "seconds": 3.19,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "36ee6c094dc1",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/027.mp3",
+        "say": "Oh great, now we're out of wood. Back to chopping.",
+        "moment": "Your bot (your hands) reports: Don't have any oak_planks to place. Also just now: Your bot (your hands) reports: Don't h"
+      },
+      "at_s": 408.2,
+      "sent_wall": 1798800008.237,
+      "ack_after_s": 0.75,
+      "aired_wall": 1798800022.78,
+      "aired_s": 418.64
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (99, 69, / she says: \"Okay, we're getting there. Just a few more.\"",
+      "seconds": 2.14,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "28566016e1da",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/028.mp3",
+        "say": "Okay, we're getting there. Just a few more.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (99, 69, -327). Also just now: Your bot (your hands) reports: Placed"
+      },
+      "at_s": 429.6,
+      "sent_wall": 1798800035.213,
+      "ack_after_s": 0.4,
+      "aired_wall": 1798800048.873,
+      "aired_s": 440.4
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Failed to place crafting_tabl / she says: \"Oh, come on! It's just air, how hard can it be?\"",
+      "seconds": 4.39,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "022f8fc01c3c",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/029.mp3",
+        "say": "Oh, come on! It's just air, how hard can it be?",
+        "moment": "Your bot (your hands) reports: Failed to place crafting_table at (101, 66, -325): Server refused to place crafting_table"
+      },
+      "at_s": 448.12,
+      "sent_wall": 1798800057.854,
+      "ack_after_s": 0.59,
+      "aired_wall": 1798800072.016,
+      "aired_s": 458.32
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully crafted oak_door / she says: \"Finally, a door! Now let's just place it already.\"",
+      "seconds": 3.45,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "46d887c21e94",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/030.mp3",
+        "say": "Finally, a door! Now let's just place it already.",
+        "moment": "Your bot (your hands) reports: Successfully crafted oak_door, you now have 3 oak_door. Also just now: Your bot (your han"
+      },
+      "at_s": 458.48,
+      "sent_wall": 1798800072.145,
+      "ack_after_s": 0.76,
+      "aired_wall": 1798800090.951,
+      "aired_s": 469.84
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_door at (102, 66,  / she says: \"Well, that's... close enough?\"",
+      "seconds": 2.25,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "39d373dc4d0a",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1031/audio/031.mp3",
+        "say": "Well, that's... close enough?",
+        "moment": "Your bot (your hands) reports: Placed oak_door at (102, 66, -322). Also just now: Your bot (your hands) just said in the"
+      },
+      "at_s": 466.8,
+      "sent_wall": 1798800085.362,
+      "ack_after_s": 0.7,
+      "aired_wall": 1798800099.104,
+      "aired_s": 477.52
+    }
+  ],
+  "frame_times": "frame_times.json: [frame, wall time] every 25 frames (it played live slower than 25 fps)",
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 508 s, 0 prompt(s) typed live, 31 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}
