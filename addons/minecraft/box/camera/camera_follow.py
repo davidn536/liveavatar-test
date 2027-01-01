@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Keeps the game camera on the bot. The real Minecraft client (player novalevels, game-camera.service) is an invisible
-spectator. It only reads positions and moves the camera's own player (its game mode, place and view), and turns off
-the locator bar (the display-only game rule locatorBar, new in Minecraft 1.21.6: a spectator not looking through
-another player's eyes sees a bar of names and dots at the bottom of the screen; pressing F1 only toggles the whole
-display, so it is unreliable). It never changes the blocks, the mobs or the bot.
+spectator. It only reads positions and moves the camera's own player (its game mode, place and view), gives that
+player night vision, and turns off the locator bar (the display-only game rule locatorBar, new in Minecraft 1.21.6: a
+spectator not looking through another player's eyes sees a bar of names and dots at the bottom of the screen; pressing
+F1 only toggles the whole display, so it is unreliable). It never changes the blocks, the mobs, the time or the bot.
+
+Night vision (since 2027-01-01): on the 2027-01-01 stream the game panel was black at night and dark inside the bot's
+house. The camera's own player gets night vision (hidden particles and icon), renewed every 30 s, so the ground and
+rooms stay visible while the sky still shows night (dark, moon and stars); the world's day and night are untouched
+(David: "don't do permanent daytime for now, I need to see what night looks like"). For natural night:
+`sudo show camera night natural` (the file /run/camera-natural-night); `sudo show camera night vision` undoes it.
 
 Two ways to follow (--mode):
 
@@ -14,9 +20,11 @@ Two ways to follow (--mode):
     under 40 degrees, and the bot's walking direction when it walks). Twenty times a second it reads the bot's place
     and view and moves the camera there with /tp. Four times a second it checks over one RCON command per distance
     that the line from the bot's head to the camera is clear (air, water, grass and the like: #minecraft:replaceable)
-    and pulls the camera in when a wall or a tree is in the way; when nothing behind the bot is clear (inside a tree,
-    a tunnel, a small house) it goes to the bot's eyes and looks where the bot looks, eased (no head snaps). It goes
-    back out only after the farther place has been clear for 1.5 s, so it doesn't pump in and out. Moving a player
+    and pulls the camera in when a wall or a tree is in the way; when nothing behind the bot is clear it tries the
+    bot's sides, a place in front of it and one above it (since 2027-01-01: in trees the eyes view was a wall of
+    leaves), and only when none of those is clear (inside a tree, a tunnel, a small house) it goes to the bot's eyes
+    and looks where the bot looks, eased (no head snaps). It goes back to a better place only after that place has
+    been clear for 1.5 s, so it doesn't pump in and out. Moving a player
     20 times a second looks like 20 fps motion, which the stream is anyway (the recording is 30 fps, her video
     20-25). First try (2027-01-01 rehearsal): in a tree the pulled-in view was a wall of leaves, hence the eyes.
   eyes (the first version, 2026-12-30): through the bot's eyes with /spectate, checked every 3 s.
@@ -32,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import re
 import socket
 import struct
@@ -62,7 +71,15 @@ DEAD_YAW = 40.0       # degrees: head turns smaller than this don't swing the ca
 WALK = 1.0            # blocks a second: faster than this, the camera goes behind the walking direction
 SNAP = 16.0           # blocks: further than this (a respawn, a teleport), the camera jumps instead of easing
 TAU_VIEW = 0.35       # seconds: at the bot's eyes, how fast the camera's view eases to where the bot looks
-OUT_AFTER = 1.5       # seconds a farther place must stay clear before the camera moves back out to it
+OUT_AFTER = 1.5       # seconds a better place must stay clear before the camera moves back to it
+NIGHT_EVERY = 30.0    # seconds between night vision renewals
+NATURAL_NIGHT = "/run/camera-natural-night"   # exists: no night vision (sudo show camera night natural)
+
+# the places the camera may take, best first: (blocks back, degrees round from behind the bot, extra blocks up);
+# after the last one, the bot's eyes
+VIEWS = [(d, 0.0, 0.0) for d in DISTANCES] + [
+    (3.5, 70.0, 0.0), (3.5, -70.0, 0.0), (3.5, 130.0, 0.0), (3.5, -130.0, 0.0), (2.5, 180.0, 0.0), (1.2, 0.0, 3.0)]
+EYES = len(VIEWS)
 
 
 class Rcon:
@@ -198,18 +215,29 @@ def clear_cmd(a: tuple, b: tuple, step: float = 0.5) -> str:
     return "execute " + " ".join(parts)
 
 
+def place(look: tuple, side: float, view: tuple) -> tuple:
+    """Where the camera sits for one of VIEWS."""
+    dist, off, up = view
+    x, y, z = behind(look, side + off, dist)
+    return (x, y + up, z)
+
+
 class Follow:
-    """The camera's state between ticks: where it is, which side of the bot, how far back (0: at its eyes)."""
+    """The camera's state between ticks: where it is, which side of the bot, which of VIEWS (EYES: at its eyes)."""
 
     def __init__(self):
         self.cam: tuple | None = None
         self.side: float | None = None       # the yaw the camera looks along (it sits behind the bot on this line)
-        self.dist = DISTANCES[0]
+        self.rank = 0                        # which of VIEWS it is in
         self.prev_bot: tuple | None = None
         self.walk_yaw: float | None = None
         self.view: tuple[float, float] | None = None    # the camera's last (yaw, pitch)
-        self.out_to: float | None = None                # a farther distance seen clear, and since when
+        self.out_to: int | None = None                  # a better view seen clear, and since when
         self.out_since = 0.0
+
+    @property
+    def dist(self) -> float:
+        return VIEWS[self.rank][0] if self.rank < EYES else 0.0
 
     def step(self, bot: tuple, bot_yaw: float, dt: float, bot_pitch: float = 0.0) -> tuple[tuple, float, float]:
         """One tick: the camera's new place and view, from the bot's feet and head yaw and pitch."""
@@ -225,13 +253,13 @@ class Follow:
         if speed <= WALK:     # standing and working: ignore small head turns
             d = math.copysign(max(0.0, abs(d) - DEAD_YAW), d)
         self.side = wrap(self.side + d * ease(dt, TAU_YAW))
-        target = behind(look, self.side, self.dist) if self.dist > 0 else look
+        target = place(look, self.side, VIEWS[self.rank]) if self.rank < EYES else look
         if self.cam is None or math.dist(self.cam, target) > SNAP:
             self.cam = target
         else:
             k = ease(dt, TAU_POS)
             self.cam = tuple(c + (t - c) * k for c, t in zip(self.cam, target))
-        if self.dist > 0 and math.dist(self.cam[::2], look[::2]) > 0.8:
+        if self.rank < EYES and math.dist(self.cam, look) > 0.8:
             aim = (look[0], look[1] + AIM_UP, look[2])
             yaw, pitch = facing(self.cam, aim)
         else:                 # at (or nearly at) the bot's eyes: look where it looks, eased
@@ -243,34 +271,54 @@ class Follow:
         self.view = (yaw, max(-89.0, min(89.0, pitch)))
         return self.cam, self.view[0], self.view[1]
 
-    def clear_distance(self, rc, bot: tuple) -> float:
-        """The farthest distance behind the bot with a clear view, or 0 (its eyes) when none is."""
+    def clear_rank(self, rc, bot: tuple) -> int:
+        """The best of VIEWS with a clear line to the bot's head, or EYES when none is."""
         look = (bot[0], bot[1] + EYE, bot[2])
         side = self.side if self.side is not None else 0.0
-        for d in DISTANCES:
-            if rc(clear_cmd(look, behind(look, side, d))).strip() == "Test passed":
-                return d
-        return 0.0
+        for i, v in enumerate(VIEWS):
+            if rc(clear_cmd(look, place(look, side, v))).strip() == "Test passed":
+                return i
+        return EYES
 
-    def update_distance(self, found: float, now: float) -> None:
-        """In at once; out only after the farther place has stayed clear for OUT_AFTER s."""
-        if found <= self.dist:
-            self.dist, self.out_to = found, None
-        elif self.out_to is None or found < self.out_to:
+    def update_rank(self, found: int, now: float) -> None:
+        """To a worse view at once (the current one is blocked); to a better one only after it has stayed clear for
+        OUT_AFTER s."""
+        if found >= self.rank:
+            self.rank, self.out_to = found, None
+        elif self.out_to is None or found > self.out_to:
             self.out_to, self.out_since = found, now
         elif now - self.out_since >= OUT_AFTER:
-            self.dist, self.out_to = self.out_to, None
+            self.rank, self.out_to = self.out_to, None
 
-    def pick_distance(self, rc, bot: tuple) -> float:
-        self.update_distance(self.clear_distance(rc, bot), time.monotonic())
-        return self.dist
+    def pick_view(self, rc, bot: tuple) -> int:
+        self.update_rank(self.clear_rank(rc, bot), time.monotonic())
+        return self.rank
+
+    def state(self) -> str:
+        if self.rank == 0:
+            return "following the bot"
+        if self.rank < len(DISTANCES):
+            return "following the bot (pulled in: something in the way)"
+        if self.rank < EYES:
+            dist, off, up = VIEWS[self.rank]
+            where = "from above" if up else "from in front" if abs(off) == 180 else "from the side"
+            return f"following the bot ({where}: nothing behind it is clear)"
+        return "following the bot (at its eyes: nothing round it is clear)"
+
+
+def night_vision(rc, natural: bool) -> str:
+    """Night vision for the camera's own player (hidden particles and icon), or none for natural night."""
+    if natural:
+        return rc(f"effect clear {CAMERA} minecraft:night_vision")
+    return rc(f"effect give {CAMERA} minecraft:night_vision infinite 0 true")
 
 
 def run_follow(rc) -> int:
     f, last, t_prev = Follow(), None, time.monotonic()
-    t_clear = t_slow = 0.0
+    t_clear = t_slow = t_night = 0.0
     dim = alive = None
     bar_off = False
+    night_mode = None
     while True:
         t0 = time.monotonic()
         try:
@@ -285,6 +333,13 @@ def run_follow(rc) -> int:
                 if field(rc, CAMERA, "playerGameType") != "3":
                     rc(f"gamemode spectator {CAMERA}")
                     print(f"{CAMERA} set to spectator", flush=True)
+                natural = os.path.exists(NATURAL_NIGHT)
+                if natural != night_mode or t0 - t_night >= NIGHT_EVERY:
+                    t_night = t0
+                    out = night_vision(rc, natural).strip()
+                    if natural != night_mode:
+                        print(f"{'natural night' if natural else 'night vision on'} ({out[:60]})", flush=True)
+                        night_mode = natural
                 dim = field(rc, BOT, "Dimension")
                 alive = bot_alive(rc)
             bot = pos(rc, BOT)
@@ -298,12 +353,11 @@ def run_follow(rc) -> int:
                 raise LookupError
             if t0 - t_clear >= CLEAR_EVERY:
                 t_clear = t0
-                f.pick_distance(rc, bot)
+                f.pick_view(rc, bot)
             cam, yaw, pitch = f.step(bot, rot[0], max(1e-3, t0 - t_prev), rot[1] if len(rot) > 1 else 0.0)
             where = f"execute in {dim.strip(chr(34))} run " if dim and dim.strip('"').startswith("minecraft:") else ""
             rc(f"{where}tp {CAMERA} {cam[0]:.3f} {cam[1]:.3f} {cam[2]:.3f} {yaw:.1f} {pitch:.1f}")
-            state = "following the bot" + ("" if f.dist == DISTANCES[0] else " (pulled in: something in the way)"
-                                           if f.dist > 0 else " (at its eyes: nothing behind it is clear)")
+            state = f.state()
         except LookupError:
             pass
         except OSError as e:

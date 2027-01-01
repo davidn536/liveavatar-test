@@ -124,10 +124,13 @@ class Block:
 class Director:
     def __init__(self, lib: dict | None = None, keys: list[str] | None = None, seed: int = 0, lead: int = 2,
                  lengths=(2, 3), gaps=(3, 4, 5), calm_after_mannerism: int = 1, calm_after_user: int = 2,
-                 calm_after_say: int = 1, say_in_mannerism: bool = True):
+                 calm_after_say: int = 1, say_in_mannerism: bool = True, calm_keys: list[str] | None = None):
         self.lib = lib if lib is not None else json.loads(LIB_PATH.read_text())
         self.keys = list(keys if keys is not None else self.lib["idle_sets"]["LOOP"])
-        for k in ["calm", *self.keys]:
+        # her calm looks (since 2027-01-01, David: "We should not have her constantly smiling"): each calm stretch
+        # takes the next one, and a line whose action is calm keeps the look she is in
+        self.calm_keys = list(calm_keys if calm_keys is not None else self.lib["idle_sets"].get("CALM", ["calm"]))
+        for k in ["calm", *self.calm_keys, *self.keys]:
             if k not in self.lib["actions"]:
                 raise KeyError(f"no action {k!r} in the prompt library")
         self.rng = random.Random(seed)
@@ -139,6 +142,8 @@ class Director:
         self.cur: Block | None = None
         self._cycle: list[str] = []
         self._last_key: str | None = None
+        self._calm_cycle: list[str] = []
+        self.calm_key = self.calm_keys[0]      # the calm look she is in now
         self._ids = itertools.count(1)
         self.audio_ranges: list[tuple[int, int]] | None = None   # each chunk's audio tokens; the bench sets it
         self.done_user: list[dict] = []   # prompts that have started: {"id", "chunk"}
@@ -149,11 +154,29 @@ class Director:
                               self.lib["speaking" if speaking else "silent"], self.lib["steady"]])
 
     def idle_prompts(self) -> list[str]:
-        """Every prompt the idle rotation can use (to encode them up front; calm first), and each mannerism while
-        talking (a line can start during one)."""
-        keys = ["calm", *self.keys]
-        return ([self.prompt_for_action(self.lib["actions"][k]["text"]) for k in keys]
-                + [self.prompt_for_action(self.lib["actions"][k]["text"], speaking=True) for k in self.keys])
+        """Every prompt the idle rotation can use (to encode them up front; the first calm look first), each
+        mannerism while talking (a line can start during one) and each calm look while talking (a line whose action
+        is calm keeps the look she is in)."""
+        calm = list(dict.fromkeys(self.calm_keys))
+        text = lambda k: self.lib["actions"][k]["text"]
+        return ([self.prompt_for_action(text(k)) for k in [*calm, *self.keys]]
+                + [self.prompt_for_action(text(k), speaking=True) for k in self.keys]
+                + [self.prompt_for_action(text(k), speaking=True) for k in calm])
+
+    def _next_calm(self) -> str:
+        if len(self.calm_keys) == 1:
+            return self.calm_keys[0]
+        if not self._calm_cycle:
+            self._calm_cycle = list(self.calm_keys)
+            self.rng.shuffle(self._calm_cycle)
+            if self._calm_cycle[0] == self.calm_key:
+                self._calm_cycle.append(self._calm_cycle.pop(0))
+        return self._calm_cycle.pop(0)
+
+    def line_action(self, action: str) -> str:
+        """A line's action text as the model gets it: calm (or none) becomes the calm look she is in."""
+        calm = self.lib["actions"]["calm"]["text"]
+        return self.lib["actions"][self.calm_key]["text"] if action in ("", calm) else action
 
     def add_user(self, text: str, seconds: int, full: bool = False) -> UserPrompt:
         text = clean_text(text)
@@ -199,6 +222,8 @@ class Director:
             key = self._next_mannerism()
             return Block("mannerism", planned=self.rng.choice(self.lengths), key=key, after="calm")
         min_calm = {"user": self.calm_after_user, "say": self.calm_after_say}.get(prev.kind, self.calm_after_mannerism)
+        if prev.kind == "mannerism":      # a new calm stretch after a mannerism: the next calm look
+            self.calm_key = self._next_calm()
         return Block("calm", planned=max(min_calm, self.rng.choice(self.gaps)), min_calm=min_calm, after=prev.kind)
 
     def _head_is_say(self) -> bool:
@@ -273,7 +298,7 @@ class Director:
             entry = Entry(k, "user", cur.key, label, action, prompt, u.id, (cur.done, cur.planned), u.seconds, u.full)
         elif cur.kind == "say":
             u = cur.user
-            action = u.action or self.lib["actions"]["calm"]["text"]
+            action = self.line_action(u.action)
             if cur.carry_key is not None and cur.done <= cur.carry:   # still finishing the mannerism, now talking
                 action = self.lib["actions"][cur.carry_key]["text"]
             label = f'YOUR LINE #{u.id} ({u.say_s:.1f} s): "{u.text}"'
@@ -285,7 +310,7 @@ class Director:
                           (cur.done, cur.planned), u.seconds, False, speech)
         else:
             key = cur.key if cur.kind == "mannerism" else "calm"
-            a = self.lib["actions"][key]
+            a = self.lib["actions"][key if cur.kind == "mannerism" else self.calm_key]
             label = ("idle: " if cur.kind == "mannerism" else "") + a["label"].removeprefix("v2: ")
             entry = Entry(k, cur.kind, key, label, a["text"], self.prompt_for_action(a["text"]), None,
                           (cur.done, cur.planned))

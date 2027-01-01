@@ -115,9 +115,47 @@ def test_director():
           and all(d2.lib["speaking"] in e.prompt for e in line),
           f"{left} left; " + str([(e.chunk, e.action[:20]) for e in line]))
     prompts = d2.idle_prompts()
-    check("1n2 each mannerism's talking prompt is encoded up front (calm first)",
-          prompts[0] == d2.prompt_for_action(d2.lib["actions"]["calm"]["text"])
-          and d2.prompt_for_action(mtext, speaking=True) in prompts)
+    calm_keys = d2.calm_keys
+    check("1n2 each mannerism's and calm look's talking prompt is encoded up front (the first calm look first)",
+          prompts[0] == d2.prompt_for_action(d2.lib["actions"][calm_keys[0]]["text"])
+          and d2.prompt_for_action(mtext, speaking=True) in prompts
+          and all(d2.prompt_for_action(d2.lib["actions"][c]["text"], speaking=sp) in prompts
+                  for c in calm_keys for sp in (False, True))
+          and len(prompts) == len(set(prompts)))
+    # her calm looks (2027-01-01, David: "We should not have her constantly smiling"): each calm stretch after a
+    # mannerism takes the next look, never the same twice running, and only one of them is the smile
+    d6 = D.Director(seed=11)
+    d6.audio_ranges = ranges
+    looks, prev_kind = [], None
+    for k in range(400):
+        e = d6.assign(k)
+        if e.kind == "calm" and prev_kind != "calm":
+            looks.append(e.action)
+        prev_kind = e.kind
+    texts = {d6.lib["actions"][c]["text"] for c in d6.calm_keys}
+    smile = d6.lib["actions"]["calm"]["text"]
+    check("1n6 calm stretches rotate through all her calm looks, never the same twice running",
+          set(looks) == texts and all(a != b for a, b in zip(looks, looks[1:])) and len(texts) >= 4,
+          f"{len(set(looks))} looks in {len(looks)} stretches")
+    check("1n7 only one calm look smiles, and the smile is at most a third of the calm stretches",
+          smile in texts and not any("smil" in t or "content" in t for t in texts - {smile})
+          and looks.count(smile) <= len(looks) / 3,
+          f"{looks.count(smile)} of {len(looks)}")
+    d7 = D.Director(seed=11)
+    d7.audio_ranges = ranges
+    k = 0
+    while True:                                   # into a calm stretch whose look isn't the smile
+        e = d7.assign(k)
+        k += 1
+        if e.kind == "calm" and e.action != smile and e.part[0] >= 2:
+            break
+    look = e.action
+    d7.add_speech("a calm line", 3.0, smile)      # the brain's calm action (live_chat.json's calm text)
+    e2 = d7.assign(k)
+    d8 = D.Director(seed=11)
+    check("1n8 a line whose action is calm keeps the calm look she is in; another action is kept as sent",
+          e2.kind == "say" and e2.action == look and d8.line_action("She waves.") == "She waves."
+          and d8.line_action("") == d8.lib["actions"][d8.calm_key]["text"], f"{e2.kind} {e2.action[:40]}")
     # a line sent right after a mannerism ends starts with no calm chunk first
     d4 = D.Director(seed=5)
     d4.audio_ranges = ranges
@@ -369,6 +407,15 @@ def test_review_fixes():
           and ln.get("aired_wall") and ln.get("aired_s") == 0.0, str(ln)[:200])
     rec.on = False
     st.link = None
+    # the side view (2027-01-01: the gaming show's game beside her on the live page)
+    sa = RL.build_parser().parse_args(["--side-view", "/frame.jpg", "--side-label", "the game", "--side-delay-s", "20"])
+    ra2 = SimpleNamespace(**{**vars(ra), "side_view": sa.side_view, "side_label": sa.side_label,
+                             "side_delay_s": sa.side_delay_s})
+    st2 = RL.State(ra2)
+    check("5k4 a side view is in the status for the page (and absent without one); the page can show it",
+          st2.status()["side"] == {"url": "/frame.jpg", "label": "the game", "delay_s": 20.0}
+          and st.side is None and RL.build_parser().parse_args([]).side_view is None
+          and 'id="sidebox"' in RL.PAGE and "sideSetup(st.side)" in RL.PAGE, str(st2.status()["side"]))
     # (7) clip lengths come from ffprobe; the list only offers clips of 60 s or less
     v = RL.Voices(FFMPEG)
     cat = {c["id"]: c for c in v.catalog()}

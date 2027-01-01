@@ -92,7 +92,9 @@ ENABLED = ["show-guard.service", "show-relay.service", "show-pages.service",
 # Other scripts that run from outside the app folder: (file in box/, where it goes, owner, mode).
 BOX_FILES = [("temp_log.py", "/srv/show/temp_log.py", "root", "755"),
              # the show's event tap and its RCON helper (first put there by setup_box.sh; kept current since 2027-01-01)
-             ("events.py", "/srv/show/events.py", "root", "755"), ("rcon.py", "/srv/show/rcon.py", "root", "755")]
+             ("events.py", "/srv/show/events.py", "root", "755"), ("rcon.py", "/srv/show/rcon.py", "root", "755"),
+             # the bot's watchdog during a show (since 2027-01-01; runs as mindcraft)
+             ("bot_watch.py", "/srv/show/bot_watch.py", "root", "755")]
 # The game camera (2026-12-30): its scripts, where they go in the box, and their owner and mode. The instance's own
 # files (camera/instance.cfg, mmc-pack.json, options.txt) are set up once by setup_box.sh: the game rewrites them.
 CAMERA = [("camctl", "/usr/local/bin/camctl", "root", "755"), ("camera-game", "/usr/local/bin/camera-game", "root", "755"),

@@ -388,8 +388,7 @@ class Bench:
     def queued_prompts(self) -> list[str]:
         with self.lock:
             d = self.director
-            calm = d.lib["actions"]["calm"]["text"]
-            return [d.prompt_for_action(it.action or calm, speaking=True) if it.say_s is not None
+            return [d.prompt_for_action(d.line_action(it.action), speaking=True) if it.say_s is not None
                     else it.text if it.full else d.prompt_for_action(it.text) for it in d.queue]
 
     def _redo(self):
@@ -863,7 +862,7 @@ class RealGen:
                     ar_channel_condition_current_chunk_only=args.first_frame_channel_condition,
                     fast_infer=False, prompt_schedule=None, reference_video_path=None,
                     reference_downscale_factor=1, reference_attention_strength=1.0,
-                    redo_skips_tries=self.a.redo_skips, redo_skips_min_change=6.0,
+                    redo_skips_tries=self.a.redo_skips, redo_skips_min_change=self.a.redo_min_change,
                     redo_skips_budget=self.a.redo_budget, redo_skips_backup=self.a.redo_skips > 1,
                     redo_mouth_cmd=None, live=hooks,
                 )
@@ -944,6 +943,10 @@ def build_parser() -> argparse.ArgumentParser:
                    help="keep the text encoder in CPU memory between prompts (if the GPU runs out of memory)")
     p.add_argument("--redo-skips", type=int, default=3)
     p.add_argument("--redo-budget", type=int, default=100000)
+    p.add_argument("--redo-min-change", type=float, default=3.5,
+                   help="the skip check's smallest jump (mean grey change at a quarter size). 6 until 2027-01-01, "
+                        "which let through about 1 small jump a minute, most as her voice starts (David saw them); "
+                        "3.5 flags those (10 in the 2027-01-01 recording, 8 in 2026-12-30's)")
     p.add_argument("--decode-back", type=int, default=None, help="decode each chunk again with this much context")
     p.add_argument("--decode-ahead", type=int, default=0)
     p.add_argument("--jpeg-quality", type=int, default=85)

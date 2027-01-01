@@ -1,0 +1,174 @@
+{
+  "run": "live_2027-01-01_101556",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798798556.403366,
+  "recorded_to": 1798798851.9788692,
+  "frames": 5009,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "fake",
+  "prompts_sent": [],
+  "prompts_rated": [],
+  "lines_spoken": [
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"I need wa / she says: \"Oh no, it's planning a bigger house. I hope it doesn't fall down.\"",
+      "seconds": 3.37,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "491847a4fe5d",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1016/audio/001.mp3",
+        "say": "Oh no, it's planning a bigger house. I hope it doesn't fall down.",
+        "moment": "Your bot (your hands) just said in the game chat: \"I need way more wood for a house. Let me grab logs.\""
+      },
+      "at_s": 19.44,
+      "sent_wall": 1798798585.891,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798798601.493,
+      "aired_s": 29.64
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"Just chopping trees. Boring, but we need the wood.\"",
+      "seconds": 3.03,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "4732830ef6ab",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1016/audio/002.mp3",
+        "say": "Just chopping trees. Boring, but we need the wood.",
+        "moment": "Nothing big is happening right now: your bot is busy with !collectBlocks { type: 'oak_log', num: 20 }; health 20 of 20, "
+      },
+      "at_s": 56.08,
+      "sent_wall": 1798798637.125,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798798651.744,
+      "aired_s": 65.48
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Failed to collect oak_log at  / she says: \"Wait, it's complaining about a path and then collects the logs? Make up your mind, bot.\"",
+      "seconds": 4.86,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "4fd887b2edf7",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1016/audio/003.mp3",
+        "say": "Wait, it's complaining about a path and then collects the logs? Make up your mind, bot.",
+        "moment": "Your bot (your hands) reports: Failed to collect oak_log at (103, 70, -340): Timeout: Took to long to decide path to goa"
+      },
+      "at_s": 85.16,
+      "sent_wall": 1798798677.69,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798798695.419,
+      "aired_s": 94.92
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully crafted oak_plan / she says: \"Okay, we're building a house at 100, -330. Let's hope it doesn't fall into the river.\"",
+      "seconds": 6.79,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "7b5a9e13ccf6",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1016/audio/004.mp3",
+        "say": "Okay, we're building a house at 100, -330. Let's hope it doesn't fall into the river.",
+        "moment": "Your bot (your hands) reports: Successfully crafted oak_planks, you now have 42 oak_planks. Also just now: Your bot (you"
+      },
+      "at_s": 93.92,
+      "sent_wall": 1798798694.064,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798798714.271,
+      "aired_s": 106.44
+    },
+    {
+      "text": "game: Monsters nearby: skeleton within 12 blocks. / she says: \"Uh-oh, we've got company. A skeleton. Great.\"",
+      "seconds": 3.81,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "a3349a28835f",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1016/audio/005.mp3",
+        "say": "Uh-oh, we've got company. A skeleton. Great.",
+        "moment": "Monsters nearby: skeleton within 12 blocks."
+      },
+      "at_s": 105.16,
+      "sent_wall": 1798798710.436,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798798724.214,
+      "aired_s": 115.4
+    },
+    {
+      "text": "game: You just took damage (health 20 -> 17 of 20). / she says: \"Ow, what hit me?\"",
+      "seconds": 1.83,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "aef0dc2207c3",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1016/audio/006.mp3",
+        "say": "Ow, what hit me?",
+        "moment": "You just took damage (health 20 -> 17 of 20)."
+      },
+      "at_s": 114.96,
+      "sent_wall": 1798798723.411,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798798733.038,
+      "aired_s": 123.08
+    },
+    {
+      "text": "game: You just took damage (health 18 -> 12 of 20). Also just now: / she says: \"Ouch! And it's talking about skeletons. Great.\"",
+      "seconds": 3.45,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "016ee7fb2418",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1016/audio/007.mp3",
+        "say": "Ouch! And it's talking about skeletons. Great.",
+        "moment": "You just took damage (health 18 -> 12 of 20). Also just now: Your bot (your hands) just said in the game chat: \"Skeleton"
+      },
+      "at_s": 127.4,
+      "sent_wall": 1798798738.136,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798798750.061,
+      "aired_s": 134.6
+    },
+    {
+      "text": "game: You just took damage (health 12 -> 6 of 20). / she says: \"Ow, that hurt. I think it's still shooting at me.\"",
+      "seconds": 2.9,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "4ede4ed47886",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1016/audio/008.mp3",
+        "say": "Ow, that hurt. I think it's still shooting at me.",
+        "moment": "You just took damage (health 12 -> 6 of 20)."
+      },
+      "at_s": 135.32,
+      "sent_wall": 1798798750.762,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798798763.085,
+      "aired_s": 144.84
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !a / she says: \"Okay, let's get rid of these skeletons.\"",
+      "seconds": 2.14,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "7aca789fa8d6",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_1016/audio/009.mp3",
+        "say": "Okay, let's get rid of these skeletons.",
+        "moment": "Nothing big is happening right now: your bot is busy with !attack { target: { entity_type: 'skeleton' }, num: 1 }; healt"
+      },
+      "at_s": 169.76,
+      "sent_wall": 1798798800.899,
+      "ack_after_s": 0.0,
+      "aired_wall": 1798798814.644,
+      "aired_s": 176.84
+    }
+  ],
+  "frame_times": "frame_times.json: [frame, wall time] every 25 frames (it played live slower than 25 fps)",
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 200 s, 0 prompt(s) typed live, 9 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}

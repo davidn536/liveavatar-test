@@ -1,0 +1,492 @@
+{
+  "run": "live_2027-01-01_093644",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798796204.8259206,
+  "recorded_to": 1798796789.2940931,
+  "frames": 11771,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "real",
+  "prompts_sent": [
+    {
+      "text": "place hands above head",
+      "seconds": 5,
+      "full": false,
+      "at_s": 104.08
+    },
+    {
+      "text": "make a surprised face",
+      "seconds": 5,
+      "full": false,
+      "at_s": 197.48
+    },
+    {
+      "text": "make a surprised face",
+      "seconds": 5,
+      "full": true,
+      "at_s": 227.64
+    },
+    {
+      "text": "make a sad face",
+      "seconds": 5,
+      "full": true,
+      "at_s": 250.28
+    },
+    {
+      "text": "make a sad face",
+      "seconds": 5,
+      "full": true,
+      "at_s": 288.08
+    },
+    {
+      "text": "make a shocked face",
+      "seconds": 5,
+      "full": true,
+      "at_s": 321.96
+    },
+    {
+      "text": "do a fake cry",
+      "seconds": 5,
+      "full": true,
+      "at_s": 345.28
+    }
+  ],
+  "prompts_rated": [
+    {
+      "rating": "acceptable",
+      "name": "place hands above head.",
+      "aired_id": "41cc08-1-108",
+      "at_s": 133.2
+    },
+    {
+      "rating": "good",
+      "name": "turns her head away, thinking",
+      "aired_id": "41cc08-1-201",
+      "at_s": 241.56
+    },
+    {
+      "rating": "acceptable",
+      "name": "make a sad face.",
+      "aired_id": "41cc08-1-248",
+      "at_s": 306.24
+    },
+    {
+      "rating": "good",
+      "name": "make a shocked face.",
+      "aired_id": "41cc08-1-277",
+      "at_s": 337.12
+    },
+    {
+      "rating": "bad",
+      "name": "do a fake cry.",
+      "aired_id": "41cc08-1-295",
+      "at_s": 366.12
+    }
+  ],
+  "lines_spoken": [
+    {
+      "text": "game: Night falls; monsters will come out. Also just now: Your bot / she says: \"Well, it's night, and the bot's making plans. Let's hope it sticks to them.\"",
+      "seconds": 5.17,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "2d6b3863d0f8",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/001.mp3",
+        "say": "Well, it's night, and the bot's making plans. Let's hope it sticks to them.",
+        "moment": "Night falls; monsters will come out. Also just now: Your bot (your hands) just said in the game chat: \"I'll grab some wo"
+      },
+      "at_s": 10.48,
+      "sent_wall": 1798796217.402,
+      "ack_after_s": 0.8,
+      "aired_wall": 1798796232.432,
+      "aired_s": 21.56
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Collected 8 oak_log. Gained 8 / she says: \"Oh look, we're logging now. I hope it's not just for the bonfire.\"",
+      "seconds": 3.74,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "9bc482e73e3a",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/002.mp3",
+        "say": "Oh look, we're logging now. I hope it's not just for the bonfire.",
+        "moment": "Your bot (your hands) reports: Collected 8 oak_log. Gained 8 oak_log."
+      },
+      "at_s": 31.48,
+      "sent_wall": 1798796243.468,
+      "ack_after_s": 0.68,
+      "aired_wall": 1798796258.048,
+      "aired_s": 42.04
+    },
+    {
+      "text": "chat viewer: \"are you ai?\" / she says: \"Yep! Just a friendly AI here.\"",
+      "seconds": 2.79,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "4d77ac6be263",
+      "chat": {
+        "id": 1,
+        "name": "viewer",
+        "text": "are you ai?",
+        "say": "Yep! Just a friendly AI here.",
+        "action": "calm",
+        "model": "mistralai/mistral-nemo"
+      },
+      "at_s": 35.64,
+      "sent_wall": 1798796249.426,
+      "ack_after_s": 0.6,
+      "aired_wall": 1798796274.601,
+      "aired_s": 56.12
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully crafted oak_plan / she says: \"Finally, some progress. Let's make this happen.\"",
+      "seconds": 3.19,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "05e11399e120",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/003.mp3",
+        "say": "Finally, some progress. Let's make this happen.",
+        "moment": "Your bot (your hands) reports: Successfully crafted oak_planks, you now have 40 oak_planks. Also just now: Your bot (you"
+      },
+      "at_s": 41.92,
+      "sent_wall": 1798796257.908,
+      "ack_after_s": 0.77,
+      "aired_wall": 1798796279.938,
+      "aired_s": 61.24
+    },
+    {
+      "text": "chat viewer: \"you suck at building\" / she says: \"Ouch, harsh. I'm just following the bot's lead.\"",
+      "seconds": 3.9,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "client_id": "76eaa69ce945",
+      "chat": {
+        "id": 2,
+        "name": "viewer",
+        "text": "you suck at building",
+        "say": "Ouch, harsh. I'm just following the bot's lead.",
+        "action": "head_tilt",
+        "model": "mistralai/mistral-nemo"
+      },
+      "at_s": 62.16,
+      "sent_wall": 1798796280.834,
+      "ack_after_s": 0.79,
+      "aired_wall": 1798796303.763,
+      "aired_s": 80.44
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"Just crafting away, no excitement here.\"",
+      "seconds": 2.19,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "8eb6e904c930",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/004.mp3",
+        "say": "Just crafting away, no excitement here.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'oak_planks', num: 3 }; health 20 "
+      },
+      "at_s": 84.56,
+      "sent_wall": 1798796307.879,
+      "ack_after_s": 0.56,
+      "aired_wall": 1798796321.736,
+      "aired_s": 95.8
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"Just crafting away, no excitement here.\"",
+      "seconds": 2.38,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "394857f02a0e",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/005.mp3",
+        "say": "Just crafting away, no excitement here.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'oak_planks', num: 3 }; health 20 "
+      },
+      "at_s": 125.84,
+      "sent_wall": 1798796356.737,
+      "ack_after_s": 0.59,
+      "aired_wall": 1798796371.552,
+      "aired_s": 136.76
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"Just crafting away, no excitement here.\"",
+      "seconds": 2.3,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "dc9c554ccd0c",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/006.mp3",
+        "say": "Just crafting away, no excitement here.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'oak_planks', num: 3 }; health 20 "
+      },
+      "at_s": 166.48,
+      "sent_wall": 1798796407.558,
+      "ack_after_s": 0.68,
+      "aired_wall": 1798796422.349,
+      "aired_s": 176.44
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"Just crafting away, no excitement here.\"",
+      "seconds": 2.35,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "28200ca86f6a",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/007.mp3",
+        "say": "Just crafting away, no excitement here.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'oak_planks', num: 3 }; health 20 "
+      },
+      "at_s": 205.88,
+      "sent_wall": 1798796456.323,
+      "ack_after_s": 0.58,
+      "aired_wall": 1798796471.162,
+      "aired_s": 217.4
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !c / she says: \"Just churning out wood, nothing exciting here.\"",
+      "seconds": 3.32,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "0f778adb8aa0",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/008.mp3",
+        "say": "Just churning out wood, nothing exciting here.",
+        "moment": "Nothing big is happening right now: your bot is busy with !craftRecipe { recipe_name: 'oak_planks', num: 3 }; health 20 "
+      },
+      "at_s": 246.72,
+      "sent_wall": 1798796505.348,
+      "ack_after_s": 0.9,
+      "aired_wall": 1798796522.631,
+      "aired_s": 257.08
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully crafted crafting / she says: \"Finally, a crafting table. Now we can make some actual tools.\"",
+      "seconds": 3.79,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "eca0577a569f",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/009.mp3",
+        "say": "Finally, a crafting table. Now we can make some actual tools.",
+        "moment": "Your bot (your hands) reports: Successfully crafted crafting_table, you now have 3 crafting_table. Also just now: Your b"
+      },
+      "at_s": 256.68,
+      "sent_wall": 1798796521.999,
+      "ack_after_s": 0.84,
+      "aired_wall": 1798796540.429,
+      "aired_s": 271.16
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed crafting_table at (103 / she says: \"Finally, a sword. Now we can defend ourselves.\"",
+      "seconds": 3.45,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "d76357f44734",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/010.mp3",
+        "say": "Finally, a sword. Now we can defend ourselves.",
+        "moment": "Your bot (your hands) reports: Placed crafting_table at (103, 68, -340). Also just now: Your bot (your hands) reports: S"
+      },
+      "at_s": 267.4,
+      "sent_wall": 1798796536.045,
+      "ack_after_s": 0.78,
+      "aired_wall": 1798796551.094,
+      "aired_s": 280.12
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (101, 66 / she says: \"Oh look, we're building a wall.\"",
+      "seconds": 1.65,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "2024c6c9f668",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/011.mp3",
+        "say": "Oh look, we're building a wall.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (101, 66, -342). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 292.44,
+      "sent_wall": 1798796566.222,
+      "ack_after_s": 0.65,
+      "aired_wall": 1798796581.729,
+      "aired_s": 304.44
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Don't have any oak_planks to  / she says: \"Wait, we ran out of planks? Let's grab some more.\"",
+      "seconds": 2.72,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "9fbdfb400dff",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/012.mp3",
+        "say": "Wait, we ran out of planks? Let's grab some more.",
+        "moment": "Your bot (your hands) reports: Don't have any oak_planks to place. Also just now: Your bot (your hands) reports: Placed "
+      },
+      "at_s": 301.6,
+      "sent_wall": 1798796578.322,
+      "ack_after_s": 0.63,
+      "aired_wall": 1798796592.577,
+      "aired_s": 313.4
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Don't have any oak_planks to  / she says: \"Uh-oh, looks like we're out of planks. Time to chop some more trees.\"",
+      "seconds": 3.74,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "4a30e3b0651c",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/013.mp3",
+        "say": "Uh-oh, looks like we're out of planks. Time to chop some more trees.",
+        "moment": "Your bot (your hands) reports: Don't have any oak_planks to place. Also just now: Your bot (your hands) reports: Don't h"
+      },
+      "at_s": 313.44,
+      "sent_wall": 1798796592.612,
+      "ack_after_s": 0.66,
+      "aired_wall": 1798796606.922,
+      "aired_s": 324.92
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Successfully crafted oak_plan / she says: \"Okay, now we're talking. Walls and planks, just like a real house.\"",
+      "seconds": 4.7,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "1dd8021c2396",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/014.mp3",
+        "say": "Okay, now we're talking. Walls and planks, just like a real house.",
+        "moment": "Your bot (your hands) reports: Successfully crafted oak_planks, you now have 32 oak_planks. Also just now: Your bot (you"
+      },
+      "at_s": 325.4,
+      "sent_wall": 1798796607.391,
+      "ack_after_s": 0.79,
+      "aired_wall": 1798796628.902,
+      "aired_s": 341.56
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (101, 67 / she says: \"There we go, a whole row of planks.\"",
+      "seconds": 2.19,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "7f198cc925d7",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/015.mp3",
+        "say": "There we go, a whole row of planks.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (101, 67, -341). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 336.64,
+      "sent_wall": 1798796621.644,
+      "ack_after_s": 0.54,
+      "aired_wall": 1798796636.83,
+      "aired_s": 349.24
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_planks at (105, 67 / she says: \"There we go, a whole row of planks on the other side.\"",
+      "seconds": 2.66,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "7febd8a50b9d",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/016.mp3",
+        "say": "There we go, a whole row of planks on the other side.",
+        "moment": "Your bot (your hands) reports: Placed oak_planks at (105, 67, -341). Also just now: Your bot (your hands) reports: Place"
+      },
+      "at_s": 347.2,
+      "sent_wall": 1798796634.535,
+      "ack_after_s": 0.74,
+      "aired_wall": 1798796655.622,
+      "aired_s": 364.6
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Don't have any oak_planks to  / she says: \"Oh, we ran out again. At least it knows how to fix that.\"",
+      "seconds": 3.32,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "3fe146dd270f",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/017.mp3",
+        "say": "Oh, we ran out again. At least it knows how to fix that.",
+        "moment": "Your bot (your hands) reports: Don't have any oak_planks to place. Also just now: Your bot (your hands) reports: Don't h"
+      },
+      "at_s": 359.2,
+      "sent_wall": 1798796649.132,
+      "ack_after_s": 0.78,
+      "aired_wall": 1798796662.526,
+      "aired_s": 371.0
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Don't have any oak_planks to  / she says: \"Uh-oh, ran out again. Time to chop more trees.\"",
+      "seconds": 3.19,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "ab1667d508de",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/018.mp3",
+        "say": "Uh-oh, ran out again. Time to chop more trees.",
+        "moment": "Your bot (your hands) reports: Don't have any oak_planks to place. Also just now: Your bot (your hands) reports: Don't h"
+      },
+      "at_s": 372.72,
+      "sent_wall": 1798796664.229,
+      "ack_after_s": 0.99,
+      "aired_wall": 1798796680.356,
+      "aired_s": 383.8
+    },
+    {
+      "text": "game: Your bot (your hands) reports: Placed oak_door at (103, 67,  / she says: \"Finally, a door. Now it's a real house.\"",
+      "seconds": 3.27,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "59aa92cb25c9",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/019.mp3",
+        "say": "Finally, a door. Now it's a real house.",
+        "moment": "Your bot (your hands) reports: Placed oak_door at (103, 67, -339). Also just now: Your bot (your hands) just said in the"
+      },
+      "at_s": 381.84,
+      "sent_wall": 1798796677.308,
+      "ack_after_s": 0.78,
+      "aired_wall": 1798796691.178,
+      "aired_s": 391.48
+    },
+    {
+      "text": "game: Your bot (your hands) just said in the game chat: \"House is  / she says: \"Well, would you look at that. It's a house.\"",
+      "seconds": 2.61,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "6af3cd7b1eb2",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/020.mp3",
+        "say": "Well, would you look at that. It's a house.",
+        "moment": "Your bot (your hands) just said in the game chat: \"House is finished \u2014 floor, walls, roof, and now a door. Enjoy!\" Also "
+      },
+      "at_s": 399.16,
+      "sent_wall": 1798796700.286,
+      "ack_after_s": 0.78,
+      "aired_wall": 1798796713.774,
+      "aired_s": 409.4
+    },
+    {
+      "text": "game: Nothing big is happening right now: your bot is busy with !e / she says: \"Just grinding out that end goal.\"",
+      "seconds": 1.96,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "4b6637d25ab2",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-01_0936/audio/021.mp3",
+        "say": "Just grinding out that end goal.",
+        "moment": "Nothing big is happening right now: your bot is busy with !endGoal {}; health 20 of 20, food 17 of 20. Fill the quiet li"
+      },
+      "at_s": 440.28,
+      "sent_wall": 1798796750.18,
+      "ack_after_s": 0.59,
+      "aired_wall": 1798796763.918,
+      "aired_s": 450.36
+    }
+  ],
+  "frame_times": "frame_times.json: [frame, wall time] every 25 frames (it played live slower than 25 fps)",
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 471 s, 7 prompt(s) typed live, 23 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}

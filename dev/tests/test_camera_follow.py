@@ -80,6 +80,8 @@ class FakeServer:
             return ""
         if cmd == "gamerule locatorBar false":
             return "Gamerule locatorBar is now set to: false"
+        if cmd.startswith(f"effect give {CF.CAMERA} minecraft:night_vision"):
+            return f"Applied effect Night Vision to {CF.CAMERA}"
         if cmd.startswith("execute if block"):
             zs = [int(z) for z in re.findall(r"if block -?\d+ -?\d+ (-?\d+)", cmd)]
             return "Test failed" if min(zs) <= -3 else "Test passed"
@@ -116,8 +118,12 @@ def test_loop():
           and any("execute if block" in c for c in srv.cmds), str(last))
     check("3c it never changes the blocks, mobs or the bot: only reads, the camera's game mode and tp, the locator bar",
           all(c.startswith(("data get entity", "execute if block", "execute in minecraft:overworld run tp novalevels",
-                            "gamemode spectator novalevels", "gamerule locatorBar false")) for c in srv.cmds)
+                            "gamemode spectator novalevels", "gamerule locatorBar false",
+                            "effect give novalevels minecraft:night_vision infinite 0 true")) for c in srv.cmds)
           and sum(c == "gamerule locatorBar false" for c in srv.cmds) == 1)
+    check("3e the camera's own player gets night vision (hidden particles and icon), not the bot or the world",
+          sum(c.startswith("effect give") for c in srv.cmds) == 1
+          and not any("time set" in c or "doDaylightCycle" in c or "effect give Nova" in c for c in srv.cmds))
     cmd = CF.clear_cmd((0, 65.6, 0), (0, 67, -4.5))
     check("3d the wall check is one command with a test per half block", cmd.startswith("execute if block")
           and cmd.count("if block") == 9 and "#minecraft:replaceable" in cmd, cmd[:80])
@@ -126,19 +132,54 @@ def test_loop():
 def test_fallback():
     f = CF.Follow()
     f.step((0.0, 64.0, 0.0), 0.0, 0.05)
-    f.update_distance(0.0, 100.0)             # nothing behind the bot is clear (inside a tree)
+    f.update_rank(CF.EYES, 100.0)             # nothing round the bot is clear (inside a tree)
     for _ in range(60):                       # 3 s
         cam, yaw, pitch = f.step((0.0, 64.0, 0.0), 0.0, 0.05, 30.0)
-    check("4a nothing clear: the camera goes to the bot's eyes and looks where it looks",
+    check("4a nothing clear anywhere: the camera goes to the bot's eyes and looks where it looks",
           math.dist(cam, (0.0, 64.0 + CF.EYE, 0.0)) < 0.05 and abs(yaw) < 1 and abs(pitch - 30) < 1, f"{cam} {yaw:.1f} {pitch:.1f}")
     _, y1, _ = f.step((0.0, 64.0, 0.0), 90.0, 0.05, 30.0)     # the bot's head snaps 90 degrees
     check("4b at its eyes a head snap is eased, not copied", 0 < y1 < 15, f"{y1:.1f}")
-    f.update_distance(4.5, 200.0)
+    f.update_rank(0, 200.0)
     still_in = f.dist == 0.0
-    f.update_distance(4.5, 200.0 + CF.OUT_AFTER + 0.1)
+    f.update_rank(0, 200.0 + CF.OUT_AFTER + 0.1)
     check("4c back out only after the farther place stays clear OUT_AFTER s", still_in and f.dist == 4.5, str(f.dist))
-    f.update_distance(1.6, 300.0)
+    f.update_rank(3, 300.0)
     check("4d in at once", f.dist == 1.6)
+    # blocked behind (a tree trunk or leaves there): the side, in front or above before the eyes
+    blocked_behind = lambda cmd: ("Test failed" if _behind_line(cmd) else "Test passed")   # noqa: E731
+    g = CF.Follow()
+    g.step((0.0, 64.0, 0.0), 0.0, 0.05)
+    r = g.clear_rank(blocked_behind, (0.0, 64.0, 0.0))
+    check("4e nothing clear behind the bot: a side view, not the eyes", len(CF.DISTANCES) <= r < CF.EYES
+          and CF.VIEWS[r][1] != 0, str(CF.VIEWS[r] if r < CF.EYES else "eyes"))
+    g.update_rank(r, 400.0)
+    for _ in range(60):
+        cam, yaw, pitch = g.step((0.0, 64.0, 0.0), 0.0, 0.05)
+    to_bot = CF.facing(cam, (0.0, 64.0 + CF.EYE + CF.AIM_UP, 0.0))
+    check("4f from the side it still looks at the bot", abs(CF.wrap(yaw - to_bot[0])) < 2 and abs(pitch - to_bot[1]) < 2
+          and math.dist(cam, (0.0, 64.0 + CF.EYE, 0.0)) > 2.5, f"{cam} {yaw:.1f}")
+    only_up = lambda cmd: "Test passed" if _only_above(cmd) else "Test failed"   # noqa: E731
+    r2 = g.clear_rank(only_up, (0.0, 64.0, 0.0))
+    check("4g only the place above is clear: it goes above (looking down at the bot)",
+          r2 == CF.EYES - 1 and CF.VIEWS[r2][2] > 0, str(r2))
+    check("4h its state says where it is", "from the side" in CF.Follow.state(type("F", (), {"rank": r})())
+          and "at its eyes" in CF.Follow.state(type("F", (), {"rank": CF.EYES})()))
+
+
+def _blocks(cmd: str):
+    return [(int(x), int(y), int(z)) for x, y, z in re.findall(r"if block (-?\d+) (-?\d+) (-?\d+)", cmd)]
+
+
+def _behind_line(cmd: str) -> bool:
+    """A test line that runs behind the bot (the camera faces south, +z: behind is -z) close to straight back."""
+    b = _blocks(cmd)
+    x, y, z = b[-1]
+    return z < -1 and abs(x) <= 1
+
+
+def _only_above(cmd: str) -> bool:
+    """Only a line that ends 3+ blocks above the bot's eyes passes (leaves all round it, open sky above)."""
+    return _blocks(cmd)[-1][1] >= math.floor(64 + 1.62 + 3)
 
 
 def test_strict():
@@ -155,7 +196,7 @@ def test_strict():
     f = CF.Follow()
     stolen = lambda cmd: "Test passed, count: 2"   # noqa: E731  (events.py's mob check answer, mixed in)
     check("5e another connection's 'Test passed, count' doesn't count as a clear view",
-          f.clear_distance(stolen, (0.0, 64.0, 0.0)) == 0.0)
+          f.clear_rank(stolen, (0.0, 64.0, 0.0)) == CF.EYES)
 
 
 def main() -> int:

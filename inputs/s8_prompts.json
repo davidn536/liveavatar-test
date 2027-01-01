@@ -6,7 +6,7 @@
  "steady": "Maintain strong temporal consistency across all frames. Keep facial appearance, identity, body structure, clothing details, lighting, and background stable throughout the video. Avoid sudden motion changes, unnatural expression shifts, frame-to-frame appearance variation, flickering, jitter, ghosting, texture instability, temporal artifacts, or deformation. All motion should be coherent, fluid and calm.",
  "actions": {
   "calm": {
-   "label": "calm: relaxed, watching her screen",
+   "label": "calm: soft, content smile",
    "text": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression."
   },
   "hair_tuck": {
@@ -108,6 +108,34 @@
   "hair_touch": {
    "label": "touches her hair",
    "text": "She lifts one hand and lightly runs her fingers through her hair, then lowers her hand."
+  },
+  "calm_watch": {
+   "label": "calm: watching her screen, neutral",
+   "text": "She watches her screen just below the camera, following what is happening on it with a neutral, attentive expression, her lips closed."
+  },
+  "calm_neutral": {
+   "label": "calm: resting face",
+   "text": "She sits relaxed with a neutral, resting expression, her lips closed, glancing between the camera and her screen just below it."
+  },
+  "calm_focus": {
+   "label": "calm: concentrating",
+   "text": "She concentrates on her screen just below the camera, her brows drawn slightly together and her lips pressed together."
+  },
+  "calm_curious": {
+   "label": "calm: curious",
+   "text": "She watches her screen just below the camera with a curious, interested look, her eyebrows slightly raised."
+  },
+  "think_up": {
+   "label": "looks up at the ceiling, thinking",
+   "text": "She looks up toward the ceiling for a moment, thinking, then looks back at the camera."
+  },
+  "surprised": {
+   "label": "surprised by something on her screen",
+   "text": "Her eyebrows go up and her mouth opens a little in surprise at something on her screen, then her face relaxes."
+  },
+  "pout": {
+   "label": "a disappointed pout at her screen",
+   "text": "She pouts with a disappointed look at something on her screen, then her face relaxes."
   }
  },
  "idle_sets": {
@@ -139,7 +167,25 @@
    "hair_tuck",
    "hair_touch",
    "look_aside_v2",
+   "head_tilt",
+   "think_up",
+   "surprised",
+   "pout"
+  ],
+  "LOOP_before_2027_01_01": [
+   "glance_chat_v2",
+   "hair_tuck",
+   "hair_touch",
+   "look_aside_v2",
    "head_tilt"
-  ]
+  ],
+  "CALM": [
+   "calm_watch",
+   "calm_neutral",
+   "calm",
+   "calm_focus",
+   "calm_curious"
+  ],
+  "_about_CALM": "2027-01-01, David: \"We should not have her constantly smiling. It looks a little fake after awhile. We need to add some variety to our idle prompts.\" Each calm stretch takes the next of these (shuffled, never the same twice running); a line whose action is calm keeps the look she is in. Only 'calm' smiles. think_up, surprised and pout come from his ratings of typed prompts (look up toward the ceiling: good; make a shocked face: good; make a sad face: acceptable); untested as idle mannerisms. No face touching (David, 2026-12-23)."
  }
 }

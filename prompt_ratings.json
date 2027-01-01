@@ -492,6 +492,121 @@
    "source": "live bench",
    "mode": "real",
    "seed": 420
+  },
+  {
+   "aired_id": "41cc08-1-108",
+   "kind": "user",
+   "key": "user-10",
+   "name": "place hands above head.",
+   "text": "place hands above head.",
+   "full": false,
+   "seconds": 5,
+   "user_id": 10,
+   "chunks": 4,
+   "session": 1,
+   "chunk": 108,
+   "at_s": 137.96,
+   "recording": {
+    "name": "live_2027-01-01_093644",
+    "at_s": 117.6
+   },
+   "rating": "acceptable",
+   "rated_at": "2027-01-01T09:39:26Z",
+   "source": "live bench",
+   "mode": "real",
+   "seed": 420
+  },
+  {
+   "aired_id": "41cc08-1-201",
+   "kind": "mannerism",
+   "key": "look_aside_v2",
+   "name": "turns her head away, thinking",
+   "text": "She turns her head to one side and looks away from the camera at something in the room, thinking, then turns back.",
+   "full": false,
+   "seconds": null,
+   "user_id": null,
+   "chunks": 2,
+   "session": 1,
+   "chunk": 201,
+   "at_s": 257.0,
+   "recording": {
+    "name": "live_2027-01-01_093644",
+    "at_s": 236.6
+   },
+   "rating": "good",
+   "rated_at": "2027-01-01T09:41:39Z",
+   "source": "live bench",
+   "mode": "real",
+   "seed": 420
+  },
+  {
+   "aired_id": "41cc08-1-248",
+   "kind": "user",
+   "key": "user-20",
+   "name": "make a sad face.",
+   "text": "make a sad face.",
+   "full": true,
+   "seconds": 5,
+   "user_id": 20,
+   "chunks": 4,
+   "session": 1,
+   "chunk": 248,
+   "at_s": 317.16,
+   "recording": {
+    "name": "live_2027-01-01_093644",
+    "at_s": 296.8
+   },
+   "rating": "acceptable",
+   "rated_at": "2027-01-01T09:43:03Z",
+   "source": "live bench",
+   "mode": "real",
+   "seed": 420
+  },
+  {
+   "aired_id": "41cc08-1-277",
+   "kind": "user",
+   "key": "user-24",
+   "name": "make a shocked face.",
+   "text": "make a shocked face.",
+   "full": true,
+   "seconds": 5,
+   "user_id": 24,
+   "chunks": 4,
+   "session": 1,
+   "chunk": 277,
+   "at_s": 354.28,
+   "recording": {
+    "name": "live_2027-01-01_093644",
+    "at_s": 333.9
+   },
+   "rating": "good",
+   "rated_at": "2027-01-01T09:43:42Z",
+   "source": "live bench",
+   "mode": "real",
+   "seed": 420
+  },
+  {
+   "aired_id": "41cc08-1-295",
+   "kind": "user",
+   "key": "user-27",
+   "name": "do a fake cry.",
+   "text": "do a fake cry.",
+   "full": true,
+   "seconds": 5,
+   "user_id": 27,
+   "chunks": 4,
+   "session": 1,
+   "chunk": 295,
+   "at_s": 377.32,
+   "recording": {
+    "name": "live_2027-01-01_093644",
+    "at_s": 356.9
+   },
+   "rating": "bad",
+   "rated_at": "2027-01-01T09:44:17Z",
+   "source": "live bench",
+   "mode": "real",
+   "seed": 420
   }
  ],
  "earlier_notes": [

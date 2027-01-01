@@ -705,6 +705,11 @@ class State:
         # burst can't freeze her mid-sentence; the wait falls before she speaks, where it reads as a pause.
         # "rate": the older rule (enough that the GPU's recent rate covers the rest)
         self.line_lead = str(getattr(a, "line_lead", "whole"))
+        # a second picture beside her on the page (since 2027-01-01: the gaming show's game, /frame.jpg on the Beelink's
+        # pages), shown delay_s behind so what she says lines up with it; None: no side view
+        sv = getattr(a, "side_view", None)
+        self.side = ({"url": sv, "label": str(getattr(a, "side_label", "side view")),
+                      "delay_s": float(getattr(a, "side_delay_s", 0.0))} if sv else None)
         self.recorder = Recorder(self, a)
         self.link: PodLink | None = None
         self.desk = ChatDesk(self, a) if not getattr(a, "no_chat", False) else None
@@ -1148,6 +1153,7 @@ class State:
             # line waits on this)
             "lines": {cid: (round(time.time() - ln["started_at"], 1) if ln.get("started_at") else None)
                       for cid, ln in list(self.lines.items())},
+            "side": self.side,
         }
 
     def chat_view(self) -> dict | None:
@@ -1438,6 +1444,10 @@ a { color: #9cf; }
 <main>
 <div id="vbox"><img id="v" alt="her live video"><div id="over">Connecting...</div></div>
 <div id="panel">
+  <div class="box" id="sidebox" style="display:none"><div class="head" id="sidehead"></div>
+    <img id="sideimg" alt="" style="width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;object-fit:contain">
+    <div class="small">shown <input type="range" id="sidedelay" min="0" max="40" step="1" style="width:9rem">
+      <span id="sidedelayv"></span> s behind, to match her lag <span id="sidenote"></span></div></div>
   <div class="box"><div class="clock" id="clock">-</div>
     <div class="head" id="nowhead">NOW</div><div class="now" id="now">-</div>
     <div class="small" id="upnext"></div>
@@ -1499,6 +1509,36 @@ function post(path, body) {
                                   body: JSON.stringify(body || {})}).then(r => r.json().then(j => [r.ok, j]));
 }
 function startStream() { $('v').src = '/live/stream.mjpg?' + Date.now(); }
+// the side view (the gaming show's game): fetched twice a second and shown sideDelay seconds late
+let side = null, sideDelay = 0, sideFrames = [], sideTimer = null, sideFails = 0;
+function sideSetup(sv) {
+  if (!sv || side) return;
+  side = sv; $('sidebox').style.display = ''; $('sidehead').textContent = String(sv.label || 'side view').toUpperCase();
+  const saved = localStorage.getItem('sideDelay');
+  sideDelay = saved !== null ? Number(saved) : Number(sv.delay_s || 0);
+  $('sidedelay').value = sideDelay; $('sidedelayv').textContent = sideDelay;
+  $('sidedelay').oninput = () => { sideDelay = Number($('sidedelay').value); $('sidedelayv').textContent = sideDelay;
+                                   localStorage.setItem('sideDelay', sideDelay); };
+  sideTimer = setInterval(sideTick, 500);
+}
+function sideTick() {
+  const now = Date.now();
+  fetch(side.url + (side.url.includes('?') ? '&' : '?') + now, {cache: 'no-store'}).then(r => {
+    if (!r.ok) throw new Error(r.status); return r.blob();
+  }).then(b => { sideFails = 0; sideFrames.push({t: now, url: URL.createObjectURL(b)}); })
+    .catch(() => { sideFails++; });
+  // show the newest picture at least sideDelay old; free the older ones
+  let show = null;
+  while (sideFrames.length && sideFrames[0].t <= now - sideDelay * 1000) {
+    if (show) URL.revokeObjectURL(show.url);
+    show = sideFrames.shift();
+  }
+  if (show) { if ($('sideimg').dataset.url) URL.revokeObjectURL($('sideimg').dataset.url);
+              $('sideimg').src = show.url; $('sideimg').dataset.url = show.url; }
+  $('sidenote').textContent = sideFails > 4 ? '(no picture: is it running?)' :
+    (sideFrames.length && !$('sideimg').dataset.url ? '(filling the delay...)' : '');
+  while (sideFrames.length > 120) URL.revokeObjectURL(sideFrames.shift().url);
+}
 $('v').onload = () => { haveFrame = true; };
 $('v').onerror = () => { haveFrame = false; setTimeout(startStream, 3000); };
 startStream();
@@ -1603,6 +1643,7 @@ function tick() {
     // a relay restart or an outage ends the video stream without telling the image: reconnect it
     if (down || (relayStarted !== null && st.relay_started !== relayStarted)) startStream();
     down = false; relayStarted = st.relay_started;
+    sideSetup(st.side);
     const p = st.pod || {}, now = st.now;
     // a stream opened before she had any video (the model still loading) can time out and leave the picture
     // blank without an error: open it again when her first frames play
@@ -1732,6 +1773,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--chat-config", default=str(LC.CONFIG), help="persona, rules and voice (inputs/live_chat.json)")
     p.add_argument("--chat-ledger", default=str(LC.LEDGER), help="the paid-call log the budget is counted from")
     p.add_argument("--no-chat", action="store_true", help="no chat box (no OpenRouter or Fish calls)")
+    p.add_argument("--side-view", help="a picture to show beside her, as a path on the page's own site (the gaming "
+                                       "show: /frame.jpg, the game camera twice a second); fetched twice a second")
+    p.add_argument("--side-label", default="side view", help="its heading on the page")
+    p.add_argument("--side-delay-s", type=float, default=0.0,
+                   help="show it this far behind (her lag, so her words line up with it); the page's slider changes it")
     return p
 
 
