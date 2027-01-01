@@ -1581,7 +1581,7 @@ He likes:
 He doesn't like stacked absurd bits. Mistral Nemo as an API costs $0.029/$0.03 per million tokens. Next: round 3
 on his taste, then a LoRA trained on his own choices.
 
-### Funny trial round 3: roleplay models and add-ons (2026-12-31 overnight; waiting for David's ratings)
+### Funny trial round 3: roleplay models and add-ons (2026-12-31 overnight; rated 2027-01-01)
 
 Blind page http://10.0.0.55:8090/funny_trial_round3/: 12 moments (8 from round 2, 4 real ones from the 2026-12-30
 stream), 21 setups, 252 lines, all voiced (Fish free model). The setups and the reasoning are in `personality.md`
@@ -1597,9 +1597,14 @@ stream), 21 setups, 252 lines, all voiced (Fish free model). The setups and the 
   Shimmer Pro 31B (plus Gemma 4's terms). No license on the card (ask the author): Rocinante X, Artemis, Anubis
   (Llama 3.3 base), Cydonia, Skyfall, Mag Mell (a merge). Amuse Glummer: "contact me for commercial use". Aion 3.5 Mini:
   proprietary API. Adult-labelled: Luna ("uncensored", "shitposting"), Dolphin Venice ("uncensored").
-- **Found** (model names sealed with the key until David rates): 8 of 21 told the same two stock jokes; one swore
-  (the live checks have no swearing rule); one claimed to be human (caught by the answer check); one API model is
+- **Found** : 8 of 21 told the same two stock jokes; Rocinante X swore
+  (the live checks have no swearing rule); Muse claimed to be human (caught by the answer check); Aion 3.5 Mini is
   broken for this; Aion 3.5 Mini and Dolphin Venice refuse JSON output under our provider rules.
+- **David's ratings (2027-01-01):** 251 lines (26 funny, 78 ok, 147 flop). Top: Nemo 12B with the natural persona and
+  examples, plain text (1.08 on 0-2); Artemis 31B (1.00); the same Nemo setup in JSON (0.83). Nemo with the natural
+  persona scored 0.96 over 24 lines against 0.49 over 35 with the live persona, so the prompt mattered more than the
+  model. Round 2's winner setup fell from 0.94 to 0.42. Short lines scored best (8 words or fewer: 0.97). Vague and
+  log-worded moments got no funny lines. Details: `personality.md`, "Your round-3 ratings".
 
 
 - **License:** the code is under the LTX-2 Community License (Lightricks), and the weights are an LTX-2.3 derivative. The HF page states no license, so assume the same terms.

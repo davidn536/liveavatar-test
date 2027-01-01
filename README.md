@@ -23,13 +23,13 @@ isn't talking she must look natural, and different each time. This phase is rese
 
 ## 2. Where we are now (2026-12-31)
 
-- **Overnight 2026-12-31: funny trial round 3, ready to rate blind** at http://10.0.0.55:8090/funny_trial_round3/
-  (`personality.md`, "Round 3"; research in `personality_research.md`). It has 21 setups and 252 voiced lines:
-  - round 2's winner (plain Nemo) again, and 3 add-ons on Nemo (a persona built from his ratings, plain text, DRY/XTC);
-  - 11 roleplay fine-tunes (12B to 70B, some labelled adult or uncensored) on a rented A100;
-  - 6 models on OpenRouter.
-  Hermes (David's agent) ran the research alongside me. Cost: about $1.06 of GPU (two pods, both deleted) and $0.12
-  of OpenRouter. Found: stock jokes repeat across models; one model swore, and her checks have no swearing rule.
+- **2027-01-01: David rated funny trial round 3** (`personality.md`, "Your round-3 ratings"; research in
+  `personality_research.md`). 21 setups: Nemo add-ons, 11 roleplay fine-tunes on a rented A100, 6 OpenRouter models.
+  - His top three: Nemo 12B with the new natural persona and examples (plain text 1.08, JSON 0.83) and Artemis 31B
+    (1.00).
+  - The same Nemo with the live persona scored about half as well: her prompt matters more than the model.
+  - Short lines win, and vague or log-worded game moments got no funny lines from any model.
+  - Cost: about $1.06 of GPU (two pods, both deleted) and $0.12 of OpenRouter.
 - **2026-12-31: priorities set by David.** Her personality and quirkiness come first ("This will be a huge lift on
   our model if we can dial it in"); the lag is lower on the list. He thinks the Beelink CPU's thermal paste is dry
   and will fix or diagnose it soon. Until then the box keeps a temperature log (`temp-log.service`, always on: CPU
@@ -253,9 +253,9 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 
 ## 6. Open questions waiting on David
 
-- **New 2026-12-31:** rate funny trial round 3 (blind); whether to add a swearing ban to her live rules (one
-  round-3 setup swore); whether edgy jokes near self-harm wording (two round-3 lines, named after he rates) are OK
-  for a teen-safe stream; a
+- **New 2026-12-31:** rate funny trial round 3 (blind; done 2027-01-01); whether to add a swearing ban to her live rules (one
+  round-3 setup swore); whether edgy jokes near self-harm wording are OK for a teen-safe
+  stream (he rated both risky round-3 lines funny: a swear and "maybe i'll jump off a cliff"); a
   v2 personality LoRA trained on his own funny/flop choices (DPO, needs a short GPU run); whether to try MiniMax
   M2-her or Inflection Pi (each needs its own account).
 - **New 2026-12-30:** rate the round-2 funny trial (blind; done 2026-12-31); watch the recorded stream; why the Beelink reboots under
@@ -296,7 +296,8 @@ Live Avatar. Ruled out: SoulX-FlashHead (head only), Hallo-Live (makes its own a
 3. Gaming add-on, in this order (design: `dev/pages/architecture/index.html`):
    1. A funny trial on the OptiPlex. Done 2026-12-29; waiting on David's blind ratings. Round 2 (strong prompt,
       examples, best of 5, a personality LoRA) done 2026-12-30 in the box; next steps in `personality.md` section 5.
-      Round 3 (roleplay models and add-ons) built 2026-12-31 overnight; waiting on his blind ratings.
+      Round 3 (roleplay models and add-ons) rated 2027-01-01: the natural persona on Nemo wins; next steps in
+      `personality.md`, "Your round-3 ratings".
    2. Minecraft on a private world on the Beelink, with her lines as text and voice only. First dry runs done
       2026-12-29, and the whole show moved into the Beelink box the same day (`sudo show start`). Next: David listens to a run and picks the gap; the trial's winner writes her lines; the bot's
       in-game chat goes quiet.

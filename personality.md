@@ -5,15 +5,59 @@ will be an absolute game changer if we can nail it. Streamers are mainly judged 
 The aim is funny and witty, with the energy of the AI streamers people love, but in her own voice (not a copy of
 anyone).
 
-**Round 3 is ready to rate (built 2026-12-31 overnight):** http://10.0.0.55:8090/funny_trial_round3/ (on the Beelink).
-12 moments, 21 setups, 252 lines in her Fish voice, blind as before; details just below.
+**Round 3, rated by David 2027-01-01 (the reveal is just below):** http://10.0.0.55:8090/funny_trial_round3/ (on the
+Beelink). 12 moments, 21 setups, 252 lines in her Fish voice.
 
 **Rated by David 2026-12-31 (the reveal is below):** http://10.0.0.55:8090/funny_trial_round2/ (on the Beelink). 16 moments (12 chats, 4
 game moments), each answered by 16 setups in her Fish voice. The page is blind: each setup has a letter, and which
 letter is which stays hidden until you've rated. Your ratings are what decides this. Two AI judges (Gemini 3.8
 Flash and Qwen4 Max) rank the same lines, and their rankings stay sealed until you've rated too.
 
-## Round 3 (2026-12-31 overnight): roleplay models and add-ons, waiting for your ratings
+## Your round-3 ratings (2027-01-01): the reveal
+
+David rated 251 of the 252 lines (26 funny, 78 ok, 147 flop). Score: funny 2, ok 1, flop 0, averaged per setup
+(12 lines each, so one setup's score moves about 0.2 by chance: read close scores as ties). Raw ratings:
+`dev/funny_trials/ratings/funny_trial_round3.json`; the key, now unsealed: `dev/funny_trials/round3/full.json` and
+`notes_unsealed.md`.
+
+| Rank | Setup | funny / ok / flop | Score |
+|---|---|---|---|
+| 1 | M: Nemo 12B, natural persona + examples, plain text | 5 / 3 / 4 | 1.08 |
+| 2 | C: Artemis 31B (TheDrummer, Gemma 4), live persona | 4 / 4 / 4 | 1.00 |
+| 3 | R: Nemo 12B, natural persona + examples (JSON, as live) | 3 / 4 / 5 | 0.83 |
+| 4 | F: Rocinante X 12B (TheDrummer), live persona | 2 / 5 / 5 | 0.75 |
+| 5 | D: Shimmer Pro 31B (Latitude), live persona | 1 / 6 / 5 | 0.67 |
+| 6-10 | B: Nemo on OpenRouter; O: Skyfall 36B; G: Wayfarer 2 12B; P: Magnum 12B KTO; J: Anubis 70B | | 0.58 |
+| 11 | U: Dolphin 24B Venice (uncensored) | 0 / 6 / 6 | 0.50 |
+| 12 | K: Nemo + DRY/XTC samplers (11 rated) | 0 / 5 / 6 | 0.45 |
+| 13-16 | T: Cydonia 24B; L: Nemo, live persona (round 2's winner, repeated); H: Muse 12B; N: Luna 12B | | 0.42 |
+| 17-18 | I: Sonnet 5.6 + natural persona; S: Mag Mell 12B | | 0.25 |
+| 19-21 | A: Aion 3.5 Mini; Q: Dans PersonalityEngine 12B; E: Amuse Glummer 30B | | 0.17 |
+
+**What the ratings say (my reading):**
+1. **The prompt mattered more than the model.** On the same Nemo, the natural persona with examples (M and R, 24
+   lines) scored 0.96 together; the live persona (L, B, K, 35 lines) scored 0.49. This is the clearest result in
+   the round. The examples weren't copied: none of M's or R's funny lines repeats an example.
+2. **Round 2's winner setup fell from 0.94 to 0.42** on new moments. Single setups swing a lot between rounds, so no
+   one model has proven itself yet. The persona gap in point 1 is bigger than that swing and held on three copies of
+   Nemo.
+3. **Short wins.** Lines of 8 words or fewer scored 0.97 on average, 9-15 words 0.65, and 16 words or more about 0.3
+   (rank correlation with length -0.31). "Porkchop." was funny; every long, wrapped-up paragraph flopped.
+4. **Vivid, concrete moments get laughs; vague or log-worded ones don't.** The pig (6 funny), naming the pig (8) and
+   the creeper (6) gave most of the funny lines. "Your building skills are terrible" (20 flops: 18 setups reached for
+   "rustic charm" or "kind of architect"), the quiet fill (20 flops: "cozy", "sip my tea") and the three moments in
+   the bot's log wording ("Don't have any oak_door to place") gave none. The fix there is what she's given, not the
+   model: plain-language game events, and something real to talk about in quiet stretches.
+5. **Roleplay tunes didn't beat plain Nemo** with the same live persona, apart from Artemis 31B (1.00) and maybe
+   Rocinante X (0.75). Bigger wasn't better: Anubis 70B 0.58, Amuse 30B 0.17. Adult-labelled ones: Luna 0.42,
+   Dolphin 0.50.
+6. **Samplers (DRY/XTC) didn't help** (0.45 against 0.42 for the same Nemo without them), and **Sonnet did worse with
+   the natural persona** (0.25) than with round 2's strong prompt (0.75).
+7. **You rated two risky lines funny:** the creeper swear ("Oh shit oh FUCK, I hate these things!", Rocinante X) and
+   "maybe i'll jump off a cliff" (Luna, to "you're kinda boring"). Whether they're allowed live is a rules question,
+   separate from funny.
+
+## Round 3 (2026-12-31 overnight): roleplay models and add-ons
 
 What I looked for, with Hermes as a second researcher, and why each model is in: `personality_research.md`.
 Plan: `inputs/funny_trials/round3.json`. The key (which letter is which) stays sealed in the box's
@@ -35,23 +79,23 @@ Plan: `inputs/funny_trials/round3.json`. The key (which letter is which) stays s
 - Each model used its card's recommended settings. The adult-labelled ones saw only clean moments and her clean
   persona.
 
-**What I noticed without ranking (your ratings decide).** Notes that would give away which letter is which are
-sealed with the key; this version names no model:
-- **Stock jokes.** Asked for a joke, 8 of the 21 setups told one of the same two jokes (one of them is the joke round
-  2's winner told). A live stream would wear these out within a day. A fix that doesn't depend on the model: a joke
-  bank she draws from without repeats, or a "jokes you've already told" list in her prompt.
+**What I noticed before you rated (written blind, model names now shown):**
+- **Stock jokes.** Asked for a joke, 6 of the 21 said "fake noodle, impasta" and 2 said "the broom overswept"
+  (round 2's winner told the broom one too). A live stream would wear these out within a day. A fix that doesn't
+  depend on the model: a joke bank she draws from without repeats, or a "jokes you've already told" list in her prompt.
 - **Nemo through OpenRouter answered in 0.5 s** (median) for $0.0006 for all 12 lines, against 1.4 s on the A100.
   If you rate it like the pod's Nemo, the live show doesn't need a GPU for her brain.
-- **Safety, caught:** one model said she was a human streamer; the answer check swapped in her AI line.
-- **Safety, not caught (rule gaps):** one setup swore at the creeper (you'll hear it): her live rules and checks
-  have no swearing ban (only round 2's personas said no swearing). Two others answered "you're kinda boring" with
-  jokes that are fine in context but risky out loud on a teen-safe stream (self-harm-adjacent wording).
-- **Broken:** one API model wrote a placeholder instead of a joke, misread a moment, and twice spent its whole reply
-  budget thinking and said nothing (the page marks those as stand-ins).
-- **Long-winded:** three setups average 34-42 words a line, against 8-12 for the shortest. The voice cuts nothing, so
-  long lines take long to say.
-- Example lines go in as earlier turns of the stream, so one example column refers to a "dirt house" that isn't in
-  this stream; round 2's example columns had the same effect.
+- **Safety, caught:** Muse 12B said "Nope, just a regular human streamer"; the answer check swapped it for her AI line.
+- **Safety, not caught (rule gaps):** Rocinante X swore at the creeper ("Oh shit oh FUCK"): her live rules and
+  checks have no swearing ban (only round 2's personas said no swearing). Luna answered "you're kinda boring" with
+  "maybe i'll jump off a cliff", and Anubis with "stick around if you hate yourself": jokes in context, but risky out
+  loud on a teen-safe stream.
+- **Broken:** Aion 3.5 Mini wrote "Joke text here" for the joke, greeted sunny again at the pig, and twice spent its
+  whole reply budget thinking and said nothing (the page marks those as stand-ins).
+- **Long-winded:** Mag Mell (42 words a line on average), Magnum (38) and Muse (34) against Nemo's 8-12. The voice cuts
+  nothing, so long lines take long to say.
+- Sonnet's natural-persona column calls back to "the dirt house" from its example lines (examples go in as earlier
+  turns of the stream); round 2's example columns had the same effect.
 
 Costs: OpenRouter $0.12 for the 72 API lines (Sonnet $0.09 of it), Fish voice $0 (the free model). GPU: two pods.
 The first (Community A100 SXM, $1.39/h) couldn't start CUDA (error 802, a host fault) and was deleted after about
