@@ -19,6 +19,8 @@ David rated 251 of the 252 lines (26 funny, 78 ok, 147 flop). Score: funny 2, ok
 (12 lines each, so one setup's score moves about 0.2 by chance: read close scores as ties). Raw ratings:
 `dev/funny_trials/ratings/funny_trial_round3.json`; the key, now unsealed: `dev/funny_trials/round3/full.json` and
 `notes_unsealed.md`.
+Every line with its model and his rating: http://10.0.0.55:8090/funny_trial_round3_revealed/ (built by
+`scripts/funny_reveal.py`, which refuses to run before the ratings exist).
 
 | Rank | Setup | funny / ok / flop | Score |
 |---|---|---|---|

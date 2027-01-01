@@ -64,7 +64,7 @@ FILES = [  # only these go to the box: never the screenshots in inputs/uploads (
     "scripts/live_af.py", "scripts/live_voice.py", "scripts/live_probe.py", "scripts/make_gallery.py",
     "scripts/caption_prompts.py",
     "inputs/live_chat.json", "inputs/funny_trials/round1.json", "inputs/funny_trials/round2.json",
-    "inputs/funny_trials/round3.json", "inputs/funny_trials/round3_pod_models.json", "scripts/rp_models_pod.sh",
+    "inputs/funny_trials/round3.json", "inputs/funny_trials/round3_pod_models.json", "scripts/rp_models_pod.sh", "scripts/funny_reveal.py",
     "inputs/funny_trials/local_no_key.txt", "inputs/s8_prompts.json", "inputs/persona_lora/nova_v1.json",
     "addons/minecraft/brain_relay.py", "addons/minecraft/bot_brain.json", "addons/minecraft/commentator.py",
     "addons/minecraft/show_pages.py", "addons/minecraft/show_box.py", "addons/minecraft/stream_video.py",
@@ -82,7 +82,7 @@ SESSION = [
 PATCHES = "scripts/af_patches/*.patch"
 # David's Fish clips for the live page's Say it list (live_relay.VOICE_GLOBS): mp3 only, by pattern
 VOICES = ["inputs/s8_fish_*.mp3", "inputs/fish_script*.mp3", "inputs/uploads/Lionlisa-*.mp3", "inputs/voice_lines/*.mp3"]
-PAGES = ["runs/funny_trial_round1", "runs/minecraft_dryrun_2026-12-29_0223", "runs/minecraft_dryrun_2026-12-29_0226",
+PAGES = ["runs/funny_trial_round1", "runs/funny_trial_round3_revealed", "runs/minecraft_dryrun_2026-12-29_0223", "runs/minecraft_dryrun_2026-12-29_0226",
          "runs/minecraft_dryrun_2026-12-29_0250"]
 UNITS = ["show-guard.service", "show-relay.service", "show-pages.service", "mindcraft-bot.service", "frame-grabber.service",
          "game-camera.service", "camera-follow.service", "temp-log.service"]
