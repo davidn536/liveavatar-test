@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funny trial, round 6: real show moments</title><style>
+:root{--bg:#1e1229;--band:#28183a;--box:#332046;--ink:#f6ecf2;--soft:#cdb9d3;--pink:#ff7eb6;--sun:#ffd479;
+--line:#4a3562;--good:#7fe0a8;--bad:#ff8a8a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:28px 20px 12px;max-width:980px;margin:auto}h1{font-size:26px;margin:0 0 6px}
+p.lead{color:var(--soft);margin:4px 0}main{max-width:980px;margin:auto;padding:0 20px 80px}
+.moment{background:var(--band);border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:14px 16px}
+.mhead{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}.num{color:var(--soft);font-size:13px;min-width:28px}
+.kind{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--box);color:var(--sun);white-space:nowrap}
+.kind.chat{color:var(--pink)}.mtext{font-weight:600}
+.line{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 6px;
+border-top:1px solid var(--line)}
+.letter{font-weight:700;color:var(--sun);font-size:18px;text-align:center}.say{min-width:0}
+.say button.play{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:2px 9px;
+margin-right:8px;cursor:pointer}
+.rate{display:flex;gap:6px}.rate button{border:1px solid var(--line);background:var(--box);color:var(--soft);
+border-radius:8px;padding:5px 10px;cursor:pointer;font-size:14px}
+.rate button.on.funny{background:#245c3d;color:#fff;border-color:var(--good)}
+.rate button.on.ok{background:#5c5124;color:#fff;border-color:var(--sun)}
+.rate button.on.flop{background:#5c2430;color:#fff;border-color:var(--bad)}
+.err{color:var(--bad)}#overall{background:var(--band);border:1px solid var(--line);border-radius:14px;padding:16px}
+#overall select{background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
+#status{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px;
+font-size:14px;color:var(--soft);z-index:2}#status b{color:var(--ink)}
+table{border-collapse:collapse;margin-top:10px}td,th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+@media (max-width:640px){.line{grid-template-columns:28px 1fr}.rate{grid-column:2}}
+</style></head><body>
+<div id="status">loading</div>
+<header><h1>Funny trial, round 6: real show moments</h1>
+<p class="lead">28 real moments from a 10-minute show on 2027-01-02 (her face on the GPU, the bot really playing). At each moment two brains wrote her line at the same time, from the same history of what she had said: one aired, the other was kept. Letters are random; which is which stays hidden until you&#x27;ve rated. Press ▶ to hear a line in her test voice (Lionlisa), then mark it Funny, OK or Flop. Rating only the ones that stand out is fine.</p>
+<p class="lead">The picture is what the game camera saw at that moment. Both lines are exactly as they would have aired: the same safety checks ran on both.</p>
+</header>
+<main><div id="moments"></div>
+<section id="overall"><h2>Overall</h2>
+<p>Whose stream would you keep watching? First <select id="o_first"></select> second <select id="o_second"></select>
+· least funny <select id="o_worst"></select></p>
+<p><textarea id="o_note" rows="3" style="width:100%;background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:8px" placeholder="Anything else (optional)"></textarea></p>
+<table><thead><tr><th>Letter</th><th>Funny</th><th>OK</th><th>Flop</th></tr></thead><tbody id="tally"></tbody></table>
+</section></main>
+<script>const DATA = {"title": "Funny trial, round 6: real show moments", "trial": "funny_trial_round6", "moments": [{"kind": "game", "text": "You're now doing this: collect blocks: oak log, 12", "t": 18.0, "frame": "frames/001.jpg"}, {"kind": "game", "text": "Nothing big is happening right now: you're busy with this: collect blocks: oak log, 12; health 20 of 20, food 20 of 20. Fill the quiet like a streamer would.", "t": 69.1, "frame": "frames/002.jpg"}, {"kind": "game", "text": "You couldn't get to the oak log. Also just now: You collected 12 oak logs.", "t": 85.0, "frame": "frames/003.jpg"}, {"kind": "game", "text": "You crafted crafting table (you have 1 now). Also just now: You crafted oak planks (you have 56 now). The sun is setting.", "t": 98.6, "frame": "frames/004.jpg"}, {"kind": "game", "text": "Night falls; monsters will come out.", "t": 115.6, "frame": "frames/005.jpg"}, {"kind": "game", "text": "You tried to place oak planks, but it wouldn't go there. Also just now: You placed oak planks.", "t": 131.7, "frame": "frames/006.jpg"}, {"kind": "game", "text": "You're now doing this: fill blocks", "t": 154.7, "frame": "frames/007.jpg"}, {"kind": "game", "text": "You tried to place oak planks, but it wouldn't go there. Also just now: You ran out of oak planks to place. You placed oak planks.", "t": 166.5, "frame": "frames/008.jpg"}, {"kind": "game", "text": "You collected 8 oak logs.", "t": 204.3, "frame": "frames/009.jpg"}, {"kind": "game", "text": "You placed oak planks. Also just now: You crafted oak planks (you have 33 now).", "t": 222.6, "frame": "frames/010.jpg"}, {"kind": "game", "text": "You placed oak planks.", "t": 241.5, "frame": "frames/011.jpg"}, {"kind": "game", "text": "You ran out of oak planks to place. Also just now: You placed oak planks.", "t": 260.0, "frame": "frames/012.jpg"}, {"kind": "game", "text": "You collected 10 oak logs.", "t": 283.9, "frame": "frames/013.jpg"}, {"kind": "game", "text": "You placed oak planks. Also just now: You crafted oak planks (you have 40 now).", "t": 301.8, "frame": "frames/014.jpg"}, {"kind": "game", "text": "You ran out of oak planks to place. Also just now: You placed oak planks.", "t": 322.6, "frame": "frames/015.jpg"}, {"kind": "game", "text": "You're now doing this: collect blocks: oak log, 15", "t": 345.0, "frame": "frames/016.jpg"}, {"kind": "game", "text": "Monsters nearby: spider within 12 blocks.", "t": 358.3, "frame": "frames/017.jpg"}, {"kind": "game", "text": "You fought off the monster.", "t": 385.9, "frame": "frames/018.jpg"}, {"kind": "game", "text": "You're now doing this: collect blocks: oak log, 15", "t": 407.9, "frame": "frames/019.jpg"}, {"kind": "game", "text": "Nothing big is happening right now: you're busy with this: collect blocks: oak log, 15; health 20 of 20, food 19 of 20. Fill the quiet like a streamer would.", "t": 456.7, "frame": "frames/020.jpg"}, {"kind": "game", "text": "You crafted oak planks (you have 60 now). Also just now: You collected 15 oak logs.", "t": 469.3, "frame": "frames/021.jpg"}, {"kind": "game", "text": "You placed oak planks.", "t": 481.2, "frame": "frames/022.jpg"}, {"kind": "game", "text": "You're now doing this: fill blocks", "t": 502.7, "frame": "frames/023.jpg"}, {"kind": "game", "text": "You placed oak planks.", "t": 515.3, "frame": "frames/024.jpg"}, {"kind": "game", "text": "You're now doing this: craft recipe: oak door, 1", "t": 537.0, "frame": "frames/025.jpg"}, {"kind": "game", "text": "You placed oak door. Also just now: You placed crafting table. You crafted oak door (you have 3 now).", "t": 549.0, "frame": "frames/026.jpg"}, {"kind": "game", "text": "You're now doing this: equip: oak door", "t": 570.9, "frame": "frames/027.jpg"}, {"kind": "game", "text": "You're now doing this: go to: 2", "t": 592.5, "frame": "frames/028.jpg"}], "lead": "28 real moments from a 10-minute show on 2027-01-02 (her face on the GPU, the bot really playing). At each moment two brains wrote her line at the same time, from the same history of what she had said: one aired, the other was kept. Letters are random; which is which stays hidden until you've rated. Press ▶ to hear a line in her test voice (Lionlisa), then mark it Funny, OK or Flop. Rating only the ones that stand out is fine.", "letters": ["A", "B"], "lines": {"A": [{"say": "Twelve logs. That's... that's a lot of trees.", "audio": "audio/A_001.mp3", "error": false, "stand_in": false}, {"say": "[soft tone] Okay, so I've got these logs, and I'm thinking... maybe a little porch? Somewhere to sit and stare at the sunset.", "audio": "audio/A_002.mp3", "error": false, "stand_in": false}, {"say": "Darn it, missed. Okay, got 'em.", "audio": "audio/A_003.mp3", "error": false, "stand_in": false}, {"say": "[soft tone] Alright, just in time. Sun's setting, let's get this house started.", "audio": "audio/A_004.mp3", "error": false, "stand_in": false}, {"say": "Oh god, it's night already? Time flies when you're having fun, right?", "audio": "audio/A_005.mp3", "error": false, "stand_in": false}, {"say": "[sighing] Well, that's annoying. Let me try again.", "audio": "audio/A_006.mp3", "error": false, "stand_in": false}, {"say": "Alright, time to lay this floor.", "audio": "audio/A_007.mp3", "error": false, "stand_in": false}, {"say": "What?! How did I run out already?", "audio": "audio/A_008.mp3", "error": false, "stand_in": false}, {"say": "Oh, eight more logs. Not enough. I need like, a hundred more.", "audio": "audio/A_009.mp3", "error": false, "stand_in": false}, {"say": "There we go. Walls next.", "audio": "audio/A_010.mp3", "error": false, "stand_in": false}, {"say": "Walls, walls, walls.", "audio": "audio/A_011.mp3", "error": false, "stand_in": false}, {"say": "Oh come on!", "audio": "audio/A_012.mp3", "error": false, "stand_in": false}, {"say": "[laughing] Oh, look at that, more wood.", "audio": "audio/A_013.mp3", "error": false, "stand_in": false}, {"say": "Finally, walls are up. Now to build a roof before it gets too dark.", "audio": "audio/A_014.mp3", "error": false, "stand_in": false}, {"say": "Finally! Now for the roof.", "audio": "audio/A_015.mp3", "error": false, "stand_in": false}, {"say": "Oh man, more logs? Fine, fine. Let's get this roof done.", "audio": "audio/A_016.mp3", "error": false, "stand_in": false}, {"say": "Oh no, spiders?! I'm just trying to build a house here!", "audio": "audio/A_017.mp3", "error": false, "stand_in": false}, {"say": "Okay, roof. Let's finish this.", "audio": "audio/A_018.mp3", "error": false, "stand_in": false}, {"say": "Okay, time to chop some more wood. Fifteen logs, here I come.", "audio": "audio/A_019.mp3", "error": false, "stand_in": false}, {"say": "[sighing] More wood? Seriously?", "audio": "audio/A_020.mp3", "error": false, "stand_in": false}, {"say": "Oh, sweet! Lots of wood. Roof, here I come.", "audio": "audio/A_021.mp3", "error": false, "stand_in": false}, {"say": "Oh, perfect! Now, doorway.", "audio": "audio/A_022.mp3", "error": false, "stand_in": false}, {"say": "Oh, come on.", "audio": "audio/A_023.mp3", "error": false, "stand_in": false}, {"say": "Window time!", "audio": "audio/A_024.mp3", "error": false, "stand_in": false}, {"say": "Door, then.", "audio": "audio/A_025.mp3", "error": false, "stand_in": false}, {"say": "Door's done.", "audio": "audio/A_026.mp3", "error": false, "stand_in": false}, {"say": "Placing the door...", "audio": "audio/A_027.mp3", "error": false, "stand_in": false}, {"say": "Going to 2.", "audio": "audio/A_028.mp3", "error": false, "stand_in": false}], "B": [{"say": "Alright, alright, let me just... grab these logs.", "audio": "audio/B_001.mp3", "error": false, "stand_in": false}, {"say": "Ugh, fine. Let me just... collect these logs.", "audio": "audio/B_002.mp3", "error": false, "stand_in": false}, {"say": "Huh? Oh, right. Crafting.", "audio": "audio/B_003.mp3", "error": false, "stand_in": false}, {"say": "Oh crap, the sun!", "audio": "audio/B_004.mp3", "error": false, "stand_in": false}, {"say": "[sighing] Alright, alright, let's get this house up before the monsters come.", "audio": "audio/B_005.mp3", "error": false, "stand_in": false}, {"say": "What?! How does that even-", "audio": "audio/B_006.mp3", "error": false, "stand_in": false}, {"say": "Oh, come on!", "audio": "audio/B_007.mp3", "error": false, "stand_in": false}, {"say": "Oh no, really?!", "audio": "audio/B_008.mp3", "error": false, "stand_in": false}, {"say": "Oh thank goodness. More wood.", "audio": "audio/B_009.mp3", "error": false, "stand_in": false}, {"say": "Yes! Walls, here I come.", "audio": "audio/B_010.mp3", "error": false, "stand_in": false}, {"say": "Yes! Two walls down.", "audio": "audio/B_011.mp3", "error": false, "stand_in": false}, {"say": "Oh no, really?! Again?!", "audio": "audio/B_012.mp3", "error": false, "stand_in": false}, {"say": "More logs!", "audio": "audio/B_013.mp3", "error": false, "stand_in": false}, {"say": "Yes! West wall, here I come.", "audio": "audio/B_014.mp3", "error": false, "stand_in": false}, {"say": "Oh! Roof time.", "audio": "audio/B_015.mp3", "error": false, "stand_in": false}, {"say": "Roof's not done?! More wood!", "audio": "audio/B_016.mp3", "error": false, "stand_in": false}, {"say": "Oh, great. Spiders. Just what I need.", "audio": "audio/B_017.mp3", "error": false, "stand_in": false}, {"say": "Phew. Roof, now.", "audio": "audio/B_018.mp3", "error": false, "stand_in": false}, {"say": "Wood, right.", "audio": "audio/B_019.mp3", "error": false, "stand_in": false}, {"say": "Boring... More wood...", "audio": "audio/B_020.mp3", "error": false, "stand_in": false}, {"say": "Roof, here I come!", "audio": "audio/B_021.mp3", "error": false, "stand_in": false}, {"say": "Door!", "audio": "audio/B_022.mp3", "error": false, "stand_in": false}, {"say": "Oh, come on. Not again.", "audio": "audio/B_023.mp3", "error": false, "stand_in": false}, {"say": "Windows!", "audio": "audio/B_024.mp3", "error": false, "stand_in": false}, {"say": "Door, here we go.", "audio": "audio/B_025.mp3", "error": false, "stand_in": false}, {"say": "[sighing] Really?", "audio": "audio/B_026.mp3", "error": false, "stand_in": false}, {"say": "Door, go!", "audio": "audio/B_027.mp3", "error": false, "stand_in": false}, {"say": "Door cleanup, here we go.", "audio": "audio/B_028.mp3", "error": false, "stand_in": false}]}, "lead2": "The picture is what the game camera saw at that moment. Both lines are exactly as they would have aired: the same safety checks ran on both."};</script><script>
+const TRIAL = DATA.trial, KEY = "funny_ratings_" + TRIAL;
+let R = {};
+try { R = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { R = {}; }
+R.lines = R.lines || {}; R.overall = R.overall || {};
+const st = document.getElementById("status");
+function counts() {
+  const c = {}; DATA.letters.forEach(l => c[l] = {funny: 0, ok: 0, flop: 0});
+  for (const [k, v] of Object.entries(R.lines)) { const l = k.split(":")[0]; if (c[l] && c[l][v] !== undefined) c[l][v]++; }
+  return c;
+}
+let sendTimer = null, serverOk = null;
+function save() {
+  R.updated = new Date().toISOString();
+  localStorage.setItem(KEY, JSON.stringify(R));
+  clearTimeout(sendTimer); sendTimer = setTimeout(send, 600);
+  draw();
+}
+async function send() {
+  try {
+    const r = await fetch("/ratings/put?trial=" + encodeURIComponent(TRIAL), {method: "POST",
+      headers: {"Content-Type": "application/json", "X-Ratings-Page": "1"}, body: JSON.stringify(R)});
+    serverOk = r.ok;
+  } catch (e) { serverOk = false; }
+  draw();
+}
+function draw() {
+  const n = Object.keys(R.lines).length, total = DATA.letters.length * DATA.moments.length;
+  st.innerHTML = "";
+  const b = document.createElement("b"); b.textContent = n + " of " + total + " lines rated";
+  st.append(b, document.createTextNode(serverOk === true ? " · saved on the OptiPlex"
+    : serverOk === false ? " · saved in this browser only (tell Claude your picks, or it sends them once the gallery is updated)"
+    : " · saved in this browser"));
+  document.querySelectorAll(".rate button").forEach(btn => {
+    btn.classList.toggle("on", R.lines[btn.dataset.k] === btn.dataset.v);
+  });
+  const c = counts(), tb = document.getElementById("tally");
+  tb.innerHTML = "";
+  DATA.letters.forEach(l => {
+    const tr = document.createElement("tr");
+    [l, c[l].funny, c[l].ok, c[l].flop].forEach(x => { const td = document.createElement("td"); td.textContent = x; tr.append(td); });
+    tb.append(tr);
+  });
+}
+let playing = null;
+function play(src, btn) {
+  if (playing) { playing.pause(); }
+  playing = new Audio(src); playing.play(); btn.textContent = "▶ again";
+}
+const main = document.getElementById("moments");
+DATA.moments.forEach((m, i) => {
+  const box = document.createElement("section"); box.className = "moment";
+  const head = document.createElement("div"); head.className = "mhead";
+  const num = document.createElement("span"); num.className = "num"; num.textContent = (i + 1) + ".";
+  const kind = document.createElement("span"); kind.className = "kind " + m.kind;
+  kind.textContent = m.kind === "game" ? "in the game" : "chat · " + m.name;
+  const t = document.createElement("span"); t.className = "mtext"; t.textContent = m.text;
+  head.append(num, kind, t); box.append(head);
+  if (m.frame) { const im = document.createElement("img"); im.src = m.frame; im.loading = "lazy"; im.width = 400;
+    im.alt = "the game at that moment"; im.style.cssText = "display:block;max-width:100%;height:auto;margin:6px 0;border-radius:6px";
+    box.append(im); }
+  DATA.letters.forEach(l => {
+    const r = (DATA.lines[l] || [])[i]; if (!r) return;
+    const row = document.createElement("div"); row.className = "line";
+    const le = document.createElement("div"); le.className = "letter"; le.textContent = l;
+    const say = document.createElement("div"); say.className = "say";
+    if (r.audio) { const p = document.createElement("button"); p.className = "play"; p.textContent = "▶";
+      p.onclick = () => play(r.audio, p); say.append(p); }
+    const tx = document.createElement("span"); tx.textContent = r.error ? "(no line: the model failed)" : r.say;
+    if (r.error) tx.className = "err"; say.append(tx);
+    if (r.stand_in) { const n = document.createElement("span"); n.className = "err";
+      n.textContent = " (a stand-in line: the reply checks replaced what the model wrote)"; say.append(n); }
+    const rate = document.createElement("div"); rate.className = "rate";
+    [["funny", "Funny"], ["ok", "OK"], ["flop", "Flop"]].forEach(([v, lab]) => {
+      const bt = document.createElement("button"); bt.className = v; bt.textContent = lab;
+      bt.dataset.k = l + ":" + (i + 1); bt.dataset.v = v;
+      bt.onclick = () => { if (R.lines[bt.dataset.k] === v) delete R.lines[bt.dataset.k]; else R.lines[bt.dataset.k] = v; save(); };
+      rate.append(bt);
+    });
+    row.append(le, say, rate); box.append(row);
+  });
+  main.append(box);
+});
+["first", "second", "worst"].forEach(k => {
+  const sel = document.getElementById("o_" + k);
+  ["", ...DATA.letters].forEach(l => { const o = document.createElement("option"); o.value = l; o.textContent = l || "pick"; sel.append(o); });
+  sel.value = R.overall[k] || "";
+  sel.onchange = () => { R.overall[k] = sel.value; save(); };
+});
+const note = document.getElementById("o_note"); note.value = R.overall.note || "";
+note.oninput = () => { R.overall.note = note.value.slice(0, 1000); save(); };
+draw(); if (Object.keys(R.lines).length) send();
+</script></body></html>

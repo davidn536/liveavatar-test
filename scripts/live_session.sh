@@ -165,15 +165,18 @@ brain)
       || { echo "STOPPED: no AvatarForever venv on the pod yet (run refresh first)"; exit 1; }
     ( umask 077; python3 -I -c 'import secrets; print(secrets.token_urlsafe(32))' > ~/.nova_brain_token )
     ssh_pod 'umask 077; cat > /dev/shm/nova_brain_token' < ~/.nova_brain_token
-    ssh_pod 'L=/workspace/logs/nova_brain.log
-             if pkill -f "[n]ova_brain_serve.py"; then echo "stopped the old brain server"; sleep 4; fi
+    # by its process id: a pkill -f by name would also match this very shell, whose script names the server
+    # (2027-01-02: it killed its own SSH session, exit 255)
+    ssh_pod 'L=/workspace/logs/nova_brain.log P=/workspace/runs/live_logs/nova_brain.pid
+             if [ -s $P ] && kill -0 "$(cat $P)" 2>/dev/null; then kill "$(cat $P)"; echo "stopped the old brain server"; sleep 4; fi
              HF_HUB_OFFLINE=1 nohup setsid /workspace/avatarforever/.venv/bin/python -u /workspace/scripts/nova_brain_serve.py \
                --base /workspace/models/nemo-instruct-2407 --adapter /workspace/models/nova_v2_dpo \
                --token-file /dev/shm/nova_brain_token > $L 2>&1 < /dev/null &
+             echo $! > $P
              for i in $(seq 300); do
                sleep 2
                grep -q "^serving on" $L && { grep "model loaded" $L; echo "the brain is up on the pod (log: $L)"; exit 0; }
-               pgrep -f "[n]ova_brain_serve.py" >/dev/null || break
+               kill -0 "$(cat $P)" 2>/dev/null || break
              done
              echo "THE BRAIN DID NOT START:"; tail -15 $L; exit 4'
   fi

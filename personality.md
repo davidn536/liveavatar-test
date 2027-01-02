@@ -76,6 +76,11 @@ so gaps under about 0.3 are ties.
   reply check still runs on its output. The handoff recommends a separate check on viewers' messages before chat
   goes lean. **Until that exists, lean is for game lines only;** chat keeps the full instructions.
 
+**Round 6, waiting for David's ratings (2027-01-02):** http://10.0.0.181:8000/funny_trial_round6/. It has 28 real
+moments from a recorded GPU show, with H (Nemo + DPO LoRA v2 + the snarky prompt, on the pod; it aired) against
+the live OpenRouter lean setup (made beside it, at the same moment, from the same history). H's lines average 4.2
+words against 7.0. Details: `results.md`, "Step 2 on the GPU".
+
 **Live since 2027-01-02 (step 1):** her Minecraft game lines use lean mode on Nemo with her current first-person
 persona (the setup of round 4b's G and round 5's A). Her face action is read from the line, and the laugh in her
 voice is limited like the face laugh. Chat stays on the full instructions. Details and three test runs:

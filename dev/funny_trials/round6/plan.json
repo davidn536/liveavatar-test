@@ -1,0 +1,13 @@
+{
+ "name": "round6",
+ "title": "Funny trial, round 6: real show moments",
+ "seed": 6,
+ "columns": [
+  {
+   "id": "pod"
+  },
+  {
+   "id": "openrouter"
+  }
+ ]
+}

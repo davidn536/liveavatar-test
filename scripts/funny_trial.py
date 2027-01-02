@@ -563,6 +563,9 @@ DATA.moments.forEach((m, i) => {
   kind.textContent = m.kind === "game" ? "in the game" : "chat · " + m.name;
   const t = document.createElement("span"); t.className = "mtext"; t.textContent = m.text;
   head.append(num, kind, t); box.append(head);
+  if (m.frame) { const im = document.createElement("img"); im.src = m.frame; im.loading = "lazy"; im.width = 400;
+    im.alt = "the game at that moment"; im.style.cssText = "display:block;max-width:100%;height:auto;margin:6px 0;border-radius:6px";
+    box.append(im); }
   DATA.letters.forEach(l => {
     const r = (DATA.lines[l] || [])[i]; if (!r) return;
     const row = document.createElement("div"); row.className = "line";
@@ -606,7 +609,7 @@ def page_html(blind: dict) -> str:
 <div id="status">loading</div>
 <header><h1>{html.escape(blind['title'])}</h1>
 <p class="lead">{html.escape(blind.get("lead") or "") or f"{n} AI models each wrote her lines for the same Minecraft stream: 12 game moments and 8 chat messages, in order, so a model can call back to earlier moments. Letters are random; which model is which stays hidden until you've rated. Press ▶ to hear a line in her test voice (Lionlisa), then mark it Funny, OK or Flop. You don't have to rate every line: rating the ones that stand out is fine."}</p>
-<p class="lead">It's a test of the writing only. The bot isn't really playing yet; the game moments are made up.</p>
+<p class="lead">{html.escape(blind.get("lead2") or "It's a test of the writing only. The bot isn't really playing yet; the game moments are made up.")}</p>
 </header>
 <main><div id="moments"></div>
 <section id="overall"><h2>Overall</h2>

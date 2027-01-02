@@ -1822,6 +1822,59 @@ David: "go ahead with step one." Rounds 4b and 5 are in `personality.md` (top).
 - `test_commentator.py` and `test_live_chat.py` have new checks; all suites pass. `test_live_chat` 5b2 fails about
   1 run in 3: a timing race in that test, unrelated to these changes.
 
+### Step 2 on the GPU: round 5's winner beside her face, recorded (2027-01-02, H200, about $1.80)
+
+David: "lets do both 1 and 2", then "can you record for me? I might head to bed" (his go: up to $5). One recorded
+10-minute show with her face, her voice, the bot playing, and `--pod-brain`. Pod `yfwl4xlmdj7wty` (H200, EUR-IS-5,
+$5.29/h): started on the first try at 08:52:27 UTC, with its backstop stop set for 09:48. Stop switched it off
+by itself at 09:12:45, about 20 minutes later (about $1.80; balance $19.50 -> $18.03 by the balance reads).
+
+**Setup.**
+- Refresh: 4 min.
+- The brain's files, downloaded during the refresh:
+  - DPO LoRA v2, copied and sha-checked;
+  - Nemo Instruct 2407, 24.5 GB, downloaded in 31 s, with all 14 files matching Hugging Face's hashes. It now
+    stays on `/workspace/models` (volume about 102 of 150 GB).
+- The brain server loaded in 13 s: 280 LoRA pairs merged, 22.8 GiB on the GPU.
+- One bug, fixed: the step that stops an old server used `pkill -f` by name. That matched the SSH shell running the
+  step, whose script names the server, so it killed its own session (exit 255). It now goes by the server's process id.
+
+**Her face beside the brain.**
+- Frame rate: 20.7 fps made and 19.5 played mid-show, with 0 stalls. It was 21 fps on the H200 before, so the brain
+  on the same GPU didn't slow her face.
+- GPU: 97.9 of 141 GB in use, at 98%.
+- Skip check: 440 chunks, 8.2% redone (58 extra tries, 6 back-ups), 1 skip left in the 10 minutes.
+- Phone video: `runs/live_2027-01-02_090057/stream_phone.mp4` in the box, 7 min 57 s.
+
+**Her lines.**
+- All 28 aired from the pod brain. There were no fallbacks, and no line was skipped or rewritten by the
+  first-person check.
+- The pod's own generation took a median 0.59 s (max 2.4 s). The whole brain step took a median 1.0 s (max 1.7 s),
+  and the line was ready with its voice in a median 1.7 s.
+- Lag: from the game event to the line airing, a median 23 s (14 s of it her face's video in hand and delay).
+- The pod's lines are much shorter: a mean 4.2 words against 7.0 for the OpenRouter lines made beside them.
+- Both brains mostly narrated, because 24 of the 28 moments were the bot's results or its current action. Examples:
+
+  | Moment | H (aired) | OpenRouter (kept) |
+  |---|---|---|
+  | crafted; the sun is setting | "Oh crap, the sun!" | "Alright, just in time. Sun's setting, let's get this house started." |
+  | ran out of planks | "Oh no, really?! Again?!" | "Oh come on!" |
+  | spiders nearby | "Oh, great. Spiders. Just what I need." | "Oh no, spiders?! I'm just trying to build a house here!" |
+  | going for wood | "Boring... More wood..." | "[sighing] More wood? Seriously?" |
+  | placing the door | "Door, go!" | "Placing the door..." |
+
+- H repeats itself: "here I come" 4 times, "Oh no, really?!" twice.
+- Face actions: 22 calm and 6 head tilts; H used no laugh.
+
+**Camera.** The game view was almost black at 1 minute and blocked by leaves at 4 minutes.
+
+**Round 6 (blind, for David):** http://10.0.0.181:8000/funny_trial_round6/.
+- Content: the 28 moments, each with the game picture, the aired line with the clip that aired, and the other line
+  voiced the same way (Fish free model, $0). Built by `scripts/round6_from_show.py`; the key is in
+  `dev/funny_trials/round6/full.json`.
+- It shows whether H's snappy 4-word lines beat the live setup on real moments. Round 5 said they did, on
+  hand-written moments.
+
 ### Tracking-sheet row
 
 | Model | Date | GPU | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | RTF (1 GPU) | Peak VRAM | Cost | Pass? |

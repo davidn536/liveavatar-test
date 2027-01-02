@@ -1217,3 +1217,309 @@
 2027-01-01 10:41:31,794 | INFO | live | chunk 400: new audio tokens (0 ms)
 2027-01-01 10:42:28,939 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 437 (559.08-560.36 s), try 1 (up to 3 a pass): jump at 559.72 s (9.4 vs 0.4)
 2027-01-01 10:42:30,410 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 437, try 2 (up to 3 a pass) is clean
+2027-01-01 10:43:20,538 | WARNING | live | stop requested: Stop button on the page (stop the pod: True, restart: False)
+2027-01-01 10:43:21,677 | INFO | live | session 1 ended: Stop button on the page
+2027-01-01 10:43:23,179 | WARNING | live | switching the pod off: Stop button on the page
+2027-01-01 10:43:23,997 | WARNING | live | runpodctl stop pod -> exit 0: pod "yfwl4xlmdj7wty" stopped
+2027-01-02 08:57:10,172 | INFO | live | live bench (AvatarForever): 938 chunks a session (20.0 min), port 127.0.0.1:9000
+2027-01-02 08:57:10,184 | INFO | live | bench ready: listening, loading the model
+2027-01-02 08:57:13,103 | INFO | live | relay connected from ('127.0.0.1', 35714)
+2027-01-02 08:58:11,352 | INFO | live | built video_encoder in 1.6 s (kept for the whole bench)
+2027-01-02 08:58:41,428 | INFO | live | built text_encoder in 29.5 s (kept for the whole bench)
+2027-01-02 08:58:49,962 | INFO | live | built gemma_embeddings_processor in 7.3 s (kept for the whole bench)
+2027-01-02 08:58:50,995 | INFO | live | encoded a prompt in 39.03 s
+2027-01-02 08:58:51,193 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:51,390 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:51,593 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:51,791 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:51,989 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:52,187 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:52,386 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:52,584 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:52,784 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:52,986 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:53,186 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:53,384 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:53,582 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:53,777 | INFO | live | encoded a prompt in 0.19 s
+2027-01-02 08:58:53,971 | INFO | live | encoded a prompt in 0.19 s
+2027-01-02 08:58:54,169 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:54,370 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:54,589 | INFO | live | encoded a prompt in 0.22 s
+2027-01-02 08:58:54,789 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:54,984 | INFO | live | encoded a prompt in 0.19 s
+2027-01-02 08:58:55,180 | INFO | live | encoded a prompt in 0.19 s
+2027-01-02 08:58:55,377 | INFO | live | encoded a prompt in 0.19 s
+2027-01-02 08:58:55,573 | INFO | live | encoded a prompt in 0.19 s
+2027-01-02 08:58:55,775 | INFO | live | encoded a prompt in 0.20 s
+2027-01-02 08:58:55,971 | INFO | live | encoded a prompt in 0.19 s
+2027-01-02 08:58:55,973 | INFO | live | text encoder ready, 26 idle prompts encoded in 44.0 s
+2027-01-02 08:58:55,988 | INFO | live | session 1 starts (seed 420)
+2027-01-02 08:58:56,696 | INFO | live | built audio_encoder in 0.2 s (kept for the whole bench)
+2027-01-02 08:59:41,636 | INFO | live | built transformer in 44.3 s (kept for the whole bench)
+2027-01-02 08:59:45,848 | INFO | live | built video_decoder in 1.1 s (kept for the whole bench)
+2027-01-02 09:00:36,757 | INFO | live | line #1 (3.8 s): excited Hiii Welcome in I m so happy you re.
+2027-01-02 09:00:36,764 | INFO | live | line #1 placed at token 1121 (chunk 35)
+2027-01-02 09:00:36,837 | INFO | live | chunk 35: new audio tokens (71 ms)
+2027-01-02 09:00:38,312 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 35 (44.52-45.80 s), try 1 (up to 3 a pass): jump at 44.84 s (9.3 vs 0.4)
+2027-01-02 09:00:39,792 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 35 (44.52-45.80 s), try 2 (up to 3 a pass): jump at 44.88 s (4.9 vs 0.6)
+2027-01-02 09:00:41,276 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 35, try 3 (up to 3 a pass) is clean
+2027-01-02 09:00:41,298 | INFO | live | chunk 36: new audio tokens (0 ms)
+2027-01-02 09:00:42,819 | INFO | live | chunk 37: new audio tokens (0 ms)
+2027-01-02 09:00:44,350 | INFO | live | chunk 38: new audio tokens (0 ms)
+2027-01-02 09:00:45,857 | INFO | live | chunk 39: new audio tokens (0 ms)
+2027-01-02 09:01:28,720 | INFO | live | line #2 (3.3 s): game: You're now doing this: collect blocks: oak log, 12 (Backgrou / she says: "Alright, alright, let me just... grab these logs.".
+2027-01-02 09:01:30,136 | INFO | live | line #2 placed at token 2177 (chunk 68)
+2027-01-02 09:01:30,192 | INFO | live | chunk 68: new audio tokens (54 ms)
+2027-01-02 09:01:31,677 | INFO | live | chunk 69: new audio tokens (0 ms)
+2027-01-02 09:01:33,219 | INFO | live | chunk 70: new audio tokens (0 ms)
+2027-01-02 09:01:34,730 | INFO | live | chunk 71: new audio tokens (0 ms)
+2027-01-02 09:01:36,258 | INFO | live | chunk 72: new audio tokens (0 ms)
+2027-01-02 09:02:20,309 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 100 (127.72-129.00 s), try 1 (up to 3 a pass): jump at 128.36 s (7.8 vs 2.3)
+2027-01-02 09:02:21,116 | INFO | live | line #3 (4.6 s): game: Nothing big is happening right now: you're busy with this: c / she says: "Ugh, fine. Let me just... collect these logs.".
+2027-01-02 09:02:21,783 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 100, try 2 (up to 3 a pass) is clean
+2027-01-02 09:02:21,794 | INFO | live | line #3 placed at token 3233 (chunk 101)
+2027-01-02 09:02:21,845 | INFO | live | chunk 101: new audio tokens (48 ms)
+2027-01-02 09:02:23,314 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 101 (129.00-130.28 s), try 1 (up to 3 a pass): jump at 129.32 s (5.4 vs 0.4)
+2027-01-02 09:02:24,790 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 101 (129.00-130.28 s), try 2 (up to 3 a pass): jump at 129.32 s (4.0 vs 0.5)
+2027-01-02 09:02:26,264 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 101, try 3 (up to 3 a pass) is clean
+2027-01-02 09:02:26,285 | INFO | live | chunk 102: new audio tokens (0 ms)
+2027-01-02 09:02:27,787 | INFO | live | chunk 103: new audio tokens (0 ms)
+2027-01-02 09:02:29,311 | INFO | live | chunk 104: new audio tokens (0 ms)
+2027-01-02 09:02:30,813 | INFO | live | chunk 105: new audio tokens (0 ms)
+2027-01-02 09:02:32,323 | INFO | live | chunk 106: new audio tokens (0 ms)
+2027-01-02 09:02:35,790 | INFO | live | line #4 (3.0 s): game: You couldn't get to the oak log. Also just now: You collecte / she says: "Huh? Oh, right. Crafting.".
+2027-01-02 09:02:37,333 | INFO | live | encoded a prompt in 0.31 s
+2027-01-02 09:02:37,336 | INFO | live | line #4 placed at token 3489 (chunk 109)
+2027-01-02 09:02:37,365 | INFO | live | chunk 109: new audio tokens (27 ms)
+2027-01-02 09:02:38,843 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 109 (139.24-140.52 s), try 1 (up to 3 a pass): jump at 139.56 s (3.6 vs 0.7)
+2027-01-02 09:02:40,327 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 109 (139.24-140.52 s), try 2 (up to 3 a pass): jump at 139.56 s (5.6 vs 0.6)
+2027-01-02 09:02:41,802 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 109 (139.24-140.52 s), try 3 (up to 3 a pass): jump at 139.56 s (4.9 vs 0.6)
+2027-01-02 09:02:41,804 | INFO | ltx_pipelines.utils.autoregressive | redo skips: chunk 109 failed every try; backing up to redo chunk 108 first
+2027-01-02 09:02:43,297 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 108, try 2 (up to 3 a pass) is clean
+2027-01-02 09:02:44,778 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 109, try 4 (up to 3 a pass) is clean
+2027-01-02 09:02:44,799 | INFO | live | chunk 110: new audio tokens (0 ms)
+2027-01-02 09:02:46,344 | INFO | live | chunk 111: new audio tokens (0 ms)
+2027-01-02 09:02:48,020 | INFO | live | chunk 112: new audio tokens (0 ms)
+2027-01-02 09:02:48,576 | INFO | live | line #5 (1.8 s): game: You crafted crafting table (you have 1 now). Also just now: / she says: "Oh crap, the sun!".
+2027-01-02 09:02:49,539 | INFO | live | line #5 placed at token 3617 (chunk 113)
+2027-01-02 09:02:49,608 | INFO | live | chunk 113: new audio tokens (66 ms)
+2027-01-02 09:02:51,094 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 113 (144.36-145.64 s), try 1 (up to 3 a pass): jump at 144.68 s (4.6 vs 0.5)
+2027-01-02 09:02:52,575 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 113 (144.36-145.64 s), try 2 (up to 3 a pass): jump at 144.68 s (3.9 vs 0.4)
+2027-01-02 09:02:54,063 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 113 (144.36-145.64 s), try 3 (up to 3 a pass): jump at 144.68 s (5.4 vs 1.0)
+2027-01-02 09:02:54,065 | INFO | ltx_pipelines.utils.autoregressive | redo skips: chunk 113 failed every try; backing up to redo chunk 112 first
+2027-01-02 09:02:55,544 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 112, try 2 (up to 3 a pass) is clean
+2027-01-02 09:02:57,026 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 113, try 4 (up to 3 a pass) is clean
+2027-01-02 09:02:57,050 | INFO | live | chunk 114: new audio tokens (0 ms)
+2027-01-02 09:02:58,563 | INFO | live | chunk 115: new audio tokens (0 ms)
+2027-01-02 09:03:06,850 | INFO | live | line #6 (4.4 s): game: Night falls; monsters will come out. (Background for you, no / she says: "[sighing] Alright, alright, let's get this house up before the monsters come.".
+2027-01-02 09:03:08,001 | INFO | live | line #6 placed at token 3873 (chunk 121)
+2027-01-02 09:03:08,087 | INFO | live | chunk 121: new audio tokens (75 ms)
+2027-01-02 09:03:09,589 | INFO | live | chunk 122: new audio tokens (0 ms)
+2027-01-02 09:03:11,111 | INFO | live | chunk 123: new audio tokens (0 ms)
+2027-01-02 09:03:12,640 | INFO | live | chunk 124: new audio tokens (0 ms)
+2027-01-02 09:03:14,147 | INFO | live | chunk 125: new audio tokens (0 ms)
+2027-01-02 09:03:15,675 | INFO | live | chunk 126: new audio tokens (0 ms)
+2027-01-02 09:03:22,157 | INFO | live | line #7 (2.2 s): game: You tried to place oak planks, but it wouldn't go there. Als / she says: "What?! How does that even-".
+2027-01-02 09:03:23,421 | INFO | live | line #7 placed at token 4193 (chunk 131)
+2027-01-02 09:03:23,506 | INFO | live | chunk 131: new audio tokens (83 ms)
+2027-01-02 09:03:25,013 | INFO | live | chunk 132: new audio tokens (0 ms)
+2027-01-02 09:03:26,521 | INFO | live | chunk 133: new audio tokens (0 ms)
+2027-01-02 09:03:28,182 | INFO | live | chunk 134: new audio tokens (0 ms)
+2027-01-02 09:03:44,270 | INFO | live | line #8 (1.4 s): game: You're now doing this: fill blocks (Background for you, not / she says: "Oh, come on!".
+2027-01-02 09:03:45,010 | INFO | live | line #8 placed at token 4640 (chunk 145)
+2027-01-02 09:03:45,043 | INFO | live | chunk 145: new audio tokens (30 ms)
+2027-01-02 09:03:46,544 | INFO | live | chunk 146: new audio tokens (0 ms)
+2027-01-02 09:03:48,053 | INFO | live | chunk 147: new audio tokens (0 ms)
+2027-01-02 09:03:56,262 | INFO | live | line #9 (1.5 s): game: You tried to place oak planks, but it wouldn't go there. Als / she says: "Oh no, really?!".
+2027-01-02 09:03:57,288 | INFO | live | line #9 placed at token 4896 (chunk 153)
+2027-01-02 09:03:57,328 | INFO | live | chunk 153: new audio tokens (37 ms)
+2027-01-02 09:03:58,830 | INFO | live | chunk 154: new audio tokens (0 ms)
+2027-01-02 09:04:00,334 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 154 (196.84-198.12 s), try 1 (up to 3 a pass): jump at 197.40 s (6.7 vs 0.6)
+2027-01-02 09:04:01,817 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 154 (196.84-198.12 s), try 2 (up to 3 a pass): jump at 197.40 s (4.3 vs 0.5)
+2027-01-02 09:04:03,306 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 154 (196.84-198.12 s), try 3 (up to 3 a pass): jump at 197.44 s (8.6 vs 0.7)
+2027-01-02 09:04:03,311 | INFO | ltx_pipelines.utils.autoregressive | redo skips: chunk 154 failed every try; backing up to redo chunk 153 first
+2027-01-02 09:04:04,798 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 153 (195.56-196.84 s), try 2 (up to 3 a pass): jump at 195.88 s (15.8 vs 1.6)
+2027-01-02 09:04:06,279 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 153, try 3 (up to 3 a pass) is clean
+2027-01-02 09:04:07,761 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 154, try 4 (up to 3 a pass) is clean
+2027-01-02 09:04:07,769 | INFO | live | chunk 155: new audio tokens (0 ms)
+2027-01-02 09:04:40,007 | INFO | live | line #10 (2.1 s): game: You collected 8 oak logs. (Background for you, not to repeat / she says: "Oh thank goodness. More wood.".
+2027-01-02 09:04:41,327 | INFO | live | line #10 placed at token 5664 (chunk 177)
+2027-01-02 09:04:41,371 | INFO | live | chunk 177: new audio tokens (43 ms)
+2027-01-02 09:04:42,876 | INFO | live | chunk 178: new audio tokens (0 ms)
+2027-01-02 09:04:44,382 | INFO | live | chunk 179: new audio tokens (0 ms)
+2027-01-02 09:04:45,909 | INFO | live | chunk 180: new audio tokens (0 ms)
+2027-01-02 09:04:47,410 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 180 (230.12-231.40 s), try 1 (up to 3 a pass): jump at 230.88 s (7.8 vs 0.7)
+2027-01-02 09:04:48,898 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 180, try 2 (up to 3 a pass) is clean
+2027-01-02 09:04:58,485 | INFO | live | line #11 (2.5 s): game: You placed oak planks. Also just now: You crafted oak planks / she says: "Yes! Walls, here I come.".
+2027-01-02 09:04:59,725 | INFO | live | line #11 placed at token 6016 (chunk 188)
+2027-01-02 09:04:59,764 | INFO | live | chunk 188: new audio tokens (36 ms)
+2027-01-02 09:05:01,248 | INFO | live | chunk 189: new audio tokens (0 ms)
+2027-01-02 09:05:02,782 | INFO | live | chunk 190: new audio tokens (0 ms)
+2027-01-02 09:05:04,284 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 190 (242.92-244.20 s), try 1 (up to 3 a pass): jump at 243.24 s (4.9 vs 0.4)
+2027-01-02 09:05:05,766 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 190, try 2 (up to 3 a pass) is clean
+2027-01-02 09:05:05,773 | INFO | live | chunk 191: new audio tokens (0 ms)
+2027-01-02 09:05:12,024 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 194 (248.04-249.32 s), try 1 (up to 3 a pass): jump at 249.04 s (10.5 vs 1.4)
+2027-01-02 09:05:13,508 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 194, try 2 (up to 3 a pass) is clean
+2027-01-02 09:05:17,354 | INFO | live | line #12 (2.2 s): game: You placed oak planks. (Background for you, not to repeat: y / she says: "Yes! Two walls down.".
+2027-01-02 09:05:18,083 | INFO | live | line #12 placed at token 6336 (chunk 198)
+2027-01-02 09:05:18,113 | INFO | live | chunk 198: new audio tokens (26 ms)
+2027-01-02 09:05:19,597 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 198 (253.16-254.44 s), try 1 (up to 3 a pass): jump at 253.60 s (9.4 vs 0.8)
+2027-01-02 09:05:21,080 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 198 (253.16-254.44 s), try 2 (up to 3 a pass): jump at 253.48 s (4.1 vs 0.4)
+2027-01-02 09:05:22,564 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 198, try 3 (up to 3 a pass) is clean
+2027-01-02 09:05:22,573 | INFO | live | chunk 199: new audio tokens (0 ms)
+2027-01-02 09:05:24,102 | INFO | live | chunk 200: new audio tokens (0 ms)
+2027-01-02 09:05:25,614 | INFO | live | chunk 201: new audio tokens (0 ms)
+2027-01-02 09:05:31,860 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 204 (260.84-262.12 s), try 1 (up to 3 a pass): jump at 261.16 s (4.5 vs 0.2)
+2027-01-02 09:05:33,341 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 204, try 2 (up to 3 a pass) is clean
+2027-01-02 09:05:35,671 | INFO | live | line #13 (2.4 s): game: You ran out of oak planks to place. Also just now: You place / she says: "Oh no, really?! Again?!".
+2027-01-02 09:05:36,384 | INFO | live | line #13 placed at token 6624 (chunk 207)
+2027-01-02 09:05:36,423 | INFO | live | chunk 207: new audio tokens (37 ms)
+2027-01-02 09:05:37,923 | INFO | live | chunk 208: new audio tokens (0 ms)
+2027-01-02 09:05:39,436 | INFO | live | chunk 209: new audio tokens (0 ms)
+2027-01-02 09:05:40,963 | INFO | live | chunk 210: new audio tokens (0 ms)
+2027-01-02 09:05:50,054 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 215 (274.92-276.20 s), try 1 (up to 3 a pass): jump at 276.12 s (10.9 vs 0.8), jump at 276.16 s (15.1 vs 1.0)
+2027-01-02 09:05:51,535 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 215, try 2 (up to 3 a pass) is clean
+2027-01-02 09:05:59,585 | INFO | live | line #14 (1.2 s): game: You collected 10 oak logs. (Background for you, not to repea / she says: "More logs!".
+2027-01-02 09:06:00,796 | INFO | live | line #14 placed at token 7104 (chunk 222)
+2027-01-02 09:06:00,820 | INFO | live | chunk 222: new audio tokens (22 ms)
+2027-01-02 09:06:02,310 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 222 (283.88-285.16 s), try 1 (up to 3 a pass): jump at 284.20 s (5.0 vs 0.3)
+2027-01-02 09:06:03,794 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 222, try 2 (up to 3 a pass) is clean
+2027-01-02 09:06:03,817 | INFO | live | chunk 223: new audio tokens (0 ms)
+2027-01-02 09:06:05,340 | INFO | live | chunk 224: new audio tokens (0 ms)
+2027-01-02 09:06:12,040 | INFO | live | line #15 (2.4 s): game: You placed oak planks. Also just now: You crafted oak planks / she says: "Yes! West wall, here I come.".
+2027-01-02 09:06:13,150 | INFO | live | line #15 placed at token 7328 (chunk 229)
+2027-01-02 09:06:13,198 | INFO | live | chunk 229: new audio tokens (46 ms)
+2027-01-02 09:06:14,693 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 229 (292.84-294.12 s), try 1 (up to 3 a pass): jump at 293.12 s (22.4 vs 0.4)
+2027-01-02 09:06:16,172 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 229, try 2 (up to 3 a pass) is clean
+2027-01-02 09:06:16,197 | INFO | live | chunk 230: new audio tokens (0 ms)
+2027-01-02 09:06:17,712 | INFO | live | chunk 231: new audio tokens (0 ms)
+2027-01-02 09:06:19,232 | INFO | live | chunk 232: new audio tokens (0 ms)
+2027-01-02 09:06:25,261 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 235 (300.52-301.80 s), try 1 (up to 3 a pass): jump at 300.84 s (21.3 vs 0.4)
+2027-01-02 09:06:26,734 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 235, try 2 (up to 3 a pass) is clean
+2027-01-02 09:06:32,480 | INFO | live | line #16 (2.2 s): game: You ran out of oak planks to place. Also just now: You place / she says: "Oh! Roof time.".
+2027-01-02 09:06:32,976 | INFO | live | line #16 placed at token 7680 (chunk 240)
+2027-01-02 09:06:33,002 | INFO | live | chunk 240: new audio tokens (22 ms)
+2027-01-02 09:06:34,489 | INFO | live | chunk 241: new audio tokens (0 ms)
+2027-01-02 09:06:36,011 | INFO | live | chunk 242: new audio tokens (0 ms)
+2027-01-02 09:06:37,517 | INFO | live | chunk 243: new audio tokens (0 ms)
+2027-01-02 09:06:42,048 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 245 (313.32-314.60 s), try 1 (up to 3 a pass): jump at 313.64 s (4.2 vs 0.3)
+2027-01-02 09:06:43,523 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 245, try 2 (up to 3 a pass) is clean
+2027-01-02 09:06:55,248 | INFO | live | line #17 (2.7 s): game: You're now doing this: collect blocks: oak log, 15 (Backgrou / she says: "Roof's not done?! More wood!".
+2027-01-02 09:06:55,870 | INFO | live | line #17 placed at token 8128 (chunk 254)
+2027-01-02 09:06:55,907 | INFO | live | chunk 254: new audio tokens (34 ms)
+2027-01-02 09:06:57,385 | INFO | live | chunk 255: new audio tokens (0 ms)
+2027-01-02 09:06:58,910 | INFO | live | chunk 256: new audio tokens (0 ms)
+2027-01-02 09:07:00,403 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 256 (327.40-328.68 s), try 1 (up to 3 a pass): jump at 327.88 s (13.7 vs 0.4)
+2027-01-02 09:07:01,882 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 256 (327.40-328.68 s), try 2 (up to 3 a pass): jump at 327.88 s (20.6 vs 3.5)
+2027-01-02 09:07:03,356 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 256 (327.40-328.68 s), try 3 (up to 3 a pass): jump at 327.76 s (5.0 vs 1.4), jump at 327.80 s (8.7 vs 1.4), jump at 327.84 s (22.3 vs 1.4)
+2027-01-02 09:07:03,359 | INFO | ltx_pipelines.utils.autoregressive | redo skips: chunk 256 failed every try; backing up to redo chunk 255 first
+2027-01-02 09:07:04,840 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 255, try 2 (up to 3 a pass) is clean
+2027-01-02 09:07:06,316 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 256 (327.40-328.68 s), try 4 (up to 3 a pass): jump at 327.88 s (14.5 vs 2.8)
+2027-01-02 09:07:08,066 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 256, try 5 (up to 3 a pass) is clean
+2027-01-02 09:07:08,073 | INFO | live | chunk 257: new audio tokens (0 ms)
+2027-01-02 09:07:08,935 | INFO | live | line #18 (3.3 s): game: Monsters nearby: spider within 12 blocks. (Background for yo / she says: "Oh, great. Spiders. Just what I need.".
+2027-01-02 09:07:09,615 | INFO | live | line #18 placed at token 8256 (chunk 258)
+2027-01-02 09:07:09,662 | INFO | live | chunk 258: new audio tokens (44 ms)
+2027-01-02 09:07:11,144 | INFO | live | chunk 259: new audio tokens (0 ms)
+2027-01-02 09:07:12,669 | INFO | live | chunk 260: new audio tokens (0 ms)
+2027-01-02 09:07:14,172 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 260 (332.52-333.80 s), try 1 (up to 3 a pass): jump at 333.52 s (3.6 vs 0.4)
+2027-01-02 09:07:15,656 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 260, try 2 (up to 3 a pass) is clean
+2027-01-02 09:07:15,662 | INFO | live | chunk 261: new audio tokens (0 ms)
+2027-01-02 09:07:17,191 | INFO | live | chunk 262: new audio tokens (0 ms)
+2027-01-02 09:07:20,197 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 263 (336.36-337.64 s), try 1 (up to 3 a pass): jump at 337.00 s (8.4 vs 0.4)
+2027-01-02 09:07:21,680 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 263, try 2 (up to 3 a pass) is clean
+2027-01-02 09:07:35,828 | INFO | live | line #19 (1.9 s): game: You fought off the monster. (Background for you, not to repe / she says: "Phew. Roof, now.".
+2027-01-02 09:07:37,089 | INFO | live | line #19 placed at token 8767 (chunk 274)
+2027-01-02 09:07:37,125 | INFO | live | chunk 274: new audio tokens (33 ms)
+2027-01-02 09:07:38,608 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 274 (350.44-351.72 s), try 1 (up to 3 a pass): jump at 351.64 s (5.3 vs 0.7), jump at 351.68 s (4.9 vs 0.8)
+2027-01-02 09:07:40,088 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 274, try 2 (up to 3 a pass) is clean
+2027-01-02 09:07:40,096 | INFO | live | chunk 275: new audio tokens (0 ms)
+2027-01-02 09:07:41,622 | INFO | live | chunk 276: new audio tokens (0 ms)
+2027-01-02 09:07:43,130 | INFO | live | chunk 277: new audio tokens (0 ms)
+2027-01-02 09:07:49,230 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 280 (358.12-359.40 s), try 1 (up to 3 a pass): jump at 358.76 s (10.4 vs 0.8)
+2027-01-02 09:07:50,710 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 280, try 2 (up to 3 a pass) is clean
+2027-01-02 09:07:57,628 | INFO | live | line #20 (1.8 s): game: You're now doing this: collect blocks: oak log, 15 (Backgrou / she says: "Wood, right.".
+2027-01-02 09:07:58,440 | INFO | live | line #20 placed at token 9151 (chunk 286)
+2027-01-02 09:07:58,479 | INFO | live | chunk 286: new audio tokens (35 ms)
+2027-01-02 09:07:59,954 | INFO | live | chunk 287: new audio tokens (0 ms)
+2027-01-02 09:08:01,458 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 287 (367.08-368.36 s), try 1 (up to 3 a pass): jump at 367.96 s (9.7 vs 0.4)
+2027-01-02 09:08:02,934 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 287, try 2 (up to 3 a pass) is clean
+2027-01-02 09:08:02,956 | INFO | live | chunk 288: new audio tokens (0 ms)
+2027-01-02 09:08:08,983 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 291 (372.20-373.48 s), try 1 (up to 3 a pass): jump at 372.88 s (6.3 vs 0.4), jump at 373.20 s (11.9 vs 3.5)
+2027-01-02 09:08:10,457 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 291 (372.20-373.48 s), try 2 (up to 3 a pass): jump at 372.56 s (4.7 vs 1.1), jump at 372.60 s (6.3 vs 1.4)
+2027-01-02 09:08:11,937 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 291 (372.20-373.48 s), try 3 (up to 3 a pass): jump at 372.88 s (5.7 vs 0.4)
+2027-01-02 09:08:11,939 | INFO | ltx_pipelines.utils.autoregressive | redo skips: chunk 291 failed every try; backing up to redo chunk 290 first
+2027-01-02 09:08:13,415 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 290, try 2 (up to 3 a pass) is clean
+2027-01-02 09:08:14,895 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 291 (372.20-373.48 s), try 4 (up to 3 a pass): jump at 373.20 s (12.2 vs 3.7)
+2027-01-02 09:08:16,369 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 291, try 5 (up to 3 a pass) is clean
+2027-01-02 09:08:46,745 | INFO | live | line #21 (2.4 s): game: Nothing big is happening right now: you're busy with this: c / she says: "Boring... More wood...".
+2027-01-02 09:08:46,779 | INFO | live | line #21 placed at token 9983 (chunk 312)
+2027-01-02 09:08:46,817 | INFO | live | chunk 312: new audio tokens (36 ms)
+2027-01-02 09:08:48,311 | INFO | live | chunk 313: new audio tokens (0 ms)
+2027-01-02 09:08:49,837 | INFO | live | chunk 314: new audio tokens (0 ms)
+2027-01-02 09:08:51,345 | INFO | live | chunk 315: new audio tokens (0 ms)
+2027-01-02 09:08:59,125 | INFO | live | line #22 (1.4 s): game: You crafted oak planks (you have 60 now). Also just now: You / she says: "Roof, here I come!".
+2027-01-02 09:08:59,135 | INFO | live | line #22 placed at token 10239 (chunk 320)
+2027-01-02 09:08:59,173 | INFO | live | chunk 320: new audio tokens (36 ms)
+2027-01-02 09:09:00,658 | INFO | live | chunk 321: new audio tokens (0 ms)
+2027-01-02 09:09:02,187 | INFO | live | chunk 322: new audio tokens (0 ms)
+2027-01-02 09:09:09,861 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 326 (417.00-418.28 s), try 1 (up to 3 a pass): jump at 417.32 s (31.3 vs 0.7), jump at 417.72 s (5.3 vs 1.2)
+2027-01-02 09:09:10,480 | INFO | live | line #23 (1.0 s): game: You placed oak planks. (Background for you, not to repeat: y / she says: "Door!".
+2027-01-02 09:09:11,345 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 326, try 2 (up to 3 a pass) is clean
+2027-01-02 09:09:11,352 | INFO | live | line #23 placed at token 10463 (chunk 327)
+2027-01-02 09:09:11,389 | INFO | live | chunk 327: new audio tokens (34 ms)
+2027-01-02 09:09:12,889 | INFO | live | chunk 328: new audio tokens (0 ms)
+2027-01-02 09:09:14,400 | INFO | live | chunk 329: new audio tokens (0 ms)
+2027-01-02 09:09:20,460 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 332 (424.68-425.96 s), try 1 (up to 3 a pass): jump at 424.68 s (19.4 vs 1.7)
+2027-01-02 09:09:21,943 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 332 (424.68-425.96 s), try 2 (up to 3 a pass): jump at 425.00 s (14.3 vs 0.9), jump at 425.04 s (8.5 vs 1.2)
+2027-01-02 09:09:23,431 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 332, try 3 (up to 3 a pass) is clean
+2027-01-02 09:09:32,794 | INFO | live | line #24 (2.2 s): game: You're now doing this: fill blocks (Background for you, not / she says: "Oh, come on. Not again.".
+2027-01-02 09:09:34,265 | INFO | live | line #24 placed at token 10879 (chunk 340)
+2027-01-02 09:09:34,295 | INFO | live | chunk 340: new audio tokens (26 ms)
+2027-01-02 09:09:35,785 | INFO | live | chunk 341: new audio tokens (0 ms)
+2027-01-02 09:09:37,311 | INFO | live | chunk 342: new audio tokens (0 ms)
+2027-01-02 09:09:38,824 | INFO | live | chunk 343: new audio tokens (0 ms)
+2027-01-02 09:09:44,785 | INFO | live | line #25 (1.1 s): game: You placed oak planks. (Background for you, not to repeat: y / she says: "Windows!".
+2027-01-02 09:09:45,028 | INFO | live | line #25 placed at token 11103 (chunk 347)
+2027-01-02 09:09:45,067 | INFO | live | chunk 347: new audio tokens (38 ms)
+2027-01-02 09:09:46,572 | INFO | live | chunk 348: new audio tokens (0 ms)
+2027-01-02 09:09:48,079 | INFO | live | chunk 349: new audio tokens (0 ms)
+2027-01-02 09:09:51,114 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 350 (447.72-449.00 s), try 1 (up to 3 a pass): jump at 448.36 s (7.8 vs 0.3)
+2027-01-02 09:09:52,594 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 350 (447.72-449.00 s), try 2 (up to 3 a pass): jump at 448.40 s (23.6 vs 0.3)
+2027-01-02 09:09:54,076 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 350, try 3 (up to 3 a pass) is clean
+2027-01-02 09:10:06,884 | INFO | live | line #26 (1.6 s): game: You're now doing this: craft recipe: oak door, 1 (Background / she says: "Door, here we go.".
+2027-01-02 09:10:07,936 | INFO | live | line #26 placed at token 11519 (chunk 360)
+2027-01-02 09:10:07,964 | INFO | live | chunk 360: new audio tokens (26 ms)
+2027-01-02 09:10:09,448 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 360 (460.52-461.80 s), try 1 (up to 3 a pass): jump at 460.84 s (5.7 vs 0.4), jump at 460.88 s (3.7 vs 0.6)
+2027-01-02 09:10:10,930 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 360 (460.52-461.80 s), try 2 (up to 3 a pass): jump at 460.88 s (6.0 vs 0.4)
+2027-01-02 09:10:12,418 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 360 (460.52-461.80 s), try 3 (up to 3 a pass): jump at 460.92 s (9.7 vs 0.5)
+2027-01-02 09:10:12,422 | INFO | ltx_pipelines.utils.autoregressive | redo skips: chunk 360 failed every try; backing up to redo chunk 359 first
+2027-01-02 09:10:13,908 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 359, try 2 (up to 3 a pass) is clean
+2027-01-02 09:10:15,388 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 360 (460.52-461.80 s), try 4 (up to 3 a pass): jump at 460.84 s (8.7 vs 0.4)
+2027-01-02 09:10:16,876 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 360 (460.52-461.80 s), try 5 (up to 3 a pass): jump at 460.84 s (14.7 vs 1.1)
+2027-01-02 09:10:18,545 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 360 (460.52-461.80 s), try 6 (up to 3 a pass): jump at 460.88 s (9.6 vs 0.5)
+2027-01-02 09:10:18,552 | INFO | live | chunk 361: new audio tokens (0 ms)
+2027-01-02 09:10:18,798 | INFO | live | line #27 (1.8 s): game: You placed oak door. Also just now: You placed crafting tabl / she says: "[sighing] Really?".
+2027-01-02 09:10:20,085 | INFO | live | chunk 362: new audio tokens (0 ms)
+2027-01-02 09:10:21,597 | INFO | live | line #27 placed at token 11615 (chunk 363)
+2027-01-02 09:10:21,619 | INFO | live | chunk 363: new audio tokens (19 ms)
+2027-01-02 09:10:23,128 | INFO | live | chunk 364: new audio tokens (0 ms)
+2027-01-02 09:10:24,642 | INFO | live | chunk 365: new audio tokens (0 ms)
+2027-01-02 09:10:26,169 | INFO | live | chunk 366: new audio tokens (0 ms)
+2027-01-02 09:10:40,307 | INFO | live | line #28 (1.0 s): game: You're now doing this: equip: oak door (Background for you, / she says: "Door, go!".
+2027-01-02 09:10:41,512 | INFO | live | line #28 placed at token 12031 (chunk 376)
+2027-01-02 09:10:41,549 | INFO | live | chunk 376: new audio tokens (35 ms)
+2027-01-02 09:10:43,029 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 376 (481.00-482.28 s), try 1 (up to 3 a pass): jump at 481.36 s (9.5 vs 2.1)
+2027-01-02 09:10:44,514 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 376, try 2 (up to 3 a pass) is clean
+2027-01-02 09:10:44,523 | INFO | live | chunk 377: new audio tokens (0 ms)
+2027-01-02 09:10:46,052 | INFO | live | chunk 378: new audio tokens (0 ms)
+2027-01-02 09:11:02,431 | INFO | live | line #29 (1.5 s): game: You're now doing this: go to: 2 (Background for you, not to / she says: "Door cleanup, here we go.".
+2027-01-02 09:11:03,319 | INFO | live | line #29 placed at token 12447 (chunk 389)
+2027-01-02 09:11:03,350 | INFO | live | chunk 389: new audio tokens (28 ms)
+2027-01-02 09:11:04,826 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 389 (497.64-498.92 s), try 1 (up to 3 a pass): jump at 497.96 s (4.8 vs 0.8)
+2027-01-02 09:11:06,300 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 389, try 2 (up to 3 a pass) is clean
+2027-01-02 09:11:06,333 | INFO | live | chunk 390: new audio tokens (0 ms)
+2027-01-02 09:11:07,832 | INFO | live | chunk 391: new audio tokens (0 ms)
+2027-01-02 09:11:09,335 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 391 (500.20-501.48 s), try 1 (up to 3 a pass): jump at 500.20 s (9.0 vs 0.5)
+2027-01-02 09:11:10,813 | INFO | ltx_pipelines.a2vid_distilled | redo skips: chunk 391, try 2 (up to 3 a pass) is clean

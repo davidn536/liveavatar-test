@@ -261,6 +261,16 @@ def main() -> int:
     check("round4 blind copy hides all models and flavor names", not leaks4, str(leaks4))
 
     srv.shutdown()
+    # round 6 (2027-01-02): a page from a real show: the game picture per moment, its own second line
+    import round6_from_show as R6
+    blind = {"title": "t", "trial": "funny_trial_x", "letters": ["A", "B"], "lead": "l", "lead2": "Real moments.",
+             "moments": [{"kind": "game", "text": "You died.", "frame": "frames/001.jpg"}],
+             "lines": {"A": [{"say": "a"}], "B": [{"say": "b"}]}}
+    pg = F.page_html(blind)
+    check("round 6 page: its own second line, not 'made up', and the game picture",
+          "Real moments." in pg and "made up" not in pg and "m.frame" in pg)
+    check("round 6 moments drop her background note",
+          R6.short('You placed oak door. (Background for you, not to repeat: your goal is x.)') == "You placed oak door.")
     print("ALL PASS" if not FAILS else f"{len(FAILS)} FAILED: {FAILS}")
     return 0 if not FAILS else 1
 

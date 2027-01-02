@@ -1,0 +1,34 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:06,  1.74s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:03<00:05,  1.75s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:05<00:03,  1.74s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:06<00:01,  1.74s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:09<00:00,  1.85s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:09<00:00,  1.80s/it]
+model loaded in 13s; LoRA pairs merged: 280; 22.8 GiB on the GPU
+serving on 127.0.0.1:8095 for at most 240 min
+08:59:23 in 504 out 17 2.43s
+08:59:24 in 498 out 11 0.48s
+08:59:25 in 501 out 15 0.65s
+09:01:27 in 553 out 14 0.87s
+09:02:18 in 655 out 14 0.87s
+09:02:33 in 744 out 11 0.71s
+09:02:47 in 835 out 8 0.54s
+09:03:04 in 925 out 21 1.27s
+09:03:20 in 1019 out 8 1.08s
+09:03:43 in 1085 out 6 0.45s
+09:03:55 in 1172 out 6 0.47s
+09:04:33 in 1245 out 8 0.58s
+09:04:51 in 1323 out 9 0.64s
+09:05:10 in 1385 out 7 0.54s
+09:05:28 in 1460 out 8 0.59s
+09:05:52 in 1524 out 4 0.38s
+09:06:10 in 1594 out 10 0.73s
+09:06:31 in 1676 out 7 0.56s
+09:06:53 in 1746 out 10 0.73s
+09:07:07 in 1814 out 13 0.92s
+09:07:34 in 1801 out 9 0.68s
+09:07:56 in 1769 out 5 0.45s
+09:08:45 in 1776 out 7 0.55s
+09:08:58 in 1764 out 8 0.61s
+09:09:09 in 1726 out 3 0.34s
+09:09:31 in 1705 out 9 0.66s
+09:09:43 in 1708 out 3 0.33s
+09:10:05 in 1690 out 7 0.55s
+09:10:17 in 1699 out 7 0.56s
+09:10:39 in 1685 out 5 0.43s
+09:11:01 in 1696 out 8 0.63s

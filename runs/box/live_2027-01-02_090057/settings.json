@@ -1,0 +1,497 @@
+{
+  "run": "live_2027-01-02_090057",
+  "model": "AvatarForever (LTX-2.3 22B distilled, autoregressive) - LIVE TEST BENCH",
+  "kind": "live bench recording",
+  "recorded_from": 1798880457.291009,
+  "recorded_to": 1798881113.3524427,
+  "frames": 11937,
+  "fps": 25,
+  "dropped_frames": 0,
+  "sessions": [
+    1
+  ],
+  "mode": "real",
+  "prompts_sent": [],
+  "prompts_rated": [],
+  "lines_spoken": [
+    {
+      "text": "game: You're now doing this: collect blocks: oak log, 12 (Backgrou / she says: \"Alright, alright, let me just... grab these logs.\"",
+      "seconds": 3.32,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "6fdf66309661",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/001.mp3",
+        "say": "Alright, alright, let me just... grab these logs.",
+        "moment": "You're now doing this: collect blocks: oak log, 12 (Background for you, not to repeat: your goal is to build a small woo"
+      },
+      "at_s": 25.56,
+      "sent_wall": 1798880488.041,
+      "ack_after_s": 0.78,
+      "aired_wall": 1798880502.872,
+      "aired_s": 37.04
+    },
+    {
+      "text": "game: Nothing big is happening right now: you're busy with this: c / she says: \"Ugh, fine. Let me just... collect these logs.\"",
+      "seconds": 4.57,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "524f46233576",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/002.mp3",
+        "say": "Ugh, fine. Let me just... collect these logs.",
+        "moment": "Nothing big is happening right now: you're busy with this: collect blocks: oak log, 12; health 20 of 20, food 20 of 20. "
+      },
+      "at_s": 68.64,
+      "sent_wall": 1798880539.471,
+      "ack_after_s": 1.74,
+      "aired_wall": 1798880558.254,
+      "aired_s": 79.28
+    },
+    {
+      "text": "game: You couldn't get to the oak log. Also just now: You collecte / she says: \"Huh? Oh, right. Crafting.\"",
+      "seconds": 2.98,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "client_id": "9f8fa0c4ca60",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/003.mp3",
+        "say": "Huh? Oh, right. Crafting.",
+        "moment": "You couldn't get to the oak log. Also just now: You collected 12 oak logs. (Background for you, not to repeat: your goal"
+      },
+      "at_s": 77.28,
+      "sent_wall": 1798880555.099,
+      "ack_after_s": 0.81,
+      "aired_wall": 1798880575.544,
+      "aired_s": 89.52
+    },
+    {
+      "text": "game: You crafted crafting table (you have 1 now). Also just now:  / she says: \"Oh crap, the sun!\"",
+      "seconds": 1.78,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "20167ab7e346",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/004.mp3",
+        "say": "Oh crap, the sun!",
+        "moment": "You crafted crafting table (you have 1 now). Also just now: You crafted oak planks (you have 56 now). The sun is setting"
+      },
+      "at_s": 86.4,
+      "sent_wall": 1798880568.092,
+      "ack_after_s": 0.58,
+      "aired_wall": 1798880582.648,
+      "aired_s": 94.64
+    },
+    {
+      "text": "game: Night falls; monsters will come out. (Background for you, no / she says: \"[sighing] Alright, alright, let's get this house up before the monsters come.\"",
+      "seconds": 4.44,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "2af6efe82394",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/005.mp3",
+        "say": "[sighing] Alright, alright, let's get this house up before the monsters come.",
+        "moment": "Night falls; monsters will come out. (Background for you, not to repeat: your goal is to build a small wooden house near"
+      },
+      "at_s": 97.64,
+      "sent_wall": 1798880586.147,
+      "ack_after_s": 0.8,
+      "aired_wall": 1798880599.243,
+      "aired_s": 104.88
+    },
+    {
+      "text": "game: You tried to place oak planks, but it wouldn't go there. Als / she says: \"What?! How does that even-\"",
+      "seconds": 2.19,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "client_id": "37037824e536",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/006.mp3",
+        "say": "What?! How does that even-",
+        "moment": "You tried to place oak planks, but it wouldn't go there. Also just now: You placed oak planks. (Background for you, not "
+      },
+      "at_s": 107.32,
+      "sent_wall": 1798880601.659,
+      "ack_after_s": 0.62,
+      "aired_wall": 1798880615.018,
+      "aired_s": 117.68
+    },
+    {
+      "text": "game: You're now doing this: fill blocks (Background for you, not  / she says: \"Oh, come on!\"",
+      "seconds": 1.41,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "c7599fc0ffcb",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/007.mp3",
+        "say": "Oh, come on!",
+        "moment": "You're now doing this: fill blocks (Background for you, not to repeat: your goal is to build a small wooden house near h"
+      },
+      "at_s": 125.64,
+      "sent_wall": 1798880623.969,
+      "ack_after_s": 0.44,
+      "aired_wall": 1798880636.695,
+      "aired_s": 135.6
+    },
+    {
+      "text": "game: You tried to place oak planks, but it wouldn't go there. Als / she says: \"Oh no, really?!\"",
+      "seconds": 1.52,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "client_id": "b7242f34e3fb",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/008.mp3",
+        "say": "Oh no, really?!",
+        "moment": "You tried to place oak planks, but it wouldn't go there. Also just now: You ran out of oak planks to place. You placed o"
+      },
+      "at_s": 134.88,
+      "sent_wall": 1798880635.783,
+      "ack_after_s": 0.57,
+      "aired_wall": 1798880652.402,
+      "aired_s": 145.84
+    },
+    {
+      "text": "game: You collected 8 oak logs. (Background for you, not to repeat / she says: \"Oh thank goodness. More wood.\"",
+      "seconds": 2.12,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "ae7a74555296",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/009.mp3",
+        "say": "Oh thank goodness. More wood.",
+        "moment": "You collected 8 oak logs. (Background for you, not to repeat: your goal is to build a small wooden house near here, then"
+      },
+      "at_s": 166.16,
+      "sent_wall": 1798880679.52,
+      "ack_after_s": 0.62,
+      "aired_wall": 1798880694.432,
+      "aired_s": 176.56
+    },
+    {
+      "text": "game: You placed oak planks. Also just now: You crafted oak planks / she says: \"Yes! Walls, here I come.\"",
+      "seconds": 2.53,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "b14ee2ecaa24",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/010.mp3",
+        "say": "Yes! Walls, here I come.",
+        "moment": "You placed oak planks. Also just now: You crafted oak planks (you have 33 now). (Background for you, not to repeat: your"
+      },
+      "at_s": 180.12,
+      "sent_wall": 1798880697.985,
+      "ack_after_s": 0.7,
+      "aired_wall": 1798880713.543,
+      "aired_s": 190.64
+    },
+    {
+      "text": "game: You placed oak planks. (Background for you, not to repeat: y / she says: \"Yes! Two walls down.\"",
+      "seconds": 2.19,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "fc254706bbea",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/011.mp3",
+        "say": "Yes! Two walls down.",
+        "moment": "You placed oak planks. (Background for you, not to repeat: your goal is to build a small wooden house near here, then ke"
+      },
+      "at_s": 194.04,
+      "sent_wall": 1798880716.924,
+      "ack_after_s": 0.53,
+      "aired_wall": 1798880732.982,
+      "aired_s": 203.44
+    },
+    {
+      "text": "game: You ran out of oak planks to place. Also just now: You place / she says: \"Oh no, really?! Again?!\"",
+      "seconds": 2.43,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "client_id": "29ea3e8c57e2",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/012.mp3",
+        "say": "Oh no, really?! Again?!",
+        "moment": "You ran out of oak planks to place. Also just now: You placed oak planks. (Background for you, not to repeat: your goal "
+      },
+      "at_s": 205.8,
+      "sent_wall": 1798880735.331,
+      "ack_after_s": 0.57,
+      "aired_wall": 1798880748.466,
+      "aired_s": 214.96
+    },
+    {
+      "text": "game: You collected 10 oak logs. (Background for you, not to repea / she says: \"More logs!\"",
+      "seconds": 1.18,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "2ff8052df4e0",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/013.mp3",
+        "say": "More logs!",
+        "moment": "You collected 10 oak logs. (Background for you, not to repeat: your goal is to build a small wooden house near here, the"
+      },
+      "at_s": 223.88,
+      "sent_wall": 1798880759.284,
+      "ack_after_s": 0.51,
+      "aired_wall": 1798880774.158,
+      "aired_s": 234.16
+    },
+    {
+      "text": "game: You placed oak planks. Also just now: You crafted oak planks / she says: \"Yes! West wall, here I come.\"",
+      "seconds": 2.38,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "8f1056d8ffb4",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/014.mp3",
+        "say": "Yes! West wall, here I come.",
+        "moment": "You placed oak planks. Also just now: You crafted oak planks (you have 40 now). (Background for you, not to repeat: your"
+      },
+      "at_s": 232.24,
+      "sent_wall": 1798880771.543,
+      "ack_after_s": 0.62,
+      "aired_wall": 1798880786.692,
+      "aired_s": 243.12
+    },
+    {
+      "text": "game: You ran out of oak planks to place. Also just now: You place / she says: \"Oh! Roof time.\"",
+      "seconds": 2.19,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "0bbae1529de7",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/015.mp3",
+        "say": "Oh! Roof time.",
+        "moment": "You ran out of oak planks to place. Also just now: You placed oak planks. (Background for you, not to repeat: your goal "
+      },
+      "at_s": 247.96,
+      "sent_wall": 1798880792.007,
+      "ack_after_s": 0.77,
+      "aired_wall": 1798880805.659,
+      "aired_s": 257.2
+    },
+    {
+      "text": "game: You're now doing this: collect blocks: oak log, 15 (Backgrou / she says: \"Roof's not done?! More wood!\"",
+      "seconds": 2.72,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "client_id": "797ad76e5d5e",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/016.mp3",
+        "say": "Roof's not done?! More wood!",
+        "moment": "You're now doing this: collect blocks: oak log, 15 (Background for you, not to repeat: your goal is to build a small woo"
+      },
+      "at_s": 264.96,
+      "sent_wall": 1798880814.767,
+      "ack_after_s": 0.58,
+      "aired_wall": 1798880833.366,
+      "aired_s": 275.12
+    },
+    {
+      "text": "game: Monsters nearby: spider within 12 blocks. (Background for yo / she says: \"Oh, great. Spiders. Just what I need.\"",
+      "seconds": 3.32,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "29fa01b65c06",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/017.mp3",
+        "say": "Oh, great. Spiders. Just what I need.",
+        "moment": "Monsters nearby: spider within 12 blocks. (Background for you, not to repeat: your goal is to build a small wooden house"
+      },
+      "at_s": 273.12,
+      "sent_wall": 1798880828.337,
+      "ack_after_s": 0.69,
+      "aired_wall": 1798880840.067,
+      "aired_s": 280.24
+    },
+    {
+      "text": "game: You fought off the monster. (Background for you, not to repe / she says: \"Phew. Roof, now.\"",
+      "seconds": 1.93,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "d3f30edf303c",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/018.mp3",
+        "say": "Phew. Roof, now.",
+        "moment": "You fought off the monster. (Background for you, not to repeat: your goal is to build a small wooden house near here, th"
+      },
+      "at_s": 291.32,
+      "sent_wall": 1798880855.345,
+      "ack_after_s": 0.71,
+      "aired_wall": 1798880869.051,
+      "aired_s": 300.72
+    },
+    {
+      "text": "game: You're now doing this: collect blocks: oak log, 15 (Backgrou / she says: \"Wood, right.\"",
+      "seconds": 1.78,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "a45c8f98fc59",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/019.mp3",
+        "say": "Wood, right.",
+        "moment": "You're now doing this: collect blocks: oak log, 15 (Background for you, not to repeat: your goal is to build a small woo"
+      },
+      "at_s": 306.84,
+      "sent_wall": 1798880877.171,
+      "ack_after_s": 0.55,
+      "aired_wall": 1798880891.025,
+      "aired_s": 316.08
+    },
+    {
+      "text": "game: Nothing big is happening right now: you're busy with this: c / she says: \"Boring... More wood...\"",
+      "seconds": 2.43,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "3bb5670f4b3d",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/020.mp3",
+        "say": "Boring... More wood...",
+        "moment": "Nothing big is happening right now: you're busy with this: collect blocks: oak log, 15; health 20 of 20, food 19 of 20. "
+      },
+      "at_s": 339.96,
+      "sent_wall": 1798880926.253,
+      "ack_after_s": 0.59,
+      "aired_wall": 1798880938.758,
+      "aired_s": 349.36
+    },
+    {
+      "text": "game: You crafted oak planks (you have 60 now). Also just now: You / she says: \"Roof, here I come!\"",
+      "seconds": 1.41,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "88a91ef2d2b4",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/021.mp3",
+        "say": "Roof, here I come!",
+        "moment": "You crafted oak planks (you have 60 now). Also just now: You collected 15 oak logs. (Background for you, not to repeat: "
+      },
+      "at_s": 349.28,
+      "sent_wall": 1798880938.649,
+      "ack_after_s": 0.57,
+      "aired_wall": 1798880950.942,
+      "aired_s": 359.6
+    },
+    {
+      "text": "game: You placed oak planks. (Background for you, not to repeat: y / she says: \"Door!\"",
+      "seconds": 1.04,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "3613fd3fe584",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/022.mp3",
+        "say": "Door!",
+        "moment": "You placed oak planks. (Background for you, not to repeat: your goal is to build a small wooden house near here, then ke"
+      },
+      "at_s": 359.0,
+      "sent_wall": 1798880950.181,
+      "ack_after_s": 0.58,
+      "aired_wall": 1798880962.879,
+      "aired_s": 368.56
+    },
+    {
+      "text": "game: You're now doing this: fill blocks (Background for you, not  / she says: \"Oh, come on. Not again.\"",
+      "seconds": 2.19,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "704ff075c1e3",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/023.mp3",
+        "say": "Oh, come on. Not again.",
+        "moment": "You're now doing this: fill blocks (Background for you, not to repeat: your goal is to build a small wooden house near h"
+      },
+      "at_s": 375.28,
+      "sent_wall": 1798880972.3,
+      "ack_after_s": 0.73,
+      "aired_wall": 1798880986.555,
+      "aired_s": 385.2
+    },
+    {
+      "text": "game: You placed oak planks. (Background for you, not to repeat: y / she says: \"Windows!\"",
+      "seconds": 1.12,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "e32b4ce2e104",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/024.mp3",
+        "say": "Windows!",
+        "moment": "You placed oak planks. (Background for you, not to repeat: your goal is to build a small wooden house near here, then ke"
+      },
+      "at_s": 383.52,
+      "sent_wall": 1798880984.487,
+      "ack_after_s": 0.58,
+      "aired_wall": 1798880997.573,
+      "aired_s": 394.16
+    },
+    {
+      "text": "game: You're now doing this: craft recipe: oak door, 1 (Background / she says: \"Door, here we go.\"",
+      "seconds": 1.65,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "dbe6b3b8039e",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/025.mp3",
+        "say": "Door, here we go.",
+        "moment": "You're now doing this: craft recipe: oak door, 1 (Background for you, not to repeat: your goal is to build a small woode"
+      },
+      "at_s": 400.84,
+      "sent_wall": 1798881006.406,
+      "ack_after_s": 0.57,
+      "aired_wall": 1798881025.291,
+      "aired_s": 410.8
+    },
+    {
+      "text": "game: You placed oak door. Also just now: You placed crafting tabl / she says: \"[sighing] Really?\"",
+      "seconds": 1.83,
+      "action": "She tilts her head slightly to one side and smiles softly at the camera.",
+      "line": true,
+      "client_id": "26e7d69b4423",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/026.mp3",
+        "say": "[sighing] Really?",
+        "moment": "You placed oak door. Also just now: You placed crafting table. You crafted oak door (you have 3 now). (Background for yo"
+      },
+      "at_s": 408.48,
+      "sent_wall": 1798881018.315,
+      "ack_after_s": 0.58,
+      "aired_wall": 1798881029.807,
+      "aired_s": 414.64
+    },
+    {
+      "text": "game: You're now doing this: equip: oak door (Background for you,  / she says: \"Door, go!\"",
+      "seconds": 1.04,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "1db794397d36",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/027.mp3",
+        "say": "Door, go!",
+        "moment": "You're now doing this: equip: oak door (Background for you, not to repeat: your goal is to build a small wooden house ne"
+      },
+      "at_s": 422.84,
+      "sent_wall": 1798881040.009,
+      "ack_after_s": 0.48,
+      "aired_wall": 1798881052.409,
+      "aired_s": 431.28
+    },
+    {
+      "text": "game: You're now doing this: go to: 2 (Background for you, not to  / she says: \"Door cleanup, here we go.\"",
+      "seconds": 1.54,
+      "action": "She sits relaxed, looking at the camera and now and then at her screen just below it, with a soft, content expression.",
+      "line": true,
+      "client_id": "e717a6eae227",
+      "game": {
+        "audio": "runs/minecraft_dryrun_2027-01-02_0901/audio/028.mp3",
+        "say": "Door cleanup, here we go.",
+        "moment": "You're now doing this: go to: 2 (Background for you, not to repeat: your goal is to build a small wooden house near here"
+      },
+      "at_s": 438.72,
+      "sent_wall": 1798881061.949,
+      "ack_after_s": 0.58,
+      "aired_wall": 1798881076.369,
+      "aired_s": 447.92
+    }
+  ],
+  "frame_times": "frame_times.json: [frame, wall time] every 25 frames (it played live slower than 25 fps)",
+  "audio": "her voice (David's Fish Audio clips), 48 kHz mono AAC, in step with the frames",
+  "note": "LIVE TEST BENCH recording, 477 s, 0 prompt(s) typed live, 28 line(s) spoken. Saved at the model's own 25 fps (live it played at the rate shown in the panel). The captioned copy shows the panel: what she was told, the text box, the frame rates."
+}
