@@ -1760,6 +1760,36 @@ rehearsed twice in the box with the stand-in face (4 and 3 min, the real game, b
   - Her brain picks calm for nearly every line (the personality work).
   - Ratings for the new idle looks and mannerisms: David to watch.
 
+### She is the player: first person, her goal and her decisions (2027-01-02, no GPU)
+
+- **The outage:** on 2027-01-01 at 08:34:56 PT the Beelink got a normal shutdown (idle, 34 C), 21 s before the
+  OptiPlex did. It stayed off until David turned it on at 22:37 PT. The box's services came back by themselves, and
+  the phone video of `live_2027-01-01_103120` was intact (200 MB, 8:28). The OptiPlex's gallery needed restarting.
+- **Bot check after the restart** (`minecraft_dryrun_2027-01-02_0644`, 4 min, no voice): the bot got the default
+  goal at start and worked on its house. It found the half-built one from the last show, laid a floor, ran out of
+  planks, then chopped birch and crafted planks. The watchdog didn't need to act.
+- **David, 2027-01-02:** "does the bot make decisions about what it wants to do in it's minecraft world? Maybe we need
+  to relay those to Nova. That way, she knows what she's doing. ... we also need nova to not talk about her bot like
+  its a separate entity. She IS the bot."
+  - Before: her persona said "An AI bot does the actual playing... It's your hands", and the moments said "Your bot
+    (your hands) reports...". Her goal never reached her. The bot's reasoning reached her only as "your bot said in
+    the game chat", and only in quiet moments.
+  - Now:
+    - Moments are in the first person: "You just did this", "This just didn't work for you", "You just decided, in
+      your head: ...", and "You're now doing this: collect blocks: birch log, 10" (commands turned into words).
+    - Every moment ends with "(What you're up to: your goal is to ...; your latest decision was ...)". The goal comes
+      from `/run/show-goal`; the decision is the bot's latest reasoning.
+    - Her persona (`inputs/live_chat.json`): fact 2 says she is the player, and the examples are in the first person
+      (the old ones are kept under `*_before_2027_01_02`). The rules file's game rule says "You are the one
+      playing... Never call it a bot".
+    - A new check in `inputs/safety_rules.json` (`reply_checks.game_line_checks`): a game line that mentions a bot
+      or "the AI" is written again once with a reminder; if the second line does too, she skips that moment. Chat
+      answers aren't checked, so asked if she's a bot, she still says she's an AI.
+  - Test (`minecraft_dryrun_2027-01-02_0655`, 4 min, no voice): all 15 lines were in the first person, with 0
+    rewrites and 0 skips. She spoke her plans: "More logs first, then I'll deal with you.", "Okay, 2 health. Time to
+    hide and heal.", "Oh, right. Food. Forgot about that." Some lines repeat; that is for the personality work.
+  - Tests: `test_commentator.py` has 12 new checks (ALL PASS), and the other suites pass.
+
 ### Tracking-sheet row
 
 | Model | Date | GPU | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | RTF (1 GPU) | Peak VRAM | Cost | Pass? |

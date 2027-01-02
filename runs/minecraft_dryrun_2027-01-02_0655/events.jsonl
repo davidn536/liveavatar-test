@@ -1,0 +1,144 @@
+{"t": 1798872939.5, "kind": "start", "text": "event tap started", "player": "Nova", "got": 1798872939.5}
+{"t": 1798872939.52, "kind": "status", "text": "", "health": 11.300009, "food": 16.0, "daytime": 23743.0, "near": {}, "pos": [96.5, 64.0, -324.5], "got": 1798872939.52}
+{"t": 1798872940.11, "kind": "ingame_chat", "text": "Need more logs for the house. Back to chopping. *collectBlocks type=\"oak_log\" num=10*", "who": "Nova", "got": 1798872940.11}
+{"t": 1798872940.11, "kind": "bot_says", "text": "Need more logs for the house. Back to chopping.", "got": 1798872940.11}
+{"t": 1798872940.11, "kind": "bot_action", "text": "!collectBlocks { type: 'oak_log', num: 10 }", "got": 1798872940.11}
+{"t": 1798872940.11, "kind": "bot_result_start", "text": "undefined", "command": "collectBlocks", "got": 1798872940.11}
+{"t": 1798872944.53, "kind": "status", "text": "", "health": 11.300009, "food": 16.0, "daytime": 23843.0, "near": {"skeleton": 1}, "pos": [96.5, 64.0, -324.5], "got": 1798872944.53}
+{"t": 1798872944.53, "kind": "hostiles_near", "text": "skeleton within 12 blocks", "mobs": ["skeleton"], "got": 1798872944.53}
+{"t": 1798872946.11, "kind": "ingame_chat", "text": "Nothing to fight a skeleton with, getting away!", "who": "Nova", "got": 1798872946.11}
+{"t": 1798872946.11, "kind": "bot_result_start", "text": "undefined", "command": "collectBlocks", "got": 1798872946.11}
+{"t": 1798872949.53, "kind": "status", "text": "", "health": 8.300009, "food": 16.0, "daytime": 23943.0, "near": {"skeleton": 1}, "pos": [96.5, 63.0, -325.5], "got": 1798872949.53}
+{"t": 1798872949.53, "kind": "hurt", "text": "health 11 -> 8 of 20", "health": 8.300009, "got": 1798872949.53}
+{"t": 1798872954.54, "kind": "status", "text": "", "health": 8.300009, "food": 16.0, "daytime": 43.0, "near": {"skeleton": 1}, "pos": [96.5, 63.0, -325.5], "got": 1798872954.54}
+{"t": 1798872954.54, "kind": "morning", "text": "morning comes", "got": 1798872954.54}
+{"t": 1798872959.55, "kind": "status", "text": "", "health": 8.300009, "food": 16.0, "daytime": 144.0, "near": {"skeleton": 1}, "pos": [96.5, 63.0, -325.5], "got": 1798872959.55}
+{"t": 1798872964.42, "kind": "ingame_chat", "text": "Skeletons out here\u2014gonna clear them before building. *attack target=skeleton num=2*", "who": "Nova", "got": 1798872964.42}
+{"t": 1798872964.42, "kind": "bot_says", "text": "Skeletons out here\u2014gonna clear them before building.", "got": 1798872964.42}
+{"t": 1798872964.42, "kind": "bot_action", "text": "!attack { target: { entity_type: 'skeleton' }, num: 2 }", "got": 1798872964.42}
+{"t": 1798872964.55, "kind": "status", "text": "", "health": 8.300009, "food": 16.0, "daytime": 244.0, "near": {"skeleton": 1}, "pos": [96.5, 63.0, -325.5], "got": 1798872964.55}
+{"t": 1798872969.56, "kind": "status", "text": "", "health": 8.300009, "food": 16.0, "daytime": 344.0, "near": {"skeleton": 1}, "pos": [100.7, 66.0, -328.4], "got": 1798872969.56}
+{"t": 1798872974.56, "kind": "status", "text": "", "health": 5.300009, "food": 16.0, "daytime": 444.0, "near": {"skeleton": 1}, "pos": [107.6, 67.0, -332.5], "got": 1798872974.56}
+{"t": 1798872974.56, "kind": "hurt", "text": "health 8 -> 5 of 20", "health": 5.300009, "got": 1798872974.56}
+{"t": 1798872975.53, "kind": "bot_result_start", "text": "undefined", "command": "attack", "got": 1798872975.53}
+{"t": 1798872975.53, "kind": "ingame_chat", "text": "I'm dying!", "who": "Nova", "got": 1798872975.53}
+{"t": 1798872979.57, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 544.0, "near": {"skeleton": 1}, "pos": [107.4, 67.0, -332.5], "got": 1798872979.57}
+{"t": 1798872979.57, "kind": "hurt", "text": "health 5 -> 2 of 20", "health": 2.3000088, "got": 1798872979.57}
+{"t": 1798872984.58, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 644.0, "near": {"skeleton": 1}, "pos": [107.4, 67.0, -332.5], "got": 1798872984.58}
+{"t": 1798872989.59, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 744.0, "near": {"skeleton": 1}, "pos": [107.4, 67.0, -332.5], "got": 1798872989.59}
+{"t": 1798872990.24, "kind": "bot_says", "text": "Health's too low to fight\u2014backing off.", "got": 1798872990.24}
+{"t": 1798872990.24, "kind": "bot_action", "text": "!moveAway { distance: 16 }", "got": 1798872990.24}
+{"t": 1798872990.24, "kind": "ingame_chat", "text": "Health's too low to fight\u2014backing off. *moveAway distance=16*", "who": "Nova", "got": 1798872990.24}
+{"t": 1798872994.6, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 845.0, "near": {"skeleton": 1}, "pos": [107.4, 67.0, -332.5], "got": 1798872994.6}
+{"t": 1798872999.6, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 945.0, "near": {"skeleton": 1}, "pos": [107.4, 67.0, -332.5], "got": 1798872999.6}
+{"t": 1798873002.24, "kind": "bot_result_start", "text": "Action output:", "command": "moveAway", "got": 1798873002.24}
+{"t": 1798873003.44, "kind": "ingame_chat", "text": "Safe for now. Let me craft planks while I wait out the skeleton. *craftRecipe recipe_name=\"oak_planks\" num=10*", "who": "Nova", "got": 1798873003.44}
+{"t": 1798873003.44, "kind": "bot_says", "text": "Safe for now. Let me craft planks while I wait out the skeleton.", "got": 1798873003.44}
+{"t": 1798873003.44, "kind": "bot_action", "text": "!craftRecipe { recipe_name: 'oak_planks', num: 10 }", "got": 1798873003.44}
+{"t": 1798873003.44, "kind": "bot_result_start", "text": "Action output:", "command": "craftRecipe", "got": 1798873003.44}
+{"t": 1798873004.61, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1045.0, "near": {}, "pos": [107.4, 67.0, -332.5], "got": 1798873004.61}
+{"t": 1798873006.14, "kind": "ingame_chat", "text": "Only got 17 planks. Let me check what I can gather nearby safely. *scanBlocks x1=100 y1=65 z1=-340 x2=115 y2=70 z2=-325*", "who": "Nova", "got": 1798873006.14}
+{"t": 1798873006.15, "kind": "bot_says", "text": "Only got 17 planks. Let me check what I can gather nearby safely.", "got": 1798873006.15}
+{"t": 1798873006.15, "kind": "bot_action", "text": "!scanBlocks { x1: 100, y1: 65, z1: -340, x2: 115, y2: 70, z2: -325 }", "got": 1798873006.15}
+{"t": 1798873006.15, "kind": "bot_result_start", "text": "", "command": "scanBlocks", "got": 1798873006.15}
+{"t": 1798873009.15, "kind": "ingame_chat", "text": "There's oak_log nearby but a skeleton is out there. Let me check if it's still close. *entities range=16*", "who": "Nova", "got": 1798873009.15}
+{"t": 1798873009.15, "kind": "bot_says", "text": "There's oak_log nearby but a skeleton is out there. Let me check if it's still close.", "got": 1798873009.15}
+{"t": 1798873009.15, "kind": "bot_action", "text": "!entities { range: 16 }", "got": 1798873009.15}
+{"t": 1798873009.15, "kind": "bot_result_start", "text": "", "command": "entities", "got": 1798873009.15}
+{"t": 1798873009.62, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1145.0, "near": {}, "pos": [107.4, 67.0, -332.5], "got": 1798873009.62}
+{"t": 1798873012.45, "kind": "ingame_chat", "text": "Skeleton's gone. Let me grab oak logs from that nearby cluster. *collectBlocks type=\"oak_log\" num=10*", "who": "Nova", "got": 1798873012.45}
+{"t": 1798873012.45, "kind": "bot_says", "text": "Skeleton's gone. Let me grab oak logs from that nearby cluster.", "got": 1798873012.45}
+{"t": 1798873012.45, "kind": "bot_action", "text": "!collectBlocks { type: 'oak_log', num: 10 }", "got": 1798873012.45}
+{"t": 1798873014.62, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1245.0, "near": {}, "pos": [109.6, 66.0, -332.5], "got": 1798873014.62}
+{"t": 1798873018.15, "kind": "ingame_chat", "text": "Too hurt to fight, getting away from the skeleton!", "who": "Nova", "got": 1798873018.15}
+{"t": 1798873018.15, "kind": "bot_result_start", "text": "undefined", "command": "collectBlocks", "got": 1798873018.15}
+{"t": 1798873019.63, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1345.0, "near": {}, "pos": [110.4, 66.0, -332.5], "got": 1798873019.63}
+{"t": 1798873024.64, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1445.0, "near": {}, "pos": [110.4, 66.0, -332.5], "got": 1798873024.64}
+{"t": 1798873027.16, "kind": "bot_result", "text": "Moved 24 away from enemies.", "got": 1798873027.16}
+{"t": 1798873029.65, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1546.0, "near": {}, "pos": [110.4, 66.0, -332.5], "got": 1798873029.65}
+{"t": 1798873030.16, "kind": "bot_says", "text": "Another skeleton appeared. I'll get some distance first.", "got": 1798873030.16}
+{"t": 1798873030.16, "kind": "bot_action", "text": "!moveAway { distance: 20 }", "got": 1798873030.16}
+{"t": 1798873030.16, "kind": "ingame_chat", "text": "Another skeleton appeared. I'll get some distance first. *moveAway distance=20*", "who": "Nova", "got": 1798873030.16}
+{"t": 1798873034.66, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1646.0, "near": {}, "pos": [107.9, 68.0, -345.2], "got": 1798873034.66}
+{"t": 1798873036.46, "kind": "bot_result_start", "text": "Action output:", "command": "moveAway", "got": 1798873036.46}
+{"t": 1798873036.46, "kind": "bot_result", "text": "Moved away from (110, 66, -333) to (101, 67, -351).", "got": 1798873036.46}
+{"t": 1798873037.36, "kind": "bot_says", "text": "Let me check surroundings and try gathering logs again from a safer angle.", "got": 1798873037.36}
+{"t": 1798873037.36, "kind": "ingame_chat", "text": "Let me check surroundings and try gathering logs again from a safer angle. *entities range=24*", "who": "Nova", "got": 1798873037.36}
+{"t": 1798873037.36, "kind": "bot_action", "text": "!entities { range: 24 }", "got": 1798873037.36}
+{"t": 1798873037.36, "kind": "bot_result_start", "text": "", "command": "entities", "got": 1798873037.36}
+{"t": 1798873039.66, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1746.0, "near": {}, "pos": [101.6, 67.0, -350.4], "got": 1798873039.66}
+{"t": 1798873040.07, "kind": "bot_says", "text": "Clear enough. Grabbing those logs now.", "got": 1798873040.07}
+{"t": 1798873040.07, "kind": "ingame_chat", "text": "Clear enough. Grabbing those logs now. *collectBlocks type=\"oak_log\" num=10*", "who": "Nova", "got": 1798873040.07}
+{"t": 1798873040.07, "kind": "bot_action", "text": "!collectBlocks { type: 'oak_log', num: 10 }", "got": 1798873040.07}
+{"t": 1798873044.27, "kind": "ingame_chat", "text": "Too hurt to fight, getting away from the drowned!", "who": "Nova", "got": 1798873044.27}
+{"t": 1798873044.27, "kind": "bot_result_start", "text": "undefined", "command": "collectBlocks", "got": 1798873044.27}
+{"t": 1798873044.67, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1846.0, "near": {"drowned": 1}, "pos": [100.5, 67.0, -350.5], "got": 1798873044.67}
+{"t": 1798873044.67, "kind": "hostiles_near", "text": "drowned within 12 blocks", "mobs": ["drowned"], "got": 1798873044.67}
+{"t": 1798873049.68, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 1946.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873049.68}
+{"t": 1798873054.69, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2046.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873054.69}
+{"t": 1798873059.7, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2147.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873059.7}
+{"t": 1798873064.71, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2247.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873064.71}
+{"t": 1798873065.58, "kind": "bot_says", "text": "I'm at 2 health\u2014need to heal before anything else. I'll wall myself in safely and wait.", "got": 1798873065.58}
+{"t": 1798873065.58, "kind": "bot_action", "text": "!stay { seconds: 20, strict: false }", "got": 1798873065.58}
+{"t": 1798873065.58, "kind": "ingame_chat", "text": "I'm at 2 health\u2014need to heal before anything else. I'll wall myself in safely and wait. *stay seconds=20 strict=false*", "who": "Nova", "got": 1798873065.58}
+{"t": 1798873069.72, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2347.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873069.72}
+{"t": 1798873074.73, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2447.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873074.73}
+{"t": 1798873079.73, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2547.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873079.73}
+{"t": 1798873084.74, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2647.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873084.74}
+{"t": 1798873085.69, "kind": "bot_result_start", "text": "Action output:", "command": "stay", "got": 1798873085.69}
+{"t": 1798873087.19, "kind": "bot_says", "text": "Health check and see if it's safe to work now.", "got": 1798873087.19}
+{"t": 1798873087.19, "kind": "ingame_chat", "text": "Health check and see if it's safe to work now. *stats*", "who": "Nova", "got": 1798873087.19}
+{"t": 1798873087.19, "kind": "bot_action", "text": "!stats {}", "got": 1798873087.19}
+{"t": 1798873087.19, "kind": "bot_result_start", "text": "", "command": "stats", "got": 1798873087.19}
+{"t": 1798873089.59, "kind": "ingame_chat", "text": "Not regenerating with hunger at 16 \u2014 need to eat. Let me check for food. *inventory*", "who": "Nova", "got": 1798873089.6}
+{"t": 1798873089.6, "kind": "bot_says", "text": "Not regenerating with hunger at 16 \u2014 need to eat. Let me check for food.", "got": 1798873089.6}
+{"t": 1798873089.6, "kind": "bot_action", "text": "!inventory {}", "got": 1798873089.6}
+{"t": 1798873089.6, "kind": "bot_result_start", "text": "", "command": "inventory", "got": 1798873089.6}
+{"t": 1798873089.75, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2748.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873089.75}
+{"t": 1798873092.3, "kind": "ingame_chat", "text": "No food. I can eat eggs. Let me consume one. *consume item_name=\"egg\"*", "who": "Nova", "got": 1798873092.3}
+{"t": 1798873092.3, "kind": "bot_says", "text": "No food. I can eat eggs. Let me consume one.", "got": 1798873092.3}
+{"t": 1798873092.3, "kind": "bot_action", "text": "!consume { item_name: 'egg' }", "got": 1798873092.3}
+{"t": 1798873092.3, "kind": "bot_result_start", "text": "Action output:", "command": "consume", "got": 1798873092.3}
+{"t": 1798873094.76, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2848.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873094.76}
+{"t": 1798873095.6, "kind": "ingame_chat", "text": "Let me try gathering some salmon if the drowned is gone, or just wait to regen. First eat the other egg too. *consume item_name=\"egg\"*", "who": "Nova", "got": 1798873095.6}
+{"t": 1798873095.6, "kind": "bot_says", "text": "Let me try gathering some salmon if the drowned is gone, or just wait to regen. First eat the other egg too.", "got": 1798873095.6}
+{"t": 1798873095.6, "kind": "bot_action", "text": "!consume { item_name: 'egg' }", "got": 1798873095.6}
+{"t": 1798873098.3, "kind": "bot_result_start", "text": "Action output:", "command": "consume", "got": 1798873098.3}
+{"t": 1798873098.9, "kind": "ingame_chat", "text": "Let me get food from the salmon in the water nearby. *stats*", "who": "Nova", "got": 1798873098.9}
+{"t": 1798873098.9, "kind": "bot_says", "text": "Let me get food from the salmon in the water nearby.", "got": 1798873098.9}
+{"t": 1798873098.9, "kind": "bot_action", "text": "!stats {}", "got": 1798873098.9}
+{"t": 1798873098.9, "kind": "bot_result_start", "text": "", "command": "stats", "got": 1798873098.9}
+{"t": 1798873099.76, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 2948.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873099.76}
+{"t": 1798873102.5, "kind": "ingame_chat", "text": "Hunger is 16, so I should slowly regen. Let me wall in and wait it out safely to regain health. *stay seconds=40 strict=true*", "who": "Nova", "got": 1798873102.5}
+{"t": 1798873102.51, "kind": "bot_says", "text": "Hunger is 16, so I should slowly regen. Let me wall in and wait it out safely to regain health.", "got": 1798873102.51}
+{"t": 1798873102.51, "kind": "bot_action", "text": "!stay { seconds: 40, strict: true }", "got": 1798873102.51}
+{"t": 1798873104.77, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3048.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873104.77}
+{"t": 1798873109.78, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3148.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873109.78}
+{"t": 1798873114.78, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3248.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873114.78}
+{"t": 1798873119.79, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3348.0, "near": {"drowned": 1}, "pos": [100.5, 66.0, -350.5], "got": 1798873119.79}
+{"t": 1798873124.8, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3449.0, "near": {}, "pos": [100.5, 66.0, -350.5], "got": 1798873124.8}
+{"t": 1798873129.81, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3549.0, "near": {}, "pos": [100.5, 66.0, -350.5], "got": 1798873129.81}
+{"t": 1798873134.82, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3649.0, "near": {}, "pos": [100.5, 66.0, -350.5], "got": 1798873134.82}
+{"t": 1798873139.82, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3749.0, "near": {}, "pos": [100.5, 66.0, -350.5], "got": 1798873139.82}
+{"t": 1798873142.43, "kind": "bot_result_start", "text": "Action output:", "command": "stay", "got": 1798873142.43}
+{"t": 1798873143.33, "kind": "bot_says", "text": "", "got": 1798873143.33}
+{"t": 1798873143.33, "kind": "ingame_chat", "text": "*stats*", "who": "Nova", "got": 1798873143.33}
+{"t": 1798873143.33, "kind": "bot_action", "text": "!stats {}", "got": 1798873143.33}
+{"t": 1798873143.33, "kind": "bot_result_start", "text": "", "command": "stats", "got": 1798873143.33}
+{"t": 1798873144.83, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3849.0, "near": {}, "pos": [100.5, 66.0, -350.5], "got": 1798873144.83}
+{"t": 1798873146.63, "kind": "bot_says", "text": "Regen requires hunger above 18 or so... actually natural regen needs hunger \u226518 for Java, but ~16 gives slow regen on some. Health still 2 \u2014 I need food. Let me catch a salmon.", "got": 1798873146.63}
+{"t": 1798873146.63, "kind": "ingame_chat", "text": "Regen requires hunger above 18 or so... actually natural regen needs hunger \u226518 for Java, but ~16 gives slow regen on some. Health still 2 \u2014 I need food. Let me catch a salmon. *goTo target=salmon closeness=2*", "who": "Nova", "got": 1798873146.63}
+{"t": 1798873146.63, "kind": "bot_action", "text": "!goTo { target: { entity_type: 'salmon' }, closeness: 2 }", "got": 1798873146.63}
+{"t": 1798873149.84, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 3949.0, "near": {"drowned": 1}, "pos": [95.4, 64.0, -352.5], "got": 1798873149.84}
+{"t": 1798873149.84, "kind": "hostiles_near", "text": "drowned within 12 blocks", "mobs": ["drowned"], "got": 1798873149.84}
+{"t": 1798873151.73, "kind": "ingame_chat", "text": "Nothing to fight a drowned with, getting away!", "who": "Nova", "got": 1798873151.73}
+{"t": 1798873152.03, "kind": "bot_result_start", "text": "undefined", "command": "goTo", "got": 1798873152.03}
+{"t": 1798873154.85, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 4050.0, "near": {"drowned": 1}, "pos": [85.2, 62.6, -354.8], "got": 1798873154.85}
+{"t": 1798873159.85, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 4150.0, "near": {"zombie": 1}, "pos": [83.5, 63.0, -363.2], "got": 1798873159.85}
+{"t": 1798873159.85, "kind": "hostiles_near", "text": "zombie within 12 blocks", "mobs": ["zombie"], "got": 1798873159.85}
+{"t": 1798873164.86, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 4250.0, "near": {"zombie": 1}, "pos": [88.0, 62.6, -366.2], "got": 1798873164.86}
+{"t": 1798873167.34, "kind": "ingame_chat", "text": "Nothing to fight a zombie with, getting away!", "who": "Nova", "got": 1798873167.34}
+{"t": 1798873167.34, "kind": "bot_result", "text": "Could not get 24 away from the zombie in 15 seconds.", "got": 1798873167.34}
+{"t": 1798873169.87, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 4350.0, "near": {"zombie": 1, "drowned": 1}, "pos": [95.5, 62.0, -359.4], "got": 1798873169.87}
+{"t": 1798873169.87, "kind": "hostiles_near", "text": "drowned within 12 blocks", "mobs": ["drowned"], "got": 1798873169.87}
+{"t": 1798873174.87, "kind": "status", "text": "", "health": 2.3000088, "food": 16.0, "daytime": 4450.0, "near": {}, "pos": [105.6, 65.0, -360.5], "got": 1798873174.87}

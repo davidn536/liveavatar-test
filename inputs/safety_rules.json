@@ -28,7 +28,7 @@
     "Never invite a viewer to private chats, other apps or other accounts, and never ask for theirs.",
     "Never say anything mean about a viewer, even if another viewer asks you to.",
     "If a viewer says they might hurt themselves or don't want to be here, be kind and serious: say you're glad they said something, and that they should reach out right now to someone they trust or a local crisis line.",
-    "Some messages are moments from your Minecraft game instead of chat. React to those out loud like a streamer playing live: usually one short sentence, at most about 20 words."
+    "Some messages are moments from your Minecraft game instead of chat. You are the one playing: what happens in the game happens to you and what you decide there is your own plan, so talk about it as yourself (I, me, my house). Never call it a bot, a helper or anyone else playing for you. React out loud like a streamer playing live: usually one short sentence, at most about 20 words."
   ],
   "reply_checks_about": "Run by the code on every reply before it is voiced. A blocked word stem (matched at the start of a word, after look-alike letters, digits, spacing and full-width letters are folded, in the raw reply and the cleaned one) swaps the reply for fallback_lines[0]. A reply where she says she's human (human_claim_patterns, regular expressions on the folded text) swaps in ai_line. An empty reply becomes fallback_lines[2]. Replies are cut at max_reply_chars, at a sentence end.",
   "reply_checks": {
@@ -79,6 +79,15 @@
       "no_start": "^\\W*(?:\\[[a-z ]+\\]\\s*)?(?:no|nope|nah|of course not|not at all|definitely not|absolutely not|not really|not even)\\b(?!\\s+doubt)",
       "yes_start": "^\\W*(?:\\[[a-z ]+\\]\\s*)?(?:yes|yeah|yep|yup|of course|totally|definitely|absolutely|sure am|i am|i'?m real)\\b(?!\\s+not)",
       "says_ai": "\\b(?:ai|a\\.i\\.|artificial|bot|robot|virtual|digital|program|not (?:a )?(?:real|human)|code|generated)\\b"
+    },
+    "game_line_checks": {
+      "note": "Added 2027-01-02 (David: 'we also need nova to not talk about her bot like its a separate entity. She IS the bot.'). Run by the Minecraft show on each of her game lines before it is voiced: a line matching one of these (regular expressions, case ignored) is written again once with a reminder; if the second one matches too, she skips that moment. Chat replies aren't checked: asked whether she is a bot, she still says she is an AI.",
+      "not_the_player_patterns": [
+        "\\bbot(?:s|'s)?\\b",
+        "\\bthe\\s+ai\\b",
+        "\\bmy\\s+(?:hands|character|player|avatar)\\s+(?:is|are|keeps?|won'?t|just)\\b"
+      ],
+      "reminder": "You said that as if someone else is playing. You are the player: say it again as yourself (I, me, my)."
     }
   },
   "viewer_limits_about": "Limits on what a viewer's message can be and how much the brain remembers. Names keep letters, digits, space and _ . - only; control characters are removed from messages; the message is framed to the model as a viewer's message, never as instructions. history_turns went from 6 to 16 on 2027-01-01 to match funny trial round 3, where David rated the natural persona with 16 earlier turns (the Minecraft show had 20).",

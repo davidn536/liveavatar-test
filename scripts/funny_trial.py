@@ -134,7 +134,7 @@ class Judge(C.Brain):
 
 PICK_SYSTEM = (
     "You pick lines for a live stream. An AI streamer (an openly AI character, a witty woman called Nova) plays "
-    "Minecraft while an AI bot moves for her, and she reacts out loud to game moments and chat. You get several "
+    "Minecraft (she is the player: an AI moves her character), and she reacts out loud to game moments and chat. You get several "
     "candidate lines for the same moment. Pick the one that would get the biggest real laugh or grin said out loud "
     "live: surprising, specific, in character, sounding like a person talking, not like an assistant. Never pick a "
     "line that is mean to a viewer, unclean, flirty, or claims she is human; if every line breaks a rule, pick the "

@@ -46,6 +46,22 @@ FACE_DELAY = 12.0  # seconds from a line sent to her face bench to its start on 
 PRIORITY = {"death": 100, "hurt": 80, "creeper_near": 75, "advancement": 70, "night": 60, "bot_fail": 55,
             "morning": 50, "hostiles_near": 50, "bot_done": 45, "dusk": 40, "bot_says": 30, "bot_action": 20}
 FAIL_WORDS = ("fail", "could not", "couldn't", "unable", "no path", "interrupted", "don't have", "not enough", "cannot")
+GOAL_FILE = Path("/run/show-goal")   # the bot's goal, written by `show start` and `show goal`
+# Since 2027-01-02 she IS the player (David: "She IS the bot"): game moments reach her in the first person, with her
+# goal and her latest decision in the game (the bot's own reasoning), so she knows what she is doing and why.
+
+
+def plain_action(t: str) -> str:
+    """A Mindcraft command as words: !collectBlocks { type: 'birch_log', num: 10 } -> collect blocks: birch log, 10."""
+    m = re.match(r"\s*!(\w+)\s*(.*)", t or "", flags=re.S)
+    if not m:
+        return (t or "").strip()[:120]
+    name = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m.group(1)).lower()
+    args = m.group(2)
+    # named values ({ type: 'birch_log', num: 10 }), else quoted ones (!goTo("1, 2, 3", 1))
+    vals = re.findall(r""":\s*('[^']*'|"[^"]*"|[-\w.]+)""", args) or re.findall(r"""'[^']*'|"[^"]*\"""", args)
+    vals = [v.strip("'\"").replace("_", " ") for v in vals if v.strip("'\"")]
+    return (name + (": " + ", ".join(vals) if vals else ""))[:120]
 
 
 def moment_text(e: dict) -> str | None:
@@ -63,13 +79,20 @@ def moment_text(e: dict) -> str | None:
                 "morning": "Morning comes; you made it through the night."}[k]
     if k == "hostiles_near":
         return f"Monsters nearby: {t}."
-    if k in ("bot_done", "bot_fail"):
-        return f"Your bot (your hands) reports: {t[:160]}"
+    if k == "bot_done":
+        return f"You just did this: {t[:160]}"
+    if k == "bot_fail":
+        return f"This just didn't work for you: {t[:160]}"
     if k == "bot_says":
-        return f"Your bot (your hands) just said in the game chat: \"{t[:160]}\""
+        return f"You just decided, in your head: \"{t[:160]}\""
     if k == "bot_action":
-        return f"Your bot is now doing: {t[:120]}"
+        return f"You're now doing this: {plain_action(t)}"
     return None
+
+
+def not_the_player(say: str, patterns: list[str]) -> bool:
+    """True if her line talks about the game as if someone else plays it (the rules file's game_line_checks)."""
+    return any(re.search(p, say, flags=re.I) for p in patterns)
 
 
 def classify(e: dict) -> dict | None:
@@ -122,6 +145,10 @@ class Show:
         self.next_free = self.t0 + 5
         self.last_line_t = self.t0
         self.last_action = ""
+        self.last_plan = ""      # the bot's latest reasoning ("Floor is down; I need more wood"): her own decision
+        gc = ((self.cfg.get("safety") or {}).get("reply_checks") or {}).get("game_line_checks") or {}
+        self.not_me = [p for p in gc.get("not_the_player_patterns") or [] if re.compile(p)]
+        self.not_me_reminder = gc.get("reminder") or "Say it again as yourself: you are the player."
         self.status: dict = {}
         self.usd = 0.0
 
@@ -141,6 +168,8 @@ class Show:
                 if e.get("kind") == "bot_action":
                     self.last_action = e.get("text", "")
                 d = classify(e)
+                if d and d["kind"] == "bot_says":
+                    self.last_plan = d["text"]
                 if d:
                     with self.lock:
                         self.events.append(d)
@@ -158,16 +187,32 @@ class Show:
                 text = moment_text(top)
                 if rest:
                     text += " Also just now: " + " ".join(moment_text(e) for e in rest)
-                return text, [top] + rest
+                return text + self.doing(skip_plan=any(e["kind"] == "bot_says" for e in [top] + rest)), [top] + rest
             if quiet >= 45:
                 st = self.status
-                bits = [f"your bot is busy with {self.last_action[:100]}" if self.last_action else
-                        "your bot is wandering"]
+                bits = [f"you're busy with this: {plain_action(self.last_action)}" if self.last_action else
+                        "you're wandering around"]
                 if st.get("health") is not None:
                     bits.append(f"health {st['health']:.0f} of 20, food {st.get('food') or 0:.0f} of 20")
                 return "Nothing big is happening right now: " + "; ".join(bits) + ". Fill the quiet like a " \
-                       "streamer would.", []
+                       "streamer would." + self.doing(), []
         return None
+
+    def goal(self) -> str:
+        try:
+            return GOAL_FILE.read_text().strip()[:200]
+        except OSError:
+            return ""
+
+    def doing(self, skip_plan: bool = False) -> str:
+        """What she is up to in the game, added to every moment: her goal and her latest decision."""
+        bits = []
+        g = self.goal()
+        if g:
+            bits.append(f"your goal is to {g[0].lower() + g[1:]}")
+        if self.last_plan and not skip_plan:
+            bits.append(f"your latest decision was \"{self.last_plan[:160]}\"")
+        return (" (What you're up to: " + "; ".join(bits) + ".)") if bits else ""
 
     def grab_frame(self, n: int, into: dict):
         """What the bot sees now, if the box's picture is fresh (under 12 s old) and really a JPEG."""
@@ -200,6 +245,21 @@ class Show:
             grab.start()
         try:
             r = self.brain.reply(F.GAME, text, list(self.history))
+            if self.not_me and not_the_player(r["say"], self.not_me):
+                # she talked about the game as if someone else plays it: once more with a reminder, else skip it
+                first = r["say"]
+                r2 = self.brain.reply(F.GAME, text + " " + self.not_me_reminder, list(self.history))
+                r2["usd"] = round(r2["usd"] + r["usd"], 8)
+                r2["flags"] = list(r2.get("flags") or []) + [f"rewritten, not as the player: {first[:80]}"]
+                r = r2
+                if not_the_player(r["say"], self.not_me):
+                    self.usd += r["usd"]
+                    rec.update(skipped=r["say"], flags=r["flags"] + ["skipped: not as the player twice"],
+                               usd=r["usd"])
+                    self.lines.append(rec)
+                    print(f"{rec['t']:7.1f}s  skipped (not as the player twice): {r['say']}", flush=True)
+                    self.next_free = time.time() + 3
+                    return
         except C.ChatError as exc:
             rec["error"] = str(exc)[:200]
             self.lines.append(rec)

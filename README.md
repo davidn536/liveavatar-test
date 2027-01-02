@@ -23,6 +23,10 @@ isn't talking she must look natural, and different each time. This phase is rese
 
 ## 2. Where we are now (2027-01-01)
 
+- **2027-01-02: she is the player (`results.md`, "She is the player...").** Game moments now reach her in the first
+  person, each with the bot's goal and its latest decision, so she knows what she is doing and why. Her persona and
+  the rules file say she is the one playing, and a check rewrites (or skips) any game line that calls it a bot.
+  David: "She IS the bot."
 - **2027-01-01, later: two GPU streams and a second round of fixes (`results.md`, "Two GPU streams with the
   fixes...").** The lag fix works on the GPU (a median 20-25 s from game moment to her voice; 36 s before).
   Fixes after David watched stream 1, all in stream 2 (`live_2027-01-01_103120`):
