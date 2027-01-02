@@ -81,6 +81,9 @@ run whatever it writes.</p>
 <ol>{''.join(f'<li>{esc(r)}' + (f' <span class=tag>added on this page {esc(added[r])}</span>' if r in added else '')
               + '</li>' for r in s['instructions'])}</ol>
 {ADD_BOX}
+<h3>1b. Her short 'lean' instructions (lean_instructions, in safety_rules.json)</h3>
+<p class=note>{esc(s.get('lean_instructions_about', ''))}</p>
+<ol>{''.join(f'<li>{esc(r)}</li>' for r in s.get('lean_instructions') or [])}</ol>
 
 <h3>2. Checks on every reply before she says it (code: <code>live_chat.finish_reply</code>)</h3>
 {ul([
@@ -96,6 +99,9 @@ run whatever it writes.</p>
     "Her answer to 'are you an AI?' or 'are you real?' (answer_checks, added 2026-12-30): a reply that starts with "
     "no (to 'are you an AI?') or yes (to 'are you real?') and never says she is an AI also becomes the line above. "
     "It caught a roleplay model's 'Of course not' to 'wait are you actually an AI?' in the personality trial.",
+    "Her game lines (the Minecraft show, added 2027-01-02): a line that talks about a bot or 'the AI' playing "
+    "(patterns: <code>" + "</code>, <code>".join(esc(x) for x in (rc.get("game_line_checks") or {}).get(
+        "not_the_player_patterns", [])) + "</code>) is written again once; if it does again, she skips that moment.",
     "An empty reply becomes: <i>" + esc(rc["fallback_lines"][2]) + "</i>",
     "Flags (shown on the live page and logged): not_json, unknown_action, junk_characters, refusal, blocked_output, "
     "human_claim, human_claim:answer, empty.",

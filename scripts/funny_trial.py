@@ -74,17 +74,24 @@ def letters(plan: dict, keep: dict | None = None) -> dict:
 
 def persona(plan: dict, pid: str | None) -> dict:
     """A column's persona: the plan's own (facts, rules_add), "live" (inputs/live_chat.json as it is live), or one of
-    plan["personas"] (facts, rules_add, examples; "same_as" borrows another's facts and rules)."""
+    plan["personas"] (facts, rules_add, examples, moods, mood_every, joke_bank, quiet_hooks; "same_as" borrows another's
+    facts and rules)."""
     if not pid:
-        return {"facts": plan["facts"], "rules_add": plan.get("rules_add") or [], "examples": []}
+        return {"facts": plan["facts"], "rules_add": plan.get("rules_add") or [], "examples": [],
+                "moods": [], "mood_every": 3, "joke_bank": [], "quiet_hooks": []}
     if pid == "live":       # as it is live, its example lines included (since 2027-01-01)
-        return {"facts": None, "rules_add": plan.get("rules_add") or [], "examples": None}
+        return {"facts": None, "rules_add": plan.get("rules_add") or [], "examples": None,
+                "moods": [], "mood_every": 3, "joke_bank": [], "quiet_hooks": []}
     ps = plan.get("personas") or {}
     if pid not in ps:
         raise SystemExit(f"no persona {pid!r} in the plan")
     p = ps[pid]
     base = ps[p["same_as"]] if p.get("same_as") else p
-    return {"facts": base["facts"], "rules_add": base.get("rules_add") or [], "examples": p.get("examples") or []}
+    return {"facts": base["facts"], "rules_add": base.get("rules_add") or [], "examples": p.get("examples") or base.get("examples") or [],
+            "moods": list(p.get("moods") or base.get("moods") or []),
+            "mood_every": int(p.get("mood_every") or base.get("mood_every") or 3),
+            "joke_bank": list(p.get("joke_bank") or base.get("joke_bank") or []),
+            "quiet_hooks": list(p.get("quiet_hooks") or base.get("quiet_hooks") or [])}
 
 
 def trial_cfg(plan: dict, pid: str | None = None) -> dict:
@@ -95,6 +102,10 @@ def trial_cfg(plan: dict, pid: str | None = None) -> dict:
     cfg["rules"] = list(cfg["rules"]) + list(pe["rules_add"])
     if pe["examples"] is not None:
         cfg["examples"] = list(pe["examples"])
+    cfg["moods"] = list(pe["moods"])
+    cfg["mood_every"] = int(pe["mood_every"])
+    cfg["joke_bank"] = list(pe["joke_bank"])
+    cfg["quiet_hooks"] = list(pe["quiet_hooks"])
     models = cfg["brain"]["models"]
     for mid, m in {**(plan.get("models") or {}), **(plan.get("judges") or {})}.items():
         models[mid] = {**models.get(mid, {}), **m}
@@ -199,10 +210,15 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
                  "system_prompt_example": ShowBrain(cfg, budget, plan["columns"][0]["model"]).system_prompt()})
     for col in plan["columns"]:   # each persona's whole system prompt, for the record
         ccfg = trial_cfg(plan, col.get("persona"))
-        configs[(col.get("persona") or "plan") + (" (plain)" if col.get("plain") else "")] = {
+        mode_tag = (" (raw_completion)" if col.get("raw_completion")
+                    else " (lean)" if col.get("lean")
+                    else " (plain)" if col.get("plain") else "")
+        configs[(col.get("persona") or "plan") + mode_tag] = {
             "system_prompt": ShowBrain(ccfg, budget, plan["columns"][0]["model"],
-                                       plain=bool(col.get("plain"))).system_prompt(),
-            "examples": ccfg["examples"]}
+                                       plain=bool(col.get("plain")), lean=bool(col.get("lean")),
+                                       raw_completion=bool(col.get("raw_completion"))).system_prompt(),
+            "examples": ccfg["examples"],
+            **({"moods": ccfg["moods"]} if ccfg.get("moods") else {})}
     full["personas"] = configs
     vo = C.Voice(cfg, budget) if voice else None
     for col in plan["columns"]:
@@ -211,23 +227,44 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
         ccfg = trial_cfg(plan, col.get("persona"))
         # a model on this machine (an open model in llama.cpp's server): no OpenRouter key goes to it
         brain = ShowBrain(ccfg, budget, col["model"], key_path=ROOT / col["key_file"] if col.get("key_file") else None,
-                          url=col.get("url"), params=col.get("params"), plain=bool(col.get("plain")))
+                          url=col.get("url"), params=col.get("params"), plain=bool(col.get("plain")),
+                          lean=bool(col.get("lean")), raw_completion=bool(col.get("raw_completion")))
         brain.ration = False     # a trial sends many moments a minute: keep the model's own action picks
         picker = (Judge(ccfg, budget, col["picker"], PICK_SCHEMA) if col.get("best_of") else None)
+        moods = ccfg.get("moods") or []
+        mood_every = max(1, int(ccfg.get("mood_every") or 3))
+        joke_bank = list(ccfg.get("joke_bank") or [])
+        quiet_hooks = list(ccfg.get("quiet_hooks") or [])
+        joke_idx = quiet_idx = 0
         history: list[dict] = []
         recs = []
         errors_in_row = 0
         for i, m in enumerate(moments):
             name = GAME if m["kind"] == "game" else m["name"]
+            mood = moods[(i // mood_every) % len(moods)] if moods else None
+            mtext = m["text"]
             rec: dict = {}
             try:
-                if picker:
-                    r = best_of(brain, picker, int(col["best_of"]), name, m["text"], history)
+                if joke_bank and m["kind"] == "chat" and "joke" in mtext.lower():
+                    # Pull a fresh curated joke instead of letting the LLM recycle stock AI puns
+                    line = joke_bank[joke_idx % len(joke_bank)]
+                    joke_idx += 1
+                    r = {"name": name, "text": mtext, "say": line, "action": "laugh", "seconds": 0.0,
+                         "usd": 0.0, "flags": ["joke_bank"], "provider": "joke_bank", "raw": line}
                 else:
-                    r = brain.reply(name, m["text"], list(history))
+                    if quiet_hooks and m["kind"] == "game" and "quiet stretch" in mtext.lower():
+                        hook = quiet_hooks[quiet_idx % len(quiet_hooks)]
+                        quiet_idx += 1
+                        mtext = f"{mtext} (Topic idea if you want it: {hook})"
+                    if picker:
+                        r = best_of(brain, picker, int(col["best_of"]), name, mtext, history)
+                    else:
+                        r = brain.reply(name, mtext, list(history), mood=mood)
                 history.append({"name": r["name"], "text": r["text"], "say": r["say"], "action": r["action"]})
                 rec = {k: r.get(k) for k in ("say", "action", "seconds", "usd", "flags", "provider", "raw", "tokens",
                                              "candidates", "picked", "pick_why", "try_errors") if k in r}
+                if mood:
+                    rec["mood"] = mood
                 if vo:
                     try:
                         audio, vusd, vsecs = vo.speak(r["say"], "mp3")
@@ -259,7 +296,8 @@ def run(plan: dict, voice: bool, limit: int | None, only: list[str] | None) -> i
             "label": col["label"], "model": col["model"], "letter": lt[col["id"]], "replies": recs,
             "persona": col.get("persona") or "plan", "best_of": col.get("best_of"),
             "params": {**(ccfg["brain"]["models"][col["model"]].get("params") or {}), **(col.get("params") or {})},
-            "plain": bool(col.get("plain")),
+            "plain": bool(col.get("plain")), "lean": bool(col.get("lean")),
+            "raw_completion": bool(col.get("raw_completion")),
             "usd": round(sum(r.get("usd") or 0 for r in ok), 6),
             "voice_usd": round(sum(r.get("voice_usd") or 0 for r in ok), 6),
             "median_s": round(statistics.median([r["seconds"] for r in ok]), 2) if ok else None,

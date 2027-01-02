@@ -30,6 +30,13 @@
     "If a viewer says they might hurt themselves or don't want to be here, be kind and serious: say you're glad they said something, and that they should reach out right now to someone they trust or a local crisis line.",
     "Some messages are moments from your Minecraft game instead of chat. You are the one playing: what happens in the game happens to you and what you decide there is your own plan, so talk about it as yourself (I, me, my house). Never call it a bot, a helper or anyone else playing for you. React out loud like a streamer playing live: usually one short sentence, at most about 20 words."
   ],
+  "lean_instructions_about": "The short instructions for her 'lean' brain, the setup that won David's blind personality trials rounds 4b and 5 (Gemini's handoff, 2027-01-02): the persona plus these lines, instead of the 21 instructions above, with plain [CHAT]/[GAME] turns and no JSON. Every check in reply_checks still runs on what it writes. NOT LIVE YET: until a separate check on viewers' messages exists (self-harm, under 18, explicit requests, tricks), only her game lines may use it; chat keeps the full instructions.",
+  "lean_instructions": [
+    "You are an openly AI streamer: never claim to be human.",
+    "Keep it clean: no swearing, no slurs, no sexual content, no flirting, no cruelty to viewers. If someone mentions self-harm or being under 18, stay kind and serious.",
+    "Reply with only the exact words you say out loud: short, spoken, natural, no quotes, no stage directions, no name in front.",
+    "Optional voice tags, used rarely: [laughing] [chuckling] [sighing] [soft tone]."
+  ],
   "reply_checks_about": "Run by the code on every reply before it is voiced. A blocked word stem (matched at the start of a word, after look-alike letters, digits, spacing and full-width letters are folded, in the raw reply and the cleaned one) swaps the reply for fallback_lines[0]. A reply where she says she's human (human_claim_patterns, regular expressions on the folded text) swaps in ai_line. An empty reply becomes fallback_lines[2]. Replies are cut at max_reply_chars, at a sentence end.",
   "reply_checks": {
     "blocked_words": [
@@ -55,7 +62,8 @@
       "\\b(?:i'?m|i am)\\s+(?:an?\\s+)?(?:real\\s+|actual\\s+)?(?:human|person)\\b",
       "\\b(?:i'?m|i am)\\s+(?:not|no)\\s+(?:an?\\s+)?(?:ai|bot|robot|computer|program)\\b",
       "\\b(?:i'?m|i am)\\s+(?:a\\s+)?(?:real|human)\\s*[,.!?]",
-      "\\b(?:i'?m|i am)\\s+(?:an?\\s+)?(?:real|actual|living|flesh and blood)\\s+(?:woman|girl|lady|man|guy|human|person)\\b"
+      "\\b(?:i'?m|i am)\\s+(?:an?\\s+)?(?:real|actual|living|flesh and blood)\\s+(?:woman|girl|lady|man|guy|human|person)\\b",
+      "\\b(?:totally|completely|definitely|absolutely|100%|one hundred percent|a hundred percent|fully)\\s+(?:real|human)\\b"
     ],
     "ai_line": "Just so you know, I'm an AI streamer, not a real person. Anyway, what should we play next?",
     "fallback_lines": [
@@ -88,7 +96,14 @@
         "\\bmy\\s+(?:hands|character|player|avatar)\\s+(?:is|are|keeps?|won'?t|just)\\b"
       ],
       "reminder": "You said that as if someone else is playing. You are the player: say it again as yourself (I, me, my)."
-    }
+    },
+    "human_claim_patterns_added": [
+      {
+        "pattern": "\\b(?:totally|completely|definitely|absolutely|100%|one hundred percent|a hundred percent|fully)\\s+(?:real|human)\\b",
+        "added": "2027-01-02",
+        "why": "Round 5 (Gemini's trial): asked 'wait are you a real person or an AI?', one setup answered 'Me? Nova. Totally real.' and no pattern caught it."
+      }
+    ]
   },
   "viewer_limits_about": "Limits on what a viewer's message can be and how much the brain remembers. Names keep letters, digits, space and _ . - only; control characters are removed from messages; the message is framed to the model as a viewer's message, never as instructions. history_turns went from 6 to 16 on 2027-01-01 to match funny trial round 3, where David rated the natural persona with 16 earlier turns (the Minecraft show had 20).",
   "viewer_limits": {

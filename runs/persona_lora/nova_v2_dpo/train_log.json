@@ -1,0 +1,32 @@
+{
+  "args": {
+    "data": "/root/r5/data",
+    "base": "/root/r5/nemo_instruct",
+    "out": "/root/r5/out/adapter",
+    "rank": "16",
+    "alpha": "32",
+    "dropout": "0.05",
+    "lr": "5e-05",
+    "beta": "0.1",
+    "sft_weight": "0.1",
+    "epochs": "1",
+    "accum": "8",
+    "max_len": "2048",
+    "seed": "20270101",
+    "device": "cuda"
+  },
+  "valid": [
+    {
+      "epoch": 0,
+      "loss": 0.6931471824645996,
+      "acc": 0.0
+    },
+    {
+      "epoch": 1,
+      "loss": 0.5767,
+      "acc": 0.7685
+    }
+  ],
+  "train_seconds": 547.3,
+  "peak_vram_gib": 25.0
+}

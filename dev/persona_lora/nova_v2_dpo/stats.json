@@ -1,0 +1,15 @@
+{
+  "rounds": {
+    "round2": 255,
+    "round3": 190,
+    "round4b": 424
+  },
+  "total_pairs": 869,
+  "funny_vs_flop": 350,
+  "funny_vs_ok": 274,
+  "ok_vs_flop": 245,
+  "train_pairs": 761,
+  "valid_pairs": 108,
+  "train_moments": 30,
+  "valid_moments": 5
+}

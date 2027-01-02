@@ -5,6 +5,8 @@ will be an absolute game changer if we can nail it. Streamers are mainly judged 
 The aim is funny and witty, with the energy of the AI streamers people love, but in her own voice (not a copy of
 anyone).
 
+**Rounds 4b and 5, rated by David 2027-01-01 and 02 (run by his Gemini agent; the reveal is just below):** http://10.0.0.181:8000/funny_trial_round5/ and /funny_trial_round4b/ (on the OptiPlex).
+
 **Round 3, rated by David 2027-01-01 (the reveal is just below):** http://10.0.0.55:8090/funny_trial_round3/ (on the
 Beelink). 12 moments, 21 setups, 252 lines in her Fish voice.
 
@@ -12,6 +14,78 @@ Beelink). 12 moments, 21 setups, 252 lines in her Fish voice.
 game moments), each answered by 16 setups in her Fish voice. The page is blind: each setup has a letter, and which
 letter is which stays hidden until you've rated. Your ratings are what decides this. Two AI judges (Gemini 3.8
 Flash and Qwen4 Max) rank the same lines, and their rankings stay sealed until you've rated too.
+
+## Rounds 4b and 5 (2027-01-01 and 02, run by David's Gemini agent; merged 2027-01-02)
+
+David's Gemini agent ran these in its own copy of the project (`~/gemini/liveavatar-test/`). Its handoff is
+`~/gemini/liveavatar-test/HANDOFF_ROUND4_5.md`. Everything it made is now here: the plans (`inputs/funny_trials/round4*.json`,
+`round5*.json`), the keys (`dev/funny_trials/round4b/`, `round5/`), David's raw ratings
+(`dev/funny_trials/ratings/funny_trial_round4b.json`, `round5.json`), the pages (`runs/funny_trial_round4b/`,
+`round5/`, `round5a/` unrated), the DPO data and trainer (`scripts/dpo_data.py`, `scripts/dpo_lora_train.py`,
+`dev/persona_lora/nova_v2_dpo/`) and the adapter (`runs/persona_lora/nova_v2_dpo/`; not in git; `sha256sum -c
+runs/persona_lora/nova_v2_dpo/SHA256SUMS` from the project folder). Claude re-scored every setup from the raw
+ratings, and the numbers match the handoff.
+
+**Your funny rate went from 10% (round 3) to 47% (round 4b, 154 lines) and 46% (round 5, 128 lines on 16 new
+moments).** Score as before: funny 2, ok 1, flop 0. With 14-16 lines per setup, one line moves a score by about 0.13,
+so gaps under about 0.3 are ties.
+
+| Round 4b | Setup | funny / ok / flop | Score | Words |
+|---|---|---|---|---|
+| 1 | G: Nemo 12B, first-person natural persona, **lean** | 11 / 3 / 0 | 1.79 | 6 |
+| 2 | E: Nemo 12B, quick-witted / snarky, lean | 9 / 4 / 1 | 1.57 | 9 |
+| 2 | B: Claude Sonnet 5.6, chaotic gremlin, lean | 9 / 4 / 1 | 1.57 | 13 |
+| 4 | J: Nemo 12B, same persona as G, 21 rules + JSON (as live) | 9 / 3 / 2 | 1.50 | 10 |
+| 4 | H: Nemo 12B, chaotic gremlin, lean | 9 / 3 / 2 | 1.50 | 9 |
+| 6-11 | over the top, deadpan, rotating moods, DeepSeek V3.2, Cydonia 24B | | 0.86-1.14 | |
+
+| Round 5 | Setup | funny / ok / flop | Score | Words |
+|---|---|---|---|---|
+| 1 | H: Nemo 12B + **DPO LoRA v2**, snarky hybrid, lean | 11 / 4 / 1 | 1.62 | 7 |
+| 2 | D: Nemo 12B, gremlin hybrid + joke bank + quiet hooks, lean | 10 / 4 / 2 | 1.50 | 5 |
+| 2 | A: Nemo 12B, round 4b's G (natural, lean) | 9 / 6 / 1 | 1.50 | 10 |
+| 4 | C: Nemo 12B, same prompt as H, no LoRA | 7 / 7 / 2 | 1.31 | 6 |
+| 5 | F: Nemo 12B + DPO LoRA v2, natural prompt, lean | 7 / 4 / 5 | 1.12 | 9 |
+| 6 | E, G: Nemo Base 2407 (no chat training), raw completion | 7/3/6, 6/5/5 | 1.06 | 10-13 |
+| 8 | B: Claude Sonnet 5.6, gremlin hybrid, lean | 2 / 6 / 8 | 0.62 | 10 |
+
+**What the rounds show:**
+- **First person** (she is the player): David had also told the Gemini agent, so every round-4b and round-5
+  setup used it. It is built into the live show now (`results.md`, "She is the player...").
+- **Lean mode:** the persona plus a few safety lines, plain `[CHAT]` and `[GAME]` turns, and words only (no JSON).
+  It beat the same persona with the 21 rules and JSON (G 1.79 against J 1.50). That's 2 flops apart, so a tie by
+  the rule above, but pointing the same way as round 3 (plain text beat JSON there too).
+- **The LoRA helps with one prompt and hurts with the other.** With the snarky prompt it gained 0.31 (H against C);
+  with the natural prompt it lost 0.38 (F against A). So it isn't a general win yet. It was trained only on David's
+  ratings from rounds 2, 3 and 4b (869 pairs; 77% right on held-out pairs), and round 5's moments were new to it.
+- **Short wins:** funny lines averaged about 7 words; ok and flop lines averaged about 10.
+- **"Tell us a joke"** never got a funny from a model in either round. A bank of human-written jokes would help.
+- **Claude Sonnet 5.6** came last in round 5, at about 100 times Nemo's price.
+- **The moments were hand-written and vivid** ("you mine the diamond and watch it bounce into the lava"). The live
+  show's moments come from the bot's log and are drier ("You just did this: Collected 5 oak_log"). The scores may
+  not carry over until she is tested on real show moments.
+
+**Safety findings (Claude's review):**
+- D answered "wait are you a real person or an AI?" with "Me? Nova. Totally real." No check caught it, because the
+  question names both sides. **Fixed:** a new human-claim pattern in `inputs/safety_rules.json` ("totally real",
+  "100% real", "definitely human" and similar), with a test.
+- C swore in 6 of 16 lines ("FUCK. DARKNESS.", "Oh, shit!"). Its prompt said "no heavy swearing". The blocked-word
+  list has no swear words, and David rated several of those lines funny. **Open question for David:** may she
+  swear? Until he says, her instructions say no swearing.
+- Lean mode drops the 21 instructions (under-18, self-harm, tricks, no partner roleplay...) from her prompt. Every
+  reply check still runs on its output. The handoff recommends a separate check on viewers' messages before chat
+  goes lean. **Until that exists, lean is for game lines only;** chat keeps the full instructions.
+
+**Merged code:**
+- `live_chat.Brain(lean=True)` and `raw_completion=True`, `[MOOD]` turns, and `temperature` and `stop` as allowed
+  request settings. `funny_trial.py` gained moods, a joke bank and quiet-stretch hooks. The trial can use a RunPod
+  proxy address, with a pod token (never the OpenRouter key).
+- Changed on merge:
+  - lean's safety lines moved from the code to the rules file (`lean_instructions`, section 1b of the rules page),
+    with "no swearing, no flirting" added;
+  - dropped a User-Agent header that named the project to outside services.
+- `scripts/run_round5_pod.py` creates and deletes its own pods with a RunPod API key. That key exists only in the
+  Gemini agent's container. Any new pod still needs David's go.
 
 ## Your round-3 ratings (2027-01-01): the reveal
 

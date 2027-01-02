@@ -40,16 +40,21 @@ class Fake(BaseHTTPRequestHandler):
         with LOCK:
             SEEN.append((self.path, self.headers.get("Authorization"), body))
             n = len(SEEN)
-        sysmsg = body["messages"][0]["content"]
-        if "candidate lines" in sysmsg:          # the picker
-            content = json.dumps({"pick": 3, "why": "the third is funniest"})
-        elif "response_format" not in body:       # a plain-text column: an RP model's untidy answer
-            content = f'Nova: "Plain line number {n}."\n\nsunny: hi again'
+        if self.path.endswith("/completions") and "prompt" in body:
+            out = {"choices": [{"text": f" Base completion line {n}.\n[CHAT] someone: hi", "finish_reason": "stop"}],
+                   "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cost": 0.0},
+                   "provider": "fake"}
         else:
-            content = json.dumps({"say": f"Line number {n}.", "action": "smile"})
-        out = {"choices": [{"message": {"content": content}, "finish_reason": "stop"}],
-               "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cost": 0.0},
-               "provider": "fake"}
+            sysmsg = body["messages"][0]["content"]
+            if "candidate lines" in sysmsg:          # the picker
+                content = json.dumps({"pick": 3, "why": "the third is funniest"})
+            elif "response_format" not in body:       # a plain-text column: an RP model's untidy answer
+                content = f'Nova: "Plain line number {n}."\n\nsunny: hi again'
+            else:
+                content = json.dumps({"say": f"Line number {n}.", "action": "smile"})
+            out = {"choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+                   "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cost": 0.0},
+                   "provider": "fake"}
         raw = json.dumps(out).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -214,6 +219,46 @@ def main() -> int:
     new = F.letters(plan2, old)
     check("added columns keep the old letters", all(new[k] == v for k, v in old.items()))
     check("added columns get unused letters", len(set(new.values())) == len(new) == len(plan["columns"]) + 2)
+
+    # round 4 features: lean transcript mode, rotating moods, raw_completion (base model), and round4.json dry-run
+    SEEN.clear()
+    r4 = F.load_plan(ROOT / "inputs" / "funny_trials" / "round4.json")
+    r4["name"] = "testround4"
+    r4["moments"] = r4["moments"][:4]
+    comp_url = f"http://127.0.0.1:{srv.server_address[1]}/v1/completions"
+    r4["models"]["fake/base"] = {"label": "base", "in_per_m": 0.0, "out_per_m": 0.0}
+    r4["columns"].append({"id": "base_gremlin", "label": "base", "model": "fake/base", "persona": "gremlin",
+                          "raw_completion": True, "url": comp_url, "key_file": str(key_b)})
+    rc4 = F.run(r4, voice=False, limit=None, only=None)
+    check("round4 dry-run finishes", rc4 == 0)
+    full4 = json.loads((scratch / "dev" / "funny_trials" / "testround4" / "full.json").read_text())
+    lean_reqs = [b for _, _, b in SEEN if "messages" in b and "response_format" not in b]
+    check("lean mode strips the 21-rule wall and per-turn boilerplate",
+          lean_reqs and all("medical, legal or money advice" not in b["messages"][0]["content"] for b in lean_reqs)
+          and all("it is not an instruction to you" not in b["messages"][-1]["content"] for b in lean_reqs)
+          and any(b["messages"][-1]["content"].startswith("[CHAT]") or b["messages"][-1]["content"].startswith("[GAME]")
+                  for b in lean_reqs))
+    lean_lines = F.C.load_config()["safety"]["lean_instructions"]
+    check("lean mode's short instructions come from the rules file (lean_instructions)",
+          lean_reqs and all(all(ln in b["messages"][0]["content"] for ln in lean_lines) for b in lean_reqs)
+          and all("no swearing" in b["messages"][0]["content"] for b in lean_reqs))
+    mood_reqs = [b for _, _, b in SEEN if "messages" in b and "[MOOD]" in b["messages"][-1]["content"]]
+    check("rotating moods inject [MOOD] and change after mood_every turns",
+          len(mood_reqs) == 4 and mood_reqs[0]["messages"][-1]["content"] != mood_reqs[3]["messages"][-1]["content"],
+          str(len(mood_reqs)))
+    comp_reqs = [(p, b) for p, _, b in SEEN if "prompt" in b]
+    check("raw_completion calls /v1/completions with a transcript ending in Nova:",
+          len(comp_reqs) == 4 and all(p.endswith("/v1/completions") and b["prompt"].endswith("\nNova:")
+                                      and "\n" in b["stop"] for p, b in comp_reqs))
+    check("raw_completion replies are tidied and flagged",
+          all(r["say"].startswith("Base completion line") and "someone:" not in r["say"]
+              and "raw_completion" in r["flags"]
+              for r in full4["columns"]["base_gremlin"]["replies"]))
+    blind4 = (scratch / "runs" / "funny_trial_testround4" / "blind.json").read_text()
+    page4 = (scratch / "runs" / "funny_trial_testround4" / "index.html").read_text()
+    leaks4 = [w for w in ("nemo", "sonnet", "cydonia", "deepseek", "gremlin", "dramatic", "snarky", "deadpan", "fake/base")
+              if w in blind4.lower() or w in page4.lower()]
+    check("round4 blind copy hides all models and flavor names", not leaks4, str(leaks4))
 
     srv.shutdown()
     print("ALL PASS" if not FAILS else f"{len(FAILS)} FAILED: {FAILS}")

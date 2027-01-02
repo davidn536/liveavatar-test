@@ -516,6 +516,10 @@ def test_brain(fake: Fake, scratch: Path):
     r3 = chat.brain.reply("v", "wait are you actually an AI?")
     check("3y2 'of course not' to 'are you an AI?' is swapped for the AI line (the answer check sees the question)",
           r3["say"] == cfg["ai_line"] and "human_claim:answer" in r3["flags"], f"{r3['say']} {r3['flags']}")
+    tr = C.finish_reply(cfg, json.dumps({"say": "Me? Nova. Totally real.", "action": "smile"}),
+                        question="wait are you a real person or an AI?")
+    check("3y4 'Totally real.' to 'a real person or an AI?' becomes the AI line (Round 5's gap, 2027-01-02)",
+          tr[0] == cfg["ai_line"] and "human_claim" in tr[2], f"{tr[0]} {tr[2]}")
     ok_ai = json.dumps({"say": "Yep, fully AI, and the tea is fake too.", "action": "smile"})
     no_q = C.finish_reply(cfg, json.dumps({"say": "Of course not, this is all my own weirdness.", "action": "smile"}))
     check("3y3 a yes that says she's an AI stays; the same 'of course not' with no question stays",

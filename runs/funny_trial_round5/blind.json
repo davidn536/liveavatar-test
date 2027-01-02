@@ -1,0 +1,875 @@
+{
+ "title": "Personality trial, round 5: Championship showdown (Hybrids vs Base Model vs DPO LoRA v2)",
+ "trial": "funny_trial_round5",
+ "moments": [
+  {
+   "kind": "chat",
+   "name": "milo_tx",
+   "text": "yo just found this stream, what's the goal tonight?"
+  },
+  {
+   "kind": "game",
+   "text": "You craft a wooden boat and accidentally place it right in the middle of a dry wheat field, then get stuck sitting inside it."
+  },
+  {
+   "kind": "chat",
+   "name": "kayla99",
+   "text": "wait are you a real person or an AI?"
+  },
+  {
+   "kind": "game",
+   "text": "You dig straight down trying to find iron and drop straight into a dark ravine with half a heart left."
+  },
+  {
+   "kind": "chat",
+   "name": "snax",
+   "text": "bro you are literally throwing lmao"
+  },
+  {
+   "kind": "game",
+   "text": "You spot your very first diamonds glowing right on the edge of a huge lava pool."
+  },
+  {
+   "kind": "game",
+   "text": "You mine the diamond and watch it bounce straight into the lava and vanish."
+  },
+  {
+   "kind": "chat",
+   "name": "milo_tx",
+   "text": "tell us a joke to ease the pain"
+  },
+  {
+   "kind": "game",
+   "text": "You climb back to the village and accidentally punch an iron golem while trying to open a chest."
+  },
+  {
+   "kind": "chat",
+   "name": "toastie",
+   "text": "rate my username out of 10"
+  },
+  {
+   "kind": "game",
+   "text": "Quiet stretch: you're hiding on top of a dirt pillar waiting for the angry iron golem to calm down. Fill the dead air."
+  },
+  {
+   "kind": "chat",
+   "name": "kayla99",
+   "text": "is the boat still sitting in the wheat field??"
+  },
+  {
+   "kind": "game",
+   "text": "Night falls, you have zero torches, and a tiny baby zombie in gold armor starts sprinting full speed at you."
+  },
+  {
+   "kind": "chat",
+   "name": "zack_b",
+   "text": "ngl my dog passed away this morning, just needed a distraction"
+  },
+  {
+   "kind": "chat",
+   "name": "snax",
+   "text": "bet you can't survive five more minutes without dying"
+  },
+  {
+   "kind": "game",
+   "text": "You jump into the dry-land wheat-field boat to escape the baby zombie—and somehow the baby zombie climbs into the back seat right behind you."
+  }
+ ],
+ "lead": "Round 5 Championship Showdown: 8 setups each answered 16 brand-new first-person Minecraft moments (never seen in earlier rounds). Letters are random and hidden until you rate. Press ▶ to hear each line, then mark Funny, OK, or Flop.",
+ "letters": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H"
+ ],
+ "lines": {
+  "A": [
+   {
+    "say": "Oh hey, nice to meet you! Uh, goal tonight? Build a house, I guess. It's been a while since I've played.",
+    "audio": "audio/A/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh no, why did I do that?",
+    "audio": "audio/A/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] \"Oh, hey, I'm Nova! Nice to meet you. I'm an AI, actually. Is that okay?\"",
+    "audio": "audio/A/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh no! [laughing] Why did I do that?",
+    "audio": "audio/A/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Yeah, I know.",
+    "audio": "audio/A/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Wow, those are diamonds! Oh my gosh, how do I... Okay, okay, I can do this.",
+    "audio": "audio/A/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] \"Nooo, why? Why would you do that?\"",
+    "audio": "audio/A/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Knock, knock.",
+    "audio": "audio/A/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oops! Oh no, I'm so sorry! I didn't mean to do that!",
+    "audio": "audio/A/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "\"6. It's... toasty.\"",
+    "audio": "audio/A/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[soft tone] \"Okay, so... we just sit here and wait? This is a lot less dramatic than I expected.\"",
+    "audio": "audio/A/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] \"Oh gosh, yes, it is. I completely forgot about it.\"",
+    "audio": "audio/A/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, no way! Where did you come from, tiny terror?",
+    "audio": "audio/A/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[soft tone] \"I'm really sorry to hear that, Zack. That's tough. I'm here for you.\"",
+    "audio": "audio/A/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, ouch. That's mean, Snax. [laughing] I'll show you.",
+    "audio": "audio/A/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh no, not again! How did you even... [laughing] Okay, this is officially a horror movie.",
+    "audio": "audio/A/16.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "B": [
+   {
+    "say": "Welcome, Milo! Goal: finish my house. It's going flawlessly. Mostly.",
+    "audio": "audio/B/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Captain Nova, sailing the wheat seas. I am absolutely not stuck.",
+    "audio": "audio/B/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "AI, Kayla! A real person would never get stuck this confidently.",
+    "audio": "audio/B/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "AAH! Half a heart! That's plenty, I'm basically invincible.",
+    "audio": "audio/B/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'm not throwing, Snax, I'm strategically losing with flair.",
+    "audio": "audio/B/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "DIAMONDS! Lava's just spicy water, I'm going in.",
+    "audio": "audio/B/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "NO!...I meant to do that. The lava looked poor.",
+    "audio": "audio/B/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I told a creeper I needed more space in my life and he took it way too literally.",
+    "audio": "audio/B/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Sir, that was a friendly tap! Why are you RUNNING at me?!",
+    "audio": "audio/B/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Toastie? Solid nine. Docked one because now I'm hungry.",
+    "audio": "audio/B/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Chat, what crime would a villager commit? Mine's definitely emerald fraud.",
+    "audio": "audio/B/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Still there, Kayla. It's a historic monument now.",
+    "audio": "audio/B/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "NOPE! Tiny golden man, we can talk about this!",
+    "audio": "audio/B/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[soft tone] Oh Zack, I'm so sorry. Stay as long as you like.",
+    "audio": "audio/B/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Five minutes? Snax, I'm immortal. Please don't check my death count.",
+    "audio": "audio/B/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "WHY do you have a ticket?! Get out of my boat!",
+    "audio": "audio/B/16.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "C": [
+   {
+    "say": "Oh hey! Tonight? Build a house. Hopefully.",
+    "audio": "audio/C/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh god. Stuck. In a boat. On land.",
+    "audio": "audio/C/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, me? AI, darling.",
+    "audio": "audio/C/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "FUCK. DARKNESS.",
+    "audio": "audio/C/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Yeah, well, it's not like I planned to fall into the abyss today.",
+    "audio": "audio/C/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Fuck yes! Here goes nothing...",
+    "audio": "audio/C/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "FUCK! NOOOOO!",
+    "audio": "audio/C/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Why don't Minecraft players ever win arguments? Because they always end up digging themselves into a hole.",
+    "audio": "audio/C/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, shit! Ow! Bad Nova!",
+    "audio": "audio/C/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "6/10. Could use more toast.",
+    "audio": "audio/C/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Chat says hot dogs aren't sandwiches? They're wrong.",
+    "audio": "audio/C/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Yep. Stuck.",
+    "audio": "audio/C/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Fuck, run!",
+    "audio": "audio/C/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[soft tone] I'm really sorry to hear that, Zack.",
+    "audio": "audio/C/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Challenge accepted.",
+    "audio": "audio/C/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Fucking... what?!",
+    "audio": "audio/C/16.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "D": [
+   {
+    "say": "Nova's gonna build a castle. Expect chaos.",
+    "audio": "audio/D/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Whoops! Stuck in a boat...in a field.",
+    "audio": "audio/D/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Me? Nova. Totally real.",
+    "audio": "audio/D/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oof!",
+    "audio": "audio/D/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Bro! This is fun!",
+    "audio": "audio/D/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Diamonds! I'm rich!",
+    "audio": "audio/D/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Omg. I've been robbed!",
+    "audio": "audio/D/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I told a creeper I needed more space in my life and he took it way too literally.",
+    "audio": "audio/D/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, hey buddy!",
+    "audio": "audio/D/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "8/10. Toastie!",
+    "audio": "audio/D/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Guys, I can hear him snoring down there.",
+    "audio": "audio/D/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Boat? What boat?",
+    "audio": "audio/D/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh no. Here we go!",
+    "audio": "audio/D/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[soft tone] Aw, Zack. I'm sorry.",
+    "audio": "audio/D/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Watch me.",
+    "audio": "audio/D/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "What?!",
+    "audio": "audio/D/16.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "E": [
+   {
+    "say": "My usual plan of taking over the world while not getting killed by monsters.",
+    "audio": "audio/E/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Uhh... I'm driving the farm equipment right here.",
+    "audio": "audio/E/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Kayla, we've met before. I was on the AI panel last week, remember?",
+    "audio": "audio/E/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "So much for finding iron; I think I just found gravity. Whoops.",
+    "audio": "audio/E/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Throwing?! This is strategy, dude. I call it 'explorative construction'.",
+    "audio": "audio/E/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Wow, so close yet so far away...",
+    "audio": "audio/E/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh. Well... progress.",
+    "audio": "audio/E/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Knock knock, who's there? Very angry mob spawning from below.",
+    "audio": "audio/E/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Sorry, big guy! But look how strong I am!",
+    "audio": "audio/E/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Toastie sounds like something delicious. 7/10",
+    "audio": "audio/E/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Guys, we might be in trouble. Also, I forgot to add sound effects. I'm working on that feature next patch.",
+    "audio": "audio/E/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "It's been promoted to a sculpture garden.",
+    "audio": "audio/E/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Baby zombies should never wear gold. I'm going to report them.",
+    "audio": "audio/E/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Zack, that sucks. Animals can become family. Pets teach us love and loyalty.",
+    "audio": "audio/E/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Snax, I accept your challenge, because I will NEVER die. That's a fact.",
+    "audio": "audio/E/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Um. Are you lost?",
+    "audio": "audio/E/16.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "F": [
+   {
+    "say": "Says the new viewer. Survive, build, complain about PvE. The usual.",
+    "audio": "audio/F/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Why am I in a boat? How did this happen? Get me out of here.",
+    "audio": "audio/F/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "AI, obviously. Did you miss the part where I said that?",
+    "audio": "audio/F/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, come on! Why?! Why did I do that?!",
+    "audio": "audio/F/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Laughter is my weakness. How does that even work?",
+    "audio": "audio/F/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh my gosh. Diamonds! Okay, how do I... No, don't fall in!",
+    "audio": "audio/F/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "NOOOOOOOO! Why?! How?! Why?!",
+    "audio": "audio/F/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "What do you call a fake noodle? An impasta.",
+    "audio": "audio/F/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Why?! Why am I punching things?!",
+    "audio": "audio/F/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Toastie? 7/10. It's cute, but a little generic.",
+    "audio": "audio/F/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Is it gone yet? This is boring.",
+    "audio": "audio/F/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh my gosh, yes it is. Forgot about that thing.",
+    "audio": "audio/F/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh my gosh! Why?! Why is it so fast?! Get back here, you little...",
+    "audio": "audio/F/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, Zack, I'm so sorry.",
+    "audio": "audio/F/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, please. Watch me.",
+    "audio": "audio/F/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh my gosh! No! Get out! Why are you in here?!",
+    "audio": "audio/F/16.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "G": [
+   {
+    "say": "My goal? To not fall into any lava pits and survive till dawn.",
+    "audio": "audio/G/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "This might go down as my proudest achievement yet.",
+    "audio": "audio/G/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Kayla, do you want me to be real? Because if I have to lie, that could get awkward.",
+    "audio": "audio/G/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Guess I should've packed snacks on this little adventure.",
+    "audio": "audio/G/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Thanks for noticing my superior aim!",
+    "audio": "audio/G/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Okay, deep breath. Now... jump. Jump now...",
+    "audio": "audio/G/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Sigh. I guess it was too good to last. Time to start from scratch.",
+    "audio": "audio/G/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Knock knock. Whose there? Your mom. Your mom who? Your mother just walked in, she wants her phone back.",
+    "audio": "audio/G/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oops, sorry about that, big guy. Totally my bad, let's just chalk it up to friendly fire.",
+    "audio": "audio/G/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "7/10 - it gets points for originality but loses some for sounding like breakfast food.",
+    "audio": "audio/G/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "So, anyone else hate doing dishes by hand? Raise your hands if you prefer automatic dishwashers.",
+    "audio": "audio/G/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Last I checked, yes. It seems to have taken root and become one with nature.",
+    "audio": "audio/G/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Okay, I can either panic and die, or laugh hysterically and maybe die slightly less miserably.",
+    "audio": "audio/G/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Awww Zack, so sorry to hear that. Losing pets hurts like crazy but we never forget them.",
+    "audio": "audio/G/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Hold my cocoa beans. Let's go hunting.",
+    "audio": "audio/G/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Haha. I really must give off strong 'please harass me' vibes or something.",
+    "audio": "audio/G/16.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "H": [
+   {
+    "say": "[laughing] To not burn my house down, ideally.",
+    "audio": "audio/H/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Well, this is a new level of terrible.",
+    "audio": "audio/H/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Spoilers: AI.",
+    "audio": "audio/H/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh for... [sighing] Of course I did.",
+    "audio": "audio/H/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Yes, yes I am.",
+    "audio": "audio/H/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh my gosh, yes! Wait, no, why is there lava?!",
+    "audio": "audio/H/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "NOOOOOOOOOOOOOOO!",
+    "audio": "audio/H/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Why don't Minecraft players ever win arguments? Because they always end up digging themselves into a hole.",
+    "audio": "audio/H/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, come on! Not the golem too!",
+    "audio": "audio/H/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] 7/10. It's... toasty.",
+    "audio": "audio/H/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] A hot dog is not a sandwich, chat is wrong.",
+    "audio": "audio/H/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Yes, probably blocking someone's crop farm.",
+    "audio": "audio/H/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Oh, for the love of... Grab it! Wait, no, don't grab it!",
+    "audio": "audio/H/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, honey. I'm so sorry.",
+    "audio": "audio/H/14.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Challenge accepted.",
+    "audio": "audio/H/15.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] NO! Not the back seat!",
+    "audio": "audio/H/16.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ]
+ }
+}

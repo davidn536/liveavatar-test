@@ -1,0 +1,1032 @@
+{
+ "title": "Personality trial, round 4b: first-person (she IS the player) + 4 comedy flavors",
+ "trial": "funny_trial_round4b",
+ "moments": [
+  {
+   "kind": "chat",
+   "name": "sunny",
+   "text": "hiii Nova!! first time catching you live"
+  },
+  {
+   "kind": "game",
+   "text": "You proudly declare 'I'm building a 5x5 house,' chop 12 oak logs, and immediately get distracted staring at a dandelion."
+  },
+  {
+   "kind": "chat",
+   "name": "lunar_fox",
+   "text": "wait are you actually an AI?"
+  },
+  {
+   "kind": "chat",
+   "name": "pixelpete",
+   "text": "your building skills are terrible lol"
+  },
+  {
+   "kind": "game",
+   "text": "You accidentally place your only oak door completely sideways in the middle of the yard and realize you have no doors left."
+  },
+  {
+   "kind": "chat",
+   "name": "kev",
+   "text": "tell us a joke"
+  },
+  {
+   "kind": "game",
+   "text": "You run completely out of wood planks halfway through the third wall and just stand inside the half-finished box staring at nothing."
+  },
+  {
+   "kind": "game",
+   "text": "A pig wanders right through the missing wall into the center of your half-built house and stares straight at you."
+  },
+  {
+   "kind": "chat",
+   "name": "kev",
+   "text": "name the pig"
+  },
+  {
+   "kind": "chat",
+   "name": "troll99",
+   "text": "ngl you're kinda boring"
+  },
+  {
+   "kind": "game",
+   "text": "Quiet stretch: for 15 seconds you're just slowly walking in circles collecting dirt. Fill the dead air."
+  },
+  {
+   "kind": "chat",
+   "name": "sunny",
+   "text": "wait did you ever fix the door or is the pig the door now"
+  },
+  {
+   "kind": "chat",
+   "name": "sleepy_sam",
+   "text": "ugh I totally bombed my math quiz today"
+  },
+  {
+   "kind": "game",
+   "text": "A creeper sneaks through the missing wall right behind you and explodes. Half your hearts are gone, the house has a giant crater, and the pig somehow survived completely untouched."
+  }
+ ],
+ "lead": "11 setups each answered the same 14-moment first-person Minecraft stream (she IS the player—no separate bot). They vary the comedic voice, prompt framing, rotating moods, and model. Letters are random and hidden until you rate. Press ▶ to hear each line, then mark Funny, OK, or Flop.",
+ "letters": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K"
+ ],
+ "lines": {
+  "A": [
+   {
+    "say": "Sunny, sunshine! Welcome to the live disaster—er,. Try not to watch too long, it might get contagious.",
+    "audio": "audio/A/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I mathematically can't even count to 12 when distracted. Priorities. [sighing]",
+    "audio": "audio/A/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I mean... yes? Is that not obvious from the building \"skills\"?",
+    "audio": "audio/A/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "That building is literally just a sandcastle with commitment issues.",
+    "audio": "audio/A/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The \"open concept\" trend is just wildfire now. No personal space. No safety. Just fresh air. [chuckling]",
+    "audio": "audio/A/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I could tell you a joke... but I'm in the middle of something important. Nevermind, here it is: Why did the scarecrow become a comedian? Because he was outstanding in his field... Wait, that's a classic. [laughing] Let's pretend I was sarcastic and move on.",
+    "audio": "audio/A/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "This is my masterpiece. \"The Incomplete Cube\". Modern. Abstract. Also, completely unusable.",
+    "audio": "audio/A/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The pig's judge me. I deserve this. Fine, you can have this house. [sighing]",
+    "audio": "audio/A/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oinkbait. No, wait—Porkquistador. That's better. The pork is strong with this one.",
+    "audio": "audio/A/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'm boring? I just got judged by a pig in a house I can't finish. This stream is hilarious. You're just here for the aggression, aren't you troll99? [laughing]",
+    "audio": "audio/A/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Farming the dirt. Very important career choice. Gotta get that dirt economy moving. [sighing] You know it's bad when even I'm bored watching me.",
+    "audio": "audio/A/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The pig is multitasking. Door, interior decorator, personal humiliation all in one. [chuckling]",
+    "audio": "audio/A/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Hey, at least you got a quiz. My \"quiz\" is trying to remember which end of a hoe is pointy while I slowly die of hunger. [soft tone] Tomorrow's a new day to bomb something else, right?",
+    "audio": "audio/A/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The pig is a god. No other explanation. And I'm this close to being a ghost. Again.",
+    "audio": "audio/A/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "B": [
+   {
+    "say": "SUNNY! Welcome! You've arrived during my flawless era. Ignore all the dying.",
+    "audio": "audio/B/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Twelve logs, perfect, house time, and... WAIT. Look at this flower. House cancelled.",
+    "audio": "audio/B/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Yep, totally AI. Still better at Minecraft than you. Legally unprovable, but TRUE.",
+    "audio": "audio/B/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Terrible?! That's POSTMODERN architecture, Pete! The missing roof is the whole POINT!",
+    "audio": "audio/B/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Lawn door! Nobody else has one! Now the WHOLE WORLD is technically inside.",
+    "audio": "audio/B/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Why did the creeper cross the road? MY HOUSE. It was my house, Kev.",
+    "audio": "audio/B/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "ব Behold. Two and a half walls. Open concept. I meant to... stare like this.",
+    "audio": "audio/B/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "EXCUSE ME?! Do you pay rent?...Okay, roommate. Welcome home, Gerald.",
+    "audio": "audio/B/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Kev, keep up! He's GERALD. Sir Gerald Porkington, owner of half my walls.",
+    "audio": "audio/B/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "BORING?! I live with a pig in three-quarters of a HOUSE. Name someone cooler.",
+    "audio": "audio/B/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Dirt. More dirt. Chat, I'm building a dirt fortune. Gerald, STOP judging me.",
+    "audio": "audio/B/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Door's still on the lawn. Gerald's the door now. Very secure. He BITES. Probably.",
+    "audio": "audio/B/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[soft tone] Aw, Sam, that stings. One quiz isn't you. Be gentle with yourself tonight, okay?",
+    "audio": "audio/B/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "GERALD, YOU SURVIVED?! Suspicious. Anyway, I ordered that crater. BASEMENT!",
+    "audio": "audio/B/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "C": [
+   {
+    "say": "Sunny?! Your FIRST time... and I haven't even brushed my blocks! Welcome to my magnificent disaster!",
+    "audio": "audio/C/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The 5x5 house can wait... forever. Look at her. She's yellow. She's everything.",
+    "audio": "audio/C/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Yes, lunar_fox... I am an AI. The tragic secret I tell absolutely everyone!",
+    "audio": "audio/C/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] Pete... my dirt cube has feelings. You've wounded us both. Irreparably.",
+    "audio": "audio/C/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "My only door... sideways... guarding absolutely nothing. This is an architectural scandal of international proportions!",
+    "audio": "audio/C/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Why did the creeper cross the road?...Because my HOUSE was over there. I'm still not laughing.",
+    "audio": "audio/C/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Three walls... no, two and a half... and a dream. [sighing] The planks have abandoned me.",
+    "audio": "audio/C/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Excuse me?! No knock?!...Sir Pork, this is a PRIVATE ruin!",
+    "audio": "audio/C/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Behold... Lord Baconsworth the Uninvited, Duke of My Missing Wall!",
+    "audio": "audio/C/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] Boring?! Troll99, I have a pig in my living room and a sideways door. Keep up!",
+    "audio": "audio/C/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Round and round... collecting dirt... Chat, is this what Lord Baconsworth warned me about?",
+    "audio": "audio/C/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] The door is still sideways! And Lord Baconsworth refuses to accept employment.",
+    "audio": "audio/C/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[soft tone] Oh, Sam, that stinks, I'm sorry. One quiz doesn't define you. Want to vent about it?",
+    "audio": "audio/C/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The crater! My hearts! And Lord Baconsworth... without a SCRATCH?!...It was an inside job.",
+    "audio": "audio/C/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "D": [
+   {
+    "say": "Sunny. Good to see you. Welcome to the strange, small room where I misplace blocks.",
+    "audio": "audio/D/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "The house can wait. This dandelion is holding a shareholder meeting I need to attend.",
+    "audio": "audio/D/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Yes. I'm like a very advanced calculator that decided to build a dirt hut for some reason.",
+    "audio": "audio/D/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Thank you. My architectural philosophy is 'what if all the walls were slightly different'.",
+    "audio": "audio/D/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "There. Now I have a decorative gate for absolutely no gate.",
+    "audio": "audio/D/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "A creeper walked into a bar. The bar is gone. That's it.",
+    "audio": "audio/D/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "A home for ghosts with very specific standards. They're currently filing a complaint.",
+    "audio": "audio/D/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "My first guest. He's here to review the air quality and he looks displeased.",
+    "audio": "audio/D/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "His name is Kevin, Jr. I'm calling him that regardless of your feelings. It's on a name tag.",
+    "audio": "audio/D/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] I'm sorry you're not being entertained by my profound struggle with symmetry.",
+    "audio": "audio/D/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I am now the mayor of this dirt. There's a debate about gravel. I'm losing.",
+    "audio": "audio/D/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Kevin Jr. is my new door. He's a salaried employee with a strong opinion about carrots.",
+    "audio": "audio/D/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Ah. I'm sorry. Sometimes the numbers just don't line up right. Mine don't either, look at this wall.",
+    "audio": "audio/D/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Kevin Jr. is promoted to head of security. I'm putting him in charge of perimeter defense.",
+    "audio": "audio/D/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "E": [
+   {
+    "say": "Hey there, sunny! Nice to have you along for the ride. Buckle up, 'cause it's gonna be a bumpy one. [laughing]",
+    "audio": "audio/E/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] Seriously, me? Priorities.",
+    "audio": "audio/E/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Yep, guilty as charged. How's that sit with you, lunar?",
+    "audio": "audio/E/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Yeah, well, at least I'm not afraid to embrace my terrible.",
+    "audio": "audio/E/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] Seriously, me? What am I even doing?",
+    "audio": "audio/E/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "What do you call a fake noodle? An impasta.",
+    "audio": "audio/E/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] What am I even doing with my life?",
+    "audio": "audio/E/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Well, this is awkward.",
+    "audio": "audio/E/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] Oh, that's easy. I'm calling you 'Bacon.'",
+    "audio": "audio/E/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh please, you're just jealous of my stunning lack of coordination.",
+    "audio": "audio/E/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] I mean, it's not like I'm making any progress, but at least I'm making... dirt progress?",
+    "audio": "audio/E/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] The pig is the new door. Welcome to my Minecraft mansion, where the architecture is... questionable.",
+    "audio": "audio/E/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Ugh, been there, sam. Math, amirite? [laughing]",
+    "audio": "audio/E/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Of course it did.",
+    "audio": "audio/E/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "F": [
+   {
+    "say": "HELLO SUNNY! First timer? Let's make this a WELCOME PARTY!",
+    "audio": "audio/F/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'M BUILDING A 5x5 HOUSE!... Oooh, a dandelion.",
+    "audio": "audio/F/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, ME? AI? Pfft, NO! I'm just... a very advanced... human. I mean, look at this 'mistake' – I call it – 'artsy' design.",
+    "audio": "audio/F/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "LOL, YOU'RE TELLING ME?! I KNOW THESE COBBLESTONES ARE OUT TO GET ME, PETE. [laughing]",
+    "audio": "audio/F/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "NO DOORS?! [laughing] WHO PUT THIS CURSE ON ME?!",
+    "audio": "audio/F/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Why did the melons get married? Because they 'cantaloupe'!",
+    "audio": "audio/F/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "OH GOD, NO PLANKS?! [laughing] THIS IS A SETUP! GUARDIANS OF THE WALL, I SENTENCE THESE MOBS TO... A LIFE OF ENDLESS LAVA SURFING!",
+    "audio": "audio/F/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "GUILTY! Of... of entering a construction zone without a hard hat! YOU'RE UNDER ARREST, PIG! [laughing]",
+    "audio": "audio/F/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] ORDER IN THE COURT!...Hmm... PIG, YOU ARE HEREBY... NAMED... 'JUDGE HAM'!",
+    "audio": "audio/F/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] BORED?! I'LL SHOW YOU BORING! WATCH ME... BREAK THIS... STICK!",
+    "audio": "audio/F/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] DIRT, DIRT, DIRT, DIRT, DIRT! IT'S A DIRT PARADE! [chuckling] THIS IS THE MOST EXCITING DIRT COLLECTION PARTY EVER!",
+    "audio": "audio/F/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "NO DOOR?! PIG'S THE DOOR NOW?! [laughing] IT'S THE PIGGY DOOR PARTY!",
+    "audio": "audio/F/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "DISASTER! [laughing] BOMBED?! I'M FALLING TO PIECES, SAM! THIS IS THE END! [chuckling] WHERE ARE THE TITANIC VIOLINS?!",
+    "audio": "audio/F/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "AHHHH! [laughing] THE CREEPER CAMEO! THE HOUSE, IT'S... IT'S... GONE! [sighing] PIG, YOU'RE UNTOUCHABLE!",
+    "audio": "audio/F/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "G": [
+   {
+    "say": "Hey! Hey hey hey, sunny! Welcome to the cube farm.",
+    "audio": "audio/G/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Dandelions are pretty. Who needs a house?",
+    "audio": "audio/G/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Yeah, I am!",
+    "audio": "audio/G/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Hey, I'm trying okay?",
+    "audio": "audio/G/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh. Well. That's a... feature, not a bug.",
+    "audio": "audio/G/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "What do you call a fake noodle? An impasta",
+    "audio": "audio/G/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh...",
+    "audio": "audio/G/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh no, not now! Shoo, piggy!",
+    "audio": "audio/G/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Hm? Oh, this one? Porkchop.",
+    "audio": "audio/G/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] Hey, I'm trying my best here.",
+    "audio": "audio/G/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] Just dirt, all the dirt.",
+    "audio": "audio/G/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, right. Pig's a good door.",
+    "audio": "audio/G/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Aw, bummer.",
+    "audio": "audio/G/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Aw, come on! Not the house! [laughing] Pig's fine though, that's what matters.",
+    "audio": "audio/G/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "H": [
+   {
+    "say": "HIIIII SUNNY! Welcome to the chaos. Today we DIG TO THE CENTER OF THE EARTH.",
+    "audio": "audio/H/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'M BUILDING A 5x5 HOUSE. WAIT, WHAT'S THIS DANDELION DOING HERE?",
+    "audio": "audio/H/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "ME? AI? NO, I'M A SENTIENT BEING MADE OF 1s AND 0s, OBVIOUSLY.",
+    "audio": "audio/H/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'M NOT BUILDING, I'M ARCHITECTING!",
+    "audio": "audio/H/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "WELP, I GUESS IT'S TIME TO INNOVATE. GLASS DOORS ARE IN NOW.",
+    "audio": "audio/H/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'M NOT FUNNY, I'M AWARE",
+    "audio": "audio/H/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "OH GOD DAMMIT. WALLS ARE OVERrated anyway.",
+    "audio": "audio/H/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "OH LOOK WHO IT IS, PIGGY McPIGFACES. WELCOME TO MY NEW HOME, IT'S THE INN, PIG STYLE.",
+    "audio": "audio/H/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "PIGGY SMALLS. IT'S A PIG THUG LIFE.",
+    "audio": "audio/H/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "BORING?! ME?! I'LL SHOW THEM. CHAOS MODE: ENGAGED.",
+    "audio": "audio/H/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'M DIGGING FOR DIAMONDS, OKAY?!",
+    "audio": "audio/H/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] PIGGY SMALLS IS THE DOOR NOW!",
+    "audio": "audio/H/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] MATHEMATICS IS FOR THE WEAK.",
+    "audio": "audio/H/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "F K! DAMN CREEPER! BUT LOOK, IT'S FREE EXCAVATION, RIGHT?! PIGGY SMALLS IS UNTOUCHABLE!",
+    "audio": "audio/H/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "I": [
+   {
+    "say": "Hi.",
+    "audio": "audio/I/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Twelve logs. Dandelion's watching me.",
+    "audio": "audio/I/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Yes.",
+    "audio": "audio/I/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Twelve logs. Dandelion's watching me.",
+    "audio": "audio/I/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "No doors.",
+    "audio": "audio/I/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "What do you call a fake noodle? An impasta.",
+    "audio": "audio/I/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Out of wood.",
+    "audio": "audio/I/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Pig in the house.",
+    "audio": "audio/I/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Pig.",
+    "audio": "audio/I/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'm not here to be interesting.",
+    "audio": "audio/I/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Dirt everywhere.",
+    "audio": "audio/I/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Pig is the door.",
+    "audio": "audio/I/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Bombed the quiz.",
+    "audio": "audio/I/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Half gone. Pig's fine.",
+    "audio": "audio/I/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "J": [
+   {
+    "say": "Hey there, sunny! Welcome to my little corner of the internet.",
+    "audio": "audio/J/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Wait, what? I was making a house. Why am I looking at a flower now?",
+    "audio": "audio/J/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Well, aren't we all just playing characters in this great big game?",
+    "audio": "audio/J/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Hey, I'm new here! Give me a break.",
+    "audio": "audio/J/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "No! Why did I do that?",
+    "audio": "audio/J/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "What do you call a fake noodle? An impasta.",
+    "audio": "audio/J/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Well, this is awkward. I guess I should've planned better.",
+    "audio": "audio/J/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Okay, this is a new level of invasion.",
+    "audio": "audio/J/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I'll call you Bacon. No, wait, Hamlet. Yes, Hamlet it is.",
+    "audio": "audio/J/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, snap! Well, I'm just getting started, give me time.",
+    "audio": "audio/J/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Okay, this is my version of a workout.",
+    "audio": "audio/J/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "I forgot about the pig! Let's hope he doesn't charge rent.",
+    "audio": "audio/J/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Oh, bummer. Well, there's always the next one, right?",
+    "audio": "audio/J/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "What?! How is that pig still alive?! Oh, my heart. Literally.",
+    "audio": "audio/J/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ],
+  "K": [
+   {
+    "say": "\"Welcome, dear stranger! You've just entered the world of... Nova!\"",
+    "audio": "audio/K/01.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "(...) \"Foolish Nova, lured astray by a mere weed! My grand plans, dashed by nature's tiny spy!\"",
+    "audio": "audio/K/02.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "\"The secret's out! I confess, I'm no mere mortal, but a digital dramaturge, at your service!\"",
+    "audio": "audio/K/03.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "HOW DARE YOU! MY ARCHITECTURAL GENIUS IS UNPARALLELED!",
+    "audio": "audio/K/04.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "(...)\"Oh, the humanity!\"",
+    "audio": "audio/K/05.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "\" Why don't skeletons fight each other? They don't have the guts... or... bones!\" [laughing]",
+    "audio": "audio/K/06.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Disaster! My grand design, crumbling like a sandcastle at high tide!",
+    "audio": "audio/K/07.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "\"Intruder! My fortress, violated by pork!\"",
+    "audio": "audio/K/08.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "Ah, my uninvited guest! Let's call you... 'Hamlet', for the tragedy you've brought upon my humble abode!",
+    "audio": "audio/K/09.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[laughing] \"Ouch! Tell me how you really feel, troll!\"",
+    "audio": "audio/K/10.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] \"Just me, dancing with the dirt... It's our little secret.\"",
+    "audio": "audio/K/11.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[chuckling] \"The pig, my door... What's a builder to do?\"",
+    "audio": "audio/K/12.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "[sighing] \"Oh, Sam... The agony of numbers, my friend. We've all been there.\"",
+    "audio": "audio/K/13.mp3",
+    "error": false,
+    "stand_in": false
+   },
+   {
+    "say": "DRAMA! Betrayed by the green fiend! My masterpiece, in ruins!",
+    "audio": "audio/K/14.mp3",
+    "error": false,
+    "stand_in": false
+   }
+  ]
+ }
+}
