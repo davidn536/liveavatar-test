@@ -79,7 +79,11 @@ SESSION = [
     "scripts/live_session.sh", "scripts/live_run.sh", "scripts/setup_base.sh", "scripts/setup_af.sh",
     "scripts/get_gemma.sh", "scripts/avatarforever_requirements.txt", "scripts/fetch_wheels.py",
     "inputs/mobile_low2_448x832.png",
+    "scripts/nova_brain_serve.py", "scripts/get_nemo.sh",   # her game-line brain on the pod (live_session.sh brain)
 ]
+# DPO LoRA v2 (218 MB, gitignored) for her pod brain: sent only when the box's copy doesn't match its sums
+LORA = ["runs/persona_lora/nova_v2_dpo/adapter_model.safetensors", "runs/persona_lora/nova_v2_dpo/adapter_config.json",
+        "runs/persona_lora/nova_v2_dpo/SHA256SUMS"]
 PATCHES = "scripts/af_patches/*.patch"
 # David's Fish clips for the live page's Say it list (live_relay.VOICE_GLOBS): mp3 only, by pattern
 VOICES = ["inputs/s8_fish_*.mp3", "inputs/fish_script*.mp3", "inputs/uploads/Lionlisa-*.mp3", "inputs/voice_lines/*.mp3"]
@@ -237,6 +241,12 @@ def push() -> int:
     ssh(f"sudo -u show find {APP}/scripts/af_patches -maxdepth 1 -type f -name '*.patch' -delete 2>/dev/null; true")
     ssh(f"sudo -u show tar -x --no-same-owner -C {APP} -f -", tar_of(files))
     print(f"copied {len(files)} files to {BOX}:{APP}")
+    if all((ROOT / f).is_file() for f in LORA):
+        check = f"cd {APP} && sudo -u show sha256sum --quiet -c {LORA[2]} >/dev/null 2>&1 && echo same"
+        if ssh(check, check=False).strip() != b"same":
+            ssh(f"sudo -u show tar -x --no-same-owner -C {APP} -f -", tar_of(LORA))
+            ssh(f"sudo chmod 600 {APP}/{LORA[0]}")
+            print("DPO LoRA v2 went to the box:", "checked" if ssh(check, check=False).strip() == b"same" else "MISMATCH")
     for rel in send:
         ssh(f"cd {APP} && sudo -u show python3 -I {' '.join(TWO_WAY[rel])} >/dev/null")
         print(f"{rel}: the OptiPlex's copy went to the box (and its page was rebuilt)")

@@ -474,6 +474,10 @@ def test_brain(fake: Fake, scratch: Path):
     l2 = lb.reply(C.GAME, "You place another door sideways.")
     l3 = lb.reply(C.GAME, "You fall into a hole.")
     body = json.loads(fake.or_requests()[-1]["body"])
+    check("3e5 quotes around her words go, also beside a voice tag or a stage direction; inner quotes stay",
+          C.plain_words('"Oh, hey." *sighs*') == "Oh, hey. *sighs*" and C.plain_words('[sighing] "Oh."') == "[sighing] Oh."
+          and C.plain_words('"Oh."\n(smiles)') == "Oh.\n(smiles)" and C.plain_words('"Hi," I said, "there."')
+          == '"Hi," I said, "there."' and C.plain_words('"Well."') == "Well.")
     check("3e4 lean game lines: a laugh tag -> laugh; a second within 3 min -> smile with the tag dropped; a question ->"
           " head tilt; words only at the trial's temperature",
           l1["action"] == "laugh" and "[laughing]" in l1["say"] and l2["action"] == "smile"

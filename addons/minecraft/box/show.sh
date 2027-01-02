@@ -24,6 +24,9 @@
 #                                       --gemma-offload). Uses the RunPod SSH key in /home/show/.ssh. A new pod's setup
 #                                       runs on the OptiPlex (David's Hugging Face token stays there).
 #   sudo show face pod IP PORT          the relay only, for a bench already running;  face logs IP PORT: its logs
+#   sudo show face brain IP PORT [get|serve]   her game-line brain on the pod (Nemo + DPO LoRA v2, 2027-01-02) and
+#                       the SSH tunnel to it (127.0.0.1:8095 here); get (the files, once) can run during refresh, serve
+#                       after it. Then: sudo show start MIN --face --record --pod-brain
 #   sudo show face stop
 #
 # Pages: http://10.0.0.55:8090/ (status, the game camera's view, every run's page, the rules). Everything runs in
@@ -110,6 +113,7 @@ case "${1:-status}" in
         --no-voice) extra+=(--no-voice); shift ;;
         --face) face=1; shift ;;
         --record) record=1; shift ;;
+        --pod-brain) extra+=(--pod-brain); shift ;;   # her game lines from Nemo + DPO LoRA v2 on the pod (face brain)
         [0-9]*) minutes=$1; shift ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
       esac
@@ -213,7 +217,7 @@ case "${1:-status}" in
     fi
     ;;
   status)
-    for u in minecraft show-relay show-pages xvfb-bot mindcraft-bot game-camera camera-follow camera-record show-run face-relay face-model; do
+    for u in minecraft show-relay show-pages xvfb-bot mindcraft-bot game-camera camera-follow camera-record show-run face-relay face-model face-brain-tunnel; do
       printf '%-15s %s\n' "$u" "$(systemctl is-active $u 2>/dev/null || true)"
     done
     echo; journalctl -u show-run --no-pager -o cat -n 200 2>/dev/null | grep -E '^ +[0-9.]+s ' | tail -n 5 || true
@@ -235,7 +239,7 @@ case "${1:-status}" in
           /usr/bin/python3 -I $APP/scripts/live_relay.py --connect 127.0.0.1:9000 --ffmpeg /usr/bin/ffmpeg "${SIDE[@]}"
         echo "rehearsal on (stand-in model): http://10.0.0.55:8090/live/   stop: sudo show face stop"
         ;;
-      pod|refresh|start|logs)
+      pod|refresh|start|logs|brain)
         # a GPU session from the box (the pod must be running: its IP and SSH port from get-pod's ssh.direct).
         #   refresh IP PORT: after every pod restart, puts the tools, the bench's files and the patches back (minutes)
         #   start IP PORT [live_af.py options]: starts the bench on the pod, then the relay here
@@ -243,7 +247,8 @@ case "${1:-status}" in
         # A new pod's setup needs David's Hugging Face token, which stays on the OptiPlex: run setup there.
         what=$1; ip=${2:?say the pod IP}; port=${3:?say the SSH port}; ip=${ip#root@}; shift 3
         [[ "$ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ && "$port" =~ ^[0-9]{1,5}$ ]] || { echo "say the pod's IP and SSH port" >&2; exit 2; }
-        [[ $what == start || $# -eq 0 ]] || { echo "only start takes options (for live_af.py)" >&2; exit 2; }
+        [[ $what == start || $what == brain || $# -eq 0 ]] || { echo "only start takes options (for live_af.py)" >&2; exit 2; }
+        [[ $what != brain || $# -eq 0 || "$*" == get || "$*" == serve ]] || { echo "face brain IP PORT [get|serve]" >&2; exit 2; }
         for o in "$@"; do [[ "$o" =~ ^[A-Za-z0-9._=-]+$ ]] || { echo "odd option: $o" >&2; exit 2; }; done
         key=/home/show/.ssh/runpod_ed25519
         [ -f "$key" ] || { echo "no RunPod SSH key in the box ($key)" >&2; exit 1; }
@@ -251,6 +256,23 @@ case "${1:-status}" in
         case $what in
           refresh) session refresh "$ip" "$port"; exit ;;
           logs) session logs "$ip" "$port"; exit ;;
+          brain)
+            session brain "$ip" "$port" "$@"
+            [[ "${1:-}" == get ]] && exit 0
+            # the tunnel: 127.0.0.1:8095 here -> 127.0.0.1:8095 on the pod (the server listens there only). No restart
+            # on failure: if it drops, her game lines fall back to OpenRouter by themselves
+            systemctl stop face-brain-tunnel 2>/dev/null || true; systemctl reset-failed face-brain-tunnel 2>/dev/null || true
+            systemd-run --quiet --unit face-brain-tunnel --uid show --gid show -p RuntimeMaxSec=4h \
+              /usr/bin/ssh -N -i "$key" -p "$port" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+              -o UserKnownHostsFile=/home/show/.ssh/known_hosts -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 \
+              -o ServerAliveCountMax=3 -L 127.0.0.1:8095:127.0.0.1:8095 "root@$ip"
+            for i in $(seq 20); do
+              sleep 1
+              if runuser -u show -- env HOME=/home/show python3 -I $APP/addons/minecraft/commentator.py --pod-brain-check; then
+                echo "her pod brain answers through the tunnel; start the show with --pod-brain"; exit 0
+              fi
+            done
+            echo "her pod brain doesn't answer through the tunnel (sudo systemctl status face-brain-tunnel)" >&2; exit 1 ;;
           start) stop_face; session start "$ip" "$port" "$@" ;;
           pod) stop_face ;;
         esac
@@ -258,8 +280,8 @@ case "${1:-status}" in
           /usr/bin/python3 -I $APP/scripts/live_relay.py --pod "root@$ip" --ssh-port "$port" --key "$key" --ffmpeg /usr/bin/ffmpeg "${SIDE[@]}"
         echo "face bench relay on for root@$ip:$port: http://10.0.0.55:8090/live/   stop: sudo show face stop"
         ;;
-      stop) stop_face; echo "face bench stopped" ;;
-      *) echo "sudo show face fake | refresh IP PORT | start IP PORT [options] | pod IP PORT | logs IP PORT | stop" >&2; exit 2 ;;
+      stop) stop_face; systemctl stop face-brain-tunnel 2>/dev/null || true; echo "face bench stopped" ;;
+      *) echo "sudo show face fake | refresh IP PORT | brain IP PORT [get|serve] | start IP PORT [options] | pod IP PORT | logs IP PORT | stop" >&2; exit 2 ;;
     esac
     ;;
   camera)

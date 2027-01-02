@@ -12,12 +12,17 @@
 #   bash scripts/live_session.sh start   IP PORT [live_af.py options]   start the bench on the pod (e.g. --gemma-offload
 #                                                 if the GPU ran out of memory) and the relay here (tmux session "live")
 #   bash scripts/live_session.sh logs    IP PORT   copy the pod's bench logs to runs/live_logs/ here
+#   bash scripts/live_session.sh brain   IP PORT [get|serve]   her game-line brain beside her face (2027-01-02):
+#                                                 get copies the server and DPO LoRA v2 and downloads Nemo once (24.5 GB,
+#                                                 checked; can run while refresh runs); serve (after refresh) starts it
+#                                                 with a new per-session token. No option: both. The box's
+#                                                 `show face brain` then opens the SSH tunnel to it.
 # setup and refresh stop with "STOPPED: ..." at the first step that fails; each setup script's log stays on the pod in
 # /workspace/logs/. The bench stops the pod by itself after 5 minutes with no prompt, 2 minutes without the OptiPlex,
 # or on the page's Stop button; the pod's server-side stopAt is the last backstop.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-CMD=${1:?setup, refresh, start or logs}; IP=${2:?pod IP}; PORT=${3:?pod SSH port}
+CMD=${1:?setup, refresh, start, brain or logs}; IP=${2:?pod IP}; PORT=${3:?pod SSH port}
 shift 3
 KEY=~/.ssh/runpod_ed25519
 SSHO=(-i "$KEY" -p "$PORT" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=30
@@ -132,6 +137,46 @@ start)
   tmux new-session -d -s live -c "$PWD" \
     "python3 -I scripts/live_relay.py --pod root@$IP --ssh-port $PORT; echo; echo 'The relay stopped. Press Enter.'; read"
   echo "relay started in tmux session 'live'; the page is http://10.0.0.181:8000/live/"
+  ;;
+brain)
+  WHAT=${1:-both}
+  [[ $WHAT == get || $WHAT == serve || $WHAT == both ]] || { echo "brain IP PORT [get|serve]"; exit 2; }
+  AD=runs/persona_lora/nova_v2_dpo
+  PAD=/workspace/models/nova_v2_dpo
+  if [[ $WHAT != serve ]]; then
+    [[ -s $AD/adapter_model.safetensors ]] || { echo "STOPPED: no LoRA in $AD"; exit 1; }
+    sha256sum --quiet -c "$AD/SHA256SUMS" || { echo "STOPPED: the LoRA here doesn't match its sums"; exit 1; }
+    ssh_pod "mkdir -p /workspace/scripts /workspace/logs /workspace/runs/live_logs $PAD"
+    scp -q "${SCPO[@]}" scripts/nova_brain_serve.py scripts/get_nemo.sh "root@$IP:/workspace/scripts/"
+    want=$(sha256sum < scripts/nova_brain_serve.py | cut -d' ' -f1)$(sha256sum < scripts/get_nemo.sh | cut -d' ' -f1)
+    got=$(ssh_pod 'cd /workspace/scripts && echo "$(sha256sum < nova_brain_serve.py | cut -d" " -f1)$(sha256sum < get_nemo.sh | cut -d" " -f1)"')
+    [[ $want == "$got" ]] || { echo "STOPPED: the brain's scripts on the pod don't match"; exit 1; }
+    sed "s#  $AD/#  #" "$AD/SHA256SUMS" | ssh_pod "cat > $PAD/SHA256SUMS.pod"
+    if ! ssh_pod "cd $PAD && sha256sum --quiet -c SHA256SUMS.pod" 2>/dev/null; then
+      echo "[$(date -u +%T)] copying DPO LoRA v2 to the pod (218 MB)"
+      scp -q "${SCPO[@]}" "$AD/adapter_model.safetensors" "$AD/adapter_config.json" "root@$IP:$PAD/"
+    fi
+    ssh_pod "cd $PAD && sha256sum --quiet -c SHA256SUMS.pod" || { echo "STOPPED: the LoRA on the pod doesn't match"; exit 1; }
+    echo "DPO LoRA v2 is on the pod and checked"
+    run_step get_nemo.sh "NEMO DONE"
+  fi
+  if [[ $WHAT != get ]]; then
+    ssh_pod '[ -x /workspace/avatarforever/.venv/bin/python ]' \
+      || { echo "STOPPED: no AvatarForever venv on the pod yet (run refresh first)"; exit 1; }
+    ( umask 077; python3 -I -c 'import secrets; print(secrets.token_urlsafe(32))' > ~/.nova_brain_token )
+    ssh_pod 'umask 077; cat > /dev/shm/nova_brain_token' < ~/.nova_brain_token
+    ssh_pod 'L=/workspace/logs/nova_brain.log
+             if pkill -f "[n]ova_brain_serve.py"; then echo "stopped the old brain server"; sleep 4; fi
+             HF_HUB_OFFLINE=1 nohup setsid /workspace/avatarforever/.venv/bin/python -u /workspace/scripts/nova_brain_serve.py \
+               --base /workspace/models/nemo-instruct-2407 --adapter /workspace/models/nova_v2_dpo \
+               --token-file /dev/shm/nova_brain_token > $L 2>&1 < /dev/null &
+             for i in $(seq 300); do
+               sleep 2
+               grep -q "^serving on" $L && { grep "model loaded" $L; echo "the brain is up on the pod (log: $L)"; exit 0; }
+               pgrep -f "[n]ova_brain_serve.py" >/dev/null || break
+             done
+             echo "THE BRAIN DID NOT START:"; tail -15 $L; exit 4'
+  fi
   ;;
 logs)
   mkdir -p runs/live_logs

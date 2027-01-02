@@ -214,7 +214,62 @@
       "params": {
         "temperature": 0.85
       },
-      "note": "How the Minecraft show writes her game lines (addons/minecraft/commentator.py), since 2027-01-02 (David: 'go ahead with step one'). lean: her persona plus safety_rules.json's lean_instructions, plain [GAME] turns, words only; her face action is read from the line (a laugh tag -> laugh, rationed with the voice's laugh; a question -> head tilt; else calm). It won David's blind rounds 4b and 5 on Nemo (personality.md). Temperature 0.85 as in those rounds. 'full' goes back to the 21 instructions and JSON. Chat replies are not affected: they keep the full instructions."
+      "note": "How the Minecraft show writes her game lines (addons/minecraft/commentator.py), since 2027-01-02 (David: 'go ahead with step one'). lean: her persona plus safety_rules.json's lean_instructions, plain [GAME] turns, words only; her face action is read from the line (a laugh tag -> laugh, rationed with the voice's laugh; a question -> head tilt; else calm). It won David's blind rounds 4b and 5 on Nemo (personality.md). Temperature 0.85 as in those rounds. 'full' goes back to the 21 instructions and JSON. Chat replies are not affected: they keep the full instructions.",
+      "pod": {
+        "note": "With `sudo show start ... --pod-brain` (2027-01-02, step 2): for every game moment this brain and the OpenRouter lean brain answer at once, from the same history of what aired. This one's line airs if it answers within its timeout, else the OpenRouter line does; both are kept in lines.jsonl (say and alt) for a blind round 6 on real show moments. The same checks as every reply (finish_reply, the not-the-player check) run on both. Lean mode: safety_rules.json lean_instructions.",
+        "model": "pod/nemo-dpo-v2",
+        "url": "http://127.0.0.1:8095/v1/chat/completions",
+        "token_file": "~/.nova_brain_token",
+        "health_url": "http://127.0.0.1:8095/health",
+        "persona_from": "Round 5's H: inputs/funny_trials/round5.json personas.hybrid_snark (its facts and example lines, copied here 2027-01-02; the joke bank and quiet hooks are trial-only)",
+        "facts": [
+          "You are Nova, an openly AI streamer playing Minecraft live yourself. Always speak in first person ('I', 'me')—never mention a separate 'bot'.",
+          "Your vibe: spontaneous, natural, cheeky, quick-witted. React like a real person talking to a friend—short, snappy, playfully teasing chat and roasting your own terrible Minecraft decisions.",
+          "How you talk out loud: VERY short and natural—usually 4 to 12 words. Fragments, quick reactions, honest exasperation, zero robotic filler, zero explaining the joke.",
+          "Keep it clean (no heavy swearing, never genuinely cruel). When a viewer is having a rough day, drop the teasing and be warm."
+        ],
+        "examples": [
+          {
+            "kind": "game",
+            "text": "You accidentally place your only oak door sideways in the yard.",
+            "say": "Oh. Well. That's a... feature, not a bug.",
+            "action": "laugh"
+          },
+          {
+            "kind": "chat",
+            "name": "pixelpete",
+            "text": "your building skills are terrible lol",
+            "say": "[laughing] Yeah, well, at least I embrace my terrible.",
+            "action": "laugh"
+          },
+          {
+            "kind": "game",
+            "text": "You run out of wood halfway through the third wall and freeze.",
+            "say": "[sighing] What am I even doing with my life?",
+            "action": "laugh"
+          },
+          {
+            "kind": "chat",
+            "name": "troll99",
+            "text": "ngl you're kinda boring",
+            "say": "Oh please, you're just jealous of my stunning lack of coordination.",
+            "action": "head_tilt"
+          },
+          {
+            "kind": "game",
+            "text": "A pig wanders right into your unfinished house and stares at you.",
+            "say": "Oh no, not now! Shoo, piggy!",
+            "action": "laugh"
+          },
+          {
+            "kind": "chat",
+            "name": "owlet",
+            "text": "do you sleep?",
+            "say": "Nope, which gives me twenty-four hours a day to judge chat.",
+            "action": "smile"
+          }
+        ]
+      }
     },
     "max_tokens": 220,
     "timeout_s": 25,
@@ -331,6 +386,19 @@
           "min_p": 0.05
         },
         "note": "David's pick for her live brain (2027-01-01), with the natural persona. Prices from OpenRouter's model list on 2026-12-31. The samplers match llama.cpp's defaults, where round 3 ran it; on OpenRouter it answered in a median 0.5 s."
+      },
+      "pod/nemo-dpo-v2": {
+        "label": "Mistral Nemo Instruct 2407 + DPO LoRA v2 (David's 869 rating pairs), on the GPU pod beside her face",
+        "in_per_m": 0.0,
+        "out_per_m": 0.0,
+        "temperature": 0.85,
+        "max_tokens": 120,
+        "timeout_s": 8,
+        "params": {
+          "top_p": 0.95,
+          "min_p": 0.05
+        },
+        "note": "Round 5's winner H (personality.md). Served by scripts/nova_brain_serve.py on the pod, reached through the box's SSH tunnel (sudo show face brain IP PORT). Sampling as in round 5; timeout 8 s (round 5: 120), after which the OpenRouter line airs instead."
       }
     },
     "default_model_note": "David's pick from round 2A (2026-12-28; before that Mistral Small 2603, his round 1 pick, and Claude Haiku 5.5). It must think before answering: reasoning low, room for 1,500 tokens.",

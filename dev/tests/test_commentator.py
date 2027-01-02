@@ -225,5 +225,111 @@ check("'moved without me telling it to' is caught as not the player",
       cm.not_the_player("Oh, that was weird. Moved without me telling it to.", cm.C.load_config()["safety"]
                         ["reply_checks"]["game_line_checks"]["not_the_player_patterns"]))
 
+# step 2 (2027-01-02): two brains, the pod's line airs, the OpenRouter line is kept; the pod gets only its token
+class ClockBrain:
+    def __init__(self, model, out):
+        self.model, self.out, self.last_used, self.seen_clock = model, list(out), {}, []
+
+    def reply(self, name, text, history):
+        self.seen_clock.append(dict(self.last_used))
+        o = self.out.pop(0)
+        if isinstance(o, Exception):
+            raise o
+        if o == "laugh":
+            self.last_used["laugh"] = 100.0
+        return {"say": f"{self.model} says {o}", "action": o, "text": text, "usd": 0.001, "seconds": 0.2,
+                "flags": [], "model": self.model}
+
+
+pb, ob = ClockBrain("pod", ["laugh", cm.C.ChatError("timed out"), "calm"]), ClockBrain("or", ["calm", "smile", "calm"])
+d = cm.DualBrain(pb, ob)
+r1 = d.reply(cm.F.GAME, "You fall in a hole.", [])
+check("both answer: the pod's line airs, the OpenRouter line is kept, both costs counted",
+      r1["source"] == "pod" and r1["say"] == "pod says laugh" and r1["alt"]["say"] == "or says calm"
+      and r1["alt"]["source"] == "openrouter" and abs(r1["usd"] - 0.002) < 1e-9)
+r2 = d.reply(cm.F.GAME, "You die.", [])
+check("the pod fails: the OpenRouter line airs, flagged, with the pod's error kept",
+      r2["source"] == "openrouter" and r2["say"] == "or says smile" and "error" in r2["alt"]
+      and any("pod brain failed" in f for f in r2["flags"]))
+check("the laugh clock follows what aired: both brains start from the pod's laugh",
+      pb.seen_clock[1] == {"laugh": 100.0} and ob.seen_clock[1] == {"laugh": 100.0})
+d2 = cm.DualBrain(ClockBrain("pod", [cm.C.ChatError("x")]), ClockBrain("or", [cm.C.ChatError("y")]))
+try:
+    d2.reply(cm.F.GAME, "x", [])
+    check("both fail: an error, like one brain failing", False)
+except cm.C.ChatError:
+    check("both fail: an error, like one brain failing", True)
+
+import http.server  # noqa: E402
+import json as _json  # noqa: E402
+got = {}
+
+
+class PodH(http.server.BaseHTTPRequestHandler):
+    def do_POST(self):
+        got["auth"] = self.headers.get("Authorization")
+        got["body"] = _json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        data = _json.dumps({"choices": [{"finish_reason": "stop", "message": {"content": "[laughing] Dirt again?"}}],
+                            "usage": {"cost": 0.0, "prompt_tokens": 10, "completion_tokens": 4}}).encode()
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        ok = self.headers.get("Authorization") == "Bearer " + "t" * 40
+        data = _json.dumps({"status": "ok"} if ok else {"error": "unauthorized"}).encode()
+        self.send_response(200 if ok else 401)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, *a):
+        pass
+
+
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), PodH)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+tokf = TMP / f"tok{time.time_ns()}"
+tokf.write_text("t" * 40 + "\n")
+pcfg = cm.C.load_config()
+pod = pcfg["brain"]["game_lines"]["pod"]
+pod.update(url=f"http://127.0.0.1:{srv.server_address[1]}/v1/chat/completions", token_file=str(tokf),
+           health_url=f"http://127.0.0.1:{srv.server_address[1]}/health")
+bud = cm.C.Budget(ledger=TMP / f"ledger{time.time_ns()}.jsonl", cap_usd=5.0)
+pbrain = cm.pod_brain(pcfg, bud)
+rp = pbrain.reply(cm.C.GAME, "You place dirt.", [])
+sysmsg = got["body"]["messages"][0]["content"]
+check("the pod brain sends only the session token, as round 5's H (its persona, lean, its sampling)",
+      got["auth"] == "Bearer " + "t" * 40 and got["body"]["model"] == "pod/nemo-dpo-v2"
+      and got["body"]["temperature"] == 0.85 and got["body"]["top_p"] == 0.95 and got["body"]["min_p"] == 0.05
+      and got["body"]["max_tokens"] == 120 and "response_format" not in got["body"]
+      and pod["facts"][0] in sysmsg and all(x in sysmsg for x in pcfg["safety"]["lean_instructions"])
+      and got["body"]["messages"][-1]["content"].startswith("[GAME]") and rp["action"] == "laugh")
+check("the pod's health check uses the token", cm.pod_health(pcfg))
+for bad_tok, bad_url, why in ((str(cm.C.OPENROUTER_KEY), pod["url"], "the OpenRouter key"),
+                              (str(tokf), "http://10.0.0.9:8095/v1/chat/completions", "a URL off this machine")):
+    c2 = cm.C.load_config()
+    c2["brain"]["game_lines"]["pod"].update(token_file=bad_tok, url=bad_url)
+    try:
+        cm.pod_brain(c2, bud)
+        check(f"the pod brain refuses {why}", False)
+    except cm.C.ChatError:
+        check(f"the pod brain refuses {why}", True)
+srv.shutdown()
+tokf.unlink()
+pcfg["brain"]["game_lines"]["pod"]["token_file"] = str(TMP / "missing_token")
+check("no token file: the health check says no, without an error", not cm.pod_health(pcfg))
+
+sp = speaker(["x"])
+sp.brain = cm.DualBrain(ClockBrain("pod", ["calm"]), ClockBrain("or", ["calm"]))
+sp.brain.fallback.reply = lambda name, text, history: {"say": "The bot did it, not me.", "action": "calm", "text": text,
+                                                      "usd": 0.001, "seconds": 0.3, "flags": [], "model": "or"}
+sp.speak("You place a door.", [])
+rec = _json.loads((sp.out / "lines.jsonl").read_text().splitlines()[-1])
+check("a show line records which brain aired and the other's line, marked if it isn't as the player",
+      rec["say"] == "pod says calm" and rec["source"] == "pod" and rec["alt"]["say"] == "The bot did it, not me."
+      and rec["alt"].get("not_the_player") is True)
+
 print("ALL PASS" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)

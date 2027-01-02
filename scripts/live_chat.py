@@ -439,14 +439,24 @@ def finish_reply(cfg: dict, content: str, finish_reason=None, refusal=None,
     return say, action, flags
 
 
+QUOTED = re.compile(r'^(?P<pre>(?:\[[A-Za-z ]{1,20}\]\s*)*)["\u201c](?P<body>[^"\u201c\u201d]+)["\u201d]'
+                    r'(?P<post>\s*(?:\[[A-Za-z ]{1,20}\]|\*[^*\n]{1,40}\*|\([^)\n]{1,40}\))?\s*)$')
+
+
 def plain_words(text: str) -> str:
     """A plain-text answer -> just her words: no "Nova:" in front, no quotes around it, and nothing after a line where
     the model starts writing someone else's turn ("sunny: ...", "[CHAT] ...", "[GAME] ...") or a blank line."""
     t = str(text or "").strip()
     t = re.split(r"\n\s*\n|\n\s*(?:\[(?:CHAT|GAME|MOOD)\]|[A-Za-z0-9_ ]{1,24}:)", t, maxsplit=1)[0].strip()
     t = re.sub(r"^(nova|you|me|streamer)\s*(\([^)]{0,20}\))?\s*:\s*", "", t, flags=re.I)
-    if len(t) >= 2 and t[0] in "\"\u201c'" and t[-1] in "\"\u201d'":
+    if (len(t) >= 2 and t[0] in "\"\u201c'" and t[-1] in "\"\u201d'"
+            and not any(q in t[1:-1] for q in "\"\u201c\u201d")):    # not '"Hi," I said, "there."'
         t = t[1:-1].strip()
+    # quotes around her words with a voice tag or a stage direction beside them (2027-01-02 rehearsal:
+    # '"Oh, hey, another one." *sighs*' kept its quotes once the direction was dropped)
+    m = QUOTED.match(t)
+    if m:
+        t = (m["pre"] + m["body"].strip() + m["post"]).strip()
     return t
 
 

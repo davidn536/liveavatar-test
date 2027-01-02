@@ -182,12 +182,91 @@ def game_brain(cfg: dict, budget, model: str | None, full_prompt: bool = False):
     return mode, F.ShowBrain(cfg, budget, model, lean=lean, params=gl.get("params") if lean else None)
 
 
+def pod_brain(cfg: dict, budget):
+    """Her game-line brain on the GPU pod (Nemo + DPO LoRA v2, round 5's H; live_chat.json brain.game_lines.pod),
+    reached through the box's tunnel on 127.0.0.1. It sends the per-session token, never the OpenRouter or Fish key."""
+    import copy
+    pc = cfg["brain"]["game_lines"]["pod"]
+    key = Path(pc["token_file"]).expanduser()
+    if key.resolve() in (C.OPENROUTER_KEY.resolve(), C.FISH_KEY.resolve()):
+        raise C.ChatError("the pod brain's token_file is a paid service's key: refusing")
+    if not re.match(r"^http://127\.0\.0\.1:\d+/", pc["url"]):
+        raise C.ChatError("the pod brain is reached through the tunnel on 127.0.0.1 only")
+    pcfg = copy.deepcopy(cfg)
+    pcfg["persona"]["facts"] = list(pc["facts"])
+    pcfg["examples"] = list(pc["examples"])
+    return C.Brain(pcfg, budget, pc["model"], key_path=key, url=pc["url"], lean=True)
+
+
+def pod_health(cfg: dict, timeout: float = 3.0) -> bool:
+    pc = cfg["brain"]["game_lines"]["pod"]
+    try:
+        tok = C.read_key(Path(pc["token_file"]).expanduser())
+        req = urllib.request.Request(pc["health_url"], headers={"Authorization": "Bearer " + tok})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status == 200 and json.loads(r.read()).get("status") == "ok"
+    except (OSError, ValueError, C.ChatError):
+        return False
+
+
+class DualBrain:
+    """Round 6 capture (2027-01-02): both brains answer every game moment at once, from the same history (what
+    aired). The first one's line airs if it answers (within its own timeout), else the second's; both are kept. The
+    laugh limit follows what aired only: each brain starts from the aired clock, and the aired brain's clock is kept."""
+
+    def __init__(self, air, fallback, air_name: str = "pod", fallback_name: str = "openrouter"):
+        self.air, self.fallback = air, fallback
+        self.names = {id(air): air_name, id(fallback): fallback_name}
+        self.clock: dict[str, float] = {}
+        self.model = f"{air.model} (falls back to {fallback.model})"
+
+    def reply(self, name: str, text: str, history: list[dict] | None = None) -> dict:
+        import concurrent.futures as cf
+        for b in (self.air, self.fallback):
+            b.last_used = dict(self.clock)
+        with cf.ThreadPoolExecutor(2) as ex:
+            fa = ex.submit(self.air.reply, name, text, history)
+            fb = ex.submit(self.fallback.reply, name, text, history)
+            res = {}
+            for b, f in ((self.air, fa), (self.fallback, fb)):
+                try:
+                    res[id(b)] = f.result()
+                except C.ChatError as exc:
+                    res[id(b)] = exc
+        a, b = res[id(self.air)], res[id(self.fallback)]
+        if isinstance(a, dict):
+            aired, used, other = a, self.air, b
+        elif isinstance(b, dict):
+            aired, used, other = b, self.fallback, a
+            aired["flags"] = list(aired.get("flags") or []) + [f"pod brain failed, fallback aired: {str(a)[:80]}"]
+        else:
+            raise C.ChatError(f"both brains failed: pod: {a}; openrouter: {b}")
+        self.clock = dict(used.last_used)
+        aired = dict(aired)
+        aired["source"] = self.names[id(used)]
+        if isinstance(other, dict):
+            aired["alt"] = {"source": self.names[id(self.fallback if used is self.air else self.air)],
+                            "say": other["say"], "action": other["action"], "seconds": other["seconds"],
+                            "flags": other["flags"], "model": other["model"]}
+            aired["usd"] = round(aired["usd"] + other["usd"], 8)
+        else:
+            aired["alt"] = {"source": self.names[id(self.fallback if used is self.air else self.air)],
+                            "error": str(other)[:200]}
+        return aired
+
+
 class Show:
     def __init__(self, a):
         self.a = a
         self.cfg = C.load_config()   # her live persona, examples, model and rules (since 2027-01-01; round 1's before)
         self.budget = C.Budget(cap_usd=float(self.cfg.get("budget_usd", 5.0)), purpose="commentary")
         self.game_mode, self.brain = game_brain(self.cfg, self.budget, a.model, a.full_prompt)
+        if a.pod_brain:     # step 2 (2027-01-02): round 5's winner on the pod airs; the OpenRouter line is kept beside it
+            if self.game_mode != "lean":
+                raise SystemExit("--pod-brain goes with lean mode (not --full-prompt)")
+            if not pod_health(self.cfg):
+                print("note: her pod brain doesn't answer yet; her lines come from OpenRouter until it does", flush=True)
+            self.brain = DualBrain(pod_brain(self.cfg, self.budget), self.brain)
         self.voice = None if a.no_voice else C.Voice(self.cfg, self.budget)
         stamp = time.strftime("%Y-%m-%d_%H%M")
         self.out = ROOT / "runs" / f"minecraft_dryrun_{stamp}"
@@ -337,6 +416,10 @@ class Show:
         self.history.append({"name": F.GAME, "text": r["text"], "say": r["say"], "action": r["action"]})
         self.usd += r["usd"]
         rec.update(say=r["say"], action=r["action"], brain_s=r["seconds"], flags=r["flags"], usd=r["usd"])
+        if r.get("source"):     # two brains (--pod-brain): which one aired, and the other's line for round 6
+            rec.update(source=r["source"], alt=r.get("alt"))
+            if self.not_me and rec["alt"].get("say") and not_the_player(rec["alt"]["say"], self.not_me):
+                rec["alt"]["not_the_player"] = True
         dur = max(2.0, len(r["say"].split()) / 2.6)
         if self.voice:
             try:
@@ -457,7 +540,12 @@ class Show:
                         + (" · her face: " + ("said it" if ln["face"].get("ok") else
                                               "not sent: " + html.escape(str(ln["face"].get("error", ""))))
                            if ln.get("face") else "")
-                        + "</div></div>")
+                        + (f" · aired from the {html.escape(ln['source'])} brain" if ln.get("source") else "")
+                        + "</div>"
+                        + ((f"<div class=m>the {html.escape(ln['alt']['source'])} brain's line: "
+                            + html.escape(ln["alt"].get("say") or "failed: " + ln["alt"].get("error", "")) + "</div>")
+                           if ln.get("alt") else "")
+                        + "</div>")
         mins = (time.time() - self.t0) / 60
         face = ("Her face bench said each line (her recording and the phone video are linked from the show's home "
                 "page)." if self.a.face else "No face and no game picture yet: this checks what she reacts to and how fast.")
@@ -486,6 +574,10 @@ def main() -> int:
     ap.add_argument("--player", default="Nova")
     ap.add_argument("--no-voice", action="store_true")
     ap.add_argument("--no-frames", action="store_true", help="don't save what the bot saw with each line")
+    ap.add_argument("--pod-brain", action="store_true",
+                    help="her game lines from Nemo + DPO LoRA v2 on the pod (through the tunnel of `show face brain`); "
+                         "the OpenRouter line is made too and kept beside it, and airs whenever the pod's doesn't come")
+    ap.add_argument("--pod-brain-check", action="store_true", help="exit 0 if the pod brain answers, else 1")
     ap.add_argument("--full-prompt", action="store_true",
                     help="write her game lines with the 21 instructions and JSON, not live_chat.json's game_lines mode")
     ap.add_argument("--gap", type=float, default=3.0, help="seconds of quiet after each of her lines (default 3)")
@@ -493,7 +585,10 @@ def main() -> int:
                     "sent there for her face to say (in the box it also keeps the bot's view, for the stream video)")
     # sudo show stop (systemd) ends a run with SIGTERM: exit normally, so the run's page is still written
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-    return Show(ap.parse_args()).run()
+    a = ap.parse_args()
+    if a.pod_brain_check:
+        return 0 if pod_health(C.load_config()) else 1
+    return Show(a).run()
 
 
 if __name__ == "__main__":
