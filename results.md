@@ -1790,6 +1790,38 @@ rehearsed twice in the box with the stand-in face (4 and 3 min, the real game, b
     hide and heal.", "Oh, right. Food. Forgot about that." Some lines repeat; that is for the personality work.
   - Tests: `test_commentator.py` has 12 new checks (ALL PASS), and the other suites pass.
 
+### Step 1 of the personality plan: her game lines in lean mode (2027-01-02, no GPU)
+
+David: "go ahead with step one." Rounds 4b and 5 are in `personality.md` (top).
+- **Lean mode for game lines only** (`inputs/live_chat.json` `brain.game_lines`: mode lean, temperature 0.85 as in
+  the rounds; `commentator.py --full-prompt` goes back). The prompt is her persona plus `safety_rules.json`
+  `lean_instructions`, which now include the player line ("In your Minecraft game you are the player... never as a
+  bot"). Turns are plain `[GAME]` lines, and she writes words only. Chat replies keep the full instructions.
+- **Her face action comes from the line** (`live_chat.words_action`): a laugh tag means laugh, a question means head
+  tilt, anything else calm (which keeps her current calm look). **The laugh in her voice shares the face laugh's
+  clock** (once every 3 min; sooner, the tag is dropped and she smiles). Round 5's lean setup had a laugh in 6 of 16
+  lines; David wants it used very sparingly.
+- **Game results are plain sentences** (`commentator.plain_result`): "Placed oak_planks at (-154, 96, -228)."
+  becomes "You placed oak planks."; "Collected 0 oak_log." becomes "You couldn't find any oak logs." The bot's tool
+  notes ("No map, the region is too large...") are dropped. The extras in a moment no longer repeat one another.
+- **Her decisions are background only.** In the first two tests she read the bot's plans back almost word for word
+  ("Walls next. Gonna build a basic shell with a door gap"), because they also arrived as moments. Now they only
+  appear in the note on every moment, "(Background for you, not to repeat: your goal...; your latest decision...)".
+- The first-person check gained "tell(ing) it to" ("Moved without me telling it to" slipped through once).
+- **Tests** (4-min shows, no voice; about 3 cents in all):
+
+  | Run | Setup | Lines | Words per line | What she did |
+  |---|---|---|---|---|
+  | `0736` | lean | 11 | 10.3 | narrated the plan |
+  | `0741` | lean, plan marked as background | 12 | 13.9 | still read the plan back |
+  | `0746` | lean, decisions background only | 14 | 8.1 | reacted |
+
+  From run `0746`: "Of course, a skeleton. Because why not.", "Oh, chicken. Finally, something that doesn't want to
+  kill me.", "Oh no! I'm dead? Well, that's inconvenient.", "Great, a zombie. Just what I needed." She laughed once
+  (the face laugh too), and every line was in the first person.
+- `test_commentator.py` and `test_live_chat.py` have new checks; all suites pass. `test_live_chat` 5b2 fails about
+  1 run in 3: a timing race in that test, unrelated to these changes.
+
 ### Tracking-sheet row
 
 | Model | Date | GPU | Likeness | Lip sync | Body motion | Artifacts | Stability | Consistency | RTF (1 GPU) | Peak VRAM | Cost | Pass? |

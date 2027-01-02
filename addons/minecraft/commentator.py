@@ -45,6 +45,8 @@ IN_BOX = Path(EVENTS).exists()  # running inside the Beelink box: no ssh needed
 FACE_DELAY = 12.0  # seconds from a line sent to her face bench to its start on screen (GPU run 2026-12-28: 11.9 median)
 PRIORITY = {"death": 100, "hurt": 80, "creeper_near": 75, "advancement": 70, "night": 60, "bot_fail": 55,
             "morning": 50, "hostiles_near": 50, "bot_done": 45, "dusk": 40, "bot_says": 30, "bot_action": 20}
+# the bot's own tool notes, not game moments ("No map, the region is too large. Scan a smaller box for one.")
+TOOL_NOTES = re.compile(r"^(?:Action output:\s*)?(?:No map\b|Vision is disabled|Scan(?:ned)? |Code output:\s*$)", re.I)
 FAIL_WORDS = ("fail", "could not", "couldn't", "unable", "no path", "interrupted", "don't have", "not enough", "cannot")
 GOAL_FILE = Path("/run/show-goal")   # the bot's goal, written by `show start` and `show goal`
 # Since 2027-01-02 she IS the player (David: "She IS the bot"): game moments reach her in the first person, with her
@@ -79,15 +81,61 @@ def moment_text(e: dict) -> str | None:
                 "morning": "Morning comes; you made it through the night."}[k]
     if k == "hostiles_near":
         return f"Monsters nearby: {t}."
-    if k == "bot_done":
-        return f"You just did this: {t[:160]}"
-    if k == "bot_fail":
-        return f"This just didn't work for you: {t[:160]}"
+    if k in ("bot_done", "bot_fail"):
+        plain = plain_result(t)
+        if plain:
+            return plain[:160]
+        return (f"You just did this: {result_text(t)[:160]}" if k == "bot_done" else
+                f"This just didn't work for you: {result_text(t)[:160]}")
     if k == "bot_says":
         return f"You just decided, in your head: \"{t[:160]}\""
     if k == "bot_action":
         return f"You're now doing this: {plain_action(t)}"
     return None
+
+
+UNCOUNTED = ("salmon", "cod", "dirt", "cobblestone", "sand", "gravel", "glass", "wheat", "stone")
+COORDS = re.compile(r"\s*(?:at|to|from)?\s*\(\s*-?\d+(?:\.\d+)?,\s*-?\d+(?:\.\d+)?,\s*-?\d+(?:\.\d+)?\s*\)")
+
+
+def _item(name: str, n: int | None = None) -> str:
+    name = name.replace("_", " ").strip()
+    if n is not None and n != 1 and not name.endswith("s") and name not in UNCOUNTED:
+        name += "s"
+    return f"{n} {name}" if n is not None else name
+
+
+def plain_result(t: str) -> str | None:
+    """A Mindcraft action result as a plain first-person sentence, for the common ones (2027-01-02; the trial moments
+    David rated were plain sentences like these, not log lines). None if it isn't one we know."""
+    t = re.sub(r"^\s*(?:Action|Code) output:\s*", "", t or "").strip()
+    rules = [
+        (r"^Placed (\w+)", lambda m: f"You placed {_item(m[1])}."),
+        (r"^Don't have any (\w+) to place", lambda m: f"You ran out of {_item(m[1])} to place."),
+        (r"^Successfully crafted (\w+), you now have (\d+)", lambda m: f"You crafted {_item(m[1])} (you have {m[2]} now)."),
+        (r"^Failed to place (\w+)", lambda m: f"You tried to place {_item(m[1])}, but it wouldn't go there."),
+        (r"^Successfully killed (\w+)", lambda m: f"You killed a {_item(m[1])}."),
+        (r"^Could not get \d+ away from the (\w+)", lambda m: f"You couldn't get away from the {_item(m[1])}."),
+        (r"^Moved \d+ away from enemies", lambda m: "You got away from the monsters."),
+        (r"^Moved away from", lambda m: "You moved away."),
+        (r"^Failed to collect (\w+)", lambda m: f"You couldn't get to the {_item(m[1])}."),
+        (r"^Collected 0 (\w+)", lambda m: f"You couldn't find any {_item(m[1], 2).split(' ', 1)[1]}."),
+        (r"^Collected (\d+) (\w+)", lambda m: f"You collected {_item(m[2], int(m[1]))}."),
+        (r"^Successfully defended self", lambda m: "You fought off the monster."),
+        (r"^You do not have any (\w+) to eat", lambda m: f"You have no {_item(m[1])} to eat."),
+        (r"^Could not place the crafting table to craft (\w+)", lambda m: f"You couldn't find room for a crafting table to make {_item(m[1])}."),
+        (r"^You do not have the resources to craft an? (\w+)", lambda m: f"You don't have what you need to make {_item(m[1])}."),
+    ]
+    for pat, f in rules:
+        m = re.match(pat, t)
+        if m:
+            return f(m)
+    return None
+
+
+def result_text(t: str) -> str:
+    """Any action result, readable: the plain sentence if we know it, else the log text without coordinates."""
+    return plain_result(t) or COORDS.sub("", re.sub(r"^\s*(?:Action|Code) output:\s*", "", t or "")).replace("_", " ").strip()
 
 
 def not_the_player(say: str, patterns: list[str]) -> bool:
@@ -100,9 +148,9 @@ def classify(e: dict) -> dict | None:
     k = e.get("kind")
     if k == "bot_result":
         txt = e.get("text", "")
-        if txt.startswith("Action output:") and len(txt) < 16:
+        if (txt.startswith("Action output:") and len(txt) < 16) or TOOL_NOTES.match(txt):
             return None
-        k = "bot_fail" if any(w in txt.lower() for w in FAIL_WORDS) else "bot_done"
+        k = "bot_fail" if any(w in txt.lower() for w in FAIL_WORDS) or re.match(r"Collected 0 ", txt) else "bot_done"
         return {**e, "kind": k}
     if k == "hurt":
         try:
@@ -125,12 +173,21 @@ def classify(e: dict) -> dict | None:
     return e if k in PRIORITY else None
 
 
+def game_brain(cfg: dict, budget, model: str | None, full_prompt: bool = False):
+    """Her brain for game lines: lean mode since 2027-01-02 (live_chat.json brain.game_lines; 'full' = the 21
+    instructions and JSON, also with --full-prompt). Returns (mode, brain)."""
+    gl = cfg["brain"].get("game_lines") or {}
+    mode = "full" if full_prompt else (gl.get("mode") or "full")
+    lean = mode == "lean"
+    return mode, F.ShowBrain(cfg, budget, model, lean=lean, params=gl.get("params") if lean else None)
+
+
 class Show:
     def __init__(self, a):
         self.a = a
         self.cfg = C.load_config()   # her live persona, examples, model and rules (since 2027-01-01; round 1's before)
         self.budget = C.Budget(cap_usd=float(self.cfg.get("budget_usd", 5.0)), purpose="commentary")
-        self.brain = F.ShowBrain(self.cfg, self.budget, a.model)
+        self.game_mode, self.brain = game_brain(self.cfg, self.budget, a.model, a.full_prompt)
         self.voice = None if a.no_voice else C.Voice(self.cfg, self.budget)
         stamp = time.strftime("%Y-%m-%d_%H%M")
         self.out = ROOT / "runs" / f"minecraft_dryrun_{stamp}"
@@ -169,7 +226,12 @@ class Show:
                     self.last_action = e.get("text", "")
                 d = classify(e)
                 if d and d["kind"] == "bot_says":
+                    # her own decision: background for every line, not a moment to react to (in the 2027-01-02
+                    # lean tests she read the bot's plans back almost word for word); kept in the run's events
                     self.last_plan = d["text"]
+                    with self.lock:
+                        self.events.append(d)
+                    continue
                 if d:
                     with self.lock:
                         self.events.append(d)
@@ -182,9 +244,14 @@ class Show:
             quiet = now - self.last_line_t
             if cands and (PRIORITY[cands[0]["kind"]] >= 40 or quiet >= 18):
                 top = cands[0]
-                rest = [e for e in cands[1:3] if PRIORITY[e["kind"]] >= 30]
-                self.pending = []
                 text = moment_text(top)
+                rest, seen = [], {text}
+                for e in cands[1:]:          # up to 2 more, each saying something new (no "You placed oak planks" twice)
+                    t = moment_text(e)
+                    if len(rest) < 2 and PRIORITY[e["kind"]] >= 30 and t not in seen:
+                        rest.append(e)
+                        seen.add(t)
+                self.pending = []
                 if rest:
                     text += " Also just now: " + " ".join(moment_text(e) for e in rest)
                 return text + self.doing(skip_plan=any(e["kind"] == "bot_says" for e in [top] + rest)), [top] + rest
@@ -212,7 +279,8 @@ class Show:
             bits.append(f"your goal is to {g[0].lower() + g[1:]}")
         if self.last_plan and not skip_plan:
             bits.append(f"your latest decision was \"{self.last_plan[:160]}\"")
-        return (" (What you're up to: " + "; ".join(bits) + ".)") if bits else ""
+        # background, not a script: in the 2027-01-02 test she read the bot's plans back almost word for word
+        return (" (Background for you, not to repeat: " + "; ".join(bits) + ".)") if bits else ""
 
     def grab_frame(self, n: int, into: dict):
         """What the bot sees now, if the box's picture is fresh (under 12 s old) and really a JPEG."""
@@ -403,7 +471,7 @@ img{{max-width:100%;height:auto;border-radius:6px;margin-top:6px}}</style></head
 <h1>Minecraft dry run: the bot plays, she commentates</h1>
 <p>{mins:.0f} minutes on the private test world (Beelink box). The bot is Mindcraft
 ({html.escape(self.a.bot_model)}); her lines come from {html.escape(self.brain.model)} with her live persona and the
-live safety rules, voiced by Fish (Lionlisa, testing only). {face} Grey lines are game events; the boxes are what she said, with what the bot saw when
+live safety rules ({"lean mode: the short instructions" if self.game_mode == "lean" else "all 21 instructions, JSON"}), voiced by Fish (Lionlisa, testing only). {face} Grey lines are game events; the boxes are what she said, with what the bot saw when
 she picked the moment (its plain built-in view, not the real game picture).</p>
 {''.join(rows)}
 </body></html>"""
@@ -418,6 +486,8 @@ def main() -> int:
     ap.add_argument("--player", default="Nova")
     ap.add_argument("--no-voice", action="store_true")
     ap.add_argument("--no-frames", action="store_true", help="don't save what the bot saw with each line")
+    ap.add_argument("--full-prompt", action="store_true",
+                    help="write her game lines with the 21 instructions and JSON, not live_chat.json's game_lines mode")
     ap.add_argument("--gap", type=float, default=3.0, help="seconds of quiet after each of her lines (default 3)")
     ap.add_argument("--face", metavar="URL", help="her face bench's relay (e.g. http://127.0.0.1:8001): each line is "
                     "sent there for her face to say (in the box it also keeps the bot's view, for the stream video)")

@@ -169,5 +169,61 @@ sp = speaker(["I'm lost again."])
 sp.speak("Night falls.", [])
 check("a first-person line goes straight through", len(sp.brain.asked) == 1 and sp.history[-1]["say"] == "I'm lost again.")
 
+# game results as plain sentences; lean mode for game lines (step 1, 2027-01-02)
+cases = {"Placed oak_planks at (-154, 96, -228).": "You placed oak planks.",
+         "Don't have any oak_planks to place.": "You ran out of oak planks to place.",
+         "Successfully crafted oak_planks, you now have 12 oak_planks.": "You crafted oak planks (you have 12 now).",
+         "Collected 3 oak_log. Gained 3 oak_log, 1 oak_sapling.": "You collected 3 oak logs.",
+         "Could not get 24 away from the zombie in 15 seconds.": "You couldn't get away from the zombie.",
+         "Successfully killed salmon.": "You killed a salmon."}
+check("common results become plain sentences", all(cm.plain_result(k) == v for k, v in cases.items()))
+check("a known result is her moment as it is", cm.moment_text({"kind": "bot_done", "text": "Placed oak_door at (1, 2, 3)."})
+      == "You placed oak door.")
+odd = cm.moment_text({"kind": "bot_done", "text": "Action output: Something odd at (1, -2, 3.5) with iron_ore"})
+check("an unknown result loses its log prefix, coordinates and underscores",
+      odd == "You just did this: Something odd with iron ore" or print("   got:", odd))
+gcfg = cm.C.load_config()
+bud = cm.C.Budget(cap_usd=5.0)
+mode, gb = cm.game_brain(gcfg, bud, None)
+check("her game lines use lean mode with the trial's temperature (live_chat.json brain.game_lines)",
+      mode == "lean" and gb.lean and gb.params.get("temperature") == 0.85)
+mode, gb = cm.game_brain(gcfg, bud, None, full_prompt=True)
+check("--full-prompt goes back to the 21 instructions and JSON", mode == "full" and not gb.lean and not gb.plain)
+lean_sys = cm.game_brain(gcfg, bud, None)[1].system_prompt()
+check("the lean prompt is the persona plus the rules file's lean instructions, with the player line",
+      all(ln in lean_sys for ln in gcfg["safety"]["lean_instructions"]) and "never as a bot" in lean_sys
+      and "medical, legal or money advice" not in lean_sys)
+
+s = show(now, [{"kind": "night", "text": ""}, {"kind": "bot_done", "text": "Placed oak_planks at (1, 2, 3)."},
+               {"kind": "bot_done", "text": "Placed oak_planks at (1, 2, 4)."},
+               {"kind": "bot_done", "text": "Collected 2 oak_log."}])
+got = s.pick(now)
+check("the extras each say something new", got and got[0].count("You placed oak planks.") == 1
+      and "You collected 2 oak logs." in got[0] and len(got[1]) == 3)
+
+class Proc:
+    def __init__(self, lines):
+        self.stdout = iter(json.dumps(x) + "\n" for x in lines)
+
+
+s = show(now, [])
+s.out = TMP / f"events{time.time_ns()}"
+s.out.mkdir()
+s.events = []
+s.read_events(Proc([{"kind": "bot_says", "text": "Floor's down. Now the walls."},
+                    {"kind": "bot_result", "text": "Placed oak_planks at (1, 2, 3)."}]))
+check("her decisions are background only: kept as her latest plan, never a moment of their own",
+      s.last_plan == "Floor's down. Now the walls." and [e["kind"] for e in s.pending] == ["bot_done"]
+      and [e["kind"] for e in s.events] == ["bot_says", "bot_done"])
+
+check("collected nothing is a failure, said plainly",
+      kind({"kind": "bot_result", "text": "Collected 0 oak_log."}) == "bot_fail"
+      and cm.moment_text({"kind": "bot_fail", "text": "Collected 0 oak_log."}) == "You couldn't find any oak logs.")
+check("the bot's tool notes are not moments",
+      cm.classify({"kind": "bot_result", "text": "No map, the region is too large. Scan a smaller box for one."}) is None)
+check("'moved without me telling it to' is caught as not the player",
+      cm.not_the_player("Oh, that was weird. Moved without me telling it to.", cm.C.load_config()["safety"]
+                        ["reply_checks"]["game_line_checks"]["not_the_player_patterns"]))
+
 print("ALL PASS" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)

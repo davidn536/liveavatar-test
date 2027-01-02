@@ -465,6 +465,21 @@ def test_brain(fake: Fake, scratch: Path):
           and body["max_tokens"] == int(want.get("max_tokens") or live["max_tokens"])
           and body.get("temperature") == want.get("temperature"), str({k: body.get(k) for k in ("model", "reasoning",
                                                                                                   "max_tokens", "temperature")}))
+    acts = C.load_config()["actions"]
+    lb = C.Brain({**cfg, "actions": acts}, budget, live["default_model"], lean=True, params=live["game_lines"]["params"])
+    for content in ("[laughing] Oh no, not the door.", "[laughing] And the other door too.", "Wait, where am I?"):
+        fake.or_script.append((200, {"choices": [{"finish_reason": "stop", "message": {"content": content}}],
+                                     "usage": {"cost": 0.0001}}, 0))
+    l1 = lb.reply(C.GAME, "You place a door sideways.")
+    l2 = lb.reply(C.GAME, "You place another door sideways.")
+    l3 = lb.reply(C.GAME, "You fall into a hole.")
+    body = json.loads(fake.or_requests()[-1]["body"])
+    check("3e4 lean game lines: a laugh tag -> laugh; a second within 3 min -> smile with the tag dropped; a question ->"
+          " head tilt; words only at the trial's temperature",
+          l1["action"] == "laugh" and "[laughing]" in l1["say"] and l2["action"] == "smile"
+          and l2["say"] == "And the other door too." and l3["action"] == "head_tilt"
+          and body.get("temperature") == 0.85 and "response_format" not in body
+          and body["messages"][-1]["content"].startswith("[GAME]"), f"{l1} {l2} {l3}")
     # a redirect: the key must not follow it to another host
     evil = Fake()
     for script, fn in ((fake.or_script, lambda: chat.brain.reply("v", "hi")),

@@ -26,8 +26,8 @@ isn't talking she must look natural, and different each time. This phase is rese
 - **2027-01-02: personality rounds 4b and 5 merged (`personality.md`, top).** David's Gemini agent ran them: his
   funny rate rose from 10% to 46-47%. The winner is Nemo 12B + DPO LoRA v2 (trained on his own ratings) with a
   snarky prompt in "lean" mode (1.62), with two no-GPU setups tied close behind (1.50). Lean mode is merged, not
-  live; a "totally real" human-claim gap is closed. Next: wire lean into her game lines, then test the LoRA on the
-  pod beside her face.
+  live; a "totally real" human-claim gap is closed. Step 1 is live: her game lines use lean mode (`results.md`, "Step 1..."). Next: test the
+  LoRA on the pod beside her face, with a blind round 6 on real show moments.
 - **2027-01-02: she is the player (`results.md`, "She is the player...").** Game moments now reach her in the first
   person, each with the bot's goal and its latest decision, so she knows what she is doing and why. Her persona and
   the rules file say she is the one playing, and a check rewrites (or skips) any game line that calls it a bot.

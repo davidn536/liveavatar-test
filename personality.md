@@ -76,6 +76,12 @@ so gaps under about 0.3 are ties.
   reply check still runs on its output. The handoff recommends a separate check on viewers' messages before chat
   goes lean. **Until that exists, lean is for game lines only;** chat keeps the full instructions.
 
+**Live since 2027-01-02 (step 1):** her Minecraft game lines use lean mode on Nemo with her current first-person
+persona (the setup of round 4b's G and round 5's A). Her face action is read from the line, and the laugh in her
+voice is limited like the face laugh. Chat stays on the full instructions. Details and three test runs:
+`results.md`, "Step 1 of the personality plan". Next (step 2, at the next GPU test): the round-5 winner (Nemo +
+DPO LoRA v2 + snarky prompt) on the pod beside her face, with a blind round 6 on real show moments.
+
 **Merged code:**
 - `live_chat.Brain(lean=True)` and `raw_completion=True`, `[MOOD]` turns, and `temperature` and `stop` as allowed
   request settings. `funny_trial.py` gained moods, a joke bank and quiet-stretch hooks. The trial can use a RunPod

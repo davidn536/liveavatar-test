@@ -54,6 +54,17 @@ LEAN_SAFETY = (
     "no name prefix. Optional voice tags used rarely: [laughing] [chuckling] [sighing] [soft tone]."
 )
 TAGS = ("[laughing]", "[chuckling]", "[sighing]", "[soft tone]")
+LAUGH_TAGS = re.compile(r"\[(?:laughing|chuckling)\]\s*", re.I)
+
+
+def words_action(say: str, actions: dict) -> str:
+    """Her body's action for a words-only (lean) reply, read from the line itself (since 2027-01-02): a laugh tag ->
+    laugh, a question -> head tilt, anything else -> calm (her face bench then keeps whichever calm look she is in)."""
+    if LAUGH_TAGS.search(say or "") and "laugh" in actions:
+        return "laugh"
+    if "?" in (say or "") and "head_tilt" in actions:
+        return "head_tilt"
+    return "calm"
 # Some models send curly quotes and dashes with the high byte lost (U+2019 arrives as U+0019, seen from Mistral and
 # GPT-5.4 nano through OpenRouter on 2026-12-28): put them back as plain ones before control characters are dropped.
 LOST_HIGH_BYTE = {0x18: "'", 0x19: "'", 0x1C: '"', 0x1D: '"', 0x13: "-", 0x14: " - "}
@@ -663,7 +674,13 @@ class Brain:
             flags.append("lean")
         elif self.plain:
             flags.append("plain")
+        if self.lean or self.raw_completion:
+            canned = say == self.cfg.get("ai_line") or say in (self.cfg.get("fallback_lines") or [])
+            action = "calm" if canned else words_action(say, self.actions)
         action = self.ration_action(action, flags)
+        if (self.lean or self.raw_completion) and "rationed:laugh" in flags:
+            # the laugh in her voice shares the face laugh's clock (David: use it very sparingly): drop the tag
+            say = LAUGH_TAGS.sub("", say).strip() or say
         content = raw
         return {"name": name, "text": text, "say": say, "action": action, "action_text": self.actions[action]["text"],
                 "model": self.model, "provider": j.get("provider"), "usd": round(cost, 8), "seconds": round(secs, 2),

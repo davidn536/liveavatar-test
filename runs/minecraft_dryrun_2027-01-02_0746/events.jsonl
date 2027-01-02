@@ -1,0 +1,179 @@
+{"t": 1798875970.81, "kind": "start", "text": "event tap started", "player": "Nova", "got": 1798875970.81}
+{"t": 1798875970.83, "kind": "status", "text": "", "health": 6.300009, "food": 16.0, "daytime": 18770.0, "near": {"skeleton": 1}, "pos": [120.5, 66.0, -334.5], "got": 1798875970.83}
+{"t": 1798875975.83, "kind": "status", "text": "", "health": 6.300009, "food": 16.0, "daytime": 18870.0, "near": {"skeleton": 1}, "pos": [120.5, 66.0, -334.5], "got": 1798875975.83}
+{"t": 1798875980.84, "kind": "status", "text": "", "health": 6.300009, "food": 16.0, "daytime": 18970.0, "near": {"skeleton": 1}, "pos": [120.5, 66.0, -334.5], "got": 1798875980.84}
+{"t": 1798875985.85, "kind": "status", "text": "", "health": 6.300009, "food": 16.0, "daytime": 19071.0, "near": {"skeleton": 1}, "pos": [120.5, 66.0, -334.5], "got": 1798875985.85}
+{"t": 1798875988.82, "kind": "bot_result_start", "text": "Action output:", "command": "moveAway", "got": 1798875988.82}
+{"t": 1798875989.72, "kind": "bot_says", "text": "Safe now. Grabbing wood to build the house.", "got": 1798875989.72}
+{"t": 1798875989.72, "kind": "ingame_chat", "text": "Safe now. Grabbing wood to build the house. *collectBlocks type=\"oak_log\" num=8*", "who": "Nova", "got": 1798875989.72}
+{"t": 1798875989.72, "kind": "bot_action", "text": "!collectBlocks { type: 'oak_log', num: 8 }", "got": 1798875989.72}
+{"t": 1798875990.32, "kind": "ingame_chat", "text": "Nothing to fight a skeleton with, getting away!", "who": "Nova", "got": 1798875990.32}
+{"t": 1798875990.32, "kind": "bot_result_start", "text": "undefined", "command": "collectBlocks", "got": 1798875990.32}
+{"t": 1798875990.85, "kind": "status", "text": "", "health": 6.300009, "food": 16.0, "daytime": 19171.0, "near": {"skeleton": 1}, "pos": [120.5, 66.0, -334.5], "got": 1798875990.85}
+{"t": 1798875995.86, "kind": "status", "text": "", "health": 6.300009, "food": 16.0, "daytime": 19271.0, "near": {"skeleton": 1}, "pos": [120.5, 66.0, -334.5], "got": 1798875995.86}
+{"t": 1798876000.86, "kind": "status", "text": "", "health": 6.300009, "food": 16.0, "daytime": 19371.0, "near": {"skeleton": 1}, "pos": [120.5, 66.0, -334.5], "got": 1798876000.86}
+{"t": 1798876005.87, "kind": "status", "text": "", "health": 6.300009, "food": 16.0, "daytime": 19471.0, "near": {}, "pos": [120.5, 66.0, -334.5], "got": 1798876005.87}
+{"t": 1798876008.33, "kind": "bot_says", "text": "A skeleton keeps interrupting. Let me clear it first so I can work in peace.", "got": 1798876008.33}
+{"t": 1798876008.33, "kind": "ingame_chat", "text": "A skeleton keeps interrupting. Let me clear it first so I can work in peace. *attack target=skeleton*", "who": "Nova", "got": 1798876008.33}
+{"t": 1798876008.33, "kind": "bot_action", "text": "!attack { target: { entity_type: 'skeleton' } }", "got": 1798876008.33}
+{"t": 1798876010.88, "kind": "status", "text": "", "health": 6.300009, "food": 16.0, "daytime": 19571.0, "near": {"skeleton": 1}, "pos": [118.5, 66.1, -339.3], "got": 1798876010.88}
+{"t": 1798876010.88, "kind": "hostiles_near", "text": "skeleton within 12 blocks", "mobs": ["skeleton"], "got": 1798876010.88}
+{"t": 1798876011.93, "kind": "bot_result_start", "text": "undefined", "command": "attack", "got": 1798876011.93}
+{"t": 1798876011.93, "kind": "ingame_chat", "text": "I'm dying!", "who": "Nova", "got": 1798876011.93}
+{"t": 1798876015.88, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 19671.0, "near": {"skeleton": 1}, "pos": [118.4, 66.0, -343.5], "got": 1798876015.88}
+{"t": 1798876015.88, "kind": "hurt", "text": "health 6 -> 3 of 20", "health": 2.8000088, "got": 1798876015.88}
+{"t": 1798876020.89, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 19771.0, "near": {"skeleton": 1}, "pos": [118.4, 66.0, -343.5], "got": 1798876020.89}
+{"t": 1798876025.9, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 19872.0, "near": {"skeleton": 1}, "pos": [118.4, 66.0, -343.5], "got": 1798876025.9}
+{"t": 1798876027.24, "kind": "bot_says", "text": "Too hurt to fight. I need food to heal. Let me find that chicken.", "got": 1798876027.24}
+{"t": 1798876027.24, "kind": "bot_action", "text": "!goTo { target: { entity_type: 'chicken' } }", "got": 1798876027.24}
+{"t": 1798876027.24, "kind": "ingame_chat", "text": "Too hurt to fight. I need food to heal. Let me find that chicken. *goTo target=chicken*", "who": "Nova", "got": 1798876027.24}
+{"t": 1798876028.14, "kind": "ingame_chat", "text": "Nothing to fight a skeleton with, getting away!", "who": "Nova", "got": 1798876028.14}
+{"t": 1798876028.44, "kind": "bot_result_start", "text": "undefined", "command": "goTo", "got": 1798876028.44}
+{"t": 1798876030.9, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 19972.0, "near": {"skeleton": 1}, "pos": [118.4, 67.0, -343.5], "got": 1798876030.9}
+{"t": 1798876035.91, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 20072.0, "near": {"skeleton": 1}, "pos": [118.4, 67.0, -343.5], "got": 1798876035.91}
+{"t": 1798876040.92, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 20172.0, "near": {"skeleton": 1}, "pos": [118.4, 67.0, -343.5], "got": 1798876040.92}
+{"t": 1798876045.92, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 20272.0, "near": {"skeleton": 1}, "pos": [118.4, 67.0, -343.5], "got": 1798876045.92}
+{"t": 1798876046.45, "kind": "bot_says", "text": "Let me just check my surroundings and the dropped items nearby, maybe there's food.", "got": 1798876046.45}
+{"t": 1798876046.45, "kind": "ingame_chat", "text": "Let me just check my surroundings and the dropped items nearby, maybe there's food. *entities range=16*", "who": "Nova", "got": 1798876046.45}
+{"t": 1798876046.45, "kind": "bot_action", "text": "!entities { range: 16 }", "got": 1798876046.45}
+{"t": 1798876046.45, "kind": "bot_result_start", "text": "", "command": "entities", "got": 1798876046.45}
+{"t": 1798876049.45, "kind": "ingame_chat", "text": "Skeleton's right on me. I need to retreat and get to safety before building. *moveAway distance=20*", "who": "Nova", "got": 1798876049.45}
+{"t": 1798876049.45, "kind": "bot_says", "text": "Skeleton's right on me. I need to retreat and get to safety before building.", "got": 1798876049.45}
+{"t": 1798876049.45, "kind": "bot_action", "text": "!moveAway { distance: 20 }", "got": 1798876049.45}
+{"t": 1798876050.93, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 20372.0, "near": {"skeleton": 1}, "pos": [118.4, 67.0, -343.5], "got": 1798876050.93}
+{"t": 1798876055.94, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 20472.0, "near": {"skeleton": 1}, "pos": [118.4, 67.0, -343.5], "got": 1798876055.94}
+{"t": 1798876060.95, "kind": "status", "text": "", "health": 2.8000088, "food": 16.0, "daytime": 20573.0, "near": {"skeleton": 1}, "pos": [118.4, 67.0, -343.5], "got": 1798876060.95}
+{"t": 1798876061.46, "kind": "bot_result_start", "text": "Action output:", "command": "moveAway", "got": 1798876061.46}
+{"t": 1798876062.36, "kind": "bot_says", "text": "Safe. I'll grab wood from inside my shelter now.", "got": 1798876062.36}
+{"t": 1798876062.36, "kind": "bot_action", "text": "!collectBlocks { type: 'oak_log', num: 6 }", "got": 1798876062.36}
+{"t": 1798876062.36, "kind": "ingame_chat", "text": "Safe. I'll grab wood from inside my shelter now. *collectBlocks type=\"oak_log\" num=6*", "who": "Nova", "got": 1798876062.36}
+{"t": 1798876063.56, "kind": "ingame_chat", "text": "Too hurt to fight, getting away from the skeleton!", "who": "Nova", "got": 1798876063.56}
+{"t": 1798876064.16, "kind": "bot_result_start", "text": "undefined", "command": "collectBlocks", "got": 1798876064.16}
+{"t": 1798876065.96, "kind": "death", "text": "Nova was shot by Skeleton", "who": "Nova", "got": 1798876065.96}
+{"t": 1798876066.05, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 20674.0, "near": {}, "pos": [156.5, 71.0, -47.5], "got": 1798876066.05}
+{"t": 1798876071.06, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 20775.0, "near": {}, "pos": [156.5, 71.0, -47.5], "got": 1798876071.06}
+{"t": 1798876075.27, "kind": "ingame_chat", "text": "Respawned. Need to gear up carefully this time. First, wood for tools. *collectBlocks type=\"oak_log\" num=6*", "who": "Nova", "got": 1798876075.27}
+{"t": 1798876075.27, "kind": "bot_says", "text": "Respawned. Need to gear up carefully this time. First, wood for tools.", "got": 1798876075.27}
+{"t": 1798876075.27, "kind": "bot_action", "text": "!collectBlocks { type: 'oak_log', num: 6 }", "got": 1798876075.27}
+{"t": 1798876075.57, "kind": "bot_result_start", "text": "Action output:", "command": "collectBlocks", "got": 1798876075.57}
+{"t": 1798876075.57, "kind": "bot_result", "text": "No oak_log nearby to collect.", "got": 1798876075.57}
+{"t": 1798876075.57, "kind": "bot_result", "text": "Collected 0 oak_log.", "got": 1798876075.57}
+{"t": 1798876076.06, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 20875.0, "near": {}, "pos": [156.5, 71.0, -47.5], "got": 1798876076.06}
+{"t": 1798876077.97, "kind": "bot_says", "text": "Let me find what wood is around.", "got": 1798876077.97}
+{"t": 1798876077.97, "kind": "bot_action", "text": "!describeBlocks { type: 'oak_log', num: 5 }", "got": 1798876077.97}
+{"t": 1798876078.27, "kind": "ingame_chat", "text": "Let me find what wood is around. *describeBlocks type=\"oak_log\" num=5*", "who": "Nova", "got": 1798876078.27}
+{"t": 1798876078.27, "kind": "bot_result_start", "text": "", "command": "describeBlocks", "got": 1798876078.27}
+{"t": 1798876081.07, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 20975.0, "near": {}, "pos": [156.5, 71.0, -47.5], "got": 1798876081.07}
+{"t": 1798876081.27, "kind": "ingame_chat", "text": "Let me check my position and what trees exist nearby. *nearbyBlocks*", "who": "Nova", "got": 1798876081.27}
+{"t": 1798876081.27, "kind": "bot_says", "text": "Let me check my position and what trees exist nearby.", "got": 1798876081.27}
+{"t": 1798876081.27, "kind": "bot_action", "text": "!nearbyBlocks {}", "got": 1798876081.27}
+{"t": 1798876081.27, "kind": "bot_result_start", "text": "", "command": "nearbyBlocks", "got": 1798876081.27}
+{"t": 1798876084.58, "kind": "bot_says", "text": "No wood nearby. Let me look for any log type farther out.", "got": 1798876084.58}
+{"t": 1798876086.08, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21075.0, "near": {}, "pos": [156.5, 71.0, -47.5], "got": 1798876086.08}
+{"t": 1798876087.88, "kind": "bot_action", "text": "!describeBlocks { type: 'birch_log', num: 5 }", "got": 1798876087.88}
+{"t": 1798876088.18, "kind": "ingame_chat", "text": "No wood nearby. Let me look for any log type farther out. *describeBlocks type=\"birch_log\" num=5*", "who": "Nova", "got": 1798876088.18}
+{"t": 1798876088.18, "kind": "bot_result_start", "text": "", "command": "describeBlocks", "got": 1798876088.18}
+{"t": 1798876090.28, "kind": "bot_says", "text": "Let me look for other tree types and get oriented.", "got": 1798876090.28}
+{"t": 1798876090.28, "kind": "bot_action", "text": "!describeBlocks { type: 'spruce_log', num: 5 }", "got": 1798876090.28}
+{"t": 1798876090.58, "kind": "ingame_chat", "text": "Let me look for other tree types and get oriented. *describeBlocks type=\"spruce_log\" num=5*", "who": "Nova", "got": 1798876090.58}
+{"t": 1798876090.58, "kind": "bot_result_start", "text": "", "command": "describeBlocks", "got": 1798876090.58}
+{"t": 1798876091.08, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21175.0, "near": {}, "pos": [156.5, 71.0, -47.5], "got": 1798876091.08}
+{"t": 1798876093.28, "kind": "bot_says", "text": "No trees in range. Let me check for other log types and see the surroundings.", "got": 1798876093.28}
+{"t": 1798876093.28, "kind": "bot_action", "text": "!describeBlocks { type: 'jungle_log', num: 5 }", "got": 1798876093.28}
+{"t": 1798876093.58, "kind": "ingame_chat", "text": "No trees in range. Let me check for other log types and see the surroundings. *describeBlocks type=\"jungle_log\" num=5*", "who": "Nova", "got": 1798876093.58}
+{"t": 1798876093.58, "kind": "bot_result_start", "text": "", "command": "describeBlocks", "got": 1798876093.58}
+{"t": 1798876095.98, "kind": "ingame_chat", "text": "No wood within 64 blocks. Let me scout wider for trees. *newAction prompt=\"wander around to find the nearest tree or any log blocks, up to 128 blocks away\"*", "who": "Nova", "got": 1798876095.98}
+{"t": 1798876095.98, "kind": "ingame_chat", "text": "newAction is disabled. Enable with allow_insecure_coding=true in settings.js", "who": "Nova", "got": 1798876095.98}
+{"t": 1798876095.98, "kind": "bot_says", "text": "No wood within 64 blocks. Let me scout wider for trees.", "got": 1798876095.98}
+{"t": 1798876095.98, "kind": "bot_action", "text": "!newAction {", "got": 1798876095.98}
+{"t": 1798876095.98, "kind": "bot_result_start", "text": "newAction not allowed! Code writing is disabled in settings. Notify the user.", "command": "newAction", "got": 1798876095.98}
+{"t": 1798876096.09, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21275.0, "near": {}, "pos": [156.5, 71.0, -47.5], "got": 1798876096.09}
+{"t": 1798876099.58, "kind": "ingame_chat", "text": "I'll move out to find trees. Let me scan a wider area from a higher vantage. *goToSurface*", "who": "Nova", "got": 1798876099.58}
+{"t": 1798876099.58, "kind": "bot_says", "text": "I'll move out to find trees. Let me scan a wider area from a higher vantage.", "got": 1798876099.58}
+{"t": 1798876099.58, "kind": "bot_action", "text": "!goToSurface {}", "got": 1798876099.58}
+{"t": 1798876099.58, "kind": "bot_result_start", "text": "Action output:", "command": "goToSurface", "got": 1798876099.58}
+{"t": 1798876101.1, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21376.0, "near": {}, "pos": [156.5, 71.0, -47.5], "got": 1798876101.1}
+{"t": 1798876101.99, "kind": "ingame_chat", "text": "Plains biome with no trees close. Let me move away and search farther. *moveAway distance=40*", "who": "Nova", "got": 1798876101.99}
+{"t": 1798876101.99, "kind": "bot_says", "text": "Plains biome with no trees close. Let me move away and search farther.", "got": 1798876101.99}
+{"t": 1798876101.99, "kind": "bot_action", "text": "!moveAway { distance: 40 }", "got": 1798876101.99}
+{"t": 1798876106.1, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21476.0, "near": {}, "pos": [141.4, 66.9, -49.6], "got": 1798876106.1}
+{"t": 1798876111.11, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21576.0, "near": {}, "pos": [120.7, 63.0, -60.3], "got": 1798876111.11}
+{"t": 1798876111.59, "kind": "bot_result_start", "text": "Action output:", "command": "moveAway", "got": 1798876111.59}
+{"t": 1798876111.59, "kind": "bot_result", "text": "Moved away from (156, 71, -48) to (119, 62, -61).", "got": 1798876111.59}
+{"t": 1798876112.19, "kind": "bot_says", "text": "Wait, that moved me. Let me look for trees now in the new area.", "got": 1798876112.19}
+{"t": 1798876112.19, "kind": "ingame_chat", "text": "Wait, that moved me. Let me look for trees now in the new area. *describeBlocks type=\"oak_log\" num=5*", "who": "Nova", "got": 1798876112.19}
+{"t": 1798876112.19, "kind": "bot_action", "text": "!describeBlocks { type: 'oak_log', num: 5 }", "got": 1798876112.19}
+{"t": 1798876112.19, "kind": "bot_result_start", "text": "", "command": "describeBlocks", "got": 1798876112.19}
+{"t": 1798876115.49, "kind": "ingame_chat", "text": "Still no trees. Let me scan a wider range to spot any. *scanBlocks x1=60 y1=60 z1=-120 x2=180 y2=90 z2=0*", "who": "Nova", "got": 1798876115.49}
+{"t": 1798876115.49, "kind": "bot_says", "text": "Still no trees. Let me scan a wider range to spot any.", "got": 1798876115.49}
+{"t": 1798876115.49, "kind": "bot_action", "text": "!scanBlocks { x1: 60, y1: 60, z1: -120, x2: 180, y2: 90, z2: 0 }", "got": 1798876115.49}
+{"t": 1798876115.49, "kind": "bot_result_start", "text": "", "command": "scanBlocks", "got": 1798876115.49}
+{"t": 1798876116.12, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21676.0, "near": {}, "pos": [119.4, 62.0, -60.4], "got": 1798876116.12}
+{"t": 1798876118.19, "kind": "ingame_chat", "text": "*scanBlocks x1=90 y1=60 z1=-100 x2=150 y2=85 z2=-30*", "who": "Nova", "got": 1798876118.2}
+{"t": 1798876118.2, "kind": "bot_says", "text": "```command", "got": 1798876118.2}
+{"t": 1798876118.2, "kind": "bot_action", "text": "!scanBlocks { x1: 90, y1: 60, z1: -100, x2: 150, y2: 85, z2: -30 }", "got": 1798876118.2}
+{"t": 1798876118.2, "kind": "bot_result_start", "text": "", "command": "scanBlocks", "got": 1798876118.2}
+{"t": 1798876119.7, "kind": "ingame_chat", "text": "Fighting zombie!", "who": "Nova", "got": 1798876119.7}
+{"t": 1798876121.12, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21776.0, "near": {"zombie": 1}, "pos": [122.1, 63.0, -61.7], "got": 1798876121.12}
+{"t": 1798876121.12, "kind": "hostiles_near", "text": "zombie within 12 blocks", "mobs": ["zombie"], "got": 1798876121.12}
+{"t": 1798876121.2, "kind": "bot_says", "text": "```command", "got": 1798876121.2}
+{"t": 1798876126.13, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21876.0, "near": {"zombie": 1}, "pos": [131.2, 64.0, -59.2], "got": 1798876126.13}
+{"t": 1798876131.14, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 21976.0, "near": {"zombie": 1}, "pos": [138.7, 64.0, -55.2], "got": 1798876131.14}
+{"t": 1798876135.01, "kind": "bot_result", "text": "Successfully defended self.", "got": 1798876135.01}
+{"t": 1798876136.15, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22077.0, "near": {}, "pos": [139.5, 64.0, -54.5], "got": 1798876136.15}
+{"t": 1798876137.41, "kind": "ingame_chat", "text": "Picking up item!", "who": "Nova", "got": 1798876137.41}
+{"t": 1798876137.71, "kind": "bot_says", "text": "A zombie attacked. Let me check my surroundings and health.", "got": 1798876137.71}
+{"t": 1798876141.15, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22177.0, "near": {}, "pos": [141.5, 64.0, -53.5], "got": 1798876141.15}
+{"t": 1798876144.01, "kind": "ingame_chat", "text": "Let me check what I picked up and nearby blocks. *inventory*", "who": "Nova", "got": 1798876144.01}
+{"t": 1798876144.01, "kind": "bot_says", "text": "Let me check what I picked up and nearby blocks.", "got": 1798876144.01}
+{"t": 1798876144.01, "kind": "bot_action", "text": "!inventory {}", "got": 1798876144.01}
+{"t": 1798876144.01, "kind": "bot_result_start", "text": "", "command": "inventory", "got": 1798876144.01}
+{"t": 1798876146.16, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22277.0, "near": {}, "pos": [141.5, 64.0, -53.5], "got": 1798876146.16}
+{"t": 1798876147.31, "kind": "ingame_chat", "text": "Still just a potato. I need wood. Let me scan a smaller area for trees. *scanBlocks x1=110 y1=62 z1=-80 x2=150 y2=78 z2=-40*", "who": "Nova", "got": 1798876147.31}
+{"t": 1798876147.31, "kind": "bot_says", "text": "Still just a potato. I need wood. Let me scan a smaller area for trees.", "got": 1798876147.31}
+{"t": 1798876147.31, "kind": "bot_action", "text": "!scanBlocks { x1: 110, y1: 62, z1: -80, x2: 150, y2: 78, z2: -40 }", "got": 1798876147.31}
+{"t": 1798876147.31, "kind": "bot_result_start", "text": "", "command": "scanBlocks", "got": 1798876147.31}
+{"t": 1798876147.31, "kind": "bot_result", "text": "No map, the region is too large. Scan a smaller box for one.", "got": 1798876147.31}
+{"t": 1798876150.02, "kind": "bot_says", "text": "No trees in that area either. Let me locate the nearest oak log to find trees.", "got": 1798876150.02}
+{"t": 1798876150.02, "kind": "bot_action", "text": "!locate { target: { block_type: 'oak_log' }, search_range: 128 }", "got": 1798876150.02}
+{"t": 1798876150.62, "kind": "ingame_chat", "text": "No trees in that area either. Let me locate the nearest oak log to find trees. *locate target=oak_log search_range=128*", "who": "Nova", "got": 1798876150.62}
+{"t": 1798876150.62, "kind": "bot_result_start", "text": "", "command": "locate", "got": 1798876150.62}
+{"t": 1798876151.17, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22377.0, "near": {}, "pos": [141.5, 64.0, -53.5], "got": 1798876151.17}
+{"t": 1798876153.32, "kind": "bot_says", "text": "Trees are 67 blocks away but underground? Let me search for the nearest oak log more carefully.", "got": 1798876153.32}
+{"t": 1798876153.32, "kind": "bot_action", "text": "!describeBlocks { type: 'oak_log', num: 10 }", "got": 1798876153.32}
+{"t": 1798876153.62, "kind": "ingame_chat", "text": "Trees are 67 blocks away but underground? Let me search for the nearest oak log more carefully. *describeBlocks type=\"oak_log\" num=10*", "who": "Nova", "got": 1798876153.62}
+{"t": 1798876153.62, "kind": "bot_result_start", "text": "", "command": "describeBlocks", "got": 1798876153.62}
+{"t": 1798876156.17, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22477.0, "near": {}, "pos": [141.5, 64.0, -53.5], "got": 1798876156.17}
+{"t": 1798876156.32, "kind": "bot_says", "text": "The locate showed y:5 which is deep underground \u2014 likely a mineshaft or cave log. Let me search wider for surface trees like oak leaves.", "got": 1798876156.32}
+{"t": 1798876156.32, "kind": "bot_action", "text": "!locate { target: { block_type: 'oak_leaves' }, search_range: 128 }", "got": 1798876156.32}
+{"t": 1798876157.52, "kind": "bot_result_start", "text": "", "command": "locate", "got": 1798876157.52}
+{"t": 1798876157.52, "kind": "ingame_chat", "text": "The locate showed y:5 which is deep underground \u2014 likely a mineshaft or cave log. Let me search wider for surface trees like oak leaves. *locate target=oak_leaves search_range=128*", "who": "Nova", "got": 1798876157.52}
+{"t": 1798876159.02, "kind": "ingame_chat", "text": "Trees are ~100 blocks away. It's night, but I need wood. Let me head toward the leaves. *goTo target=(203, 65, 24) closeness=4*", "who": "Nova", "got": 1798876159.02}
+{"t": 1798876159.02, "kind": "bot_says", "text": "Trees are ~100 blocks away. It's night, but I need wood. Let me head toward the leaves.", "got": 1798876159.02}
+{"t": 1798876159.02, "kind": "bot_action", "text": "!goTo { target: { block_loc: [ 203, 65, 24 ] }, closeness: 4 }", "got": 1798876159.02}
+{"t": 1798876161.18, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22577.0, "near": {}, "pos": [145.0, 68.2, -49.1], "got": 1798876161.18}
+{"t": 1798876166.18, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22677.0, "near": {}, "pos": [160.9, 71.5, -34.2], "got": 1798876166.18}
+{"t": 1798876171.19, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22777.0, "near": {}, "pos": [173.5, 71.0, -16.1], "got": 1798876171.19}
+{"t": 1798876176.2, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22878.0, "near": {}, "pos": [180.7, 68.5, 2.9], "got": 1798876176.2}
+{"t": 1798876181.2, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 22978.0, "near": {}, "pos": [193.8, 63.5, 15.8], "got": 1798876181.2}
+{"t": 1798876183.03, "kind": "bot_result_start", "text": "Action output:", "command": "goTo", "got": 1798876183.03}
+{"t": 1798876183.33, "kind": "ingame_chat", "text": "Nothing to fight a creeper with, getting away!", "who": "Nova", "got": 1798876183.33}
+{"t": 1798876183.63, "kind": "bot_says", "text": "I'm at the leaves. Let me find the logs on this tree.", "got": 1798876183.63}
+{"t": 1798876186.21, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 23078.0, "near": {"creeper": 1}, "pos": [208.8, 63.0, 12.9], "got": 1798876186.21}
+{"t": 1798876186.21, "kind": "creeper_near", "text": "a creeper is within 12 blocks", "got": 1798876186.21}
+{"t": 1798876191.21, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 23178.0, "near": {}, "pos": [229.0, 64.0, 11.5], "got": 1798876191.21}
+{"t": 1798876192.64, "kind": "bot_result", "text": "Moved 24 away from enemies.", "got": 1798876192.64}
+{"t": 1798876195.34, "kind": "bot_says", "text": "Creeper nearby \u2014 I need to handle this. Let me check entities to see where it is.", "got": 1798876195.34}
+{"t": 1798876195.34, "kind": "ingame_chat", "text": "Creeper nearby \u2014 I need to handle this. Let me check entities to see where it is. *entities range=16*", "who": "Nova", "got": 1798876195.34}
+{"t": 1798876195.34, "kind": "bot_action", "text": "!entities { range: 16 }", "got": 1798876195.34}
+{"t": 1798876195.34, "kind": "bot_result_start", "text": "", "command": "entities", "got": 1798876195.34}
+{"t": 1798876196.22, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 23278.0, "near": {}, "pos": [236.5, 64.0, 11.5], "got": 1798876196.22}
+{"t": 1798876198.34, "kind": "bot_says", "text": "Creeper's gone. Let me get the logs now.", "got": 1798876198.34}
+{"t": 1798876198.34, "kind": "bot_action", "text": "!describeBlocks { type: 'oak_log', num: 10 }", "got": 1798876198.34}
+{"t": 1798876198.34, "kind": "bot_result_start", "text": "", "command": "describeBlocks", "got": 1798876198.34}
+{"t": 1798876198.34, "kind": "ingame_chat", "text": "Creeper's gone. Let me get the logs now. *describeBlocks type=\"oak_log\" num=10*", "who": "Nova", "got": 1798876198.34}
+{"t": 1798876201.23, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 23378.0, "near": {}, "pos": [236.5, 64.0, 11.5], "got": 1798876201.23}
+{"t": 1798876201.64, "kind": "bot_says", "text": "Logs are close. Let me collect a good batch of oak logs.", "got": 1798876201.64}
+{"t": 1798876201.64, "kind": "bot_action", "text": "!collectBlocks { type: 'oak_log', num: 16 }", "got": 1798876201.64}
+{"t": 1798876201.64, "kind": "ingame_chat", "text": "Logs are close. Let me collect a good batch of oak logs. *collectBlocks type=\"oak_log\" num=16*", "who": "Nova", "got": 1798876201.64}
+{"t": 1798876206.23, "kind": "status", "text": "", "health": 20.0, "food": 20.0, "daytime": 23478.0, "near": {}, "pos": [233.4, 64.0, 12.5], "got": 1798876206.23}

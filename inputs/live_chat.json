@@ -209,6 +209,13 @@
   },
   "brain": {
     "default_model": "mistralai/mistral-nemo",
+    "game_lines": {
+      "mode": "lean",
+      "params": {
+        "temperature": 0.85
+      },
+      "note": "How the Minecraft show writes her game lines (addons/minecraft/commentator.py), since 2027-01-02 (David: 'go ahead with step one'). lean: her persona plus safety_rules.json's lean_instructions, plain [GAME] turns, words only; her face action is read from the line (a laugh tag -> laugh, rationed with the voice's laugh; a question -> head tilt; else calm). It won David's blind rounds 4b and 5 on Nemo (personality.md). Temperature 0.85 as in those rounds. 'full' goes back to the 21 instructions and JSON. Chat replies are not affected: they keep the full instructions."
+    },
     "max_tokens": 220,
     "timeout_s": 25,
     "provider": {
